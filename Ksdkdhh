@@ -1,0 +1,84 @@
+
+--[[
+    TOBI HUB - FORSAKEN COMBAT
+    Streak Bounce Toggle
+]]
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local player = Players.LocalPlayer
+local enabled = false
+local running = false
+
+local remote = ReplicatedStorage
+    :WaitForChild("Modules")
+    :WaitForChild("Network")
+    :WaitForChild("RemoteEvent")
+
+local gui = Instance.new("ScreenGui")
+gui.Name = "TobiForsaken"
+gui.ResetOnSpawn = false
+
+pcall(function()
+    gui.Parent = game:GetService("CoreGui")
+end)
+
+if not gui.Parent then
+    gui.Parent = player:WaitForChild("PlayerGui")
+end
+
+local button = Instance.new("TextButton")
+button.Name = "Toggle"
+button.Size = UDim2.fromOffset(170, 48)
+button.Position = UDim2.new(0.5, -85, 0.8, 0)
+button.BackgroundColor3 = Color3.fromRGB(150, 20, 30)
+button.TextColor3 = Color3.new(1, 1, 1)
+button.TextScaled = true
+button.Font = Enum.Font.GothamBold
+button.Text = "TOBI: DESLIGADO"
+button.Parent = gui
+
+local corner = Instance.new("UICorner")
+corner.CornerRadius = UDim.new(0, 12)
+corner.Parent = button
+
+local function setEnabled(value)
+    enabled = value
+    button.Text = enabled
+        and "TOBI: LIGADO"
+        or "TOBI: DESLIGADO"
+
+    button.BackgroundColor3 = enabled
+        and Color3.fromRGB(30, 150, 70)
+        or Color3.fromRGB(150, 20, 30)
+
+    if enabled and not running then
+        running = true
+
+        task.spawn(function()
+            while enabled do
+                local args = {
+                    player.Name .. "DB_StreakBounce",
+                    {
+                        buffer.fromstring("true")
+                    }
+                }
+
+                pcall(function()
+                    remote:FireServer(unpack(args))
+                end)
+
+                task.wait(0.2)
+            end
+
+            running = false
+        end)
+    end
+end
+
+button.MouseButton1Click:Connect(function()
+    setEnabled(not enabled)
+end)
+
+print("[TOBI] Toggle carregado!")
