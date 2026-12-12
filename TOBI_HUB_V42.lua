@@ -3663,12 +3663,18 @@ local function TOBI_PlayStartupIntro()
         end
 
         local asset = (getcustomasset or getsynasset)
-        if type(asset) ~= "function" or type(writefile) ~= "function" then return end
         local images = {}
-        for i, encoded in ipairs(TOBI_INTRO_FRAMES) do
-            local fileName = "tobi_intro_frame_" .. tostring(i) .. ".jpg"
-            writefile(fileName, decode64(encoded))
-            images[i] = asset(fileName)
+        if type(asset) == "function" and type(writefile) == "function" then
+            for i, encoded in ipairs(TOBI_INTRO_FRAMES) do
+                local fileName = "tobi_intro_frame_" .. tostring(i) .. ".jpg"
+                local okFrame, imageId = pcall(function()
+                    writefile(fileName, decode64(encoded))
+                    return asset(fileName)
+                end)
+                if okFrame and type(imageId) == "string" and imageId ~= "" then
+                    images[#images + 1] = imageId
+                end
+            end
         end
 
         -- Áudio da intro usando o SoundId Roblox informado pelo usuário.
@@ -3682,8 +3688,6 @@ local function TOBI_PlayStartupIntro()
             introSound.Parent = game:GetService("SoundService")
             introSound:Play()
         end)
-        local introStartedAt = os.clock()
-
         local old = parent:FindFirstChild("TobiStartupIntro")
         if old then old:Destroy() end
         local gui = Instance.new("ScreenGui")
@@ -3698,19 +3702,42 @@ local function TOBI_PlayStartupIntro()
         bg.Name = "Background"
         bg.Size = UDim2.fromScale(1, 1)
         bg.BackgroundColor3 = Color3.fromRGB(3, 3, 6)
+        bg.BackgroundTransparency = 0.22
         bg.BorderSizePixel = 0
         bg.Parent = gui
 
         local video = Instance.new("ImageLabel")
         video.Name = "IntroAnimation"
         video.AnchorPoint = Vector2.new(0.5, 0.5)
-        video.Position = UDim2.fromScale(0.5, 0.5)
-        video.Size = UDim2.fromScale(1, 1)
+        video.Position = UDim2.fromScale(0.5, 0.48)
+        video.Size = UDim2.fromScale(0.82, 0.58)
         video.BackgroundTransparency = 1
         video.BorderSizePixel = 0
-        video.ScaleType = Enum.ScaleType.Crop
-        video.Image = images[1]
+        video.ScaleType = Enum.ScaleType.Fit
+        video.Image = images[1] or ""
+        video.Visible = #images > 0
         video.Parent = bg
+        local videoCorner = Instance.new("UICorner")
+        videoCorner.CornerRadius = UDim.new(0, 16)
+        videoCorner.Parent = video
+        local videoStroke = Instance.new("UIStroke")
+        videoStroke.Color = Color3.fromRGB(190, 28, 52)
+        videoStroke.Thickness = 2
+        videoStroke.Transparency = 0.12
+        videoStroke.Parent = video
+
+        local fallbackText = Instance.new("TextLabel")
+        fallbackText.Name = "IntroFallback"
+        fallbackText.AnchorPoint = Vector2.new(0.5, 0.5)
+        fallbackText.Position = UDim2.fromScale(0.5, 0.5)
+        fallbackText.Size = UDim2.fromScale(0.9, 0.3)
+        fallbackText.BackgroundTransparency = 1
+        fallbackText.Text = "TOBI HUB V42\nAKATSUKI EDITION"
+        fallbackText.TextColor3 = Color3.fromRGB(255, 55, 75)
+        fallbackText.TextScaled = true
+        fallbackText.Font = Enum.Font.GothamBlack
+        fallbackText.Visible = #images == 0
+        fallbackText.Parent = bg
 
         local shade = Instance.new("Frame")
         shade.AnchorPoint = Vector2.new(0.5, 1)
@@ -3724,8 +3751,8 @@ local function TOBI_PlayStartupIntro()
         local title = Instance.new("TextLabel")
         title.BackgroundTransparency = 1
         title.AnchorPoint = Vector2.new(0.5, 1)
-        title.Position = UDim2.fromScale(0.5, 0.91)
-        title.Size = UDim2.fromScale(0.94, 0.075)
+        title.Position = UDim2.fromScale(0.5, 0.82)
+        title.Size = UDim2.fromScale(0.9, 0.07)
         title.Font = Enum.Font.GothamBlack
         title.Text = "TOBI HUB V42"
         title.TextColor3 = Color3.fromRGB(255, 48, 67)
@@ -3760,8 +3787,8 @@ local function TOBI_PlayStartupIntro()
         local subtitle = Instance.new("TextLabel")
         subtitle.BackgroundTransparency = 1
         subtitle.AnchorPoint = Vector2.new(0.5, 1)
-        subtitle.Position = UDim2.fromScale(0.5, 0.975)
-        subtitle.Size = UDim2.fromScale(0.94, 0.04)
+        subtitle.Position = UDim2.fromScale(0.5, 0.89)
+        subtitle.Size = UDim2.fromScale(0.9, 0.04)
         subtitle.Font = Enum.Font.GothamMedium
         subtitle.Text = "OBITO / TOBI  •  REMASTERED EDITION"
         subtitle.TextColor3 = Color3.fromRGB(245, 225, 228)
@@ -3795,23 +3822,29 @@ local function TOBI_PlayStartupIntro()
         TweenService:Create(title, TweenInfo.new(0.9, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {TextTransparency=0}):Play()
         TweenService:Create(subtitle, TweenInfo.new(1.1, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {TextTransparency=0}):Play()
 
-        -- Reproduz os frames em loop até o usuário pular a intro.
-        while gui.Parent and not skipIntro do
-            for i = 1, #images do
-                if not gui.Parent or skipIntro then break end
-                video.Image = images[i]
-                if i % 4 == 0 then task.wait() end
-                task.wait(1 / 8)
+        -- O cronômetro começa quando a intro já está visível.
+        local introStartedAt = os.clock()
+        -- Intro com duração total máxima de 20 segundos (inclui fallback sem assets).
+        local INTRO_DURATION = 20
+        local INTRO_FPS = 12
+        local introDeadline = introStartedAt + INTRO_DURATION
+        local frameIndex = 1
+        while gui.Parent and not skipIntro and os.clock() < introDeadline do
+            if #images > 0 then
+                video.Image = images[frameIndex]
+                frameIndex = frameIndex + 1
+                if frameIndex > #images then frameIndex = 1 end
             end
-            -- Pequena pausa entre ciclos para evitar uso desnecessário de CPU.
-            if gui.Parent and not skipIntro then task.wait(0.12) end
+            local remaining = introDeadline - os.clock()
+            if remaining <= 0 then break end
+            task.wait(math.min(1 / INTRO_FPS, remaining))
         end
-        -- A sequência termina junto com os frames; não fica parada esperando 40 segundos.
         local fade = TweenInfo.new(0.45, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
         TweenService:Create(bg, fade, {BackgroundTransparency = 1}):Play()
         TweenService:Create(video, fade, {ImageTransparency = 1}):Play()
         TweenService:Create(title, fade, {TextTransparency = 1}):Play()
         TweenService:Create(subtitle, fade, {TextTransparency = 1}):Play()
+        TweenService:Create(fallbackText, fade, {TextTransparency = 1}):Play()
         TweenService:Create(shade, fade, {BackgroundTransparency = 1}):Play()
         task.wait(0.5)
         if introSound then
