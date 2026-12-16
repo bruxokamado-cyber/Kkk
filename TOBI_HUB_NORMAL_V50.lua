@@ -4202,6 +4202,11 @@ local function BuildTobiUI()
   bgImg.Parent=main
   local function setBgFromUrl(url)
     task.spawn(function()
+      local id=tostring(url or ""):match("^%s*(%d+)%s*$")
+      if id then
+        bgImg.Image="rbxthumb://type=Asset&id="..id.."&w=1024&h=1024"
+        return
+      end
       local res=s.dl(url)
       if res then bgImg.Image=res end
     end)
@@ -5593,7 +5598,7 @@ if embN then
 	while not s.skins and os.clock()-t0<15 do task.wait(.2) end
 	src=s.embAsset and s.embAsset(tonumber(embN))
 	if not src then if not q then nf"skin indisponivel (executor sem writefile/getcustomasset)"end return end
-elseif tonumber(u)then src="rbxassetid://"..u
+elseif tonumber(u)then src="rbxthumb://type=Asset&id="..u.."&w=420&h=420"
 else local res,err=s.dl(u)if not res then if not q then nf(err)end return end src=res end
 im.Image=src im.Visible=true o.Text=""j.img=u sv()
 if not q then nf"imagem aplicada"end
