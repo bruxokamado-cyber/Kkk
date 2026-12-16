@@ -68347,6 +68347,30 @@ local SKINS={
 for i0,u0 in ipairs(SKINS)do
     bt(T14,"Skin "..i0,function() applyInterfaceSkin(u0,"Skin "..i0) end)
 end
+-- V51: prévias das cinco imagens também ficam visíveis diretamente na aba TOGGLES.
+T14:CreateParagraph({Title="PRÉVIA DAS IMAGENS 1 A 5",Content="As imagens abaixo usam os cinco IDs enviados. Se alguma não carregar, o Roblox pode estar bloqueando o asset por permissão ou moderação."})
+local TOBI_TOGGLE_IMAGE_IDS={
+    "93370240020425",
+    "76467610923572",
+    "96297079679174",
+    "116416808674834",
+    "87809021892899"
+}
+local ContentProvider=game:GetService("ContentProvider")
+for index,imageId in ipairs(TOBI_TOGGLE_IMAGE_IDS)do
+    local imageAsset="rbxassetid://"..imageId
+    local preview=T14:CreateImage({Name="IMAGEM "..index,Image=imageAsset,Height=118})
+    preview.Visible=true
+    preview.ImageTransparency=0
+    task.spawn(function()
+        local ok,err=pcall(function()
+            ContentProvider:PreloadAsync({preview})
+        end)
+        if not ok then
+            warn("[TOBI HUB] Prévia "..index.." não carregou ("..imageId.."): "..tostring(err))
+        end
+    end)
+end
 T14:CreateParagraph({Title="Skins extras",Content="13 imagens embutidas no próprio script. Não dependem do GitHub; o executor precisa permitir arquivos locais e carregar assets personalizados."})
 for i0,e0 in ipairs(TOBI_SKINS)do
     bt(T14,"Skin "..(#SKINS+i0).." • "..e0.n,function() applyInterfaceSkin("emb:"..i0,e0.n) end)
