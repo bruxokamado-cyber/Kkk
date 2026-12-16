@@ -5842,11 +5842,9 @@ do
         if type(reader)~="function" then addMessage("assistant","Seu executor não oferece readfile; não é possível ler anexos neste executor.") return end
         local ok,data=pcall(reader,path)
         if not ok or type(data)~="string" then addMessage("assistant","Não consegui ler esse arquivo. Confira o caminho e as permissões.") return end
-        if #data>30000 then data=data:sub(1,30000).."
-[Arquivo cortado em 30.000 caracteres]" end
+        if #data>30000 then data=data:sub(1,30000).."\n[Arquivo cortado em 30.000 caracteres]" end
         local ext=path:match("%.([%w]+)$") or "arquivo"
-        sendToAI("Analise o arquivo anexado ("..ext.."):
-"..data)
+        sendToAI("Analise o arquivo anexado ("..ext.."): ".."\n"..data)
     end})
     TAI:CreateParagraph({Title="ANEXOS",Content="A API atual aceita anexos de texto como TXT, LUA, JSON e MD, enviados como conteúdo da mensagem. Imagens e PDFs ainda não são suportados pelo backend atual."})
 end
