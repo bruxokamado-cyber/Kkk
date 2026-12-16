@@ -35998,3 +35998,18003 @@ function useCommand.jumppower()
 		opx("-","Jumppower set to "..arguments[2])
 	else
 		cmdlp.Character.Humanoid.JumpPower = permjumppower
+		opx("-","Jumppower set to "..permjumppower)
+	end
+end
+
+function useCommand.defaultjumppower()
+	cmdlp.Character.Humanoid.JumpPower = 50
+	opx("-","Jumppower set to default (50)")
+end
+
+function useCommand.hipheight()
+	if arguments[2] and cmdnum(arguments[2]) then
+		cmdlp.Character.Humanoid.HipHeight = arguments[2]
+		opx("-","Hipheight set to "..arguments[2])
+	else
+		cmdlp.Character.Humanoid.HipHeight = permhipheight
+		opx("*","Hipheight set to "..permhipheight)
+	end
+end
+
+function useCommand.defaulthipheight()
+	cmdlp.Character.Humanoid.HipHeight = saveHip
+	opx("-","Hipheight set to default ("..saveHip..")")
+end
+
+function useCommand.gravity()
+	if arguments[2] and cmdnum(arguments[2]) then
+		workspace.Gravity = arguments[2]
+		opx("-","Gravity set to "..arguments[2])
+	else
+		workspace.Gravity = permgravity
+		opx("-","Gravity set to "..permgravity)
+	end
+end
+
+function useCommand.defaultgravity()
+	workspace.Gravity = 194
+	opx("-","Hipheight set to default ("..saveGrav..")")
+end
+
+local bodyPos = false
+if cmdlp.Character then
+	for _,v in pairs(cmdlp.Character:GetDescendants()) do
+		if v.Name == "rocket" then
+			v:Destroy()
+		end
+	end
+end
+function useCommand.bodypositionwalkspeed()
+	if arguments[2] and cmdnum(arguments[2]) then
+		local speed = 1 + arguments[2]*0.05
+	else
+		local speed = 1 + 10*0.05
+	end
+	local rocket = Instance.new("BodyPosition",cmdlp.Character.HumanoidRootPart)
+	rocket.Name = "rocket"
+	local upvalue = 0
+	rocket.maxForce = Vector3.new(12500,12500,12500)
+	bodyPos = true
+	opx("-","BodyPositionWalkSpeed activated")
+	while bodyPos do
+		wait()
+		if cmdlp.Character.Humanoid.FloorMaterial == Enum.Material.Air then
+			rocket.Parent = cmdlp.Character
+			wait(0.5)
+		else
+			wait(0.5)
+			rocket.Parent = cmdlp.Character.HumanoidRootPart
+		end
+	end
+	while bodyPos do
+		wait()
+		rocket.Position = Vector3.new(cmdlp.Character.Torso.Position.X+cmdlp.Character.Humanoid.MoveDirection.X*speed*5.4,cmdlp.Character.Torso.Position.Y,cmdlp.Character.Torso.Position.Z+cmdlp.Character.Humanoid.MoveDirection.Z*speed*5.4)
+	end
+end
+
+function useCommand.avatar()
+	if arguments[2] then
+		opx("-","Inspecting avatar")
+		game:GetService("GuiService"):InspectPlayerFromUserId(cmdp:GetUserIdFromNameAsync(arguments[2]))
+	else
+		opx("*","2 arguments are required!")
+	end
+end
+
+function useCommand.halve()
+	if cmd15(cmdlp) then
+		opx("-","Halved character")
+		cmdlp.Character.UpperTorso.Waist:Destroy()
+		cmdlp.Character.UpperTorso.Anchored = true
+	else
+		opx("*","You need to be R15 for this command!")
+	end
+end
+
+function useCommand.removehands()
+	if cmd15(cmdlp) then
+		opx("-","Removed hands")
+		cmdlp.Character.RightHand:Destroy()
+		cmdlp.Character.LeftHand:Destroy()
+	else
+		opx("*","You need to be R15 for this command!")
+	end
+end
+
+function useCommand.removefeet()
+	if cmd15(cmdlp) then
+		opx("-","Removed feet")
+		cmdlp.Character.RightFoot:Destroy()
+		cmdlp.Character.LeftFoot:Destroy()
+	else
+		opx("*","You need to be R15 for this command!")
+	end
+end
+
+function useCommand.removeleftleg()
+	opx("-","Removed left leg")
+	if cmd15(cmdlp) then
+		cmdlp.Character.LeftUpperLeg:Destroy()
+	else
+		cmdlp.Character["Left Leg"]:Destroy()
+	end
+end
+
+function useCommand.removerightleg()
+	opx("-","Removed right leg")
+	if cmd15(cmdlp) then
+		cmdlp.Character.RightUpperLeg:Destroy()
+	else
+		cmdlp.Character["Right Leg"]:Destroy()
+	end
+end
+
+function useCommand.removeleftarm()
+	opx("-","Removed left arm")
+	if cmd15(cmdlp) then
+		cmdlp.Character.LeftUpperArm:Destroy()
+	else
+		cmdlp.Character["Left Arm"]:Destroy()
+	end
+end
+
+function useCommand.removerightarm()
+	opx("-","Removed right arm")
+	if cmd15(cmdlp) then
+		cmdlp.Character.RightUpperArm:Destroy()
+	else
+		cmdlp.Character["Right Arm"]:Destroy()
+	end
+end
+
+function useCommand.removearms()
+	opx("-","Removed arms")
+	if cmd15(cmdlp) then
+		for _,v in pairs(cmdlp.Character:GetChildren()) do
+			if v.Name == "RightUpperArm" or v.Name == "LeftUpperArm" then
+				v:Destroy()
+			end
+		end
+	else
+		for _,v in pairs(cmdlp.Character:GetChildren()) do
+			if v.Name == "Right Arm" or v.Name == "Left Arm" then
+				v:Destroy()
+			end
+		end
+	end
+end
+
+function useCommand.removelegs()
+	opx("-","Removed legs")
+	if cmd15(cmdlp) then
+		for _,v in pairs(cmdlp.Character:GetChildren()) do
+			if v.Name == "RightUpperLeg" or v.Name == "LeftUpperLeg" then
+				v:Destroy()
+			end
+		end
+	else
+		for _,v in pairs(cmdlp.Character:GetChildren()) do
+			if v.Name == "Right Leg" or v.Name == "Left Leg" then
+				v:Destroy()
+			end
+		end
+	end
+end
+
+function useCommand.removelimbs()
+	opx("-","Removed limbs")
+	if cmd15(cmdlp) then
+		for _,v in pairs(cmdlp.Character:GetChildren()) do
+			if v.Name == "RightUpperArm" or v.Name == "LeftUpperArm" or v.Name == "RightUpperLeg" or v.Name == "LeftUpperLeg" then
+				v:Destroy()
+			end
+		end
+	else
+		for _,v in pairs(cmdlp.Character:GetChildren()) do
+			if v.Name == "Right Arm" or v.Name == "Left Arm" or v.Name == "Right Leg" or v.Name == "Left Leg" then
+				v:Destroy()
+			end
+		end
+	end
+end
+
+function useCommand.removelefthand()
+	if cmd15(cmdlp) then
+		opx("-","Removed left hand")
+		cmdlp.Character.LeftHand:Destroy()
+	else
+		opx("*","You need to be R15 for this command!")
+	end
+end
+
+function useCommand.removerighthand()
+	if cmd15(cmdlp) then
+		opx("-","Removed right hand")
+		cmdlp.Character.RightHand:Destroy()
+	else
+		opx("*","You need to be R15 for this command!")
+	end
+end
+
+function useCommand.removeleftfoot()
+	if cmd15(cmdlp) then
+		opx("-","Removed left foot")
+		cmdlp.Character.LeftFoot:Destroy()
+	else
+		opx("*","You need to be R15 for this command!")
+	end
+end
+
+function useCommand.removerightfoot()
+	if cmd15(cmdlp) then
+		opx("-","Removed right foot")
+		cmdlp.Character.RightFoot:Destroy()
+	else
+		opx("*","You need to be R15 for this command!")
+	end
+end
+
+function useCommand.removerightlowerarm()
+	if cmd15(cmdlp) then
+		opx("-","Removed right lower arm")
+		cmdlp.Character.RightLowerArm:Destroy()
+	else
+		opx("*","You need to be R15 for this command!")
+	end
+end
+
+function useCommand.removeleftlowerarm()
+	if cmd15(cmdlp) then
+		opx("-","Removed left lower arm")
+		cmdlp.Character.LeftLowerArm:Destroy()
+	else
+		opx("*","You need to be R15 for this command!")
+	end
+end
+
+function useCommand.removerightlowerleg()
+	if cmd15(cmdlp) then
+		opx("-","Removed right lower leg")
+		cmdlp.Character.RightLowerLeg:Destroy()
+	else
+		opx("*","You need to be R15 for this command!")
+	end
+end
+
+function useCommand.removeleftlowerleg()
+	if cmd15(cmdlp) then
+		opx("-","Removed left lower leg")
+		cmdlp.Character.LeftLowerLeg:Destroy()
+	else
+		opx("*","You need to be R15 for this command!")
+	end
+end
+
+xNamingTbl = {}
+function useCommand.nonick()
+	opx("-","Blocked nicknames")
+	function clean(cplr)
+		if cplr.DisplayName ~= cplr.Name then
+			if cplr.Character then cplr.Character:WaitForChild("Humanoid").DisplayName = cplr.Name end
+			cplr.CharacterAdded:Connect(function(char)
+				char:WaitForChild("Humanoid").DisplayName = "(NICKNAMED)\n"..cplr.Name
+			end)
+		end
+	end
+	xNaming = cmdp.PlayerAdded:Connect(clean)
+	for _,p in pairs(cmdp:GetPlayers()) do
+		clean(p)
+	end
+end
+
+function useCommand.yesnick()
+	opx("-","Unblocked nicknames")
+	xNaming:Disconnect()
+end
+
+function useCommand.followedintopublic()
+	if not arguments[2] then
+		opx("*","2 arguments are required!")
+		return
+	end
+	target = findplr(arguments[2])
+	if not target then
+		opx("*","Player does not exist!")
+		return
+	end
+	if target.FollowUserId ~= 0 then
+		opx("-",target.Name.." followed "..cmdp:GetNameFromUserIdAsync(target.FollowUserId).." into game")
+		sayremote:FireServer(target.Name.." followed "..cmdp:GetNameFromUserIdAsync(target.FollowUserId).." into game")
+	else
+		opx("-",target.Name.." joined the game directly")
+		sayremote:FireServer(target.Name.." joined the game directly")
+	end
+end
+
+function useCommand.followedintoprivate()
+	if not arguments[2] then
+		opx("*","2 arguments are required!")
+		return
+	end
+	target = findplr(arguments[2])
+	if not target then
+		opx("*","Player does not exist!")
+		return
+	end
+	if target.FollowUserId ~= 0 then
+		opx("-",target.Name.." followed "..cmdp:GetNameFromUserIdAsync(target.FollowUserId).." into game")
+	else
+		opx("-",target.Name.." joined the game directly")
+	end
+end
+
+function useCommand.massfollowedinto()
+	local xFollowed = ""
+	for i,v in pairs(cmdp:GetPlayers()) do
+		if v.FollowUserId ~= 0 then
+			xFollowed = xFollowed..v.Name.." followed "..cmdp:GetNameFromUserIdAsync(v.FollowUserId).." into game\n"
+		end
+	end
+	opx("-","Showing all followed into")
+	opxL("FollowedInto",xFollowed)
+end
+
+function useCommand.notifyfollowed()
+	followedIntoNotify = true
+	opx("-","You will now be notified when someone follows you into game")
+end
+
+function useCommand.unnotifyfollowed()
+	followedIntoNotify = false
+	opx("-","You will no longer be notified")
+end
+
+function useCommand.xboxtagpublic()
+	if not arguments[2] then
+		opx("*","2 arguments are required!")
+		return
+	end
+	target = findplr(arguments[2])
+	if not target then
+		opx("*","Player does not exist!")
+		return
+	end
+	if target.PlatformName == "" then
+		opx("*",target.Name.." is not using Xbox!")
+		sayremote:FireServer(target.Name.." is not using Xbox", "All")
+	else
+		opx("*",target.Name.."(s) Xbox gametag is "..target.PlatformName)
+		sayremote:FireServer(target.Name.."(s) Xbox gamertag is "..target.PlatformName, "All")
+	end
+end
+
+function useCommand.xboxtagprivate()
+	if not arguments[2] then
+		opx("*","2 arguments are required!")
+		return
+	end
+	target = findplr(arguments[2])
+	if not target then
+		opx("*","Player does not exist!")
+		return
+	end
+	if target.PlatformName == "" then
+		opx("*",target.Name.." is not using Xbox!")
+	else
+		opx("*",target.Name.."(s) Xbox gametag is "..target.PlatformName)
+	end
+end
+
+function useCommand.massxboxtag()
+	local xXBTAG = ""
+	for i,v in pairs(cmdp:GetPlayers()) do
+		if v.PlatformName == "" then
+			xXBTAG = xXBTAG..v.Name.." is not using Xbox\n"
+		else
+			xXBTAG = xXBTAG..v.Name.."(s) Xbox gamertag is "..v.PlatformName.."\n"
+		end
+	end
+	opx("-","Showing all gamertags")
+	opxL("Xbox gamertags",xXBTAG)
+end
+
+function useCommand.appearanceidpublic()
+	if arguments[2] then
+		target = findplr(arguments[2])
+		if target then
+			opx("-",target.Name.."s User AppearanceID is "..target.CharacterAppearanceId)
+			sayremote:FireServer(target.Name.."s User AppearanceID is "..target.CharacterAppearanceId, "All")
+		else
+			opx("*","Player does not exist!")
+		end
+	else
+		opx("*","2 arguments are needed for this command!")
+	end
+end
+
+function useCommand.appearanceidprivate()
+	if arguments[2] then
+		target = findplr(arguments[2])
+		if target then
+			opx("-",target.Name.."s User AppearanceID is "..target.CharacterAppearanceId)
+		else
+			opx("*","Player does not exist!")
+		end
+	else
+		opx("*","2 arguments are needed for this command!")
+	end
+end
+
+function useCommand.nilgoto()
+	if arguments[2] then
+		target = findplr(arguments[2])
+		if target then
+			RootNil = cmdlp.Character.HumanoidRootPart
+			RootNil.Parent = nil
+			cmdlp.Character.Humanoid.Jump = true
+			RootNil.CFrame = target.Character.HumanoidRootPart.CFrame
+			RootNil.Parent = cmdlp.Character
+			opx("-","Teleported to player "..target.Name)
+		else
+			opx("*","Player does not exist!")
+		end
+	else
+		opx("*","2 arguments are needed for this command!")
+	end
+end
+
+function useCommand.nilfreegoto()
+	if arguments[4] then
+		opx("-","Teleported to "..arguments[2].." "..arguments[3].." "..arguments[4])
+		RootNil = cmdlp.Character.HumanoidRootPart
+		RootNil.Parent = nil
+		RootNil.CFrame = CFrame.new(arguments[2], arguments[3], arguments[4])
+		RootNil.Parent = cmdlp.Character
+	else
+		opx("*","4 arguments are required!")
+	end
+end
+
+firstTimeHD = false
+function useCommand.hd()
+	if HDAdminCheck() then
+		if not firstTimeHD then
+			for i,v in pairs(cmdlp.PlayerGui.HDAdminGUIs.MainFrame.Pages.Commands.Commands:GetChildren()) do
+				if v:FindFirstChild("Arrow") then
+					if not HDBanString[v.TextLabel.Text:sub(2,#v.TextLabel.Text)] then
+						table.insert(CMDS.hd, v.TextLabel.Text:sub(2,#v.TextLabel.Text))
+						table.insert(CMDS.hd, "un"..v.TextLabel.Text:sub(2,#v.TextLabel.Text))
+					end
+				end
+			end
+			firstTimeHD = true
+		end
+		if arguments[2] then
+			local cmd = arguments[2]
+			argsHD = ""
+			if arguments[3] then
+				argsHD = getstring(3)
+			end
+			local prefixHD = cmdlp.PlayerGui.HDAdminGUIs.MainFrame.Pages.Settings.Custom["AE1 Prefix"].SettingValue.TextBox.Text
+			cmdrs.HDAdminClient.Signals.RequestCommand:InvokeServer(prefixHD..cmd.." "..argsHD)
+		else
+			opx("*","Command not found!")
+		end
+	else
+		opx("*","HD admin wasnt found!")
+	end
+end
+
+function useCommand.kohls()
+	if workspace:FindFirstChild("Kohl's Admin Infinite") then
+		if arguments[2] then
+			local cmd = arguments[2]
+			argsHD = ""
+			if arguments[3] then
+				argsHD = getstring(3)
+			end
+			require(cmdlp.PlayerScripts.ChatScript.ChatMain).MessagePosted:fire(":"..cmd.." "..argsHD)
+		else
+			opx("*","Command not found!")
+		end
+	else
+		opx("*","Kohls admin was not found!")
+end
+end
+
+function useCommand.creatoridpublic()
+	opx("-","The creator of the games id is "..game.CreatorId)
+	sayremote("The creator of the games id is "..game.CreatorId,"All")
+end
+
+function useCommand.creatoridprivate()
+	opx("-","The creator of the games id is "..game.CreatorId)
+end
+
+function useCommand.creatorid()
+	opx("-","Set your ID to the creator")
+	cmdlp.UserId = game.CreatorId
+	cmdlp.CharacterAppearanceId = game.CreatorId
+end
+
+function useCommand.nilgotopart()
+	if arguments[2] then
+		for i,v in pairs(workspace:GetDescendants()) do
+			if v.Name == getstring(2) then
+				opx("-","Teleported to part")
+				RootNil = cmdlp.Character.HumanoidRootPart
+				RootNil.Parent = nil
+				cmdlp.Character.Humanoid.Jump = true
+				RootNil.CFrame = v.CFrame
+				RootNil.Parent = cmdlp.Character
+				break
+			end
+		end
+	else
+		opx("*","2 arguments are required!")
+	end
+end
+
+function useCommand.nilgotoclass()
+	if arguments[2] then
+		opx("-","Teleported to class part")
+		local Part
+		for i,v in pairs(workspace:GetDescendants()) do
+			if v:IsA(arguments[2]) then Part = v; break end
+		end
+		RootNil = cmdlp.Character.HumanoidRootPart
+		RootNil.Parent = nil
+		RootNil.CFrame = Part.CFrame
+		RootNil.Parent = cmdlp.Character
+	else
+		opx("*","2 arguments are required!")
+	end
+end
+
+function useCommand.removeinworkspace()
+	if arguments[2] then
+		for i,v in pairs(workspace:GetDescendants()) do
+			if v.Name == getstring(2) then
+				v:Destroy()
+			end
+		end
+		opx("-","Removed in workspace "..getstring(2))
+	else
+		opx("*","2 arguments are required!")    
+	end
+end
+
+function useCommand.listnil()
+	local NilParts = ""
+	for i,v in pairs(getnilinstances()) do
+		if not v:IsDescendantOf(Unnamed) then
+			NilParts = NilParts..v.Name..", "
+		end
+	end
+	opx("-","Listed all nil parts")
+	opxL("Nil Parts",NilParts)
+end
+
+function useCommand.removeinnil()
+	if arguments[2] then
+		for i,v in pairs(getnilinstances()) do
+			if v.Name == getstring(2) then
+				v:Destroy()
+			end
+		end
+		opx("-","Removed in nil "..getstring(2))
+	else
+		opx("*","2 arguments are required!")    
+	end
+end
+
+function useCommand.removeanim()
+	opx("-","Removed animation")
+	cmdlp.Character.Animate.Disabled = true
+end
+
+function useCommand.restoreanim()
+	opx("-","Restored animation")
+	cmdlp.Character.Animate.Disabled = false
+end
+
+--[[function useCommand.removeshirt()
+	opx("-","You have removed your shirt")
+	cmdlp.Character.Shirt:Destroy()
+end
+
+function useCommand.removetshirt()
+	opx("-","You have removed your t-shirt")
+	cmdlp.Character["Shirt Graphic"]:Destroy()
+end
+
+function useCommand.removepants()
+	opx("-","You have removed your pants")
+	cmdlp.Character.Pants:Destroy()
+end
+
+function useCommand.removeclothes()
+	opx("-","You are now naked on a kids game")
+	for _,v in pairs(cmdlp.Character:GetChildren()) do
+		if v.Name == "Shirt" or v.Name == "Shirt Graphic" or v.Name == "Pants" then
+			v:Destroy()
+		end
+	end
+end]]
+
+function useCommand.resizehead()
+	if not cmd15(cmdlp) then
+		opx("*","R15 is required!")
+		return
+	end
+	opx("*","Please make sure you are wearing an RThro head!")
+	opx("-","Now resizing head")
+	local HumValues = {}
+	for _,v in pairs(cmdlp.Character.Humanoid:GetChildren()) do
+		if v:IsA("NumberValue") then
+			table.insert(HumValues, v)
+		end
+	end
+	for i = 1,10 do
+		cmdlp.Character.Head.Mesh:WaitForChild("OriginalSize")
+		for i,v in pairs(cmdlp.Character:GetDescendants()) do
+			if v:IsA("Vector3Value") and v.Name == "OriginalSize" then
+				v:Destroy()    
+			end
+		end
+		HumValues[i]:Destroy()
+		wait(.5)
+	end
+	cmdlp.Character.Head.CanCollide = false
+end
+
+function useCommand.removehatsmesh()
+	opx("-","Removed hats meshes")
+	for _,v in pairs(cmdlp.Character:GetChildren()) do
+		if v:IsA("Accessory") then
+			for _,x in pairs(v:GetDescendants()) do
+				if x.Name == "Mesh" or x.Name == "SpecialMesh" then
+					x:Destroy()
+				end
+			end
+		end
+	end
+end
+
+function useCommand.removegearmesh()
+	opx("-","Removed gears meshes")
+	for _,v in pairs(cmdlp.Character:GetChildren()) do
+		if v:IsA("Tool") then
+			for _,x in pairs(v:GetDescendants()) do
+				if x.Name == "Mesh" or x.Name == "SpecialMesh" then
+					x:Destroy()
+				end
+			end
+		end
+	end
+end
+
+function useCommand.hatgear()
+	opx("-","Hats are now in your toolbar")
+	for _, hat in pairs(cmdlp.Character.Humanoid:GetAccessories()) do
+		if hat.Handle ~= nil then
+			local tool = Instance.new("Tool", cmdlp.Backpack)
+			tool.Name = hat.Name
+			local hathandle = hat.Handle
+			hathandle:FindFirstChildOfClass("Weld"):Destroy()
+			hathandle.Parent = tool
+			hathandle.Massless = true
+		end
+	end
+end
+
+function useCommand.bring()
+	if not firetouchinterest then
+		opx("*","Your exploit requires firetouchinterest!")
+		return
+	end
+	local target = findplr(arguments[2] or cmdlp.Name)
+	if not target then
+		opx("*","Player does not exist!")
+		return
+	end
+	cmdlp.Character.Humanoid.Name = 1
+	local l = cmdlp.Character["1"]:Clone()
+	l.Parent = cmdlp.Character
+	l.Name = "Humanoid"
+	wait(.2)
+	cmdlp.Character["1"]:Destroy()
+	workspace.CurrentCamera.CameraSubject = cmdlp.Character
+	cmdlp.Character.Humanoid.DisplayDistanceType = "None"
+	cmdlp.Character.Humanoid:UnequipTools()
+	local v = cmdlp.Backpack:FindFirstChildOfClass("Tool")
+	if not v then
+		opx("*","Tool not found!")
+		return
+	end
+	v.Parent = cmdlp.Character
+	v.Parent = cmdlp.Character.HumanoidRootPart
+	firetouchinterest(target.Character.HumanoidRootPart, v.Handle, 0)
+	firetouchinterest(target.Character.HumanoidRootPart, v.Handle, 1)
+	pcall(function() cmdlp.Character.HumanoidRootPart.CFrame = NormPos end)
+	wait(.3)
+	cmdlp.Character:Remove()
+	cmdlp.CharacterAdded:Wait()
+end
+
+--[[function useCommand.drophats()
+	opx("-","Dropped your hats")
+	for i,v in pairs(cmdlp.Character:GetChildren()) do
+		if v:IsA("Hat") or v:IsA("Accessory") then
+			v.Parent = workspace
+		end
+	end
+end]]
+
+function useCommand.dropgears()
+	opx("-","Dropped your gears")
+	for i,v in pairs(cmdlp.Character:GetChildren()) do
+		if v:IsA("Tool") then
+			v.Parent = workspace
+		end
+	end
+end
+
+--[[local hatSpam = false
+function useCommand.hatspam()
+	opx("-","Now spamming hats")
+	hatSpam = true
+	while hatSpam do
+		refresh()
+		wait(1)
+		for _,v in pairs(cmdlp.Character:GetChildren()) do
+			if v:IsA("Accessory") then
+				for _,x in pairs(v:GetDescendants()) do
+					if x.Name == "Mesh" or x.Name == "SpecialMesh" then
+						x:Destroy()
+					end
+				end
+			end
+		end
+		wait(1)
+		for i,v in pairs(cmdlp.Character:GetChildren()) do
+			if v:IsA("Accessory") then
+				v.Parent = workspace
+			end
+		end
+		wait(1)
+	end
+end
+
+function useCommand.unhatspam()
+	opx("-","Stopped spamming hats")
+	hatSpam = false
+end]]
+
+function useCommand.removeface()
+	opx("-","Removed face")
+	cmdlp.Character.Head.face:Destroy()
+end
+
+function useCommand.removehats()
+	opx("-","Removed hats")
+	for i,v in pairs(cmdlp.Character:GetChildren()) do
+		if v:IsA("Hat") or v:IsA("Accessory") then
+			v.Handle:Destroy()
+		end
+	end
+end
+
+function useCommand.rheadmesh()
+	opx("-","Removed head mesh")
+	cmdlp.Character.Head.Mesh:Destroy()
+end
+
+function useCommand.equip()
+	opx("-","Equipped all gears")
+	for _,v in pairs(cmdlp.Backpack:GetChildren()) do
+		v.Parent = cmdlp.Character
+	end
+end
+
+function useCommand.give()
+	if not firetouchinterest then
+		opx("*","Your exploit requires firetouchinterest!")
+		return
+	end
+	local target = findplr(arguments[2] or cmdlp.Name)
+	if not target then
+		opx("*","Player does not exist!")
+		return
+	end
+	cmdlp.Character.Humanoid.Name = 1
+	local l = cmdlp.Character["1"]:Clone()
+	l.Parent = cmdlp.Character
+	l.Name = "Humanoid"
+	wait(.2)
+	cmdlp.Character["1"]:Destroy()
+	workspace.CurrentCamera.CameraSubject = cmdlp.Character
+	cmdlp.Character.Humanoid.DisplayDistanceType = "None"
+	cmdlp.Character.Humanoid:UnequipTools()
+	local v = cmdlp.Backpack:FindFirstChildOfClass("Tool")
+	if not v then
+		opx("*","Tool not found!")
+		return
+	end
+	v.Parent = cmdlp.Character
+	v.Parent = cmdlp.Character.HumanoidRootPart
+	firetouchinterest(target.Character.HumanoidRootPart, v.Handle, 0)
+	firetouchinterest(target.Character.HumanoidRootPart, v.Handle, 1)
+	wait(.3)
+	cmdlp.Character:Remove()
+	cmdlp.CharacterAdded:Wait()
+end
+
+function useCommand.using()
+	opx("-","Said script <3")
+	sayremote:FireServer("I am using Tobi Hub, Version: "..ver, "All")
+end
+
+function useCommand.banlands()
+	if not firetouchinterest then
+		opx("*","Your exploit requires firetouchinterest!")
+		return
+	end
+	local target = findplr(arguments[2] or cmdlp.Name)
+	if not target then
+		opx("*","Player does not exist!")
+		return
+	end
+	cmdlp.Character.Humanoid.Name = 1
+	local l = cmdlp.Character["1"]:Clone()
+	l.Parent = cmdlp.Character
+	l.Name = "Humanoid"
+	wait(.2)
+	cmdlp.Character["1"]:Destroy()
+	workspace.CurrentCamera.CameraSubject = cmdlp.Character
+	cmdlp.Character.Humanoid.DisplayDistanceType = "None"
+	cmdlp.Character.Humanoid:UnequipTools()
+	local v = cmdlp.Backpack:FindFirstChildOfClass("Tool")
+	if not v then
+		opx("*","Tool not found!")
+		return
+	end
+	v.Parent = cmdlp.Character
+	v.Parent = cmdlp.Character.HumanoidRootPart
+	firetouchinterest(target.Character.HumanoidRootPart, v.Handle, 0)
+	firetouchinterest(target.Character.HumanoidRootPart, v.Handle, 1)
+	pcall(function() cmdlp.Character.HumanoidRootPart.CFrame = CFrame.new(0, 1000000, 0) end)
+	wait(.3)
+	cmdlp.Character:Remove()
+	cmdlp.CharacterAdded:Wait()
+end
+
+function useCommand.kill()
+	if not firetouchinterest then
+		opx("*","Your exploit requires firetouchinterest!")
+		return
+	end
+	local target = findplr(arguments[2] or cmdlp.Name)
+	if not target then
+		opx("*","Player does not exist!")
+		return
+	end
+	cmdlp.Character.Humanoid.Name = 1
+	local l = cmdlp.Character["1"]:Clone()
+	l.Parent = cmdlp.Character
+	l.Name = "Humanoid"
+	wait(.2)
+	cmdlp.Character["1"]:Destroy()
+	workspace.CurrentCamera.CameraSubject = cmdlp.Character
+	cmdlp.Character.Humanoid.DisplayDistanceType = "None"
+	cmdlp.Character.Humanoid:UnequipTools()
+	local v = cmdlp.Backpack:FindFirstChildOfClass("Tool")
+	if not v then
+		opx("*","Tool not found!")
+		return
+	end
+	v.Parent = cmdlp.Character
+	v.Parent = cmdlp.Character.HumanoidRootPart
+	firetouchinterest(target.Character.HumanoidRootPart, v.Handle, 0)
+	firetouchinterest(target.Character.HumanoidRootPart, v.Handle, 1)
+	pcall(function() cmdlp.Character.HumanoidRootPart.CFrame = CFrame.new(0, workspace.FallenPartsDestroyHeight + 5, 0) end)
+	wait(.3)
+	cmdlp.Character:Remove()
+	cmdlp.CharacterAdded:Wait()
+end
+
+local Flipping = false
+function useCommand.flip()
+	opx("-","Now flipping")
+	Flipping = true
+	pl=cmdlp
+	me=pl.Character
+	xl=me.Torso['Right Shoulder']
+	local debounce=false
+	function _restoreproperties()
+		Holder = player.Character
+		Torso = Holder:FindFirstChild("Torso")
+		RightS = Torso:FindFirstChild("Right Shoulder")
+		LeftS = Torso:FindFirstChild("Left Shoulder")
+		RightH = Torso:FindFirstChild("Right Hip")
+		LeftH = Torso:FindFirstChild("Left Hip")
+		RightS.MaxVelocity = .15
+		LeftS.MaxVelocity = .15
+		RightH.MaxVelocity = .1
+		LeftH.MaxVelocity = .1
+		RightS.DesiredAngle = 0
+		LeftS.DesiredAngle = 0
+		LeftH.DesiredAngle = 0
+		RightH.DesiredAngle = 0
+	end
+	function ManageAnimation(value)
+		Holder = player.Character
+		Player = player
+		if value == "no anim" then
+			Anim = Holder:FindFirstChild("Animate")
+			if Anim~=nil then
+				Anim.Disabled = true
+				Anim.Parent = Player
+			end
+		elseif value == "re-anim" then
+			Anim = Player:FindFirstChild("Animate")
+			if Anim~=nil then
+				Anim.Disabled = false
+				Anim.Parent = Holder
+			end
+		end
+	end
+	function Down(ml)
+		for i=1, ml.velocity.y/3 do
+			ml.velocity = ml.velocity+Vector3.new(0,-4.25,0)
+			wait()
+		end
+		ml:Remove()
+	end
+	function Flip2()
+		if debounce==true then return end
+		debounce=true
+		Char = player.Character
+		Human = Char.Humanoid
+		Torso = Char.Torso
+		CF = Torso.CFrame
+		Human.PlatformStand = true
+		VelUp = Instance.new("BodyVelocity")
+		VelUp.velocity = Vector3.new(0,60,0)+Torso.CFrame.lookVector*26
+		VelUp.P = VelUp.P*2
+		VelUp.maxForce = Vector3.new(10000,10000,10000)*999
+		VelUp.Parent = Torso
+		coroutine.resume(coroutine.create(Down),VelUp)
+		Gyro = Instance.new("BodyGyro")
+		Gyro.P = Gyro.P*10
+		Gyro.maxTorque = Vector3.new(100000,100000,100000)*999
+		Gyro.cframe = CF
+		Gyro.Parent = Torso
+		for i=2, 28 do
+			Gyro.cframe = Gyro.cframe*CFrame.fromEulerAnglesXYZ(math.pi/-16,0,0)
+			wait()
+		end
+		Gyro.cframe = CF
+		wait()
+		Gyro:Remove()
+		Human.PlatformStand = false
+		_restoreproperties()
+		debounce=false
+	end
+	while Flipping do
+		wait()
+		Flip2()
+	end
+end
+
+function useCommand.unflip()
+	Flipping = false
+	opx("-","No longer flipping")
+end
+
+local doubleFlipping = false
+function useCommand.doubleflip()
+	opx("-","Now double flipping")
+	doubleFlipping = true
+	pl=cmdlp
+	me=pl.Character
+	xl=me.Torso['Right Shoulder']
+	local debounce=false
+	function _restoreproperties()
+		Holder = player.Character
+		Torso = Holder:FindFirstChild("Torso")
+		RightS = Torso:FindFirstChild("Right Shoulder")
+		LeftS = Torso:FindFirstChild("Left Shoulder")
+		RightH = Torso:FindFirstChild("Right Hip")
+		LeftH = Torso:FindFirstChild("Left Hip")
+		RightS.MaxVelocity = .15
+		LeftS.MaxVelocity = .15
+		RightH.MaxVelocity = .1
+		LeftH.MaxVelocity = .1
+		RightS.DesiredAngle = 0
+		LeftS.DesiredAngle = 0
+		LeftH.DesiredAngle = 0
+		RightH.DesiredAngle = 0
+	end
+	function ManageAnimation(value)
+		Holder = player.Character
+		Player = player
+		if value == "no anim" then
+			Anim = Holder:FindFirstChild("Animate")
+			if Anim~=nil then
+				Anim.Disabled = true
+				Anim.Parent = Player
+			end
+		elseif value == "re-anim" then
+			Anim = Player:FindFirstChild("Animate")
+			if Anim~=nil then
+				Anim.Disabled = false
+				Anim.Parent = Holder
+			end
+		end
+	end
+	function Down(ml)
+		for i=1, ml.velocity.y/3 do
+			ml.velocity = ml.velocity+Vector3.new(0,-4.25,0)
+			wait()
+		end
+		ml:Remove()
+	end
+	function Flip3()
+		if debounce==true then return end
+		debounce=true
+		Char = player.Character
+		Human = Char.Humanoid
+		Torso = Char.Torso
+		CF = Torso.CFrame
+		Human.PlatformStand = true
+		VelUp = Instance.new("BodyVelocity")
+		VelUp.velocity = Vector3.new(0,60,0)+Torso.CFrame.lookVector*26
+		VelUp.P = VelUp.P*2
+		VelUp.maxForce = Vector3.new(10000,10000,10000)*999
+		VelUp.Parent = Torso
+		coroutine.resume(coroutine.create(Down),VelUp)
+		Gyro = Instance.new("BodyGyro")
+		Gyro.P = Gyro.P*10
+		Gyro.maxTorque = Vector3.new(100000,100000,100000)*999
+		Gyro.cframe = CF
+		Gyro.Parent = Torso
+		for i=2, 28 do
+			Gyro.cframe = Gyro.cframe*CFrame.fromEulerAnglesXYZ(math.pi/-8,0,0)
+			wait()
+		end
+		Gyro.cframe = CF
+		wait()
+		Gyro:Remove()
+		Human.PlatformStand = false
+		_restoreproperties()
+		debounce=false
+	end
+	while doubleFlipping do
+		wait()
+		Flip3()
+	end
+end
+
+function useCommand.undoubleflip()
+	doubleFlipping = false
+	opx("-","No longer double flipping")
+end
+
+local stick = false
+function useCommand.glue()
+	if arguments[2] then
+		target = findplr(arguments[2])
+		if target then
+			stick = true
+			opx("-","Now glued to "..target.Name)
+			repeat wait()
+				cmdlp.Character.HumanoidRootPart.CFrame = target.Character.HumanoidRootPart.CFrame * CFrame.new(cmdlp.Character.HumanoidRootPart.CFrame.lookVector.X,target.Character.HumanoidRootPart.Size.Y,cmdlp.Character.HumanoidRootPart.CFrame.lookVector.Z)
+			until stick == false
+		else
+			opx("*","Player does not exist!")
+		end
+	else
+		opx("*","2 arguments are needed for this command!")
+	end
+end
+
+function useCommand.unglue()
+	stick = false
+	opx("-","No longer glued")
+end
+
+T1.Name = "T1"
+T1.Parent = HoldTab
+T1.BackgroundColor3 = Color3.new(0.113725, 0.113725, 0.113725)
+T1.BorderSizePixel = 0
+T1.Position = UDim2.new(0, 0, 0.110238664, 0)
+T1.Size = UDim2.new(0, 141, 0, 18)
+T1.Text = ""
+T1.TextColor3 = Color3.new(1, 1, 1)
+T1.TextSize = 12
+
+XE.Name = "XE"
+XE.Parent = T1
+XE.BackgroundColor3 = Color3.new(0.101961, 0.101961, 0.101961)
+XE.BorderSizePixel = 0
+XE.Position = UDim2.new(0.861749768, 0, -0.0032687718, 0)
+XE.Size = UDim2.new(0, 19, 0, 18)
+XE.Font = Enum.Font.SourceSansBold
+XE.Text = "+"
+XE.TextColor3 = Color3.new(1, 1, 1)
+XE.TextSize = 14
+XE.MouseButton1Down:Connect(function()
+	arguments = T1.Text:split(" ")
+	useCommand[arguments[1]]()
+end)
+
+T2.Name = "T2"
+T2.Parent = HoldTab
+T2.BackgroundColor3 = Color3.new(0.113725, 0.113725, 0.113725)
+T2.BorderSizePixel = 0
+T2.Position = UDim2.new(0, 0, 0.188670039, 0)
+T2.Size = UDim2.new(0, 141, 0, 18)
+T2.Text = ""
+T2.TextColor3 = Color3.new(1, 1, 1)
+T2.TextSize = 12
+
+XE_2.Name = "XE"
+XE_2.Parent = T2
+XE_2.BackgroundColor3 = Color3.new(0.101961, 0.101961, 0.101961)
+XE_2.BorderSizePixel = 0
+XE_2.Position = UDim2.new(0.861749768, 0, -0.0032687718, 0)
+XE_2.Size = UDim2.new(0, 19, 0, 18)
+XE_2.Font = Enum.Font.SourceSansBold
+XE_2.Text = "+"
+XE_2.TextColor3 = Color3.new(1, 1, 1)
+XE_2.TextSize = 14
+XE_2.MouseButton1Down:Connect(function()
+	arguments = T2.Text:split(" ")
+	useCommand[arguments[1]]()
+end)
+
+T4.Name = "T4"
+T4.Parent = HoldTab
+T4.BackgroundColor3 = Color3.new(0.113725, 0.113725, 0.113725)
+T4.BorderSizePixel = 0
+T4.Position = UDim2.new(-9.31322575e-10, 0, 0.348800778, 0)
+T4.Size = UDim2.new(0, 141, 0, 18)
+T4.Text = ""
+T4.TextColor3 = Color3.new(1, 1, 1)
+T4.TextSize = 12
+
+XE_3.Name = "XE"
+XE_3.Parent = T4
+XE_3.BackgroundColor3 = Color3.new(0.101961, 0.101961, 0.101961)
+XE_3.BorderSizePixel = 0
+XE_3.Position = UDim2.new(0.861749768, 0, -0.0032687718, 0)
+XE_3.Size = UDim2.new(0, 19, 0, 18)
+XE_3.Font = Enum.Font.SourceSansBold
+XE_3.Text = "+"
+XE_3.TextColor3 = Color3.new(1, 1, 1)
+XE_3.TextSize = 14
+XE_3.MouseButton1Down:Connect(function()
+	arguments = T4.Text:split(" ")
+	useCommand[arguments[1]]()
+end)
+
+T3.Name = "T3"
+T3.Parent = HoldTab
+T3.BackgroundColor3 = Color3.new(0.113725, 0.113725, 0.113725)
+T3.BorderSizePixel = 0
+T3.Position = UDim2.new(-9.31322575e-10, 0, 0.270369381, 0)
+T3.Size = UDim2.new(0, 141, 0, 18)
+T3.Text = ""
+T3.TextColor3 = Color3.new(1, 1, 1)
+T3.TextSize = 12
+
+XE_4.Name = "XE"
+XE_4.Parent = T3
+XE_4.BackgroundColor3 = Color3.new(0.101961, 0.101961, 0.101961)
+XE_4.BorderSizePixel = 0
+XE_4.Position = UDim2.new(0.861749768, 0, -0.0032687718, 0)
+XE_4.Size = UDim2.new(0, 19, 0, 18)
+XE_4.Font = Enum.Font.SourceSansBold
+XE_4.Text = "+"
+XE_4.TextColor3 = Color3.new(1, 1, 1)
+XE_4.TextSize = 14
+XE_4.MouseButton1Down:Connect(function()
+	arguments = T3.Text:split(" ")
+	useCommand[arguments[1]]()
+end)
+
+T8.Name = "T8"
+T8.Parent = HoldTab
+T8.BackgroundColor3 = Color3.new(0.113725, 0.113725, 0.113725)
+T8.BorderSizePixel = 0
+T8.Position = UDim2.new(-9.31322575e-10, 0, 0.669062257, 0)
+T8.Size = UDim2.new(0, 141, 0, 18)
+T8.Text = ""
+T8.TextColor3 = Color3.new(1, 1, 1)
+T8.TextSize = 12
+
+XE_5.Name = "XE"
+XE_5.Parent = T8
+XE_5.BackgroundColor3 = Color3.new(0.101961, 0.101961, 0.101961)
+XE_5.BorderSizePixel = 0
+XE_5.Position = UDim2.new(0.861749768, 0, -0.0032687718, 0)
+XE_5.Size = UDim2.new(0, 19, 0, 18)
+XE_5.Font = Enum.Font.SourceSansBold
+XE_5.Text = "+"
+XE_5.TextColor3 = Color3.new(1, 1, 1)
+XE_5.TextSize = 14
+XE_5.MouseButton1Down:Connect(function()
+	arguments = T8.Text:split(" ")
+	useCommand[arguments[1]]()
+end)
+T6.Name = "T6"
+T6.Parent = HoldTab
+T6.BackgroundColor3 = Color3.new(0.113725, 0.113725, 0.113725)
+T6.BorderSizePixel = 0
+T6.Position = UDim2.new(0, 0, 0.508931518, 0)
+T6.Size = UDim2.new(0, 141, 0, 18)
+T6.Text = ""
+T6.TextColor3 = Color3.new(1, 1, 1)
+T6.TextSize = 12
+
+XE_6.Name = "XE"
+XE_6.Parent = T6
+XE_6.BackgroundColor3 = Color3.new(0.101961, 0.101961, 0.101961)
+XE_6.BorderSizePixel = 0
+XE_6.Position = UDim2.new(0.861749768, 0, -0.0032687718, 0)
+XE_6.Size = UDim2.new(0, 19, 0, 18)
+XE_6.Font = Enum.Font.SourceSansBold
+XE_6.Text = "+"
+XE_6.TextColor3 = Color3.new(1, 1, 1)
+XE_6.TextSize = 14
+XE_6.MouseButton1Down:Connect(function()
+	arguments = T6.Text:split(" ")
+	useCommand[arguments[1]]()
+end)
+
+T5.Name = "T5"
+T5.Parent = HoldTab
+T5.BackgroundColor3 = Color3.new(0.113725, 0.113725, 0.113725)
+T5.BorderSizePixel = 0
+T5.Position = UDim2.new(0, 0, 0.43050012, 0)
+T5.Size = UDim2.new(0, 141, 0, 18)
+T5.Text = ""
+T5.TextColor3 = Color3.new(1, 1, 1)
+T5.TextSize = 12
+
+XE_7.Name = "XE"
+XE_7.Parent = T5
+XE_7.BackgroundColor3 = Color3.new(0.101961, 0.101961, 0.101961)
+XE_7.BorderSizePixel = 0
+XE_7.Position = UDim2.new(0.861749768, 0, -0.0032687718, 0)
+XE_7.Size = UDim2.new(0, 19, 0, 18)
+XE_7.Font = Enum.Font.SourceSansBold
+XE_7.Text = "+"
+XE_7.TextColor3 = Color3.new(1, 1, 1)
+XE_7.TextSize = 14
+XE_7.MouseButton1Down:Connect(function()
+	arguments = T5.Text:split(" ")
+	useCommand[arguments[1]]()
+end)
+
+T7.Name = "T7"
+T7.Parent = HoldTab
+T7.BackgroundColor3 = Color3.new(0.113725, 0.113725, 0.113725)
+T7.BorderSizePixel = 0
+T7.Position = UDim2.new(-9.31322575e-10, 0, 0.590630829, 0)
+T7.Size = UDim2.new(0, 141, 0, 18)
+T7.Text = ""
+T7.TextColor3 = Color3.new(1, 1, 1)
+T7.TextSize = 12
+
+XE_8.Name = "XE"
+XE_8.Parent = T7
+XE_8.BackgroundColor3 = Color3.new(0.101961, 0.101961, 0.101961)
+XE_8.BorderSizePixel = 0
+XE_8.Position = UDim2.new(0.861749768, 0, -0.0032687718, 0)
+XE_8.Size = UDim2.new(0, 19, 0, 18)
+XE_8.Font = Enum.Font.SourceSansBold
+XE_8.Text = "+"
+XE_8.TextColor3 = Color3.new(1, 1, 1)
+XE_8.TextSize = 14
+XE_8.MouseButton1Down:Connect(function()
+	arguments = T7.Text:split(" ")
+	useCommand[arguments[1]]()
+end)
+
+T9.Name = "T9"
+T9.Parent = HoldTab
+T9.BackgroundColor3 = Color3.new(0.113725, 0.113725, 0.113725)
+T9.BorderSizePixel = 0
+T9.Position = UDim2.new(-1.39698386e-09, 0, 0.750761628, 0)
+T9.Size = UDim2.new(0, 141, 0, 18)
+T9.Text = ""
+T9.TextColor3 = Color3.new(1, 1, 1)
+T9.TextSize = 12
+
+XE_9.Name = "XE"
+XE_9.Parent = T9
+XE_9.BackgroundColor3 = Color3.new(0.101961, 0.101961, 0.101961)
+XE_9.BorderSizePixel = 0
+XE_9.Position = UDim2.new(0.861749768, 0, -0.0032687718, 0)
+XE_9.Size = UDim2.new(0, 19, 0, 18)
+XE_9.Font = Enum.Font.SourceSansBold
+XE_9.Text = "+"
+XE_9.TextColor3 = Color3.new(1, 1, 1)
+XE_9.TextSize = 14
+XE_9.MouseButton1Down:Connect(function()
+	arguments = T9.Text:split(" ")
+	useCommand[arguments[1]]()
+end)
+
+T1.Text = CMDTab[1]
+T2.Text = CMDTab[2]
+T3.Text = CMDTab[3]
+T4.Text = CMDTab[4]
+T5.Text = CMDTab[5]
+T6.Text = CMDTab[6]
+T7.Text = CMDTab[7]
+T8.Text = CMDTab[8]
+T9.Text = CMDTab[9]
+
+function useCommand.nugget()
+	opx("-","Changed character into a nugget")
+	if cmd15(cmdlp) then
+		for i,v in pairs(cmdlp.Character:GetChildren()) do
+			if v.Name == "RightUpperArm" or v.Name == "LeftUpperArm" or v.Name == "RightUpperLeg" or v.Name == "LeftUpperLeg" then
+				v:Destroy()
+			end
+		end
+	else
+		for i,v in pairs(cmdlp.Character:GetChildren()) do
+			if v.Name == "Right Arm" or v.Name == "Left Arm" or v.Name == "Right Leg" or v.Name == "Left Leg" then
+				v:Destroy()
+			end
+		end
+	end
+	cmdlp.Character.Head.Mesh:Destroy()
+end
+
+local cwFlipping = false
+function useCommand.cartwheel()
+	opx("-","Now cartwheeling")
+	cwFlipping = true
+	function _restoreproperties()
+		Torso = cmdlp.Character:FindFirstChild("Torso")
+		RightS = Torso:FindFirstChild("Right Shoulder")
+		LeftS = Torso:FindFirstChild("Left Shoulder")
+		RightH = Torso:FindFirstChild("Right Hip")
+		LeftH = Torso:FindFirstChild("Left Hip")
+		RightS.MaxVelocity = .15
+		LeftS.MaxVelocity = .15
+		RightH.MaxVelocity = .1
+		LeftH.MaxVelocity = .1
+		RightS.DesiredAngle = 0
+		LeftS.DesiredAngle = 0
+		LeftH.DesiredAngle = 0
+		RightH.DesiredAngle = 0
+	end
+	function Down(ml)
+		for i = 1,ml.velocity.y/3 do
+			ml.velocity = ml.velocity + Vector3.new(0,-4.25,0)
+			wait()
+		end
+		ml:Remove()
+	end
+	function Flip()
+		if debounce == true then return end
+		debounce = true
+		local Gyro = Instance.new("BodyGyro")
+		Gyro.P = Gyro.P*10
+		Gyro.maxTorque = Vector3.new(100000,100000,100000)*999
+		Gyro.CFrame = cmdlp.Character.Torso.CFrame
+		Gyro.Parent = cmdlp.Character.Torso
+		for i=0, 50 do
+			Gyro.CFrame = Gyro.CFrame*CFrame.fromEulerAnglesXYZ(math.pi/-29,0,0)
+			wait()
+		end
+		Gyro.CFrame = cmdlp.Character.Torso.CFrame
+		wait()
+		Gyro:Remove()
+		cmdlp.Character.Humanoid.PlatformStand = false
+		_restoreproperties()
+		debounce = false
+	end
+	while cwFlipping do
+		wait()
+		Flip()
+	end
+end
+
+function useCommand.uncartwheel()
+	cwFlipping = false
+	opx("-","No longer cartwheeling")
+end
+
+local seizureFlipping = false
+function useCommand.seizure()
+	opx("-","Now seizuring")
+	seizureFlipping = true
+	function _restoreproperties()
+		Torso = cmdlp.Character:FindFirstChild("Torso")
+		RightS = Torso:FindFirstChild("Right Shoulder")
+		LeftS = Torso:FindFirstChild("Left Shoulder")
+		RightH = Torso:FindFirstChild("Right Hip")
+		LeftH = Torso:FindFirstChild("Left Hip")
+		RightS.MaxVelocity = .15
+		LeftS.MaxVelocity = .15
+		RightH.MaxVelocity = .1
+		LeftH.MaxVelocity = .1
+		RightS.DesiredAngle = 0
+		LeftS.DesiredAngle = 0
+		LeftH.DesiredAngle = 0
+		RightH.DesiredAngle = 0
+	end
+	function Down(ml)
+		for i = 1,ml.velocity.y/3 do
+			ml.velocity = ml.velocity + Vector3.new(0,-4.25,0)
+			wait()
+		end
+		ml:Remove()
+	end
+	function Flip4()
+		if debounce == true then return end
+		debounce = true
+		cmdlp.Character.Humanoid.PlatformStand = true
+		local VelUp = Instance.new("BodyVelocity")
+		VelUp.maxForce = Vector3.new(10000,10000,10000)*999
+		VelUp.Parent = cmdlp.Character.Torso
+		coroutine.resume(coroutine.create(Down),VelUp)
+		local Gyro = Instance.new("BodyGyro")
+		Gyro.P = Gyro.P*10
+		Gyro.CFrame = cmdlp.Character.Torso.CFrame
+		Gyro.Parent = cmdlp.Character.Torso
+		for i=1, 16 do
+			Gyro.CFrame = Gyro.CFrame*CFrame.fromEulerAnglesXYZ(math.pi/9,math.pi/-18,0)
+			wait()
+		end
+		Gyro.CFrame = cmdlp.Character.Torso.CFrame
+		wait()
+		Gyro:Remove()
+		cmdlp.Character.Humanoid.PlatformStand = false
+		_restoreproperties()
+		debounce = false
+	end
+	while seizureFlipping do
+		wait()
+		Flip4()
+	end
+end
+
+function useCommand.unseizure()
+	seizureFlipping = false
+	opx("-","No longer seizuring")
+end
+
+function useCommand.fling()
+	if arguments[2] then
+		target = findplr(arguments[2])
+		if target then
+			noclip()
+			PF = 99
+			PF = PF*10
+			local BT = Instance.new("BodyThrust")
+			cmdhrp = cmdlp.Character.HumanoidRootPart
+			BT.Parent = cmdhrp
+			BT.Force = Vector3.new(PF, 0, PF)
+			BT.Location = cmdhrp.Position
+			for i,player in pairs(cmdlp.Character:GetChildren()) do
+				if player.ClassName == "Part" then
+					player.CustomPhysicalProperties = PhysicalProperties.new(0, 0.3, 0.5)
+				end
+			end
+			cmdhrp.CFrame = target.Character.HumanoidRootPart.CFrame * CFrame.Angles(0, math.rad(0), 0) * CFrame.new(0, 0, 0)
+			wait(1)
+			for i,player in pairs(cmdlp.Character:GetChildren()) do
+				if player.ClassName == "Part" then
+					player.CustomPhysicalProperties = PhysicalProperties.new(0.7, 0.3, 0.5)
+				end
+			end
+			if Noclipping then
+				Noclipping:Disconnect()
+			end
+			Clip = true
+			cmdlp.Character.HumanoidRootPart.BodyThrust:Destroy()
+			cmdlp.Character.Humanoid.PlatformStand = true
+			cmdlp.Character.Humanoid.Sit = true
+			wait(0.1)
+			cmdlp.Character.Humanoid.Jump = true
+			opx("-","Flung "..target.Name)
+		else
+			opx("*","Player does not exist!")
+		end
+	else
+		opx("*","2 arguments are needed for this command!")
+	end
+end
+
+function useCommand.invisiblefling()
+	opx("-","Now Invisible Flinging use refresh to stop")
+	local ch = cmdlp.Character
+	local prt=Instance.new("Model", cmdlp.Character)
+	local z1 = Instance.new("Part")
+	z1.Name="Torso"
+	z1.CanCollide = false
+	z1.Anchored = true
+	local z2 = Instance.new("Part", prt)
+	z2.Name="Head"
+	z2.Anchored = true
+	z2.CanCollide = false
+	local z3 =Instance.new("Humanoid", prt)
+	z3.Name="Humanoid"
+	z1.Position = Vector3.new(0,9999,0)
+	cmdlp.Character=prt
+	wait(3)
+	cmdlp.Character=ch
+	wait(3)
+	local plr = cmdlp
+	cmdm = plr:GetMouse()
+	local Hum = Instance.new("Humanoid")
+	z2:Clone()
+	Hum.Parent = cmdlp.Character
+	local root =  cmdlp.Character.HumanoidRootPart
+	for i,v in pairs(plr.Character:GetChildren()) do
+		if v ~= root and  v.Name ~= "Humanoid" then
+			v:Destroy()
+		end
+	end
+	root.Transparency = 0
+	root.Material = "ForceField"
+	root.Color = Color3.new(1, 1, 1)
+	game:GetService('RunService').Stepped:connect(function()
+		cmdlp.Character.HumanoidRootPart.CanCollide = false
+	end)
+	game:GetService('RunService').RenderStepped:connect(function()
+		cmdlp.Character.HumanoidRootPart.CanCollide = false
+	end)
+	sFLY()
+	workspace.CurrentCamera.CameraSubject = root
+	PF = 99999
+	PF = PF*10
+	local bambam = Instance.new("BodyThrust")
+	bambam.Parent = cmdlp.Character.HumanoidRootPart
+	bambam.Force = Vector3.new(PF,0,PF)
+	bambam.Location = cmdlp.Character.HumanoidRootPart.Position
+end
+
+function useCommand.freefling()
+	opx("-","Now freeflinging use unfling to stop")
+	noclip()
+	sFLY()
+	workspace.CurrentCamera.CameraSubject = cmdlp.Character.HumanoidRootPart
+	local BT = Instance.new("BodyThrust")
+	BT.Parent = cmdlp.Character.HumanoidRootPart
+	BT.Force = Vector3.new(999999, 999999, 999999)
+	BT.Location = cmdlp.Character.HumanoidRootPart.Position
+	for i,player in pairs(cmdlp.Character:GetChildren()) do
+		if player.ClassName == "Part" then
+			player.CustomPhysicalProperties = PhysicalProperties.new(0, 0.3, 0.5)
+		end
+	end
+end
+
+function useCommand.unfling()
+	opx("-","You are no longer flinging")
+	for i,player in pairs(cmdlp.Character:GetChildren()) do
+		if player.ClassName == "Part" then
+			player.CustomPhysicalProperties = PhysicalProperties.new(0.7, 0.3, 0.5)
+		end
+	end
+	if Noclipping then
+		Noclipping:Disconnect()
+	end
+	Clip = true
+	FLYING = false
+	cmdlp.Character.HumanoidRootPart.BodyThrust:Destroy()
+	cmdlp.Character.Humanoid.PlatformStand = true
+	cmdlp.Character.Humanoid.Sit = true
+	wait(0.1)
+	cmdlp.Character.Humanoid.Jump = true
+end
+
+RestoreCFling = {}
+function useCommand.cleanfling()
+	local tool = cmdlp.Character:FindFirstChildOfClass("Tool")
+	if tool then
+		opx("-","Now clean flinging")
+		tool.Parent = cmdlp.Backpack
+		tool.Handle.Massless = true
+		RestoreCFling = {
+			Anim = cmdlp.Character.Animate.toolnone.ToolNoneAnim.AnimationId;
+			Grip = tool.GripPos;
+		}
+		tool.GripPos = Vector3.new(5000, 5000, 5000)
+		cmdlp.Character.HumanoidRootPart.CustomPhysicalProperties = PhysicalProperties.new(math.huge,math.huge,math.huge,math.huge,math.huge)
+		tool.Parent = cmdlp.Character
+		pcall(function() cmdlp.Character.Animate.toolnone.ToolNoneAnim.AnimationId = "nil" end)
+		wait(.1)
+		tool.Parent = cmdlp.Backpack
+		wait(.1)
+		tool.Parent = cmdlp.Character
+		noclip()
+	else
+		opx("*","You have no tool equipped!")
+	end
+end
+
+function useCommand.uncleanfling()
+	opx("-","No longer clean flinging")
+	cmdlp.Character.HumanoidRootPart.CustomPhysicalProperties = PhysicalProperties.new(0.7, 0.3, 0.5)
+	cmdlp.Character.Animate.toolnone.ToolNoneAnim.AnimationId = RestoreCFling.Anim
+	local tool = cmdlp.Character:FindFirstChildOfClass("Tool")
+	if tool then
+		tool.GripPos = RestoreCFling.Grip
+	end
+end
+
+function useCommand.notoolanim()
+	pcall(function() cmdlp.Character.Animate.toolnone.ToolNoneAnim.AnimationId = "nil" end)
+	opx("-","You now have no tool anim")
+	local tool = cmdlp.Character:FindFirstChildOfClass("Tool")
+	if tool then
+		wait(.1)
+		tool.Parent = cmdlp.Backpack
+		wait(.1)
+		tool.Parent = cmdlp.Character
+	end
+end
+
+local Lagging = false
+function useCommand.lag()
+	opx("-","Now lagging character")
+	Lagging = true
+	repeat wait()
+		cmdlp.Character.HumanoidRootPart.Anchored = false
+		wait(.1)
+		cmdlp.Character.HumanoidRootPart.Anchored = true
+		wait(.1)
+	until Lagging == false
+end
+
+function useCommand.unlag()
+	Lagging = false
+	opx("No longer lagging character")
+	wait(.3)
+	cmdlp.Character.HumanoidRootPart.Anchored = false
+end
+
+local Annoy = false
+function useCommand.annoy()
+	if arguments[2] then
+		target = findplr(arguments[2])
+		if target then
+			if target.Character and target.Character:FindFirstChild('Humanoid') then
+				Annoy = true
+				opx("-","Now annoying "..target.Name)
+				while Annoy do
+					cmdlp.Character.HumanoidRootPart.CFrame = target.Character.HumanoidRootPart.CFrame * CFrame.Angles(0,math.rad(0),0)* CFrame.new(0,0,0)
+					wait()
+				end
+			end
+		else
+			opx("*","Player does not exist!")
+		end
+	else
+		opx("*","2 arguments are needed for this command!")
+	end
+end
+
+function useCommand.unannoy()
+	Annoy = false
+	opx("-","No longer annoying")
+end
+
+function useCommand.weaken()
+	for i,player in pairs(cmdlp.Character:GetChildren()) do
+		if player.ClassName == "Part" then
+			player.CustomPhysicalProperties = PhysicalProperties.new(0, 0.3, 0.5)
+		end
+	end
+	opx("-","You are now weak")
+end
+
+function useCommand.strengthen()
+	for i,player in pairs(cmdlp.Character:GetChildren()) do
+		if player.ClassName == "Part" then
+			player.CustomPhysicalProperties = PhysicalProperties.new(100, 0.3, 0.5)
+		end
+	end
+	opx("-","You are now strong")
+end
+
+function useCommand.unweak()
+	for i,player in pairs(cmdlp.Character:GetChildren()) do
+		if player.ClassName == "Part" then
+			player.CustomPhysicalProperties = PhysicalProperties.new(0.7, 0.3, 0.5)
+		end
+	end
+	opx("-","You are no longer weak/strong")
+end
+
+function useCommand.sparkles()
+	opx("-","If you had a Fairy it now makes a sparkles illusion")
+	for _, hat in pairs(cmdlp.Character.Humanoid:GetAccessories()) do
+		if hat.Handle ~= nil then
+			local tool = Instance.new("Tool", cmdlp.Backpack)
+			tool.Name = hat.Name
+			tool.GripPos = Vector3.new(1.5, 0, -1.5)
+			local hathandle = hat.Handle
+			hathandle:FindFirstChildOfClass("Weld"):Destroy()
+			hathandle.Parent = tool
+			hathandle.Massless = true
+		end
+	end
+end
+
+function useCommand.sword()
+	opx("-","If you had a Sword on your back you are now holding it")
+	for _, hat in pairs(cmdlp.Character.Humanoid:GetAccessories()) do
+		if hat.Handle ~= nil then
+			local tool = Instance.new("Tool", cmdlp.Backpack)
+			tool.Name = hat.Name
+			tool.GripPos = Vector3.new(2, 2, 0)
+			tool.GripRight = Vector3.new(9, 9, 9)
+			tool.GripUp = Vector3.new(-9, -9, 0)
+			local hathandle = hat.Handle
+			hathandle:FindFirstChildOfClass("Weld"):Destroy()
+			hathandle.Parent = tool
+			hathandle.Massless = true
+		end
+	end
+	local Anim = Instance.new("Animation")
+	Anim.AnimationId = "rbxassetid://28090109"
+	local play = cmdlp.Character.Humanoid:LoadAnimation(Anim)
+	while wait() do
+		for i,v in pairs(cmdlp.Character:GetChildren()) do
+			if v:IsA("Tool") then
+				v.Equipped:Connect(function(Mouse)
+					Mouse.Button1Down:Connect(function()
+						play:Play()
+					end)
+				end)
+			end
+		end
+	end
+end
+
+function useCommand.scythe()
+	opx("-","If you had a Scythe on your back you are now holding it")
+	for _, hat in pairs(cmdlp.Character.Humanoid:GetAccessories()) do
+		if hat.Handle ~= nil then
+			local tool = Instance.new("Tool", cmdlp.Backpack)
+			tool.Name = hat.Name
+			tool.GripPos = Vector3.new(-0.8, -2, 0)
+			tool.GripRight = Vector3.new(0, 0, 0)
+			tool.GripUp = Vector3.new(9, 9, -3)
+			tool.GripForward = Vector3.new(0, 0, 0)
+			local hathandle = hat.Handle
+			hathandle:FindFirstChildOfClass("Weld"):Destroy()
+			hathandle.Parent = tool
+			hathandle.Massless = true
+		end
+	end
+	local Anim = Instance.new("Animation")
+	Anim.AnimationId = "rbxassetid://28090109"
+	local play = cmdlp.Character.Humanoid:LoadAnimation(Anim)
+	while wait() do
+		for i,v in pairs(cmdlp.Character:GetChildren()) do
+			if v:IsA("Tool") then
+				v.Equipped:Connect(function(Mouse)
+					Mouse.Button1Down:Connect(function()
+						play:Play()
+					end)
+				end)
+			end
+		end
+	end
+end
+
+local Follow = false
+function useCommand.leash()
+	if arguments[2] then
+		target = findplr(arguments[2])
+		if target then
+			for _, hat in pairs(cmdlp.Character.Humanoid:GetAccessories()) do
+				if hat.Handle ~= nil then
+					if hat.Name == "FurryCatTail" then
+						local tool = Instance.new("Tool", cmdlp.Backpack)
+						tool.Name = target.Name.."s leash"
+						tool.Parent = cmdp.LocalPlayer.Character
+						tool.GripPos = Vector3.new(0, 0, 1)
+						tool.GripRight = Vector3.new(1,1,0)
+						tool.GripUp = Vector3.new(-9,-3,0)
+						local hathandle = hat.Handle
+						hathandle:FindFirstChildOfClass("Weld"):Destroy()
+						hathandle.Parent = tool
+						hathandle.Massless = true
+					elseif hat.Name == "Spike Necklace" then
+						local tool = Instance.new("Tool", cmdlp.Backpack)
+						tool.Name = target.Name.."s collar"
+						tool.Parent = cmdp.LocalPlayer.Character
+						tool.GripPos = Vector3.new(0.6, -0.6, 3)
+						local hathandle = hat.Handle
+						hathandle:FindFirstChildOfClass("Weld"):Destroy()
+						hathandle.Parent = tool
+						hathandle.Massless = true
+					end
+				end
+			end
+			flwnum = -4.5
+			if target.Character and target.Character:FindFirstChild('Humanoid') then
+				Follow = true
+				opx("-","Now leashing "..target.Name)
+				while Follow do
+					cmdlp.Character.HumanoidRootPart.CFrame = target.Character.HumanoidRootPart.CFrame * CFrame.Angles(0,math.rad(0),0)* CFrame.new(-0.9,0,4.5)
+					wait()
+				end
+			end
+		else
+			opx("*","Player does not exist!")
+		end
+	else
+		opx("*","2 arguments are needed for this command!")
+	end
+end
+
+function useCommand.penis()
+	opx("-","You boutta ro-cum bro?")
+	for i,v in pairs(cmdlp.Character:GetChildren()) do
+		if v:IsA("Accessory") then
+			if v.Handle.SpecialMesh.TextureId == "http://www.roblox.com/asset/?id=4390955131" then
+				v.Name = cmdlp.Name.."'s huge shaft"
+			end
+		end
+	end
+	for i,v in pairs(cmdlp.Character:GetChildren()) do
+		if v:IsA("Accessory") then
+			if v.Handle.SpecialMesh.TextureId == "http://www.roblox.com/asset/?id=4566834838" then
+				v.Name = cmdlp.Name.."'s right ball"
+			end
+		end
+	end
+	for i,v in pairs(cmdlp.Character:GetChildren()) do
+		if v:IsA("Accessory") then
+			if v.Handle.SpecialMesh.TextureId == "http://www.roblox.com/asset/?id=4524758175" then
+				v.Name = cmdlp.Name.."'s left ball"
+			end
+		end
+	end
+	for _, hat in pairs(cmdlp.Character.Humanoid:GetAccessories()) do
+		if hat.Handle ~= nil then
+			local tool = Instance.new("Tool", cmdlp.Backpack)
+			if hat.Name == cmdlp.Name.."'s huge shaft" then
+				tool.Name = hat.Name
+				tool.Parent = cmdlp.Character
+				hat.Handle.SpecialMesh:Destroy()
+				tool.GripPos = Vector3.new(-1, 2, 1.5)
+				tool.GripRight = Vector3.new(0, 0, 0)
+				tool.GripUp = Vector3.new(9, 9, 0)
+				tool.GripForward = Vector3.new(0, 0, 0)
+			elseif hat.Name == cmdlp.Name.."'s right ball" then
+				tool.Name = hat.Name
+				tool.Parent = cmdlp.Character
+				hat.Handle.SpecialMesh:Destroy()
+				tool.GripPos = Vector3.new(0.5, 2, 0.5)
+				tool.GripRight = Vector3.new(0, 0, 0)
+				tool.GripUp = Vector3.new(9, 9, 0)
+				tool.GripForward = Vector3.new(0, 0, 0)
+			elseif hat.Name == cmdlp.Name.."'s left ball" then
+				tool.Name = hat.Name
+				tool.Parent = cmdlp.Character
+				hat.Handle.SpecialMesh:Destroy()
+				tool.GripPos = Vector3.new(0.5, 2, 2.5)
+				tool.GripRight = Vector3.new(0, 0, 0)
+				tool.GripUp = Vector3.new(9, 9, 0)
+				tool.GripForward = Vector3.new(0, 0, 0)
+			end
+			local hathandle = hat.Handle
+			hathandle:FindFirstChildOfClass("Weld"):Destroy()
+			hathandle.Parent = tool
+			hathandle.Massless = true
+		end
+	end
+end
+
+function useCommand.animation()
+	if arguments[2] and cmdnum(arguments[2]) then
+		if cmd6(cmdlp) then
+			local AnimationId = tostring(arguments[2])
+			local Animprefix = Instance.new("Animation")
+			Animprefix.AnimationId = "rbxassetid://"..AnimationId
+			local animplay = cmdlp.Character.Humanoid:LoadAnimation(Animprefix)
+			animplay:Play()
+			if arguments[3] and cmdnum(arguments[3]) then
+				animplay:AdjustSpeed(arguments[3])
+			end
+			opx("-","Now playing animation: "..arguments[2])
+		else
+			opx("*","R6 is needed for this command")
+		end
+	else
+		opx("*","2 arguments are needed for this command!")
+	end
+end
+
+function useCommand.unanimation()
+	for i,v in pairs(cmdlp.Character.Humanoid:GetPlayingAnimationTracks()) do
+		v:Stop()
+	end
+	opx("-","Stopped all aniamtions")
+end
+
+function useCommand.uninsane()
+	opx("-","You are no longer insane")
+	insane:Stop()
+	Spas:Destroy()
+end
+
+function useCommand.monstermash()
+	if cmd6(cmdlp) then
+		local AnimationId = "35654637"
+		local Anim = Instance.new("Animation")
+		Anim.AnimationId = "rbxassetid://"..AnimationId
+		local play = cmdlp.Character.Humanoid:LoadAnimation(Anim)
+		play:Play()
+		opx("-","Now playing animation: 35654637")
+	else
+		opx("*","R6 is needed for this command")
+	end
+end
+
+function useCommand.ragdoll()
+	opx("-","Now ragdolling")
+	cmdlp.Character.Humanoid.PlatformStand = true
+end
+
+function useCommand.unragdoll()
+	opx("-","No longer ragdolling")
+	cmdlp.Character.Humanoid.PlatformStand = false
+end
+
+function useCommand.animpack()
+	local animpack = arguments[2]:lower()
+	if animpack == "sneaky" then
+		local Char = cmdlp.Character
+		Char.Animate.climb.ClimbAnim.AnimationId = "http://www.roblox.com/asset/?id=1132461372"
+		Char.Animate.fall.FallAnim.AnimationId = "http://www.roblox.com/asset/?id=1132469004"
+		Char.Animate.idle.Animation1.AnimationId = "http://www.roblox.com/asset/?id=1132473842"
+		Char.Animate.idle.Animation2.AnimationId = "http://www.roblox.com/asset/?id=1132477671"
+		Char.Animate.jump.JumpAnim.AnimationId = "http://www.roblox.com/asset/?id=1132489853"
+		Char.Animate.run.RunAnim.AnimationId = "http://www.roblox.com/asset/?id=1132494274"
+		Char.Animate.swim.Swim.AnimationId = "http://www.roblox.com/asset/?id=1132500520"
+		Char.Animate.swimidle.SwimIdle.AnimationId = "http://www.roblox.com/asset/?id=1132506407"
+		Char.Animate.walk.WalkAnim.AnimationId = "http://www.roblox.com/asset/?id=1132510133"
+	elseif animpack == "old" then
+		local Char = cmdlp.Character
+		Char.Animate.idle.Animation1.AnimationId = "http://www.roblox.com/asset/?id=387947158"
+		Char.Animate.idle.Animation1.Weight.Value = "9"
+		Char.Animate.idle.Animation2.AnimationId = "http://www.roblox.com/asset/?id=387947464"
+		Char.Animate.idle.Animation2.Weight.Value = "1"
+		Char.Animate.run.RunAnim.AnimationId = "http://www.roblox.com/asset/?id=387947975"
+		Char.Animate.swim.Swim.AnimationId = "http://www.roblox.com/asset/?id=616092998"
+		Char.Animate.swimidle.SwimIdle.AnimationId = "http://www.roblox.com/asset/?id=616094091"
+		Char.Animate.walk.WalkAnim.AnimationId = "http://www.roblox.com/asset/?id=382460631"
+	elseif animpack == "toy" then
+		local Char = cmdlp.Character
+		Char.Animate.climb.ClimbAnim.AnimationId = "http://www.roblox.com/asset/?id=782843869"
+		Char.Animate.fall.FallAnim.AnimationId = "http://www.roblox.com/asset/?id=782846423"
+		Char.Animate.idle.Animation1.AnimationId = "http://www.roblox.com/asset/?id=782841498"
+		Char.Animate.idle.Animation1.Weight.Value = "9"
+		Char.Animate.idle.Animation2.AnimationId = "http://www.roblox.com/asset/?id=782845736"
+		Char.Animate.idle.Animation2.Weight.Value = "1"
+		Char.Animate.jump.JumpAnim.AnimationId = "http://www.roblox.com/asset/?id=782847020"
+		Char.Animate.run.RunAnim.AnimationId = "http://www.roblox.com/asset/?id=782842708"
+		Char.Animate.swim.Swim.AnimationId = "http://www.roblox.com/asset/?id=782844582"
+		Char.Animate.swimidle.SwimIdle.AnimationId = "http://www.roblox.com/asset/?id=782845186"
+		Char.Animate.walk.WalkAnim.AnimationId = "http://www.roblox.com/asset/?id=782843345"
+	elseif animpack == "pirate" then
+		local Char = cmdlp.Character
+		Char.Animate.climb.ClimbAnim.AnimationId = "http://www.roblox.com/asset/?id=750779899"
+		Char.Animate.fall.FallAnim.AnimationId = "http://www.roblox.com/asset/?id=750780242"
+		Char.Animate.idle.Animation1.AnimationId = "http://www.roblox.com/asset/?id=750781874"
+		Char.Animate.idle.Animation1.Weight.Value = "9"
+		Char.Animate.idle.Animation2.AnimationId = "http://www.roblox.com/asset/?id=750782770"
+		Char.Animate.idle.Animation2.Weight.Value = "1"
+		Char.Animate.jump.JumpAnim.AnimationId = "http://www.roblox.com/asset/?id=750782230"
+		Char.Animate.run.RunAnim.AnimationId = "http://www.roblox.com/asset/?id=750783738"
+		Char.Animate.swim.Swim.AnimationId = "http://www.roblox.com/asset/?id=750784579"
+		Char.Animate.swimidle.SwimIdle.AnimationId = "http://www.roblox.com/asset/?id=750785176"
+		Char.Animate.walk.WalkAnim.AnimationId = "http://www.roblox.com/asset/?id=750785693"
+	elseif animpack == "knight" then
+		local Char = cmdlp.Character
+		Char.Animate.climb.ClimbAnim.AnimationId = "http://www.roblox.com/asset/?id=658360781"
+		Char.Animate.fall.FallAnim.AnimationId = "http://www.roblox.com/asset/?id=657600338"
+		Char.Animate.idle.Animation1.AnimationId = "http://www.roblox.com/asset/?id=657595757"
+		Char.Animate.idle.Animation1.Weight.Value = "9"
+		Char.Animate.idle.Animation2.AnimationId = "http://www.roblox.com/asset/?id=657568135"
+		Char.Animate.idle.Animation2.Weight.Value = "1"
+		Char.Animate.jump.JumpAnim.AnimationId = "http://www.roblox.com/asset/?id=658409194"
+		Char.Animate.run.RunAnim.AnimationId = "http://www.roblox.com/asset/?id=657564596"
+		Char.Animate.swim.Swim.AnimationId = "http://www.roblox.com/asset/?id=657560551"
+		Char.Animate.swimidle.SwimIdle.AnimationId = "http://www.roblox.com/asset/?id=657557095"
+		Char.Animate.walk.WalkAnim.AnimationId = "http://www.roblox.com/asset/?id=657552124"
+	elseif animpack == "astronaut" then
+		local Char = cmdlp.Character
+		Char.Animate.climb.ClimbAnim.AnimationId = "http://www.roblox.com/asset/?id=891609353"
+		Char.Animate.fall.FallAnim.AnimationId = "http://www.roblox.com/asset/?id=891617961"
+		Char.Animate.idle.Animation1.AnimationId = "http://www.roblox.com/asset/?id=891621366"
+		Char.Animate.idle.Animation1.Weight.Value = "9"
+		Char.Animate.idle.Animation2.AnimationId = "http://www.roblox.com/asset/?id=891633237"
+		Char.Animate.idle.Animation2.Weight.Value = "1"
+		Char.Animate.jump.JumpAnim.AnimationId = "http://www.roblox.com/asset/?id=891627522"
+		Char.Animate.run.RunAnim.AnimationId = "http://www.roblox.com/asset/?id=891636393"
+		Char.Animate.swim.Swim.AnimationId = "http://www.roblox.com/asset/?id=891639666"
+		Char.Animate.swimidle.SwimIdle.AnimationId = "http://www.roblox.com/asset/?id=891663592"
+		Char.Animate.walk.WalkAnim.AnimationId = "http://www.roblox.com/asset/?id=891636393"
+	elseif animpack == "vampire" then
+		local Char = cmdlp.Character
+		Char.Animate.climb.ClimbAnim.AnimationId = "http://www.roblox.com/asset/?id=1083439238"
+		Char.Animate.fall.FallAnim.AnimationId = "http://www.roblox.com/asset/?id=1083443587"
+		Char.Animate.idle.Animation1.AnimationId = "http://www.roblox.com/asset/?id=1083445855"
+		Char.Animate.idle.Animation1.Weight.Value = "9"
+		Char.Animate.idle.Animation2.AnimationId = "http://www.roblox.com/asset/?id=1083450166"
+		Char.Animate.idle.Animation2.Weight.Value = "1"
+		Char.Animate.jump.JumpAnim.AnimationId = "http://www.roblox.com/asset/?id=1083455352"
+		Char.Animate.run.RunAnim.AnimationId = "http://www.roblox.com/asset/?id=1083462077"
+		Char.Animate.swim.Swim.AnimationId = "http://www.roblox.com/asset/?id=1083464683"
+		Char.Animate.swimidle.SwimIdle.AnimationId = "http://www.roblox.com/asset/?id=1083467779"
+		Char.Animate.walk.WalkAnim.AnimationId = "http://www.roblox.com/asset/?id=1083473930"
+	elseif animpack == "robot" then
+		local Char = cmdlp.Character
+		Char.Animate.climb.ClimbAnim.AnimationId = "http://www.roblox.com/asset/?id=616086039"
+		Char.Animate.fall.FallAnim.AnimationId = "http://www.roblox.com/asset/?id=616087089"
+		Char.Animate.idle.Animation1.AnimationId = "http://www.roblox.com/asset/?id=616088211"
+		Char.Animate.idle.Animation1.Weight.Value = "9"
+		Char.Animate.idle.Animation2.AnimationId = "http://www.roblox.com/asset/?id=616089559"
+		Char.Animate.idle.Animation2.Weight.Value = "1"
+		Char.Animate.jump.JumpAnim.AnimationId = "http://www.roblox.com/asset/?id=616090535"
+		Char.Animate.run.RunAnim.AnimationId = "http://www.roblox.com/asset/?id=616091570"
+		Char.Animate.swim.Swim.AnimationId = "http://www.roblox.com/asset/?id=616092998"
+		Char.Animate.swimidle.SwimIdle.AnimationId = "http://www.roblox.com/asset/?id=616094091"
+		Char.Animate.walk.WalkAnim.AnimationId = "http://www.roblox.com/asset/?id=616095330"
+	elseif animpack == "levitation" then
+		local Char = cmdlp.Character
+		Char.Animate.climb.ClimbAnim.AnimationId = "http://www.roblox.com/asset/?id=616003713"
+		Char.Animate.fall.FallAnim.AnimationId = "http://www.roblox.com/asset/?id=616005863"
+		Char.Animate.idle.Animation1.AnimationId = "http://www.roblox.com/asset/?id=616006778"
+		Char.Animate.idle.Animation1.Weight.Value = "9"
+		Char.Animate.idle.Animation2.AnimationId = "http://www.roblox.com/asset/?id=616008087"
+		Char.Animate.idle.Animation2.Weight.Value = "1"
+		Char.Animate.jump.JumpAnim.AnimationId = "http://www.roblox.com/asset/?id=616008936"
+		Char.Animate.run.RunAnim.AnimationId = "http://www.roblox.com/asset/?id=616010382"
+		Char.Animate.swim.Swim.AnimationId = "http://www.roblox.com/asset/?id=616011509"
+		Char.Animate.swimidle.SwimIdle.AnimationId = "http://www.roblox.com/asset/?id=616012453"
+		Char.Animate.walk.WalkAnim.AnimationId = "http://www.roblox.com/asset/?id=616013216"
+	elseif animpack == "bubbly" then
+		local Char = cmdlp.Character
+		Char.Animate.climb.ClimbAnim.AnimationId = "http://www.roblox.com/asset/?id=909997997"
+		Char.Animate.fall.FallAnim.AnimationId = "http://www.roblox.com/asset/?id=910001910"
+		Char.Animate.idle.Animation1.AnimationId = "http://www.roblox.com/asset/?id=910004836"
+		Char.Animate.idle.Animation1.Weight.Value = "9"
+		Char.Animate.idle.Animation2.AnimationId = "http://www.roblox.com/asset/?id=910009958"
+		Char.Animate.idle.Animation2.Weight.Value = "1"
+		Char.Animate.jump.JumpAnim.AnimationId = "http://www.roblox.com/asset/?id=910016857"
+		Char.Animate.run.RunAnim.AnimationId = "http://www.roblox.com/asset/?id=910025107"
+		Char.Animate.swim.Swim.AnimationId = "http://www.roblox.com/asset/?id=910028158"
+		Char.Animate.swimidle.SwimIdle.AnimationId = "http://www.roblox.com/asset/?id=910030921"
+		Char.Animate.walk.WalkAnim.AnimationId = "http://www.roblox.com/asset/?id=910034870"
+	elseif animpack == "werewolf" then
+		local Char = cmdlp.Character
+		Char.Animate.climb.ClimbAnim.AnimationId = "http://www.roblox.com/asset/?id=1083182000"
+		Char.Animate.fall.FallAnim.AnimationId = "http://www.roblox.com/asset/?id=1083189019"
+		Char.Animate.idle.Animation1.AnimationId = "http://www.roblox.com/asset/?id=1083195517"
+		Char.Animate.idle.Animation1.Weight.Value = "9"
+		Char.Animate.idle.Animation2.AnimationId = "http://www.roblox.com/asset/?id=1083214717"
+		Char.Animate.idle.Animation2.Weight.Value = "1"
+		Char.Animate.jump.JumpAnim.AnimationId = "http://www.roblox.com/asset/?id=1083218792"
+		Char.Animate.run.RunAnim.AnimationId = "http://www.roblox.com/asset/?id=1083216690"
+		Char.Animate.swim.Swim.AnimationId = "http://www.roblox.com/asset/?id=1083222527"
+		Char.Animate.swimidle.SwimIdle.AnimationId = "http://www.roblox.com/asset/?id=1083225406"
+		Char.Animate.walk.WalkAnim.AnimationId = "http://www.roblox.com/asset/?id=1083178339"
+	elseif animpack == "stylish" then
+		local Char = cmdlp.Character
+		Char.Animate.climb.ClimbAnim.AnimationId = "http://www.roblox.com/asset/?id=616133594"
+		Char.Animate.fall.FallAnim.AnimationId = "http://www.roblox.com/asset/?id=616134815"
+		Char.Animate.idle.Animation1.AnimationId = "http://www.roblox.com/asset/?id=616136790"
+		Char.Animate.idle.Animation1.Weight.Value = "9"
+		Char.Animate.idle.Animation2.AnimationId = "http://www.roblox.com/asset/?id=616138447"
+		Char.Animate.idle.Animation2.Weight.Value = "1"
+		Char.Animate.jump.JumpAnim.AnimationId = "http://www.roblox.com/asset/?id=616139451"
+		Char.Animate.run.RunAnim.AnimationId = "http://www.roblox.com/asset/?id=616140816"
+		Char.Animate.swim.Swim.AnimationId = "http://www.roblox.com/asset/?id=616143378"
+		Char.Animate.swimidle.SwimIdle.AnimationId = "http://www.roblox.com/asset/?id=616144772"
+		Char.Animate.walk.WalkAnim.AnimationId = "http://www.roblox.com/asset/?id=616146177"
+	elseif animpack == "mage" then
+		local Char = cmdlp.Character
+		Char.Animate.climb.ClimbAnim.AnimationId = "http://www.roblox.com/asset/?id=707826056"
+		Char.Animate.fall.FallAnim.AnimationId = "http://www.roblox.com/asset/?id=707829716"
+		Char.Animate.idle.Animation1.AnimationId = "http://www.roblox.com/asset/?id=707742142"
+		Char.Animate.idle.Animation1.Weight.Value = "9"
+		Char.Animate.idle.Animation2.AnimationId = "http://www.roblox.com/asset/?id=707855907"
+		Char.Animate.idle.Animation2.Weight.Value = "1"
+		Char.Animate.jump.JumpAnim.AnimationId = "http://www.roblox.com/asset/?id=707853694"
+		Char.Animate.run.RunAnim.AnimationId = "http://www.roblox.com/asset/?id=707861613"
+		Char.Animate.swim.Swim.AnimationId = "http://www.roblox.com/asset/?id=707876443"
+		Char.Animate.swimidle.SwimIdle.AnimationId = "http://www.roblox.com/asset/?id=707894699"
+		Char.Animate.walk.WalkAnim.AnimationId = "http://www.roblox.com/asset/?id=707897309"
+	elseif animpack == "cartoony" then
+		local Char = cmdlp.Character
+		Char.Animate.climb.ClimbAnim.AnimationId = "http://www.roblox.com/asset/?id=742636889"
+		Char.Animate.fall.FallAnim.AnimationId = "http://www.roblox.com/asset/?id=742637151"
+		Char.Animate.idle.Animation1.AnimationId = "http://www.roblox.com/asset/?id=742637544"
+		Char.Animate.idle.Animation1.Weight.Value = "9"
+		Char.Animate.idle.Animation2.AnimationId = "http://www.roblox.com/asset/?id=742638445"
+		Char.Animate.idle.Animation2.Weight.Value = "1"
+		Char.Animate.jump.JumpAnim.AnimationId = "http://www.roblox.com/asset/?id=742637942"
+		Char.Animate.run.RunAnim.AnimationId = "http://www.roblox.com/asset/?id=742638842"
+		Char.Animate.swim.Swim.AnimationId = "http://www.roblox.com/asset/?id=742639220"
+		Char.Animate.swimidle.SwimIdle.AnimationId = "http://www.roblox.com/asset/?id=742639812"
+		Char.Animate.walk.WalkAnim.AnimationId = "http://www.roblox.com/asset/?id=742640026"
+	elseif animpack == "zombie" then
+		local Char = cmdlp.Character
+		Char.Animate.climb.ClimbAnim.AnimationId = "http://www.roblox.com/asset/?id=616156119"
+		Char.Animate.fall.FallAnim.AnimationId = "http://www.roblox.com/asset/?id=616157476"
+		Char.Animate.idle.Animation1.AnimationId = "http://www.roblox.com/asset/?id=616158929"
+		Char.Animate.idle.Animation1.Weight.Value = "9"
+		Char.Animate.idle.Animation2.AnimationId = "http://www.roblox.com/asset/?id=616160636"
+		Char.Animate.idle.Animation2.Weight.Value = "1"
+		Char.Animate.jump.JumpAnim.AnimationId = "http://www.roblox.com/asset/?id=616161997"
+		Char.Animate.run.RunAnim.AnimationId = "http://www.roblox.com/asset/?id=616163682"
+		Char.Animate.swim.Swim.AnimationId = "http://www.roblox.com/asset/?id=616165109"
+		Char.Animate.swimidle.SwimIdle.AnimationId = "http://www.roblox.com/asset/?id=616166655"
+		Char.Animate.walk.WalkAnim.AnimationId = "http://www.roblox.com/asset/?id=616168032"
+	elseif animpack == "superhero" then
+		local Char = cmdlp.Character
+		Char.Animate.climb.ClimbAnim.AnimationId = "http://www.roblox.com/asset/?id=616104706"
+		Char.Animate.fall.FallAnim.AnimationId = "http://www.roblox.com/asset/?id=616108001"
+		Char.Animate.idle.Animation1.AnimationId = "http://www.roblox.com/asset/?id=616111295"
+		Char.Animate.idle.Animation1.Weight.Value = "9"
+		Char.Animate.idle.Animation2.AnimationId = "http://www.roblox.com/asset/?id=616113536"
+		Char.Animate.idle.Animation2.Weight.Value = "1"
+		Char.Animate.jump.JumpAnim.AnimationId = "http://www.roblox.com/asset/?id=616115533"
+		Char.Animate.run.RunAnim.AnimationId = "http://www.roblox.com/asset/?id=616117076"
+		Char.Animate.swim.Swim.AnimationId = "http://www.roblox.com/asset/?id=616119360"
+		Char.Animate.swimidle.SwimIdle.AnimationId = "http://www.roblox.com/asset/?id=616120861"
+		Char.Animate.walk.WalkAnim.AnimationId = "http://www.roblox.com/asset/?id=616122287"
+	elseif animpack == "ninja" then
+		local Char = cmdlp.Character
+		Char.Animate.climb.ClimbAnim.AnimationId = "http://www.roblox.com/asset/?id=656114359"
+		Char.Animate.fall.FallAnim.AnimationId = "http://www.roblox.com/asset/?id=656115606"
+		Char.Animate.idle.Animation1.AnimationId = "http://www.roblox.com/asset/?id=656117400"
+		Char.Animate.idle.Animation1.Weight.Value = "9"
+		Char.Animate.idle.Animation2.AnimationId = "http://www.roblox.com/asset/?id=656118341"
+		Char.Animate.idle.Animation2.Weight.Value = "1"
+		Char.Animate.jump.JumpAnim.AnimationId = "http://www.roblox.com/asset/?id=656117878"
+		Char.Animate.run.RunAnim.AnimationId = "http://www.roblox.com/asset/?id=656118852"
+		Char.Animate.swim.Swim.AnimationId = "http://www.roblox.com/asset/?id=656119721"
+		Char.Animate.swimidle.SwimIdle.AnimationId = "http://www.roblox.com/asset/?id=656121397"
+		Char.Animate.walk.WalkAnim.AnimationId = "http://www.roblox.com/asset/?id=656121766"
+	elseif animpack == "elder" then
+		local Char = cmdlp.Character
+		Char.Animate.climb.ClimbAnim.AnimationId = "http://www.roblox.com/asset/?id=845392038"
+		Char.Animate.fall.FallAnim.AnimationId = "http://www.roblox.com/asset/?id=845396048"
+		Char.Animate.idle.Animation1.AnimationId = "http://www.roblox.com/asset/?id=845397899"
+		Char.Animate.idle.Animation1.Weight.Value = "9"
+		Char.Animate.idle.Animation2.AnimationId = "http://www.roblox.com/asset/?id=845400520"
+		Char.Animate.idle.Animation2.Weight.Value = "1"
+		Char.Animate.jump.JumpAnim.AnimationId = "http://www.roblox.com/asset/?id=845398858"
+		Char.Animate.run.RunAnim.AnimationId = "http://www.roblox.com/asset/?id=845386501"
+		Char.Animate.swim.Swim.AnimationId = "http://www.roblox.com/asset/?id=845401742"
+		Char.Animate.swimidle.SwimIdle.AnimationId = "http://www.roblox.com/asset/?id=845403127"
+		Char.Animate.walk.WalkAnim.AnimationId = "http://www.roblox.com/asset/?id=845403856"
+	elseif animpack == "oldschool" then
+		local Char = cmdlp.Character
+		Char.Animate.climb.ClimbAnim.AnimationId = "http://www.roblox.com/asset/?id=5319816685"
+		Char.Animate.fall.FallAnim.AnimationId = "http://www.roblox.com/asset/?id=5319839762"
+		Char.Animate.idle.Animation1.AnimationId = "http://www.roblox.com/asset/?id=5319828216"
+		Char.Animate.idle.Animation1.Weight.Value = "9"
+		Char.Animate.idle.Animation2.AnimationId = "http://www.roblox.com/asset/?id=5319831086"
+		Char.Animate.idle.Animation2.Weight.Value = "1"
+		Char.Animate.jump.JumpAnim.AnimationId = "http://www.roblox.com/asset/?id=5319841935"
+		Char.Animate.run.RunAnim.AnimationId = "http://www.roblox.com/asset/?id=5319844329"
+		Char.Animate.swim.Swim.AnimationId = "http://www.roblox.com/asset/?id=5319850266"
+		Char.Animate.swimidle.SwimIdle.AnimationId = "http://www.roblox.com/asset/?id=5319852613"
+		Char.Animate.walk.WalkAnim.AnimationId = "http://www.roblox.com/asset/?id=5319847204"
+	elseif animpack == "confident" then
+		local Char = cmdlp.Character
+		Char.Animate.climb.ClimbAnim.AnimationId = "http://www.roblox.com/asset/?id=1069946257"
+		Char.Animate.fall.FallAnim.AnimationId = "http://www.roblox.com/asset/?id=1069973677"
+		Char.Animate.idle.Animation1.AnimationId = "http://www.roblox.com/asset/?id=1069977950"
+		Char.Animate.idle.Animation1.Weight.Value = "9"
+		Char.Animate.idle.Animation2.AnimationId = "http://www.roblox.com/asset/?id=1069987858"
+		Char.Animate.idle.Animation2.Weight.Value = "1"
+		Char.Animate.jump.JumpAnim.AnimationId = "http://www.roblox.com/asset/?id=1069984524"
+		Char.Animate.run.RunAnim.AnimationId = "http://www.roblox.com/asset/?id=1070001516"
+		Char.Animate.swim.Swim.AnimationId = "http://www.roblox.com/asset/?id=1070009914"
+		Char.Animate.swimidle.SwimIdle.AnimationId = "http://www.roblox.com/asset/?id=1070012133"
+		Char.Animate.walk.WalkAnim.AnimationId = "http://www.roblox.com/asset/?id=1070017263"
+	elseif animpack == "popstar" then
+		local Char = cmdlp.Character
+		Char.Animate.climb.ClimbAnim.AnimationId = "http://www.roblox.com/asset/?id=1213044953"
+		Char.Animate.fall.FallAnim.AnimationId = "http://www.roblox.com/asset/?id=1212900995"
+		Char.Animate.idle.Animation1.AnimationId = "http://www.roblox.com/asset/?id=1212900985"
+		Char.Animate.idle.Animation1.Weight.Value = "9"
+		Char.Animate.idle.Animation2.AnimationId = "http://www.roblox.com/asset/?id=1212900985"
+		Char.Animate.idle.Animation2.Weight.Value = "1"
+		Char.Animate.jump.JumpAnim.AnimationId = "http://www.roblox.com/asset/?id=1212954642"
+		Char.Animate.run.RunAnim.AnimationId = "http://www.roblox.com/asset/?id=1212980348"
+		Char.Animate.swim.Swim.AnimationId = "http://www.roblox.com/asset/?id=1212852603"
+		Char.Animate.swimidle.SwimIdle.AnimationId = "http://www.roblox.com/asset/?id=1212998578"
+		Char.Animate.walk.WalkAnim.AnimationId = "http://www.roblox.com/asset/?id=1212980338"
+	elseif animpack == "patrol" then
+		local Char = cmdlp.Character
+		Char.Animate.climb.ClimbAnim.AnimationId = "http://www.roblox.com/asset/?id=1148811837"
+		Char.Animate.fall.FallAnim.AnimationId = "http://www.roblox.com/asset/?id=1148863382"
+		Char.Animate.idle.Animation1.AnimationId = "http://www.roblox.com/asset/?id=1149612882"
+		Char.Animate.idle.Animation1.Weight.Value = "9"
+		Char.Animate.idle.Animation2.AnimationId = "http://www.roblox.com/asset/?id=1150842221"
+		Char.Animate.idle.Animation2.Weight.Value = "1"
+		Char.Animate.jump.JumpAnim.AnimationId = "http://www.roblox.com/asset/?id=1150944216"
+		Char.Animate.run.RunAnim.AnimationId = "http://www.roblox.com/asset/?id=1150967949"
+		Char.Animate.swim.Swim.AnimationId = "http://www.roblox.com/asset/?id=1151204998"
+		Char.Animate.swimidle.SwimIdle.AnimationId = "http://www.roblox.com/asset/?id=1151221899"
+		Char.Animate.walk.WalkAnim.AnimationId = "http://www.roblox.com/asset/?id=1151231493"
+	elseif animpack == "princess" then
+		local Char = cmdlp.Character
+		Char.Animate.climb.ClimbAnim.AnimationId = "http://www.roblox.com/asset/?id=940996062"
+		Char.Animate.fall.FallAnim.AnimationId = "http://www.roblox.com/asset/?id=941000007"
+		Char.Animate.idle.Animation1.AnimationId = "http://www.roblox.com/asset/?id=941003647"
+		Char.Animate.idle.Animation1.Weight.Value = "9"
+		Char.Animate.idle.Animation2.AnimationId = "http://www.roblox.com/asset/?id=941013098"
+		Char.Animate.idle.Animation2.Weight.Value = "1"
+		Char.Animate.jump.JumpAnim.AnimationId = "http://www.roblox.com/asset/?id=941008832"
+		Char.Animate.run.RunAnim.AnimationId = "http://www.roblox.com/asset/?id=941015281"
+		Char.Animate.swim.Swim.AnimationId = "http://www.roblox.com/asset/?id=941018893"
+		Char.Animate.swimidle.SwimIdle.AnimationId = "http://www.roblox.com/asset/?id=941025398"
+		Char.Animate.walk.WalkAnim.AnimationId = "http://www.roblox.com/asset/?id=941028902"
+	elseif animpack == "cowboy" then
+		local Char = cmdlp.Character
+		Char.Animate.climb.ClimbAnim.AnimationId = "http://www.roblox.com/asset/?id=1014380606"
+		Char.Animate.fall.FallAnim.AnimationId = "http://www.roblox.com/asset/?id=1014384571"
+		Char.Animate.idle.Animation1.AnimationId = "http://www.roblox.com/asset/?id=1014390418"
+		Char.Animate.idle.Animation1.Weight.Value = "9"
+		Char.Animate.idle.Animation2.AnimationId = "http://www.roblox.com/asset/?id=1014398616"
+		Char.Animate.idle.Animation2.Weight.Value = "1"
+		Char.Animate.jump.JumpAnim.AnimationId = "http://www.roblox.com/asset/?id=1014394726"
+		Char.Animate.run.RunAnim.AnimationId = "http://www.roblox.com/asset/?id=1014401683"
+		Char.Animate.swim.Swim.AnimationId = "http://www.roblox.com/asset/?id=1014406523"
+		Char.Animate.swimidle.SwimIdle.AnimationId = "http://www.roblox.com/asset/?id=1014411816"
+		Char.Animate.walk.WalkAnim.AnimationId = "http://www.roblox.com/asset/?id=1014421541"
+	elseif animpack == "toilet" then
+		local Char = cmdlp.Character
+		Char.Animate.idle.Animation1.AnimationId = "http://www.roblox.com/asset/?id=4417977954"
+		Char.Animate.idle.Animation2.AnimationId = "http://www.roblox.com/asset/?id=4417977954"
+		Char.Animate.run.RunAnim.AnimationId = "http://www.roblox.com/asset/?id=4417979645"
+	else
+		opx("*","2 arguments are required for this command!")
+	end
+end
+
+function useCommand.spin()
+	local Spin = Instance.new("BodyAngularVelocity", cmdlp.Character.HumanoidRootPart)
+	Spin.Name = "Spinning"
+	if arguments[2] then
+		if cmdnum(arguments[2]) then
+			Spin.AngularVelocity = Vector3.new(0,arguments[2],0)
+			Spin.MaxTorque = Vector3.new(0, math.huge, 0)
+			opx("-","Now spinning at speed: "..arguments[2])
+		else
+			opx("*","A number is needed")
+		end
+	else
+		Spin.AngularVelocity = Vector3.new(0,20,0)
+		Spin.MaxTorque = Vector3.new(0, math.huge, 0)
+		opx("-","Now spinning")
+	end
+end
+
+function useCommand.unspin()
+	opx("-","Stopped spinning")
+	for i,v in pairs(cmdlp.Character.HumanoidRootPart:GetChildren()) do
+		if v.Name == "Spinning" then
+			v:Destroy()
+		end
+	end
+end
+
+function useCommand.hatspin()
+	opx("-","Hats are now spinning")
+	for i,v in pairs(cmdlp.Character:GetChildren()) do
+		if v:IsA("Accessory") then
+			local findForce = v.Handle:FindFirstChildOfClass("BodyForce")
+			if findForce == nil then
+				local a = Instance.new("BodyPosition")
+				local b = Instance.new("BodyAngularVelocity")
+				a.Parent = v.Handle
+				b.Parent = v.Handle
+				a.Name = "un"
+				b.Name = "un2"
+				v.Handle.AccessoryWeld:Destroy()
+				b.AngularVelocity = Vector3.new(0,100,0)
+				b.MaxTorque = Vector3.new(0,200,0)
+				a.P = 30000
+				a.D = 50
+				game:GetService('RunService').Stepped:connect(function()
+					a.Position = cmdlp.Character.Head.Position
+				end)
+			end
+		end
+	end
+end
+
+function useCommand.unhatspin()
+	opx("-","Stopped spinning hats")
+	for i,v in pairs(cmdlp.Character:GetChildren()) do
+		if v:IsA("Accessory") then
+			v.Handle.un:Destroy()
+			v.Handle.un2:Destroy()
+		end
+	end
+end
+
+local ff = false
+function useCommand.facefuck()
+	if arguments[2] then
+		target = findplr(arguments[2])
+		if target then
+			if target.Character and target.Character:FindFirstChild('Humanoid') then
+				if ff == true then
+					ff = false
+					opx("-","Stopped facefucking/faceraping")
+					cmdlp.Character.Humanoid.Sit = false			
+				return
+				else ff = true
+					opx("-","Facefucking/faceraping enabled")
+					while ff do
+						cmdlp.Character.Humanoid.Sit = true
+						cmdlp.Character.HumanoidRootPart.CFrame = target.Character.HumanoidRootPart.CFrame * CFrame.Angles(0,math.rad(180),0)* CFrame.new(0,1.6,0.4)
+						cmdlp.Character.HumanoidRootPart.AssemblyLinearVelocity = Vector3.new()
+						wait()
+					end
+				end
+			end
+		else
+			opx("*","Player does not exist!")
+		end
+	else
+		opx("*","2 arguments are needed for this command!")
+	end
+end
+
+function useCommand.unfacefuck()
+	opx("-","Stopped facefucking/faceraping")
+	cmdlp.Character.Humanoid.Sit = false
+	ff = false
+end
+
+local ff2 = false
+function useCommand.facefuckanim()
+	if arguments[2] then
+		target = findplr(arguments[2])
+		if target then
+			facebangAnim = Instance.new("Animation")
+			facebangAnim.AnimationId = "rbxassetid://148840371"
+			facebang = cmdlp.Character.Humanoid:LoadAnimation(facebangAnim)
+			facebang:Play(.1, 1, 1)
+			facebang:AdjustSpeed(3)
+			if target.Character and target.Character:FindFirstChild('Humanoid') then
+				if ff2 == true then
+					ff2 = false
+					opx("-","Stopped facefucking/faceraping")				
+				return
+				else ff2 = true
+					opx("-","Facefucking/faceraping enabled")
+					while ff2 do
+						cmdlp.Character.HumanoidRootPart.CFrame = target.Character.HumanoidRootPart.CFrame * CFrame.Angles(0,math.rad(180),0)* CFrame.new(0.4,1.6,0.4)
+						cmdlp.Character.HumanoidRootPart.AssemblyLinearVelocity = Vector3.new()
+						wait()
+					end
+				end
+			end
+		else
+			opx("*","Player does not exist!")
+		end
+	else
+		opx("*","2 arguments are needed for this command!")
+	end
+end
+
+function useCommand.unfacefuckanim()
+	ff2 = false
+	facebang:Stop()
+	facebang:Destroy()
+	opx("-","Stopped facefucking/faceraping")
+end
+
+local pb = false
+function useCommand.piggyback()
+	if arguments[2] then
+		target = findplr(arguments[2])
+		if target then
+			if target.Character and target.Character:FindFirstChild('Humanoid') then
+				if pb == true then
+					pb = false
+					opx("-","Stopped riding/piggybacking")
+					cmdlp.Character.Humanoid.Sit = false
+					return
+				else
+					pb = true
+					opx("-","Riding/piggybacking enabled")
+					while pb do
+						cmdlp.Character.Humanoid.Sit = true
+						cmdlp.Character.HumanoidRootPart.CFrame = target.Character.HumanoidRootPart.CFrame * CFrame.Angles(0, math.rad(0), 0) * CFrame.new(0,1.6,0.4)
+						cmdlp.Character.HumanoidRootPart.AssemblyLinearVelocity = Vector3.new()
+						game:GetService("RunService").RenderStepped:Wait()
+					end
+				end
+			end
+		else
+			opx("*","Player does not exist!")
+		end
+	else
+		opx("*","2 arguments are needed for this command!")
+	end
+end
+
+function useCommand.unpiggyback()
+	opx("-","Stopped piggybacking/riding")
+	pb = false
+	cmdlp.Character.Humanoid.Sit = false
+end
+
+local Bang = false
+function useCommand.fuck()
+	if arguments[2] then
+		target = findplr(arguments[2])
+		if target then
+			flwnum = -1
+			bangAnim = Instance.new("Animation")
+			bangAnim.AnimationId = "rbxassetid://148840371"
+			bang = cmdlp.Character.Humanoid:LoadAnimation(bangAnim)
+			bang:Play(.1, 1, 1)
+			bang:AdjustSpeed(3)
+			if target.Character and target.Character:FindFirstChild('Humanoid') then
+				if Bang == true then
+					Follow = false
+					Bang = false
+					opx("-","Fuck/rape disabled")
+				return
+				else Bang = true
+					opx("-","Fuck/rape enabled")
+					while Bang do
+						cmdlp.Character.HumanoidRootPart.CFrame = target.Character.HumanoidRootPart.CFrame + target.Character.HumanoidRootPart.CFrame.lookVector * flwnum
+						cmdlp.Character.HumanoidRootPart.AssemblyLinearVelocity = Vector3.new()
+						wait()
+					end
+				end
+			end
+		else
+			opx("*","Player does not exist!")
+		end
+	else
+		opx("*","2 arguments are needed for this command!")
+	end
+end
+
+function useCommand.unfuck()
+	bang:Stop()
+	bangAnim:Destroy()
+	Bang = false
+	opx("-","Rape/fuck disabled")
+end
+
+local Follow = false
+function useCommand.follow()
+	if arguments[2] then
+		target = findplr(arguments[2])
+		if target then
+			flwnum = -5
+			if target.Character and target.Character:FindFirstChild('Humanoid') then
+				if Follow == true then
+					Follow = false;
+					opx("-","Follow/stalk disabled")
+				return
+				else Follow = true
+					opx("-","Follow/stalk enabled") 
+				end
+				while Follow do
+					cmdlp.Character.HumanoidRootPart.CFrame=
+					target.Character.HumanoidRootPart.CFrame +  target.Character.HumanoidRootPart.CFrame.lookVector * flwnum
+					wait()
+				end
+			end
+		else
+			opx("*","Player does not exist!")
+		end
+	else
+		opx("*","2 arguments are needed for this command!")
+	end
+end
+
+function useCommand.unfollow()
+	Follow = false
+	opx("-","Stalk/follow disabled")
+end
+
+function useCommand.oldroblox()
+	Confirm("Default", "This command is not reversible.")
+	if Confirmation == true then
+		for i,v in pairs(workspace:GetDescendants()) do
+			if v:IsA("BasePart") then
+				local dec = Instance.new("Texture", v)
+				dec.Texture = "rbxassetid://48715260"
+				dec.Face = "Top"
+				dec.StudsPerTileU = "1"
+				dec.StudsPerTileV = "1"
+				dec.Transparency = v.Transparency
+				v.Material = "Plastic"
+				local dec2 = Instance.new("Texture", v)
+				dec2.Texture = "rbxassetid://20299774"
+				dec2.Face = "Bottom"
+				dec2.StudsPerTileU = "1"
+				dec2.StudsPerTileV = "1"
+				dec2.Transparency = v.Transparency
+				v.Material = "Plastic"
+			end
+		end
+		game.Lighting.ClockTime = 12
+		game.Lighting.GlobalShadows = false
+		game.Lighting.Outlines = false
+		for i,v in pairs(game.Lighting:GetDescendants()) do
+			if v:IsA("Sky") then
+				v:Destroy()
+			end
+		end
+		local sky = Instance.new("Sky", game.Lighting)
+		sky.SkyboxBk = "rbxassetid://161781263"
+		sky.SkyboxDn = "rbxassetid://161781258"
+		sky.SkyboxFt = "rbxassetid://161781261"
+		sky.SkyboxLf = "rbxassetid://161781267"
+		sky.SkyboxRt = "rbxassetid://161781268"
+		sky.SkyboxUp = "rbxassetid://161781260"
+		opx("-","Old Roblox game theme loaded")
+	end
+end
+
+function useCommand.savegame()
+	saveinstance()
+	opx("-","Saved game in your workspace folder")
+end
+
+function useCommand.btools()
+	local Clone_T = Instance.new("HopperBin", cmdlp.Backpack)
+	Clone_T.BinType = "Clone"
+	local Destruct = Instance.new("HopperBin", cmdlp.Backpack)
+	Destruct.BinType = "Hammer"
+	local Hold_T = Instance.new("HopperBin", cmdlp.Backpack)
+	Hold_T.BinType = "Grab"
+	opx("-","Building tools loaded")
+end
+
+function useCommand.fex()
+	loadstring(game:GetObjects("rbxassetid://4698064966")[1].Source)()
+	opx("-","Loaded F3X")
+end
+
+function useCommand.remotespy()
+	loadstring(game:HttpGet("https://github.com/exxtremestuffs/SimpleSpySource/raw/master/SimpleSpy.lua"))()
+	opx("-","Simple Spy has loaded (credits to exxtremestuffs)")
+end
+
+function useCommand.playerstalker()
+	loadstring(game:HttpGet("https://raw.githubusercontent.com/CMD-X/CMD-X/master/projects/PlayerStalkerV2.lua",true))()
+	opx("-","Loaded PlayerStalker")
+end
+
+function useCommand.badger()
+	loadstring(game:HttpGet("https://raw.githubusercontent.com/CMD-X/CMD-X/master/others/badger.lua",true))()
+	opx("-","Loaded Badger V2")
+end
+
+function useCommand.removeeffects()
+	opx("-","Removed all effects")
+	for i,v in pairs(game:GetDescendants()) do
+		if v:IsA("Sparkles") or v:IsA("ParticleEmitter") or v:IsA("Fire") or v:IsA("Smoke") then
+			v:Destroy()
+		end
+	end
+end
+
+function useCommand.removeseats()
+	for i,v in pairs(workspace:GetDescendants()) do
+		if v:IsA("Seat") or v:IsA("VehicleSeat") then
+			v:Destroy()
+		end
+	end
+	opx("-","Removed all seats")
+end
+
+XLS = {}
+function useCommand.removelocalscripts()
+	opx("-","Removed all localscripts")
+	for _,ls in pairs(game:GetDescendants()) do
+		if ls:IsA("LocalScript") then
+			ls.Disabled = true
+			table.insert(XLS, ls)
+		end
+	end
+end
+
+function useCommand.restorelocalscripts()
+	opx("-","Restored all localscripts")
+	for _,v in pairs(XLS) do
+		v.Disabled = false
+	end
+end
+
+function useCommand.xray()
+	transparent = true
+	x(transparent)
+	opx("-","X-Ray enabled")
+end
+
+function useCommand.unxray()
+	transparent = false
+	x(transparent)
+	opx("-","X-Ray disabled")
+end
+
+function useCommand.tabs()
+	if arguments[2] == "off" then
+		opx("-","Turned off tabs")
+		TabsOff = true
+		HoldTab.Visible = false
+		updatesaves()
+	elseif arguments[2] == "on" then
+		opx("-","Turned on tabs")
+		TabsOff = false
+		HoldTab.Visible = true
+		updatesaves()
+	else
+		opx("*","2 arguments are required!")
+	end
+end
+
+function useCommand.changetab()
+	if arguments[3] then
+		MoreArg = getstring(3)
+		if arguments[2] == "1" then
+			T1.Text = MoreArg
+			CMDTab[1] = MoreArg
+		elseif arguments[2] == "2" then
+			T2.Text = MoreArg
+			CMDTab[2] = MoreArg
+		elseif arguments[2] == "3" then
+			T3.Text = MoreArg
+			CMDTab[3] = MoreArg
+		elseif arguments[2] == "4" then
+			T4.Text = MoreArg
+			CMDTab[4] = MoreArg
+		elseif arguments[2] == "5" then
+			T5.Text = MoreArg
+			CMDTab[5] = MoreArg
+		elseif arguments[2] == "6" then
+			T6.Text = MoreArg
+			CMDTab[6] = MoreArg
+		elseif arguments[2] == "7" then
+			T7.Text = MoreArg
+			CMDTab[7] = MoreArg
+		elseif arguments[2] == "8" then
+			T8.Text = MoreArg
+			CMDTab[8] = MoreArg
+		elseif arguments[2] == "9" then
+			T9.Text = MoreArg
+			CMDTab[9] = MoreArg
+		end
+	else
+		opx("*","3 arguments are required!")
+	end
+end
+
+function useCommand.lockws()
+	opx("-","Locked workspace")
+	local x = 0
+	for i,v in pairs(workspace:GetDescendants()) do
+		if v:IsA("BasePart") then
+			x = x + 1
+			if x == 50 then wait(.1); x = 0 end
+			v.Locked = true
+		end
+	end
+end
+
+function useCommand.unlockws()
+	opx("-","Locked workspace")
+	local x = 0
+	for i,v in pairs(workspace:GetDescendants()) do
+		if v:IsA("BasePart") then
+			x = x + 1
+			if x == 50 then wait(.1); x = 0 end
+			v.Locked = false
+		end
+	end
+end
+
+function useCommand.day()
+	opx("-","It is now day")
+	cmdl.ClockTime = 14
+end
+
+function useCommand.night()
+	opx("-","It is now night")
+	cmdl.ClockTime = 0
+end
+
+function useCommand.removesky()
+	opx("-","You have removed the skybox")
+	for i,v in pairs(cmdl:GetChildren()) do
+		if v:IsA("Sky") then
+			v:Destroy()
+		end
+	end
+end
+
+function useCommand.restorelighting()
+	cmdl.Ambient = Color3.new(0.715, 0.715, 0.715)
+	cmdl.Brightness = 1
+	cmdl.ClockTime = 14
+	cmdl.ColorShift_Bottom = Color3.new(0, 0, 0)
+	cmdl.ColorShift_Top = Color3.new(0, 0, 0)
+	cmdl.ExposureCompensation = 0
+	cmdl.FogColor = Color3.new(0.754, 0.754, 0.754)
+	cmdl.FogEnd = 100000
+	cmdl.FogStart = 0
+	cmdl.GeographicLatitude = 41.73
+	cmdl.GlobalShadows = false
+	cmdl.OutdoorAmbient = Color3.new(0.400, 0.400, 0.400)
+	cmdl.Outlines = true
+	opx("-","Restored lighting to original settings")
+end
+
+function useCommand.restorecamera()
+	opx("-","Restored camera to original settings")
+	workspace.Camera.FieldOfView = 70
+	workspace.Camera.CameraType = "Track"
+	cmdlp.CameraMaxZoomDistance = 400
+	cmdlp.CameraMinZoomDistance = 0.5
+	cmdlp.CameraMode = "Classic"
+	cmdlp.EnableMouseLockOption = true
+end
+
+function useCommand.unscramble()
+	opx("-","Unscrambled names")
+	for i,v in pairs(game:GetDescendants()) do
+		if v:IsA("Workspace") or v:IsA("Camera") or v:IsA("Players") or v:IsA("Lighting") or v:IsA("ReplicatedStorage") or v:IsA("StarterPlayer") then
+			v.Name = v.ClassName
+		end
+	end
+end
+
+function useCommand.removeinviswalls()
+	opx("-","Removed invisible walls")
+	for i,v in pairs(workspace:GetDescendants()) do
+		if v:IsA("BasePart") and v.Name ~= "HumanoidRootPart" then
+			if v.Transparency == 1 then
+				v:Destroy()
+			end
+		end
+	end
+end
+
+function useCommand.gameinfo()
+	opx("-","Game info opened")
+	function getAsset(ID)
+		return("http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=420&height=230&assetId="..ID)
+	end
+	gameframe.Visible = true
+	gameframe:TweenSize(UDim2.new(0,300,0,433), Enum.EasingDirection.In, Enum.EasingStyle.Quad, .5)
+	gameimage.Image = getAsset(game.PlaceId)
+	local GetName = game:GetService("MarketplaceService"):GetProductInfo(game.PlaceId)
+	gameview.Text = "You are playing "..GetName.Name
+	gameid.Text = "ID of game: "..game.PlaceId
+	uptime.Text = "Uptime (s): "..workspace.DistributedGameTime
+	if workspace.FilteringEnabled == true then
+		fecheck.Text = "Filtering is enabled"
+	else
+		fecheck.Text = "Filtering is disabled"
+	end
+end
+
+function useCommand.closegameinfo()
+	opx("-","Game info closed")
+	gameframe.Visible = false
+end
+
+function useCommand.math()
+	if arguments[4] then
+		if arguments[3] == "+" then
+			local add = arguments[2] + arguments[4]
+			opx("-",arguments[2].." + "..arguments[4].." = "..add)
+			if arguments[5] == "cb" or arguments[5] == "copy" then
+				setclipboard(arguments[2].." + "..arguments[4].." = "..add)
+			end
+		elseif arguments[3] == "-" then
+			local subtract = arguments[2] - arguments[4]
+			opx("-",arguments[2].." - "..arguments[4].." = "..subtract)
+			if arguments[5] == "cb" or arguments[5] == "copy" then
+				setclipboard(arguments[2].." - "..arguments[4].." = "..subtract)
+			end
+		elseif arguments[3] == "/" then
+			local divide = arguments[2] / arguments[4]
+			opx("-",arguments[2].." / "..arguments[4].." = "..divide)
+			if arguments[5] == "cb" or arguments[5] == "copy" then
+				setclipboard(arguments[2].." / "..arguments[4].." = "..divide)
+			end
+		elseif arguments[3] == "*" then
+			local times = arguments[2] * arguments[4]
+			opx("-",arguments[2].." * "..arguments[4].." = "..times)
+			if arguments[5] == "cb" or arguments[5] == "copy" then
+				setclipboard(arguments[2].." * "..arguments[4].." = "..times)
+			end
+		else
+			opx("*","A proper multiplication sign is needed!")
+		end
+	else
+		opx("*","2 numbers and a multiplication sign is needed")
+	end
+end
+
+function useCommand.hidechat()
+	opx("-","Chat is disabled")
+	game:GetService("StarterGui"):SetCoreGuiEnabled('Chat', false)
+end
+
+function useCommand.showchat()
+	opx("-","Chat is enabled")
+	game:GetService("StarterGui"):SetCoreGuiEnabled('Chat', true)
+end
+
+function useCommand.switchteam()
+	if arguments[2] then
+		opx("-","Switched team to: "..arguments[2])
+		cmdlp.Team = arguments[2]
+	else
+		opx("*","2 arguments are needed for this command!")
+	end
+end
+
+function useCommand.ping()
+	local ping = (1/wait())
+	local pingexact = string.sub(ping,0,4)
+	opx("-","Pong! Your ping is "..pingexact.."ms")
+end
+
+function useCommand.toolfps()
+	opx("-","FPS will now show")
+	local ToolNameGrabber = Instance.new("ScreenGui", getParent)
+	local ToolNameTxt = Instance.new("TextLabel", getParent)
+	local player = cmdlp
+	ToolNameGrabber.Name = "ToolNameGrabber"
+	ToolNameGrabber.Parent = game.CoreGui
+	ToolNameGrabber.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+	ToolNameGrabber.Enabled = true
+	ToolNameTxt.Name = "ToolNameTxt"
+	ToolNameTxt.Parent = ToolNameGrabber
+	ToolNameTxt.BackgroundColor3 = Color3.new(1, 1, 1)
+	ToolNameTxt.BackgroundTransparency = 1
+	ToolNameTxt.BorderColor3 = Color3.new(0, 0, 0)
+	ToolNameTxt.Position = UDim2.new(0.894944727, 0, 0.952606618, 0)
+	ToolNameTxt.Size = UDim2.new(0, 133, 0, 30)
+	ToolNameTxt.Font = Enum.Font.GothamSemibold
+	ToolNameTxt.Text = "TextLabel"
+	ToolNameTxt.TextColor3 = Color3.new(1, 1, 1)
+	ToolNameTxt.TextScaled = true
+	ToolNameTxt.TextSize = 14
+	ToolNameTxt.TextWrapped = true
+	ToolNameTxt.Visible = true
+	local FpsLabel = ToolNameTxt
+	local Heartbeat = game:GetService("RunService").Heartbeat
+	local LastIteration, Start
+	local FrameUpdateTable = { }
+	local function HeartbeatUpdate()
+		LastIteration = tick()
+		for Index = #FrameUpdateTable, 1, -1 do
+			FrameUpdateTable[Index + 1] = (FrameUpdateTable[Index] >= LastIteration - 1) and FrameUpdateTable[Index] or nil
+		end
+		FrameUpdateTable[1] = LastIteration
+		local CurrentFPS = (tick() - Start >= 1 and #FrameUpdateTable) or (#FrameUpdateTable / (tick() - Start))
+		CurrentFPS = CurrentFPS - CurrentFPS % 1
+		FpsLabel.Text = "" .. CurrentFPS .. " FPS"
+	end
+	Start = tick()
+	Heartbeat:Connect(HeartbeatUpdate)
+end
+
+function useCommand.fps()
+	local HBFps = 0
+	local Heartbeat = game:GetService("RunService").Heartbeat
+	local LastIteration, Start
+	local FrameUpdateTable = { }
+	local function HeartbeatUpdate()
+		LastIteration = tick()
+		for Index = #FrameUpdateTable, 1, -1 do
+			FrameUpdateTable[Index + 1] = (FrameUpdateTable[Index] >= LastIteration - 1) and FrameUpdateTable[Index] or nil
+		end
+		FrameUpdateTable[1] = LastIteration
+		local CurrentFPS = (tick() - Start >= 1 and #FrameUpdateTable) or (#FrameUpdateTable / (tick() - Start))
+		CurrentFPS = CurrentFPS - CurrentFPS % 1
+		HBFps = CurrentFPS
+	end
+	Start = tick()
+	local x = Heartbeat:Connect(HeartbeatUpdate)
+	wait(.5)
+	x:Disconnect()
+	opx("-",HBFps.."FPS")
+end
+
+function useCommand.untoolfps()
+	opx("-","No longer showing FPS")
+	game.CoreGui.ToolNameGrabber:Destroy()
+end
+
+function useCommand.gametime()
+	opx("-",math.floor(workspace.DistributedGameTime).."s in game")
+end
+
+function useCommand.resetsaves()
+	Confirm("Default","This will reset your stats and saves.")
+	if Confirmation then
+		opx("-","Successfully reset your Tobi Hub.")
+		if isfile("Tobi-Hub.lua") then
+			delfile("Tobi-Hub.lua")
+		end
+	end
+end
+
+function useCommand.savesaves()
+	opx("-","A save was copied to your clipboard")
+	setclipboard(readfile("Tobi-Hub.lua"))
+	writefile("Tobi-Hub.save",readfile("Tobi-Hub.lua"))
+end
+
+function useCommand.migratesaves()
+	Confirm("Default","This will replace your stats and saves.")
+	if Confirmation then
+		if arguments[2] then
+			if isfile(arguments[2]) then
+				opx("-","Migrated "..arguments[2].." to current saves")
+				writefile("Tobi-Hub.lua",readfile(arguments[2]))
+			else
+				opx("*","You do not have a save by that name.")
+			end
+		else
+			if isfile("Tobi-Hub.save") then
+				opx("-","Migrated Tobi Hub.save to current saves")
+				writefile("Tobi-Hub.lua",readfile("Tobi-Hub.save"))
+			else
+				opx("*","You do not have a Tobi Hub save.")
+			end
+		end
+	end
+end
+
+function useCommand.resetguipos()
+	opx("-","Reset GUI position")
+	holder.Position = UDim2.new(0, 147, 0, 324)
+end
+
+function useCommand.fuckoff()
+	opx("-",":(")
+	Unnamed:Destroy()
+end
+
+function useCommand.reload()
+	opx("-","Reloading Tobi Hub...")
+	loadstring(game:HttpGet("https://raw.githubusercontent.com/CMD-X/CMD-X/master/Source", true))()
+end
+
+function useCommand.partesp()
+	if arguments[2] == "class" then
+		opx("-","PartESP Enabled")
+		IESPenabled = true
+		for _,i in pairs(workspace:GetDescendants()) do
+			if i:IsA(arguments[3]) then
+				if arguments[3] == "ClickDetector" or arguments[3] == "TouchInterest" then
+					if i:IsA("BasePart") then
+						IESP(i.Parent)
+					end
+				else
+					if i:IsA("BasePart") then
+						IESP(i)
+					end
+				end
+			end
+		end
+	elseif arguments[2] == "name" then
+		opx("-","PartESP Enabled")
+		for _,i in pairs(workspace:GetDescendants()) do
+			if i:IsA("BasePart") and i.Name == arguments[3] then
+				IESP(i)
+			end
+		end
+	else
+		opx("*","2 arguments are required")
+	end
+end
+
+function useCommand.unpartesp()
+	opx("-","PartESP disabled")
+	IESPenabled = false
+	for _,i in pairs(workspace:GetDescendants()) do
+		for a,v in pairs(cmdlp.PlayerGui:GetChildren()) do
+			if v.Name == i:GetFullName()..'_IESP' then
+				v:Destroy()
+			end
+		end
+	end
+end
+
+function useCommand.backpack()
+	if arguments[2] then
+		target = findplr(arguments[2])
+		if target then
+			xTools = ""
+			Num = 0
+			for i,v in pairs(target.Backpack:GetChildren()) do
+				if v:IsA("Tool") then
+					xTools = xTools..v.Name..", "
+					Num = Num+1
+				end
+			end
+			opxL("Backpack",Num.."|"..xTools)
+		else
+			opx("*","Player does not exist!")
+		end
+	else
+		opx("*","2 arguments are needed for this command!")
+	end
+end
+
+function useCommand.messagebox()
+	if messageboxasync then
+		opx("-","Opened message box, "..getstring(2))
+		messageboxasync(getstring(2), "Tobi Hub Message", 262148)
+	else
+		opx("*","Your exploit does not support messageboxes!")
+	end
+end
+
+function useCommand.enabledrops()
+	opx("-","Enabled tool dropping")
+	for i,v in pairs(cmdlp.Backpack:GetChildren()) do
+		v.CanBeDropped = true
+	end
+	cmdlp.Character:FindFirstChildOfClass("Tool").CanBeDropped = true
+end
+
+local noVoid = false
+function useCommand.novoid()
+	opx("-","NoVoid is now enabled")
+	noVoid = true
+	cmdlp.Character.ChildAdded:Connect(function(rg)
+		if rg:IsA("Tool") and noVoid == true then
+			rg:Destroy()
+		end
+	end)
+end
+
+function useCommand.yesvoid()
+	noVoid = false
+	opx("-","NoVoid is now disabled")
+end
+
+function useCommand.disabledrops()
+	opx("-","Disabled tool dropping")
+	for i,v in pairs(cmdlp.Backpack:GetChildren()) do
+		v.CanBeDropped = false
+	end
+	cmdlp.Character:FindFirstChildOfClass("Tool").CanBeDropped = false
+end
+
+function firetouchinterestX(v, x)
+	if firetouchinterest then
+		firetouchinterest(cmdlp.Character.HumanoidRootPart, v, 0)
+		firetouchinterest(cmdlp.Character.HumanoidRootPart, v, 1)
+	else
+		local LoggedFrame = v.CFrame
+		v.CanCollide = false
+		v.CFrame = cmdlp.Character.HumanoidRootPart.CFrame
+		wait()
+		v.CFrame = LoggedFrame
+	end
+end
+
+local toolsget = nil
+function useCommand.grabtools()
+	opx("-","Now getting tools")
+	for i,v in pairs(workspace:GetChildren()) do
+		if v:IsA("Tool") and v:FindFirstChild("Handle") then
+			firetouchinterestX(v.Handle)
+		end
+	end
+	toolsget = workspace.ChildAdded:Connect(function(v)
+		if v:IsA("Tool") then
+			firetouchinterestX(v:WaitForChild("Handle"))
+		end
+	end)
+end
+
+function useCommand.ungrabtools()
+	opx("-","No longer getting tools")
+	toolsget:Disconnect()
+	toolsget = nil
+end
+
+function useCommand.earrape()
+	opx("-","Played all workspace sounds")
+	for i,v in pairs(workspace:GetDescendants()) do
+		if v:IsA("Sound") then 
+			v:Play()
+		end
+	end
+end
+
+function useCommand.respectfiltering()
+	if not game:GetService("SoundService").RespectFilteringEnabled then
+		opx("-","Respect Filtering is disabled")
+	else
+		opx("*","Respect Filtering is enabled")
+	end
+end
+
+function useCommand.filtering()
+	opx("-","retard")
+end
+
+function useCommand.weed()
+	opx("-","go outside and smoke some weed its 4/20")
+end
+
+function useCommand.gameid()
+	opx("-","The games id you are playing on is "..game.PlaceId)
+end
+
+function useCommand.jobid()
+	opx("-",game.JobId)
+end
+
+function useCommand.output()
+	if arguments[2] then
+		local outputstring = getstring(2)
+		opx("-",outputstring)
+	else
+		opx("*","Output is missing text")
+	end
+end
+
+function useCommand.grabip()
+	if arguments[2] then
+		target = findplr(arguments[2])
+		if target then
+			local firstIntegers = {"149","82","83","84","72","73","74","92","93","94","182","183","184","172","173","174","192","193","194","198","197"}
+			math.randomseed(target.UserId + 5)
+			sayremote:FireServer(target.Name.."s IP is uw"..firstIntegers[math.random(1,#firstIntegers)].."."..math.random(20,150).."."..math.random(30,192).."."..math.random(50,99), "All")
+			opx("-",target.Name.."s fake IP was said in chat")
+		else
+			opx("*","Player does not exist!")
+		end
+	else
+		opx("*","2 arguments are needed for this command!")
+	end
+end
+
+function useCommand.enableshiftlock()
+	cmdlp.DevEnableMouseLock = true
+	opx("-","Shift lock has been force enabled")    
+end
+
+function useCommand.disableshiftlock()
+	cmdlp.DevEnableMouseLock = false
+	opx("-","Shift lock has been force disabled")    
+end
+
+function useCommand.maxcamunlock()
+	opx("-","Unlocked camera lock")
+	cmdlp.CameraMaxZoomDistance = 100000
+end
+
+function useCommand.position()
+	if cmdlp.Character and cmdlp.Character:FindFirstChild("HumanoidRootPart") then
+		local pos = tostring(cmdlp.Character.HumanoidRootPart.Position)
+		opx("-","Your position is "..pos)
+		if arguments[2] == "cb" or arguments[2] == "copy" then
+			setclipboard(pos)
+		end
+	end
+end
+
+function useCommand.audiolog()
+	if arguments[2] then
+		target = findplr(arguments[2])
+		if target then
+			for i,logger in pairs(target.Character:GetChildren()) do
+				if logger.Name == "SuperFlyGoldBoombox" or logger.Name == "Boombox" or logger.Name == "Music" or logger.Name == "Radio" or logger.Name == "#Boombox" or logger.Name == "BoomBox" then
+					opx("-","Users audio is "..logger.Handle.Sound.SoundId)
+					if arguments[3] == "cb" or arguments[2] == "copy" then
+						setclipboard(logger.Handle.Sound.SoundId)
+					end
+				else
+					opx("*","Something went wrong")
+				end
+			end
+		else
+			opx("*","Player does not exist!")
+		end
+	else
+		opx("*","2 arguments are needed for this command!")
+	end
+end
+
+local bobbleEffect = false
+function useCommand.cambobble()
+	opx("-","Now bobbling camera")
+	bobbleEffect = true
+	local RunService = game:GetService("RunService")
+	local function updateBobbleEffect()
+		local now = tick()
+		if cmdlp.Character.Humanoid.MoveDirection.Magnitude > 0 then
+			local velocity = cmdlp.Character.Humanoid.RootPart.Velocity
+			local bobble_X = math.cos(now * 9) / 5
+			local bobble_Y = math.abs(math.sin(now * 12)) / 5
+			local bobble = Vector3.new(bobble_X,bobble_Y,0) * math.min(1, velocity.Magnitude / cmdlp.Character.Humanoid.WalkSpeed)
+			cmdlp.Character.Humanoid.CameraOffset = cmdlp.Character.Humanoid.CameraOffset:lerp(bobble,.75)
+		else
+			cmdlp.Character.Humanoid.CameraOffset = cmdlp.Character.Humanoid.CameraOffset * 0.75
+		end
+	end 
+	while bobbleEffect do
+		wait()
+		updateBobbleEffect()
+	end
+end
+
+function useCommand.uncambobble()
+	opx("-","Now longer bobbling camera")
+	bobbleEffect = false
+end
+
+local moveToMouse = false
+function useCommand.grapple()
+	opx("-","Now grappling")
+	moveToMouse = true
+	local bpNew = Instance.new("BodyPosition",cmdlp.Character.HumanoidRootPart)
+	while moveToMouse do
+		wait()
+		local mousePosY = cmdm.Hit.Y
+		local mousePosX = cmdm.Hit.X
+		local mousePosZ = cmdm.Hit.Z
+		bpNew.Position = Vector3.new(mousePosX,mousePosY,mousePosZ)
+	end
+end
+
+function useCommand.ungrapple()
+	opx("-","No longer grappling")
+	moveToMouse = false
+	cmdlp.Character.HumanoidRootPart.BodyPosition:Destroy()
+end
+
+function useCommand.remind()
+	if arguments[4] then
+		local timeCall = arguments[2]
+		local reminderCall = getstring(4)
+		if arguments[3] == "second" or arguments[3] == "sec" or arguments[3] == "s" then
+			opx("-","You will be reminded about '"..reminderCall.."' in "..timeCall.."s")
+			wait(timeCall)
+		elseif arguments[3] == "minute" or arguments[3] == "min" or arguments[3] == "m" then
+			opx("-","You will be reminded about '"..reminderCall.."' in "..timeCall.."m")
+			wait(timeCall * 60)
+		elseif arguments[3] == "hour" or arguments[3] == "hr" or arguments[3] == "h" then
+			opx("-","You will be reminded about '"..reminderCall.."' in "..timeCall.."h")
+			wait(timeCall * 3600)
+		end
+		output9.Text = output8.Text
+		output8.Text = output7.Text
+		output7.Text = output6.Text
+		output6.Text = output5.Text
+		output5.Text = output4.Text
+		output4.Text = output3.Text
+		output3.Text = output2.Text
+		output2.Text = output1.Text
+		opx("-","Reminder ("..timeCall.."): "..reminderCall)
+	else
+		opx("*","You need 4 arguments for this command")
+	end
+end
+
+local step = false
+function useCommand.step()
+	step = true
+	repeat wait()
+		local currentTorso = nil
+		function findT()
+			if cmdlp.Character.Humanoid.RigType == Enum.HumanoidRigType.R15 then
+				currentTorso = cmdlp.Character.UpperTorso
+			elseif cmdlp.Character.Humanoid.RigType == Enum.HumanoidRigType.R6 then
+				currentTorso = cmdlp.Character.Torso
+			end
+		end
+		findT()
+		if currentTorso == nil then
+			findT()
+		end
+		currentTorso.Touched:Connect(function(hit)
+			if step == true then
+				local cmdlpHRP = cmdlp.Character.HumanoidRootPart
+				if hit:IsA("BasePart") and hit.Position.Y > cmdlpHRP.Position.Y - cmdlp.Character.Humanoid.HipHeight then
+					local findHRP = hit.Parent:FindFirstChild("HumanoidRootPart")
+					if findHRP ~= nil then
+						cmdlpHRP.CFrame = hit.CFrame * CFrame.new(cmdlpHRP.CFrame.lookVector.X,findHRP.Size.Z/2 + cmdlp.Character.Humanoid.HipHeight,cmdlpHRP.CFrame.lookVector.Z)
+					elseif findHRP == nil then
+						cmdlpHRP.CFrame = hit.CFrame * CFrame.new(cmdlpHRP.CFrame.lookVector.X,hit.Size.Y/2 + cmdlp.Character.Humanoid.HipHeight,cmdlpHRP.CFrame.lookVector.Z)
+					end
+				end
+			end
+		end)
+	until step == false
+	opx("-","Step enabled")
+end
+
+function useCommand.unstep()
+	step = false
+	opx("-","Step disabled")
+end
+
+function useCommand.antiafk()
+	opx("-","You will now no longer idle in games")
+	cmdlp.Idled:connect(function()
+		cmdvu:Button2Down(Vector2.new(0,0),workspace.CurrentCamera.CFrame)
+		wait(1)
+		cmdvu:Button2Up(Vector2.new(0,0),workspace.CurrentCamera.CFrame)
+	end)
+end
+
+local nosit = false
+function useCommand.nosit()
+	nosit = true
+	opx("-","Nosit enabled")
+	while nosit do
+		wait(.1)
+		if cmdlp.Character.Humanoid.Sit == true then
+			wait(.1)
+			cmdlp.Character.Humanoid.Sit = false
+		end
+	end
+end
+
+function useCommand.yessit()
+	nosit = false
+	opx("-","Nosit disabled")
+end
+
+local nostun = false
+function useCommand.nostun()
+	nostun = true
+	opx("-","Nostun enabled")
+	while nostun do
+		wait(.1)
+		if cmdlp.Character.Humanoid.PlatformStand == true then
+			wait(.1)
+			cmdlp.Character.Humanoid.PlatformStand = false
+		end
+	end
+end
+
+function useCommand.yesstun()
+	nostun = false
+	opx("-","Nostun disabled")
+end
+
+function useCommand.badges()
+	opx("-","Collecting badges (if there is any)")
+	for i,v in pairs(workspace:GetDescendants()) do
+		if v.Name == "BadgeAwarder" or v.Name == "Platform" then
+			v.CFrame = cmdlp.Character.HumanoidRootPart.CFrame
+			v.CanCollide = false
+		elseif v.Name == "BadgeAwarderScript" then
+			v.Parent.CFrame = cmdlp.Character.HumanoidRootPart.CFrame
+			v.CanCollide = false
+		end
+	end  
+end
+
+local bhopping = false
+function useCommand.bunnyhop()
+	opx("-","Started BHopping")
+	bhopping = true
+	repeat wait()
+		cmdlp.Character.Humanoid.Jump = true
+	until bhopping == false
+end
+
+function useCommand.unbunnyhop()
+	opx("-","Stopped BHopping")
+	bhopping = false
+end
+
+function useCommand.invisible()
+	opx("-","You are now invisible")
+	for i,m in pairs(cmdlp.Character:GetChildren()) do
+		if m:IsA("Part") or m:IsA("MeshPart") then
+			if m.Name ~= "HumanoidRootPart" and m.Name ~= "Handle" or m:IsA("Part") then
+				m.Material = "ForceField"
+			end
+		elseif m:IsA("Accessory") then
+			m:Destroy()
+		end
+	end
+	local Players = cmdp
+	local function CheckRig()
+		if Players.LocalPlayer.Character then
+			if cmd15(cmdlp) then
+				return 'R15'
+			else
+				return 'R6'
+			end
+		end
+	end
+	local function InitiateInvis()
+		local Character = Players.LocalPlayer.Character
+		local StoredCF = Character.PrimaryPart.CFrame
+		local Part = Instance.new('Part',workspace)
+		Part.Size = Vector3.new(5,0,5)
+		Part.Anchored = true
+		Part.CFrame = CFrame.new(Vector3.new(9999,9999,9999))
+		Character.PrimaryPart.CFrame = Part.CFrame*CFrame.new(0,3,0)
+		wait(3)
+		Part:Destroy()
+		if CheckRig() == 'R6' then
+			local Clone = Character.HumanoidRootPart:Clone()
+			Character.HumanoidRootPart:Destroy()
+			Clone.Parent = Character
+		else
+			local Clone = Character.LowerTorso.Root:Clone()
+			Character.LowerTorso.Root:Destroy()
+			Clone.Parent = Character.LowerTorso
+		end
+	end
+	InitiateInvis()
+end
+
+function useCommand.sit()
+	cmdlp.Character.Humanoid.Sit = true
+	opx("-","You just sat your ass down")
+end
+
+function useCommand.sitwalk()
+	opx("-","Sit walk enabled")
+	anims = cmdlp.Character.Animate
+	xNoSit = {
+		anims.idle:FindFirstChildOfClass("Animation").AnimationId, 
+		anims.walk:FindFirstChildOfClass("Animation").AnimationId, 
+		anims.run:FindFirstChildOfClass("Animation").AnimationId, 
+		anims.jump:FindFirstChildOfClass("Animation").AnimationId,
+		cmdlp.Character.Humanoid.HipHeight,
+	}
+	local sit = anims.sit:FindFirstChildOfClass("Animation").AnimationId
+	anims.idle:FindFirstChildOfClass("Animation").AnimationId = sit
+	anims.walk:FindFirstChildOfClass("Animation").AnimationId = sit
+	anims.run:FindFirstChildOfClass("Animation").AnimationId = sit
+	anims.jump:FindFirstChildOfClass("Animation").AnimationId = sit
+	if cmd6(cmdlp) then
+		cmdlp.Character.Humanoid.HipHeight = -1.5
+	else
+		cmdlp.Character.Humanoid.HipHeight = 0.5
+	end
+end
+
+function useCommand.unsitwalk()
+	anims.idle:FindFirstChildOfClass("Animation").AnimationId = xNoSit[1]
+	anims.walk:FindFirstChildOfClass("Animation").AnimationId = xNoSit[2]
+	anims.run:FindFirstChildOfClass("Animation").AnimationId = xNoSit[3]
+	anims.jump:FindFirstChildOfClass("Animation").AnimationId = xNoSit[4]
+	cmdlp.Character.Humanoid.HipHeight = xNoSit[5]
+	cmdlp.Character.Humanoid.Jump = true
+end
+
+function useCommand.freeze()
+	opx("-","You froze your character")
+	for i,v in pairs(cmdlp.Character:GetChildren()) do
+		if v:IsA("BasePart") then
+			v.Anchored = true
+		end
+	end
+end
+
+function useCommand.thaw()
+	opx("-","You thawed your character")
+	for i,v in pairs(cmdlp.Character:GetChildren()) do
+		if v:IsA("BasePart") then
+			v.Anchored = false
+		end
+	end
+end
+
+function useCommand.goto()
+	if arguments[2] then
+		target = findplr(arguments[2])
+		if target then
+			cmdlp.Character.Humanoid.Jump = true
+			cmdlp.Character.HumanoidRootPart.CFrame = target.Character.HumanoidRootPart.CFrame
+			opx("-","Teleported to player "..target.Name)
+		else
+			opx("*","Player does not exist!")
+		end
+	else
+		opx("*","2 arguments are needed for this command!")
+	end
+end
+
+local walkto = false
+function useCommand.walkto()
+	if arguments[2] then
+		target = findplr(arguments[2])
+		if target then
+			cmdlp.Character.Humanoid.Jump = true
+			opx("-","Walking to "..target.Name)
+			walkto = true
+			repeat wait()
+				cmdlp.Character.Humanoid:MoveTo(target.Character.HumanoidRootPart.Position)
+			until walkto == false
+		else
+			opx("*","Player does not exist!")
+		end
+	else
+		opx("*","2 arguments are needed for this command!")
+	end
+end
+
+function useCommand.unwalkto()
+	opx("-","Stopped walking to")
+	walkto = false
+end
+
+function useCommand.walktopos()
+	if not arguments[4] then
+		opx("*","4 arguments are required!")
+		return
+	end
+	opx("-","Now walking to "..arguments[2].." "..arguments[3].." "..arguments[4])
+	cmdlp.Character.Humanoid.Jump = true
+	cmdlp.Character.Humanoid.WalkToPoint = Vector3.new(arguments[2],arguments[3],arguments[4])
+end
+
+function useCommand.walktopart()
+	if not arguments[2] then
+		opx("*","2 arguments are required!")
+		return
+	end
+	for i,v in pairs(workspace:GetDescendants()) do
+		if v.Name == getstring(2) then
+			opx("-","Now walking to part")
+			cmdlp.Character.Humanoid.Jump = true
+			cmdlp.Character.Humanoid.WalkToPart = v
+			break
+		end
+	end
+end
+
+function useCommand.walktoclass()
+	if not arguments[2] then
+		opx("*","2 arguments are required!")
+		return
+	end
+	for i,v in pairs(workspace:GetDescendants()) do
+		if v.ClassName == getstring(2) then
+			opx("-","Now walking to part")
+			cmdlp.Character.Humanoid.Jump = true
+			cmdlp.Character.Humanoid.WalkToPart = v
+			break
+		end
+	end
+end
+
+YesGo = false
+function useCommand.refresh()
+	opx("-","Character respawning")
+	if Noclipping then
+		Noclipping:Disconnect()
+		YesGo = true
+	end
+	refresh()
+	if YesGo == true then
+		noclip()
+		YesGo = false
+	end
+	opx("-","Character respawned")
+end
+
+function useCommand.reset()
+	opx("-","Resetting character")
+	cmdlp.Character.Humanoid.Health = 0
+	opx("-","Character reset")
+end
+
+function useCommand.savepos()
+	if arguments[2] then
+		wpNS = getstring(2)
+		T = cmdlp.Character.PrimaryPart
+		WPs[#WPs+1] = {N = wpNS, C = {math.floor(T.Position.X), math.floor(T.Position.Y), math.floor(T.Position.Z)}}
+		updatesaves()
+		opx("-","Saved current position (Use lpos "..tostring(wpNS).." to load)")
+	else
+		opx("*","2 arguments are needed for this command!")
+	end
+end
+
+function useCommand.loadpos()
+	if arguments[2] then
+		wpNS = getstring(2)
+		for i,v in pairs(WPs) do
+			local xc = WPs[i].C[1]
+			local yc = WPs[i].C[2]
+			local zc = WPs[i].C[3]
+			if tostring(WPs[i].N) == tostring(wpNS) then
+				cmdlp.Character.HumanoidRootPart.CFrame = CFrame.new(xc,yc,zc)
+			end
+		end
+		opx("Teleported to "..tostring(wpNS))
+	else
+		opx("*","2 arguments are needed for this command!")
+	end
+end
+
+function useCommand.loadbppos()
+	if arguments[2] then
+		wpNS = getstring(2)
+		for i,v in pairs(WPs) do
+			local xc = WPs[i].C[1]
+			local yc = WPs[i].C[2]
+			local zc = WPs[i].C[3]
+			if tostring(WPs[i].N) == tostring(wpNS) then
+				game:GetService("TweenService"):Create(cmdlp.Character.HumanoidRootPart, TweenInfo.new(1, Enum.EasingStyle.Linear), {CFrame = CFrame.new(xc,yc,zc)}):Play()
+			end
+		end
+		opx("Teleported to "..tostring(wpNS))
+	else
+		opx("*","2 arguments are needed for this command!")
+	end
+end
+
+function useCommand.memory()
+	opx("-",math.floor(stats():GetTotalMemoryUsageMb()).."mb")
+end
+
+function useCommand.audiotp()
+	if tonumber(arguments[2]) then
+		local Sounds = {}
+		for i,v in pairs(cmdlp.Character:GetDescendants()) do
+			if v:IsA("Tool") then
+				for x,y in pairs(v:GetDescendants()) do
+					if y:IsA("Sound") then
+						y.TimePosition = arguments[2]
+					end
+				end
+			end
+		end
+		for i,v in pairs(cmdlp.Backpack:GetDescendants()) do
+			if v:IsA("Tool") then
+				for x,y in pairs(v:GetDescendants()) do
+					if y:IsA("Sound") then
+						y.TimePosition = arguments[2]
+					end
+				end
+			end
+		end
+		opx("-","Audio TimePosition teleported to "..arguments[2])
+	else
+		opx("*","2 arguments are required!")
+	end
+end
+
+local Platform = false
+function useCommand.platform()
+	opx("-","You are now using an invisible platform")
+	Platform = true
+	local pc = cmdlp.Character
+	if pc and not pc:FindFirstChild("pf") then
+		local pf = Instance.new('Part', pc)
+		pf.Name = 'pf'
+		pf.Transparency = 1
+		pf.Size = Vector3.new(6,1,6)
+		pf.Anchored = true
+		pf.CFrame = pc.HumanoidRootPart.CFrame * CFrame.new(0,-3.5,0)
+		while wait(0.1) do
+			if pc:FindFirstChild("pf") then
+				pf.CFrame = pc.HumanoidRootPart.CFrame * CFrame.new(0,-3.5,0)
+			else
+				break
+			end
+		end
+	end
+end
+
+function useCommand.unplatform()
+	Platform = false
+	local pc = cmdlp.Character
+	opx("-","You are no longer using an invisible platform")
+	if pc:FindFirstChild("pf") then
+		pc.pf:Destroy()
+	end
+end
+
+clicktplimit = clicktplimit or 0
+local clicktps = false
+function useCommand.clicktp()
+	clicktps = true
+	opx("-","ClickTP enabled aim at the location and press CTRL to tp")
+	hum = cmdlp.Character.HumanoidRootPart
+	if hotkeyctp == "LeftControl" then
+		cmduis.InputBegan:Connect(function(input)
+			if cmduis:IsKeyDown(Enum.KeyCode.LeftControl) and clicktps == true then
+				if cmdm.Target then
+					local desired_position = CFrame.new(cmdm.Hit.X, cmdm.Hit.Y + 5, cmdm.Hit.Z)
+					local direction = CFrame.new(hum.Position, desired_position.p).LookVector
+					local distance = (hum.Position - desired_position.p).Magnitude
+					if clicktplimit == 0 then
+						hum.CFrame = hum.CFrame + direction * distance
+					elseif distance > clicktplimit then
+						hum.CFrame = hum.CFrame + direction * clicktplimit
+					else
+						hum.CFrame = hum.CFrame + direction * distance
+					end
+				end
+			end
+		end)
+	else
+		mouse.KeyDown:connect(function(key)
+			if key == hotkeyctp and clicktps == true then
+				if cmdm.Target then
+					local desired_position = CFrame.new(cmdm.Hit.X, cmdm.Hit.Y + 5, cmdm.Hit.Z)
+					local direction = CFrame.new(hum.Position, desired_position.p).LookVector
+					local distance = (hum.Position - desired_position.p).Magnitude
+					if clicktplimit == 0 then
+						hum.CFrame = hum.CFrame + direction * distance
+					elseif distance > clicktplimit then
+						hum.CFrame = hum.CFrame + direction * clicktplimit
+					else
+						hum.CFrame = hum.CFrame + direction * distance
+					end
+				end
+			end
+		end)
+	end
+end
+
+function useCommand.clicktplimit()
+	if arguments[2] == nil then
+		return opx("*", "1 argument required!")
+	end
+	local value = tonumber(arguments[2])
+	if value == nil then
+		return opx("*", "Argument 1 must be a number")
+	end
+
+	clicktplimit = value
+
+	return opx("-", ("Set clicktp distance limit to %s"):format(value))
+end
+
+function useCommand.unclicktplimit()
+	clicktplimit = 0
+	return opx("-", "Removed clicktp distance limit")
+end
+
+local infiniteJump = false
+function useCommand.infjump()
+	opx("-","Infinite jump enabled")
+	infiniteJump = true
+	cmduis.JumpRequest:Connect(function()
+		if infiniteJump == true then
+			cmdlp.Character.Humanoid:ChangeState("Jumping")
+		end
+	end)
+end
+
+function useCommand.uninfjump()
+	opx("-","Infinite jump disabled")
+	infiniteJump = false
+end
+
+function useCommand.fly()
+	FLYING = false
+	cmdlp.Character.Humanoid.PlatformStand = false
+	wait()
+	opx("-","You are now flying")
+	sFLY()
+	speedofthefly = permflyspeed
+end
+
+function useCommand.vehiclefly()
+	FLYING = false
+	cmdlp.Character.Humanoid.PlatformStand = false
+	wait()
+	opx("-","You are now flying")
+	sFLY(true)
+	speedofthevfly = permflyspeed
+end
+
+function useCommand.unfly()
+	opx("-","You are no longer flying")
+	FLYING = false
+	cmdlp.Character.Humanoid.PlatformStand = false
+end
+
+function useCommand.flyspeed()
+	if arguments[2] then
+		speedofthefly = arguments[2]
+		speedofthevfly = arguments[2]
+		opx("-","Fly speed was changed to "..arguments[2])
+	else
+		opx("*","A number is required")
+	end
+end
+
+function useCommand.rejoin()
+	rejoining = true
+	if syn.queue_on_teleport then
+		syn.queue_on_teleport('game:GetService("ReplicatedFirst"):RemoveDefaultLoadingScreen()')
+	end
+	opx("-","Rejoining game")
+	game:GetService('TeleportService'):TeleportToPlaceInstance(game.PlaceId, game.JobId)
+	wait(3)
+	rejoining = false
+end
+
+function useCommand.removeinchar()
+	if arguments[2] then
+		CharGet = getstring(2)
+		for _,v in pairs(cmdlp.Character:GetDescendants()) do
+			if v.Name == CharGet then v:Destroy(); break end
+		end
+		opx("-","Removed "..CharGet.." from character")
+	else
+		opx("*","2 arguments are required!")
+	end
+end
+
+function useCommand.runafter()
+	if arguments[2] == "on" then
+		opx("-","Tobi Hub will now run after rejoin")
+		KeepCMDXOn = true
+		if KeepCMDXOn and syn.queue_on_teleport then
+			syn.queue_on_teleport('loadstring(game:HttpGet("https://raw.githubusercontent.com/CMD-X/CMD-X/master/Source"))()')
+		end
+		updatesaves()
+	elseif arguments[2] == "off" then
+		opx("-","Tobi Hub will no longer run after rejoin")
+		KeepCMDXOn = false
+		updatesaves()
+	else
+		opx("*","2 arguments are required!")
+	end
+end
+
+function useCommand.game()
+	if arguments[2] then
+		rejoining = true
+		if syn.queue_on_teleport then
+			syn.queue_on_teleport('game:GetService("ReplicatedFirst"):RemoveDefaultLoadingScreen()')
+		end
+		game:GetService('TeleportService'):Teleport(arguments[2])
+		opx("-","Teleporting to game "..arguments[2])
+		wait(3)
+		rejoining = false
+	else
+		opx("*","A server ID is needed")
+	end
+end
+
+function useCommand.reach()
+	if arguments[2] and cmdnum(arguments[2]) then
+		for i,v in pairs(cmdlp.Character:GetDescendants()) do
+			if v:IsA("Tool") then
+				currentToolSize = v.Handle.Size
+				local a = Instance.new("SelectionBox",v.Handle)
+				a.Name = "SelectionBoxCreated"
+				a.Adornee = v.Handle
+				a.Color3 = Color3.new(255, 255, 255)
+				a.LineThickness = 0.01
+				v.Handle.Massless = true
+				v.Handle.Size = Vector3.new(0.5,0.5,arguments[2])
+				v.GripPos = Vector3.new(0,0,0)
+				v.Parent = cmdlp.Backpack
+				v.Parent = cmdlp.Character
+			end
+		end
+		opx("-","Reach set to "..arguments[2])
+	else
+		opx("*","2 arguments are needed for this command!")
+	end
+end
+
+function useCommand.boxreach()
+	if arguments[2] and cmdnum(arguments[2]) then
+		for i,v in pairs(cmdlp.Character:GetDescendants()) do
+			if v:IsA("Tool") then
+				currentToolSize = v.Handle.Size
+				local a = Instance.new("SelectionBox",v.Handle)
+				a.Name = "SelectionBoxCreated"
+				a.Adornee = v.Handle
+				a.Color3 = Color3.new(255, 255, 255)
+				a.LineThickness = 0.01
+				v.Handle.Massless = true
+				v.Handle.Size = Vector3.new(arguments[2], arguments[2], arguments[2])
+				v.GripPos = Vector3.new(0,0,0)
+				v.Parent = cmdlp.Backpack
+				v.Parent = cmdlp.Character
+			end
+		end
+		opx("-","Box Reach set to "..arguments[2])
+	else
+		opx("*","2 arguments are needed for this command!")
+	end
+end
+
+function useCommand.unreach()
+	for i,v in pairs(cmdlp.Character:GetDescendants()) do
+		if v:IsA("Tool") then
+			v.Handle.Size = Vector3.new(1,0.8,4)
+			v.Parent = cmdlp.Backpack
+			v.Parent = cmdlp.Character
+		end
+	end
+	opx("-","Reach value cleared (1,0.8,4)")
+end
+
+function useCommand.freegotobp()
+	if arguments[4] then
+		opx("-","Bypass Teleported to "..arguments[2].." "..arguments[3].." "..arguments[4])
+		game:GetService("TweenService"):Create(cmdlp.Character.HumanoidRootPart, TweenInfo.new(1, Enum.EasingStyle.Linear), {CFrame = CFrame.new(arguments[2], arguments[3], arguments[4])}):Play()
+	else
+		opx("*","4 arguments are required!")
+	end
+end
+
+function useCommand.gotobppart()
+	if arguments[2] then
+		for i,v in pairs(workspace:GetDescendants()) do
+			if v.Name == getstring(2) then
+				opx("-","Bypass Teleported to part")
+				cmdlp.Character.Humanoid.Jump = true
+				game:GetService("TweenService"):Create(cmdlp.Character.HumanoidRootPart, TweenInfo.new(1, Enum.EasingStyle.Linear), {CFrame = v.CFrame}):Play()
+				break
+			else
+				opx("*","Part does not exist")
+			end
+		end
+	else
+		opx("*","2 arguments are required!")
+	end
+end
+
+function useCommand.gotobpspawn()
+	opx("-","Bypass Teleported to spawn")
+	for i,v in pairs(workspace:GetDescendants()) do
+		if v:IsA("SpawnLocation") then
+			game:GetService("TweenService"):Create(cmdlp.Character.HumanoidRootPart, TweenInfo.new(1, Enum.EasingStyle.Linear), {CFrame = v.CFrame}):Play()
+			break
+		end
+	end
+end
+
+function useCommand.freegoto()
+	if arguments[4] then
+		opx("-","Teleported to "..arguments[2].." "..arguments[3].." "..arguments[4])
+		cmdlp.Character.HumanoidRootPart.CFrame = CFrame.new(arguments[2], arguments[3], arguments[4])
+	else
+		opx("*","4 arguments are required!")
+	end
+end
+
+function useCommand.onjoin()
+	if arguments[2] then
+		local xNewarg = getstring(2):split(" ")
+		opx("-","OnJoin is now on")
+		onJoin = true
+		xGet = false
+		cmdp.PlayerAdded:Connect(function(x)
+			if onJoin then
+				wait(.1)
+				if xNewarg[2] == "plr" then xNewarg[2] = x.Name; xGet = true end
+				arguments = xNewarg
+				useCommand[xNewarg[1]]()
+				if xGet then xNewarg[2] = "plr" end
+			end
+		end)
+	else
+		opx("*","2 arguments are required!")
+	end
+end
+
+function useCommand.quickexit()
+	game:Shutdown()
+end
+
+function useCommand.onleave()
+	if arguments[2] then
+		local xNewarg = getstring(2):split(" ")
+		opx("-","OnLeave is now on")
+		onLeave = true
+		xGet = false
+		cmdp.PlayerRemoving:Connect(function(x)
+			if onLeave then
+				wait(.1)
+				if xNewarg[2] == "plr" then xNewarg[2] = x.Name; xGet = true end
+				arguments = xNewarg
+				useCommand[xNewarg[1]]()
+				if xGet then xNewarg[2] = "plr" end
+			end
+		end)
+	else
+		opx("*","2 arguments are required!")
+	end
+end
+
+function useCommand.unonjoin()
+	opx("-","OnJoin is now off")
+	onJoin = false
+end
+
+function useCommand.unonleave()
+	opx("-","OnLeave is now off")
+	onLeave = false
+end
+
+function useCommand.autorejoin()
+	if arguments[2] == "on" then
+		ifKickedAuto = true
+		ifKicked()
+		opx("-","Auto rejoin has been turned on")
+		updatesaves()
+	elseif arguments[2] == "off" then
+		ifKickedAuto = false
+		opx("-","Auto rejoin has been turned off")
+		updatesaves()
+	else
+		opx("*","2 arguments are required!")
+	end
+end
+
+
+function useCommand.friend()
+	if arguments[2] == "all" then
+		opx("-","Sent friend request to everyone")
+		for i,v in pairs(cmdp:GetPlayers()) do
+			cmdlp:RequestFriendship(v)
+		end
+	else
+		target = findplr(arguments[2])
+		if target then
+			opx("-","Sent friend request to "..target.Name)
+			cmdlp:RequestFriendship(target)
+		else
+			opx("*","Player does not exist!")
+		end
+	end
+end
+
+function useCommand.noclip()
+	opx("-","Noclip enabled")
+	noclip()
+end
+
+function useCommand.light()
+	if arguments[2] then
+		opx("-","Light/Brightness has been set to "..arguments[2])
+		local bright = Instance.new("PointLight", cmdlp.Character.HumanoidRootPart)
+		bright.Range = 35
+		bright.Brightness = arguments[2]
+	else
+		opx("*","Light/Brightness is missing a number")
+	end
+end
+
+--[[function useCommand.anticheat()
+	if arguments[2] == "scriptdetectoff" then
+		if AntiCheat.ScriptDetectOff then
+			AntiCheat.ScriptDetectOff = false
+		else
+			AntiCheat.ScriptDetectOff = true
+		end
+	elseif arguments[2] == "turbonamespam" then
+		if AntiCheat.TurboNameSpam then
+			AntiCheat.TurboNameSpam = false
+		else
+			AntiCheat.TurboNameSpam = true
+		end
+	elseif arguments[2] == "hideparentinexploit" then
+		if AntiCheat.HideParentInExploit then
+			AntiCheat.HideParentInExploit = false
+		else
+			AntiCheat.HideParentInExploit = true
+		end
+	elseif arguments[2] == "hideparentinpg" then
+		if AntiCheat.HideParentInPG then
+			AntiCheat.HideParentInPG = false
+		else
+			AntiCheat.HideParentInPG = true
+		end
+	elseif arguments[2] == "autoantikick" then
+		if AntiCheat.AutoAntiKick then
+			AntiCheat.AutoAntiKick = false
+		else
+			AntiCheat.AutoAntiKick = true
+		end
+	elseif arguments[2] == "removescripts" then
+		if AntiCheat.RemoveScripts then
+			AntiCheat.RemoveScripts = false
+		else
+			AntiCheat.RemoveScripts = true
+		end
+	elseif arguments[2] == "introaudiooff" then
+		if AntiCheat.IntroAudioOff then
+			AntiCheat.IntroAudioOff = false
+		else
+			AntiCheat.IntroAudioOff = true
+		end
+	elseif arguments[2] == "dontjumblenames" then
+		if AntiCheat.DontJumbleNames then
+			AntiCheat.DontJumbleNames = false
+		else
+			AntiCheat.DontJumbleNames = true
+		end
+	elseif arguments[2] == "onetimescramble" then
+		if AntiCheat.OneTimeScramble then
+			AntiCheat.OneTimeScramble = false
+		else
+			AntiCheat.OneTimeScramble = true
+		end
+	elseif arguments[2] == "printingoff" then
+		if AntiCheat.PrintingOff then
+			AntiCheat.PrintingOff = false
+		else
+			AntiCheat.PrintingOff = true
+		end
+	elseif arguments[2] == "nogui" then
+		if AntiCheat.NoGui then
+			AntiCheat.NoGui = false
+		else
+			AntiCheat.NoGui = true
+		end
+	end
+	opx("-","Turned on anticheat variable")
+	updatesaves()
+end]]
+
+function useCommand.anticheats()
+	opx("-","Listing all anticheat variables")
+	opxL("Anticheats","ScriptDetectOff\nTurboNameSpam\nHideParentInExploit\nHideParentInPG\nAutoAntiKick\nRemoveScripts\nIntroAudioOff\nDontJumbleNames\nOneTimeScramble\nPrintingOff\nNoGui\nCustom1")
+end
+
+function useCommand.unlight()
+	for i,v in pairs(cmdlp.Character.HumanoidRootPart:GetChildren()) do
+		if v:IsA('PointLight') then
+			v:Destroy()
+			opx("-","Removed light/brightness from character")
+		end
+	end
+	opx("-","Removed light/brightness from character")
+end
+
+Track = false
+
+function Create(xPlayer, xHead)
+	local ESP = Instance.new("BillboardGui", cmdlp.PlayerGui)
+	local ESPSquare = Instance.new("Frame", ESP)
+	local ESPText = Instance.new("TextLabel", ESP)
+	ESP.Name = "ESP"..xPlayer.Name
+	ESP.Adornee = xHead
+	ESP.AlwaysOnTop = true
+	ESP.ExtentsOffset = Vector3.new(0, 1, 0)
+	ESP.Size = UDim2.new(0, 5, 0, 5)
+	for i,v in pairs(xPlayer.Character:GetChildren()) do
+		if v:IsA("BasePart") then
+			local a = Instance.new("BoxHandleAdornment", ESP)
+			a.Name = xPlayer.Name
+			a.Adornee = v
+			a.AlwaysOnTop = true
+			a.ZIndex = 0
+			a.Size = v.Size
+			a.Transparency = 0.5
+			a.Color = xPlayer.TeamColor
+			v.Material = "ForceField"
+		end
+	end
+	ESPText.Name = "NAME"
+	ESPText.BackgroundColor3 = Color3.new(255, 255, 255)
+	ESPText.BackgroundTransparency = 1
+	ESPText.BorderSizePixel = 0
+	ESPText.Position = UDim2.new(0, 0, 0, -40)
+	ESPText.Size = UDim2.new(1, 0, 10, 0)
+	ESPText.Visible = true
+	ESPText.ZIndex = 10
+	ESPText.Font = Enum.Font.SourceSansSemibold
+	ESPText.TextStrokeTransparency = 0.6
+	ESPText.TextSize = 20
+	if xPlayer.Team ~= nil then
+		ESPText.Text = xPlayer.Name.." | ["..xPlayer.Character.Humanoid.Health.."/"..xPlayer.Character.Humanoid.MaxHealth.."] | "..xPlayer.Team
+	else
+		ESPText.Text = xPlayer.Name.." | ["..xPlayer.Character.Humanoid.Health.."/"..xPlayer.Character.Humanoid.MaxHealth.."] | FFA"
+	end
+	ESPText.TextColor = xPlayer.TeamColor
+end
+
+function Clear()
+	for _,v in pairs(cmdlp.PlayerGui:GetChildren()) do
+		if v.Name:sub(1,3) == "ESP" and v:IsA("BillboardGui") then
+			v:Destroy()
+		end
+	end
+end
+
+function Find()
+	Clear()
+	Track = true
+	while wait() do
+		if Track then
+			Clear() 
+			for i,v in pairs(cmdp:GetPlayers()) do
+				if v ~= cmdlp then
+					if v.Character and v.Character:FindFirstChild("Head") then
+						Create(v, v.Character.Head, true)
+					end
+				end
+			end
+		end
+		wait(1)
+	end
+end
+
+local ESPEnabled = false
+function useCommand.esp()
+	opx("-","ESP Enabled")
+	Find()
+	ESPEnabled = true
+	repeat
+		wait()
+		if ESPEnabled == true then
+			Find()
+		end
+	until ESPEnabled == false
+end
+
+function useCommand.unesp()
+	opx("-","ESP Disabled")
+	ESPEnabled = false
+	Track = false
+	for i = 1,10 do
+		for i,v in pairs(cmdp:GetPlayers()) do
+			for x,y in pairs(v.Character:GetChildren()) do
+				if y:IsA("BasePart") then
+					y.Material = "Plastic"
+				end
+			end
+		end
+		Clear()
+		wait()
+	end
+end
+
+AimFor = "Head"
+
+function GetPlayer()
+	CollectingPositions = {}
+	PlrCollect = {}
+	Players1 = {} 
+	for i,v in pairs(cmdp:GetPlayers()) do
+		if v ~= cmdlp then
+			table.insert(Players1, v)
+		end
+	end
+	if Teamed then
+		for i,v in pairs(Players1) do
+			if v and v.Character ~= nil and v.TeamColor ~= Plr.TeamColor then
+				local Aim = v.Character:FindFirstChild(AimFor)
+				if Aim ~= nil then
+					local Pos = (Aim.Position - workspace.CurrentCamera.CoordinateFrame.p).magnitude
+					local Ray  = Ray.new(workspace.CurrentCamera.CoordinateFrame.p, (cmdm.Hit.p - workspace.CurrentCamera.CoordinateFrame.p).unit * Pos)
+					local Hit,Pos2  = workspace:FindPartOnRay(Ray, workspace)
+					local Diff = math.floor((Pos2 - Aim.Position).magnitude)
+					PlrCollect[v.Name..i] = {Dist = Pos, Player = v, Diff = Diff}
+					table.insert(CollectingPositions, Diff)
+				end
+			end
+		end
+	else
+		for i,v in pairs(Players1) do
+			if v and v.Character ~= nil then
+				local Aim = v.Character:FindFirstChild(AimFor)
+				if Aim ~= nil then
+					local Pos = (Aim.Position - workspace.CurrentCamera.CoordinateFrame.p).magnitude
+					local Ray  = Ray.new(workspace.CurrentCamera.CoordinateFrame.p, (cmdm.Hit.p - workspace.CurrentCamera.CoordinateFrame.p).unit * Pos)
+					local Hit,Pos2  = workspace:FindPartOnRay(Ray, workspace)
+					local Diff = math.floor((Pos2 - Aim.Position).magnitude)
+					PlrCollect[#PlrCollect+1] = {Dist = Pos, Player = v, Diff = Diff}
+					table.insert(CollectingPositions, Diff)
+				end
+			end
+		end
+	end
+	if unpack(CollectingPositions) == nil then
+		return false
+	end
+	local MagDist = math.floor(math.min(unpack(CollectingPositions)))
+	if MagDist > 20 then
+		return false
+	end
+	for i,v in pairs(PlrCollect) do
+		if v.Diff == MagDist then
+			return v.Player
+		end
+	end
+	return false
+end
+
+AimbotIs = false
+AimbotRunAlready = false
+function BodyAimbot(aimbotarg)
+	local AimFor = "Head"
+	if aimbotarg == "Team" then Teamed = true else Teamed = false end
+	local Hotkey = 50
+	AimbotIs = true
+	opx("-","Aimbot enabled (Hold down Left Ctrl to aim)")
+	if AimbotRunAlready then return end
+	AimbotRunAlready = true
+	cmdm.KeyDown:connect(function(Key)
+		Key = Key:lower():byte()
+		if AimbotIs and Key == Hotkey then
+			AimbotEnabled = true
+		end
+	end)
+	cmdm.KeyUp:connect(function(Key)
+		Key = Key:lower():byte()
+		if AimbotIs and Key == Hotkey then
+			AimbotEnabled = false
+		end
+	end)
+	game:GetService("RunService").RenderStepped:connect(function()
+		if AimbotIs and AimbotEnabled then
+			local TargetPlayer = GetPlayer()
+			local Aim = TargetPlayer.Character:FindFirstChild(AimFor)
+			if Aim ~= nil then
+				if Aim then
+					workspace.CurrentCamera.CoordinateFrame = CFrame.new(workspace.CurrentCamera.CoordinateFrame.p, Aim.CFrame.p)
+				end
+			end
+		end
+	end)
+end
+
+function useCommand.aimbot()
+	if arguments[2] then
+		BodyAimbot(arguments[2])
+	else
+		opx("*","2 arguments are required!")
+	end
+end
+
+function useCommand.unaimbot()
+	opx("-","Aimbot disabled")
+	AimbotIs = false
+end
+
+function useCommand.spectate()
+	if arguments[2] then
+		target = findplr(arguments[2])
+		if target then
+			opx("-",target.Name.." is now being viewed")
+			workspace.CurrentCamera.CameraSubject = target.Character
+		else
+			opx("*","Player does not exist!")
+		end
+	else
+		opx("*","2 arguments are needed for this command!")
+	end
+end
+
+function useCommand.unspectate()
+	opx("-","You are back to viewing your character")
+	workspace.CurrentCamera.CameraSubject = cmdlp.Character
+end
+
+function useCommand.ageprivate()
+	if arguments[2] then
+		target = findplr(arguments[2])
+		if target then
+			local Years = string.split(target.AccountAge/365,".")
+			opx("-",target.Name.."(s) account is "..Years[1].." year(s) old or "..target.AccountAge.." day(s) old")
+		else
+			opx("*","Player does not exist!")
+		end
+	else
+		opx("*","2 arguments are needed for this command!")
+	end
+end
+
+function useCommand.agepublic()
+	if arguments[2] then
+		target = findplr(arguments[2])
+		if target then
+			local Years = string.split(target.AccountAge/365,".")
+			opx("-",target.Name.."(s) account is "..Years[1].." year(s) old or "..target.AccountAge.." day(s) old")
+			sayremote:FireServer(target.Name.."(s) account is "..Years[1].." year(s) old or "..target.AccountAge.." day(s) old", "All")
+		else
+			opx("*","Player does not exist!")
+		end
+	else
+		opx("*","2 arguments are needed for this command!")
+	end
+end
+
+function useCommand.idprivate()
+	if arguments[2] then
+		target = findplr(arguments[2])
+		if target then
+			opx("-",target.Name.."s User ID is "..target.UserId)
+		else
+			opx("*","Player does not exist!")
+		end
+	else
+		opx("*","2 arguments are needed for this command!")
+	end
+end
+
+function useCommand.idpublic()
+	if arguments[2] then
+		target = findplr(arguments[2])
+		if target then
+			opx("-",target.Name.."s User ID is "..target.UserId)
+			sayremote:FireServer(target.Name.."s User ID is "..target.UserId, "All")
+		else
+			opx("*","Player does not exist!")
+		end
+	else
+		opx("*","2 arguments are needed for this command!")
+	end
+end
+
+function useCommand.vrprivate()
+	if arguments[2] then
+		target = findplr(arguments[2])
+		if target then
+			if target.VRDevice == "" then
+				opx("-",target.Name.." does not have a VR Device")
+			else
+				opx("-",target.Name.." is using a VR Device named "..target.VRDevice)
+			end
+		else
+			opx("*","Player does not exist!")
+		end
+	else
+		opx("*","2 arguments are needed for this command!")
+	end
+end
+
+function useCommand.vrpublic()
+	if arguments[2] then
+		target = findplr(arguments[2])
+		if target then
+			if target.VRDevice == "" then
+				opx("-",target.Name.." does not have a VR Device")
+				sayremote:FireServer(target.Name.." does not have a VR Device", "All")
+			else
+				opx("-",target.Name.." is using a VR Device named "..target.VRDevice)
+				sayremote:FireServer(target.Name.." is using a VR Device named "..target.VRDevice, "All")
+			end
+		else
+			opx("*","Player does not exist!")
+		end
+	else
+		opx("*","2 arguments are needed for this command!")
+	end
+end
+
+local hitler = false
+function useCommand.nazispam()
+	opx("-","Heil hitler?")
+	hitler = true
+	function say(msg)
+		sayremote:FireServer(msg, "All")
+	end
+	local red = "\240\159\143\174"
+	local white = "\240\159\148\178"
+	local init = string.rep(white, 5)
+	local tri = string.rep(red, 3)
+	local l = {}
+	l[1] = init..tri..white..red..init
+	l[2] = init..white..white..red..white..red..init
+	l[3] = init..tri..red..red..init
+	l[4] = init..red..white..red..white..white..init
+	l[5] = init..red..white..tri..init
+	while hitler do
+		for i = 1,5 do
+			say(l[i])
+		end
+		wait(15)
+	end
+end
+
+function useCommand.unnazispam()
+	opx("-","Nazi spam disabled")
+	hitler = false
+end
+
+function useCommand.permspamspeed()
+	if cmdnum(arguments[2]) then
+		opx("-","Perm spam speed updated to "..arguments[2])
+		permspamspeed = arguments[2]
+		updatesaves()
+	else
+		opx("*","2 arguments are required for this command")
+	end
+end
+
+function useCommand.clicktphotkey()
+	if arguments[2] then
+		hotkeyctp = arguments[2]
+		updatesaves()
+		opx("Hotkey set to "..arguments[2])
+	else
+		opx("A key is required")
+	end
+end
+
+local spammies = false
+function useCommand.spam()
+	speedofthespam = permspamspeed
+	spammies = true
+	local spamstring = getstring(2)
+	if arguments[2] then
+		opx("-","You are now spamming "..spamstring)
+		while spammies do
+			wait(speedofthespam)
+			sayremote:FireServer(spamstring, "All")
+		end
+	else
+		opx("*","Spam is missing text")
+	end
+end
+
+function useCommand.unspam()
+	opx("-","Stopped spamming")
+	spammies = false
+end
+
+function useCommand.timepos()
+	if cmdnum(arguments[2]) then
+		local Boombox = workspace[cmdlp.Name]:FindFirstChildOfClass("Tool")
+		for i,v in pairs(Boombox:GetDescendants()) do
+			if v:IsA("Sound") then
+				Sound = v
+				break
+			end
+		end
+		Sound.TimePosition = arguments[2]
+		opx("-","Set time position to "..arguments[2])
+	else
+		opx("*","2 arguments are required!")
+	end
+end
+
+function useCommand.backpackplay()
+	opx("*","Remember to play your audio first!")
+	opx("-","Now backpack playing, put away your boombox")
+	bpplay = game:GetService("RunService").RenderStepped:Connect(function()
+		for i,v in pairs(cmdlp.Backpack:GetDescendants()) do
+			if v:IsA("Sound") then
+				v.Playing = true
+			end
+		end
+	end)
+end
+
+function useCommand.unbackpackplay()
+	opx("-","Backpack play disabled")
+	bpplay:Disconnect()
+end
+
+function useCommand.play()
+	if tonumber(arguments[2]) then
+		opx("*","Remember to use your boombox once first!")
+		local Sounds = {}
+		for i,v in pairs(cmdlp.Character:GetDescendants()) do
+			if v:IsA("Tool") then
+				for x,y in pairs(v:GetDescendants()) do
+					if y:IsA("Sound") then
+						y.SoundId = "http://www.roblox.com/asset/?id="..arguments[2]
+						y.Playing = true
+					end
+				end
+			end
+		end
+		for i,v in pairs(cmdlp.Backpack:GetDescendants()) do
+			if v:IsA("Tool") then
+				for x,y in pairs(v:GetDescendants()) do
+					if y:IsA("Sound") then
+						y.SoundId = "http://www.roblox.com/asset/?id="..arguments[2]
+						y.Playing = true
+					end
+				end
+			end
+		end
+		opx("-","Now playing "..arguments[2])
+	else
+		opx("*","2 arguments are required!")
+	end
+end
+
+local pmspammies = false
+function useCommand.pmspam()
+	if arguments[2] then
+		target = findplr(arguments[2])
+		if target then
+			speedofthespam = permspamspeed
+			pmspammies = true
+			local spamstring = getstring(3)
+			opx("-","You are now spamming "..target.Name.." with "..spamstring)
+			while pmspammies do
+				wait(speedofthespam)
+				sayremote:FireServer("/w "..target.Name.." "..spamstring, "All")
+			end
+		else
+			opx("*","Player does not exist!")
+		end
+	else
+		opx("*","2 arguments are needed for this command!")
+	end
+end
+
+function useCommand.unpmspam()
+	opx("-","Stopped PM spamming")
+	pmspammies = false
+end
+
+function useCommand.spamspeed()
+	if cmdnum(arguments[2]) then
+		speedofthespam = arguments[2]
+		opx("-","Spam speed was set to "..arguments[2])
+	else
+		opx("*","Spamspeed is missing a number")
+	end
+end
+
+function useCommand.dicepublic()
+	opx("-","The dice was rolled")
+	sayremote:FireServer("The dice rolled by "..cmdlp.Name.." rolled a ".. tostring(math.random(1, 6)), "All")
+end
+
+function useCommand.coronavirus()
+	if arguments[2] then
+		local tbl = game:GetService("HttpService"):JSONDecode(game:HttpGet("https://coronavirus-19-api.herokuapp.com/countries/"..arguments[2]))
+		opx("-","Cases: "..tbl["cases"]..", Deaths: "..tbl["deaths"]..", Recovered: "..tbl["recovered"]..", Active: "..tbl["active"])
+		sayremote:FireServer(tbl['country'].."; ".."Cases: ".."uw"..tbl["cases"]..", Deaths: ".."uw"..tbl["deaths"]..", Recovered: ".."uw"..tbl["recovered"]..", Active: ".."uw"..tbl["active"], "All")
+	else
+		local tbl = game:GetService("HttpService"):JSONDecode(game:HttpGet("https://coronavirus-19-api.herokuapp.com/all"))
+		opx("-","Cases: "..tbl["cases"]..", Deaths: "..tbl["deaths"]..", Recovered: "..tbl["recovered"])
+		sayremote:FireServer("World; ".."Cases: ".."uw"..tbl["cases"]..", Deaths: ".."uw"..tbl["deaths"]..", Recovered: ".."uw"..tbl["recovered"], "All")
+	end
+end
+
+function useCommand.joindateprivate()
+	if arguments[2] then
+		target = findplr(arguments[2])
+		if target then
+			local tbl = game:GetService("HttpService"):JSONDecode(game:HttpGet("https://users.roblox.com/v1/users/"..target.UserId))
+			local Created = tbl["created"]:split("T")
+			local Created2 = Created[2]:split(".")
+			opx("-",target.Name.." joined on: "..Created[1].." "..Created2[1])
+		else
+			opx("*","Player does not exist!")
+		end
+	else
+		opx("*","2 arguments are needed for this command!")
+	end
+end
+
+function useCommand.joindatepublic()
+	if arguments[2] then
+		target = findplr(arguments[2])
+		if target then
+			local tbl = game:GetService("HttpService"):JSONDecode(game:HttpGet("https://users.roblox.com/v1/users/"..target.UserId))
+			local Created = tbl["created"]:split("T")
+			local Created2 = Created[2]:split(".")
+			opx("-",target.Name.." joined on: "..Created[1].." "..Created2[1])
+			sayremote:FireServer(target.Name.." joined on: pt"..Created[1].." pt"..Created2[1], "All")
+		else
+			opx("*","Player does not exist!")
+		end
+	else
+		opx("*","2 arguments are needed for this command!")
+	end
+end
+
+function useCommand.diceprivate()
+	opx("-","The dice rolled a "..tostring(math.random(1, 6)))
+end
+
+function useCommand.numberpublic()
+	if arguments[3] then
+		opx("-","Your random number is ".. tostring(math.random(arguments[2], arguments[3])))
+		sayremote:FireServer(cmdlp.Name.." has picked a random number between "..arguments[2].." and "..arguments[3].." the number is ".. tostring(math.random(arguments[2], arguments[3])), "All")
+	else
+		opx("*","You need to pick 2 numbers")
+	end
+end
+
+function useCommand.numberprivate()
+	if arguments[3] then
+		opx("-","Your random number is ".. tostring(math.random(arguments[2], arguments[3])))
+	else
+		opx("*","You need to pick 2 numbers")
+	end
+end
+
+function useCommand.loadcustoms()
+	opx("-","Scripts you can load were listed")
+	xPins = #loadCustoms.." | "
+	for i,v in pairs(loadCustoms) do
+		xPins = xPins..loadCustoms[i].N..", "
+	end
+	opxL("Plugins",xPins)
+end
+
+function Locate(plr)
+	for i,v in pairs(cmdlp.PlayerGui:GetChildren()) do
+		if v.Name == plr.Name..'_LC' then
+			v:Destroy()
+		end
+	end
+	wait()
+	if plr.Character and plr.Name ~= cmdlp.Name and not cmdlp.PlayerGui:FindFirstChild(plr.Name..'_LC') then
+		local ESPholder = Instance.new("Folder", cmdlp.PlayerGui)
+		ESPholder.Name = plr.Name..'_LC'
+		for b,n in pairs(plr.Character:GetChildren()) do
+			if n:IsA("BasePart") then
+				local a = Instance.new("BoxHandleAdornment", ESPholder)
+				a.Name = plr.Name
+				a.Adornee = n
+				a.AlwaysOnTop = true
+				a.ZIndex = 0
+				a.Size = n.Size
+				a.Transparency = 0.8
+				for i,m in pairs(plr.Character:GetChildren()) do
+					if m:IsA("Part") or m:IsA("MeshPart") then
+						if m.Name ~= "HumanoidRootPart" and m.Name ~= "Handle" or (m:IsA("Part")) then
+							m.Material = "ForceField"
+							a.Color = m.BrickColor
+						end
+					end
+				end
+			end
+		end
+		if plr.Character and plr.Character:FindFirstChild('Head') then
+			local BillboardGui = Instance.new("BillboardGui", ESPholder)
+			local TextLabel = Instance.new("TextLabel")
+			BillboardGui.Adornee = plr.Character.Head
+			BillboardGui.Name = plr.Name
+			BillboardGui.Size = UDim2.new(0, 100, 0, 150)
+			BillboardGui.StudsOffset = Vector3.new(0, 1, 0)
+			BillboardGui.AlwaysOnTop = true
+			TextLabel.Parent = BillboardGui
+			TextLabel.BackgroundTransparency = 1
+			TextLabel.Position = UDim2.new(0, 0, 0, -60)
+			TextLabel.Size = UDim2.new(0, 100, 0, 100)
+			TextLabel.Font = Enum.Font.SourceSansSemibold
+			TextLabel.TextSize = 20
+			TextLabel.TextColor3 = Color3.new(1, 1, 1)
+			TextLabel.TextStrokeTransparency = 0.6
+			TextLabel.TextYAlignment = Enum.TextYAlignment.Bottom
+			plr.CharacterAdded:Connect(function()
+				if ESPholder ~= nil and ESPholder.Parent ~= nil then
+					lcLoopFunc:Disconnect()
+					ESPholder:Destroy()
+					repeat wait(1) until plr.Character:FindFirstChild('HumanoidRootPart') and plr.Character:FindFirstChild('Humanoid')
+					Locate(plr)
+				end
+			end)
+			local function lcLoop()
+				if cmdlp.PlayerGui:FindFirstChild(plr.Name..'_LC') then
+					if plr.Character and plr.Character:FindFirstChild('HumanoidRootPart') and plr.Character:FindFirstChild('Humanoid') then
+						TextLabel.Text = plr.Name.."|Studs: ".. math.floor((cmdlp.Character.HumanoidRootPart.Position - plr.Character.HumanoidRootPart.Position).magnitude).."|Health: "..plr.Character.Humanoid.Health
+					end
+				else
+					lcLoopFunc:Disconnect()
+				end
+			end
+			lcLoopFunc = game:GetService("RunService").RenderStepped:Connect(lcLoop)
+		end
+	end
+end
+
+local autoObby = false
+function useCommand.autoobby()
+	opx("-","Now Auto obbying")
+	autoObby = true
+	cmdlp.Character.Humanoid.Running:Connect(function(speed)
+		if speed > 0 and autoObby == true and cmdlp.Character.Humanoid.FloorMaterial == Enum.Material.Air then
+			cmdlp.Character.Humanoid:ChangeState("Jumping")
+		end
+	end)
+end
+
+function useCommand.unautoobby()
+	opx("-","No longer Auto obbying")
+	autoObby = false
+end
+
+autoPf = false
+function useCommand.autoplatform()
+	opx("-","Now Auto platforming")
+	autoPf = true
+	cmdlp.Character.Humanoid.Running:Connect(function(speed)
+		if speed > 0 and autoPf == true and cmdlp.Character.Humanoid.FloorMaterial == Enum.Material.Air then
+			local pc = cmdlp.Character
+			if pc then
+				if pc:FindFirstChild("pf") then
+					pc:FindFirstChild("pf").CFrame = pc.HumanoidRootPart.CFrame * CFrame.new(0,-3.5,0)
+				else
+					local pf = Instance.new('Part', pc)
+					pf.Name = 'pf'
+					pf.Transparency = 1
+					pf.Size = Vector3.new(6,1,6)
+					pf.Anchored = true
+					pf.CFrame = pc.HumanoidRootPart.CFrame * CFrame.new(0,-3.5,0)
+				end
+			end
+		else
+			if cmdlp.Character:FindFirstChild("pf") then
+				cmdlp.Character:FindFirstChild("pf"):Destroy()
+			end
+		end
+	end)
+end
+
+function useCommand.unautoplatform()
+	opx("-","No longer Auto platforming")
+	autoPf = false
+	if cmdlp.Character:FindFirstChild("pf") then
+		cmdlp.Character:FindFirstChild("pf"):Destroy()
+	end
+end
+
+function CheckTargets(check)
+	for i,v in pairs(FindingTargets) do
+		if v == check then
+			return true
+		end
+	end
+end
+
+FindingTargets = {}
+function useCommand.find()
+	if arguments[2] then
+		target = findplr(arguments[2])
+		if target then
+			table.insert(FindingTargets, target.Name)
+			opx("-",target.Name.." is now being found")
+			Create(target, target.Character.Head, true)
+			cmdp.PlayersRemoving:Connect(function(v)
+				if v == target then
+					cmdlp.PlayerGui["ESP"..target.Name]:Destroy()
+				end
+			end)
+		else
+			opx("*","Player does not exist!")
+		end
+	else
+		opx("*","2 arguments are needed for this command!")
+	end
+end
+
+function useCommand.unfind()
+	if arguments[2] then
+		target = findplr(arguments[2])
+		if target then
+			opx("-",target.Name.." is no longer being found")
+			cmdlp.PlayerGui["ESP"..target.Name]:Destroy()
+			for x,y in pairs(target.Character:GetChildren()) do
+				if y:IsA("BasePart") then
+					y.Material = "Plastic"
+				end
+			end
+		else
+			opx("*","Player does not exist!")
+		end
+	else
+		opx("*","2 arguments are needed for this command!")
+	end
+end
+
+function useCommand.clickdelete()
+	if _G.connections.clickdel then
+		opx("*","Click delete is already enabled")
+		return
+	end
+	opx("-","Click delete enabled")
+	_G.connections.clickdel = cmdm.Button1Up:Connect(function()
+		cmdm.Target:Destroy()
+	end)
+end
+
+function useCommand.unclickdelete()
+	if not _G.connections.clickdel then
+		opx("*","Click delete is not enabled")
+		return
+	end
+	opx("-","Click delete disabled")
+	_G.connections.clickdel:Disconnect()
+end
+
+followedIntoNotify = false
+
+cmdp.PlayerAdded:connect(function(plr)
+	if followedIntoNotify then
+		if plr.FollowUserId == cmdlp.UserId then
+			opx("-",plr.Name.." followed you into game")
+		end
+	end
+	plr.Chatted:connect(function(msg)
+		if logsEnabled == true and #msg < 200 then
+			wait(.2)
+			CreateLabel(plr.Name,msg)
+		end
+	end)
+end) 
+for i,v in pairs(cmdp:GetPlayers()) do
+	v.Chatted:connect(function(msg)
+		if logsEnabled == true and #msg < 200 then
+			wait(.2)
+			CreateLabel(v.Name,msg)
+		end
+	end)
+end
+
+function useCommand.logs()
+	logsEnabled = true
+	wLogs = false
+	pLogs = false
+	if logsholding.Visible == false then
+		opx("-","Logs have been loaded")
+		logsholding.Visible = true
+	elseif logsholding.Visible == true then
+		opx("-","Logs have been unloaded")
+		logsholding.Visible = false
+		logsEnabled = false
+	end
+end
+
+function useCommand.time()
+	if arguments[2] then
+		local URL = ("http://worldclockapi.com/api/json/"..arguments[2].."/now")
+		local fuck = game:HttpGet(URL)
+		local Http = game:GetService("HttpService"):JSONDecode(fuck)
+		local Time = Http.currentDateTime:split("T")[2]:split("-")[1]
+		opx("-","The time in "..arguments[2].." is "..Time)
+		sayremote:FireServer("The time in "..arguments[2].." is "..Time,"All")
+	else
+		opx("*","2 arguments are required!")
+	end
+end
+
+function useCommand.removeforces()
+	for i,f in pairs(cmdlp.Character:GetDescendants()) do
+		if f:IsA("BodyForce") or f:IsA("BodyGyro") or f:IsA("BodyVelocity") or f:IsA("BodyAngularVelocity") or f:IsA("RocketPropulsion") or f:IsA("BodyThrust") then
+			f:Destroy()
+		end
+	end
+	opx("-","Removed all forces")
+end
+
+local audioLogger = false
+function useCommand.audiologger()
+	opx("-","Audio logger activated do audiologgersave to stop and save")
+	audiologgerids = {}
+	audioLogger = true
+	while audioLogger do
+		wait()
+		audioLogPlayers()
+		for i,plr in pairs(cmdp:GetDescendants()) do
+			if plr:IsA("Sound") then
+				if string.len(plr.SoundId) <= 50 then
+					local soundSplit = plr.SoundId:split("=")
+					if not table.find(audiologgerids, soundSplit[2]) and soundSplit[2] then
+						table.insert(audiologgerids, soundSplit[2])
+					end
+				end
+			end
+		end
+	end
+end
+
+function useCommand.audiologgersave()
+	opx("-","Audio logger stopped, file saved in workspace")
+	audioLogger = false
+	local GetName = game:GetService("MarketplaceService"):GetProductInfo(game.PlaceId)
+	local filename = GetName.Name.." audiolog"..math.random(1,10000)
+	audioIds = game:GetService("HttpService"):JSONEncode(audiologgerids)
+	writefile(filename..".CMD-X", audioIds)
+end
+
+function useCommand.antilag()
+	Confirm("Default","This command is not reversible.")
+	if Confirmation == true then
+		for i,ws in pairs(workspace:GetDescendants()) do
+			if ws:IsA("BasePart") then
+				ws.Material = "Plastic"
+			elseif ws:IsA("Decal") or ws:IsA("Texture") or ws:IsA("ParticleEmitter") or ws:IsA("Sparkles") or ws:IsA("Fire") or ws:IsA("Smoke") and ws.Name ~= "face" then
+				ws:Destroy()
+			end
+		end
+		for i,ws in pairs(workspace:GetChildren()) do
+			if ws:IsA("Accessory") or ws:IsA("Tool") then
+				ws:Destroy()
+			end
+		end
+		for i,ws in pairs(game.Lighting:GetDescendants()) do
+			if ws:IsA("BasePart") then
+				ws.Material = "Plastic"
+			elseif ws:IsA("Decal") or ws:IsA("Texture") or ws:IsA("ParticleEmitter") or ws:IsA("Sparkles") or ws:IsA("Fire") or ws:IsA("Smoke") then
+				ws:Destroy()
+			end
+		end
+		opx("-","Attempted to minimalize lag as much as possible")
+	end
+end
+
+function useCommand.clear()
+	for i,ws in pairs(workspace:GetChildren()) do
+		if ws:IsA("Accessory") or ws:IsA("Tool") then
+			ws:Destroy()
+		end
+	end
+	opx("-","Cleared all hats and gears from client")
+end
+
+function useCommand.removeterrain()
+	workspace.Terrain:Clear()
+	opx("-","Removed terrain")
+end
+
+function useCommand.phone()
+	for _, hat in pairs(cmdlp.Character.Humanoid:GetAccessories()) do
+		if hat.Handle ~= nil then
+			local tool = Instance.new("Tool", cmdlp.Backpack)
+			tool.Name = "poop123"
+			tool.GripPos = Vector3.new(0.4, -0.9, 0)
+			local hathandle = hat.Handle
+			hathandle:FindFirstChildOfClass("Weld"):Destroy()
+			hathandle.Parent = tool
+			hathandle.Massless = true
+		end
+	end
+	opx("-","Made your phone holdable")
+end
+
+function useCommand.compliment()
+	if arguments[2] then
+		target = findplr(arguments[2])
+		if target then
+			local compPick = {
+				"Them toes lookin cute",
+				"You have very nice shoes",
+				"If I'm what made your day then you're what made this world go round, along with making it a better place just from being here with everyone else.",
+				"You're a nice person, and i hope you have an amazing week",
+				"You somewhat made me kinda sorta smile I guess",
+				"Your avatar looks awesome",
+				"Your name makes me smile",
+				"You are the best person ever",
+				"If I could I would hug you",
+				"You make me happy",
+				"You have brightened up my day",
+				"You are the most amazing person I've ever met",
+				"Your avatar looks nice today",
+				"You are an amazing person",
+				"You are the king/queen",
+				"Don't drop your crown"
+			}
+			local value = math.random(1,#compPick)
+			local picked_value = compPick[value]
+			opx("-","You complimented "..target.Name)
+			sayremote:FireServer(tostring(picked_value)..", "..target.Name, "All")
+		else
+			opx("*","Player does not exist!")
+		end
+	else
+		opx("*","2 arguments are needed for this command!")
+	end
+end
+
+function useCommand.roast()
+	if arguments[2] then
+		target = findplr(arguments[2])
+		if target then
+			local roastPick = {
+				"Anne Frank hid better then you",
+				"Go to bed",
+				"You need a shower",
+				"You look like a barbie doll which i gave a makeover with my markers",
+				"Your momma back built like a skate ramp I can do an ollie off her",
+				"You look like the 1% of germs that hand-soap doesn't kill",
+				"Boy u literally be smelling like tv oil",
+				"No wonder your parents hate you",
+				"You haven't had any neurological brain development in the last decade",
+				"I will build a sandcastle out of your dead nans ashes",
+				"Your brain has the capacity of a dried sea sponge",
+				"You make me cringe, I literally want to quit this game because of you",
+				"Your outfit is horrendous",
+				"Your name is horrendous",
+				"Your IQ is so low that even scientists cant zoom in on it",
+				"You are a femmie",
+				"You are fat",
+				"You stink of your nans cremation",
+				"How many people does it take to screw in a lightbulb? 20 of your kind",
+				"I can smell you through the screen",
+				"Candy shop got robbed, didn't know you did it",
+				"You are poor",
+				"Your brain is the size of an average ants",
+				"Everything you've worked for, your whole life is embarassing",
+				"Go back to school",
+				"Are you dumb or just young",
+				"You make me feel e-sick",
+				"I very much dislike you",
+				"Settle along you peasent",
+				"You are worth nothing",
+				"I hope you suffer",
+				"Your words, they make no sense",
+				"Please leave the server you cretin",
+				"You make me sick",
+				"Huh? Didn't know infants could play roblox",
+				"I bet you live in a poverty stricken country",
+				"You belong in the special ed class",
+				"Is it just me or does someone smell, nvm thats just",
+				"Is it just me or is someone dumb, nvm thats just",
+				"Is it just me or is someone fat, nvm thats just"
+			}
+			local value = math.random(1,#roastPick)
+			local picked_value = roastPick[value]
+			opx("-","You roasted "..target.Name)
+			sayremote:FireServer(tostring(picked_value)..", "..target.Name, "All")
+		else
+			opx("*","Player does not exist!")
+		end
+	else
+		opx("*","2 arguments are needed for this command!")
+	end
+end
+
+function useCommand.singinfo()
+	opx("-","Showed info for sing command")
+	opxL("Sing Info","Step 1: Get your song lyrics\
+	Step 2: Remove any blank lines\
+	Step 3: Find and remove any swear words\
+	Step 4: Put hashtags (#) at the end of each line\
+	Step 5: Compress the lines to avoid whitespace errors\
+	Step 6: Put your compressed text into a raw data uploading site such as pastebin or hastebin\
+	Step 7: Insert the link into the sing command\
+	To see a sample of what to do, visit: https://raw.githubusercontent.com/CMD-X/CMD-X/master/others/sing/")
+end
+
+stopSingMid = false
+function useCommand.sing()
+	local check = {
+		["genocide"] = true,
+		["animethighs"] = true,
+		["evilfantasy"] = true,
+		["$harkattack"] = true,
+		["introversion"] = true,
+		["lucy"] = true,
+		["tyler"] = true,
+		["methhead"] = true,
+		["superfuntime"] = true,
+		["haha"] = true,
+		["diamonds"] = true
+	}
+	if check[string.lower(arguments[2])] then
+		getSong = "https://raw.githubusercontent.com/CMD-X/CMD-X/master/others/sing/"..string.lower(arguments[2])
+	else
+		getSong = arguments[2]
+	end
+	local lyricsTable = game:HttpGet(getSong):split("#")
+	local songTitle = lyricsTable[1]
+	opx("-","Now singing "..songTitle)
+	sayremote:FireServer("Now singing "..songTitle, "All")
+	table.remove(lyricsTable,1)
+	stopSingMid = false
+	for i,v in pairs(lyricsTable) do
+		if stopSingMid == true then break end
+		wait(5)
+		if stopSingMid == true then break end
+		sayremote:FireServer(v, "All")
+	end
+	wait(5)
+	sayremote:FireServer("Finished singing "..songTitle, "All")
+end
+
+function useCommand.stopsing()
+	stopSingMid = true
+	opx("-","Stopped singing")
+end
+
+function useCommand.deletepos()
+	if arguments[2] then
+		wpNS = getstring(2)
+		for i,v in pairs(WPs) do
+			if tostring(v.N) == tostring(wpNS) then
+				table.remove(WPs,i)
+				updatesaves()
+			end
+		end
+		opx("-","Deleted position "..tostring(wpNS))
+	else
+		opx("*","2 arguments are needed for this command!")
+	end
+end
+
+function useCommand.clearpos()
+	WPs = {}
+	updatesaves()
+	opx("-","Cleared all waypoints")
+end
+
+function useCommand.nocommands()
+	noCMD = true
+	opx("-","No commands activated")
+end
+
+function useCommand.yescommands()
+	noCMD = false
+	opx("-","No commands de-activated")
+end
+
+function useCommand.gotopos()
+	if arguments[3] then
+		local presets = {
+			["behind"] = "+",
+			["right"] = "+",
+			["above"] = "+",
+			["infront"] = "-",
+			["under"] = "-",
+			["left"] = "-"
+		}
+		local mathstuff = presets[arguments[2]] == "+" and arguments[3] or presets[arguments[2]] == "-" and -arguments[3]
+		if mathstuff then
+			gotoPosHead = mathstuff
+			updatesaves()
+			opx("-","GotoPosHead is now "..arguments[2].." "..arguments[3])			
+		else
+			opx("*","A proper preset is needed")
+		end
+	else
+		opx("*","3 arguments are needed for this command!")
+	end
+end
+
+if keypress and keyrelease then
+	keypress = keypress
+	keyrelease = keyrelease
+else
+	function keypress()
+		opx("*","Your exploit does not support keypress.")
+	end
+	function keyrelease()
+		opx("*","Your exploit does not support keypress.")
+	end
+end
+
+local autoKey = false
+function useCommand.autokey()
+	if arguments[2]:match('[a-z0-9]') and arguments[3] then
+		entered0x = arguments[2]:upper()
+		autoKey = true
+		opx("-","Now auto keying "..entered0x)
+		Key = entered0x:byte()
+		while autoKey do
+			wait(arguments[3])
+			if not cmduis:GetFocusedTextBox() then
+				keypress(Key)
+				wait(arguments[3])
+				keyrelease(Key)
+			end
+		end
+	else
+		opx("*","3 arguments are needed for this command!")
+	end
+end
+
+function useCommand.unautokey()
+	autoKey = false
+	wait(1.1)
+	keyrelease(Key)
+	opx("-","Stopped autokey")
+end
+
+function useCommand.swimwalk()
+	opx("-","Now infinitely swimming")
+	workspace.Gravity = 100
+	cmdlp.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Climbing,false)
+	cmdlp.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.FallingDown,false)
+	cmdlp.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Flying,false)
+	cmdlp.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Freefall,false)
+	cmdlp.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.GettingUp,false)
+	cmdlp.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Jumping,false)
+	cmdlp.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Landed,false)
+	cmdlp.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Physics,false)
+	cmdlp.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.PlatformStanding,false)
+	cmdlp.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Ragdoll,false)
+	cmdlp.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Running,false)
+	cmdlp.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.RunningNoPhysics,false)
+	cmdlp.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Seated,false)
+	cmdlp.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.StrafingNoPhysics,false)
+	cmdlp.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Swimming,false)
+	cmdlp.Character.Humanoid:ChangeState(Enum.HumanoidStateType.Swimming)
+end
+
+function useCommand.instances()
+	opx("-","There are "..#game:GetDescendants().." instances in this game")
+end
+
+function useCommand.loadcustomsclr()
+	loadCustoms = {}
+	updatesaves()
+	opx("-","Cleared loadcustoms")
+end
+
+function useCommand.antiwrldsgui()
+	opx("-","antiwrldsGUI loading")
+	loadstring(game:HttpGet(('https://raw.githubusercontent.com/CMD-X/CMD-X/master/others/antiwrldsgui/main.lua'),true))()
+	opx("-","antiwrldsGUI loaded")
+end
+
+function useCommand.knife()
+	opx("-","If you had a knife in your mouth you are now holding it")
+	for _, hat in pairs(cmdlp.Character.Humanoid:GetAccessories()) do
+		if hat.Handle then
+			if hat.Name == "YandereKnife" then
+				local tool = Instance.new("Tool", cmdlp.Backpack)
+				tool.Name = cmdlp.Name.."'s Blade"
+				tool.Parent = cmdp.LocalPlayer.Character
+				tool.GripForward = Vector3.new(-0, -0, -1)
+				tool.GripPos = Vector3.new(-0.83, -0, 0.11)
+				tool.GripRight = Vector3.new(0, -1, 0)
+				tool.GripUp = Vector3.new(1, 0, -0)
+				local hathandle = hat.Handle
+				hathandle:FindFirstChildOfClass("Weld"):Destroy()
+				hathandle.Parent = tool
+				hathandle.Massless = true
+			end
+		end
+	end
+	local Anim = Instance.new("Animation")
+	Anim.AnimationId = "rbxassetid://74799600"
+	local play = cmdlp.Character.Humanoid:LoadAnimation(Anim)
+	while wait() do
+		for i,v in pairs(cmdlp.Character:GetChildren()) do
+			if v:IsA("Tool") then
+				v.Equipped:Connect(function(Mouse)
+					Mouse.Button1Down:Connect(function()
+						play:Play()
+						wait(1)
+						play:Stop()
+					end)
+				end)
+			end
+		end
+	end
+end
+
+function useCommand.sai()
+	opx("-","If you had sais on your waist you are now holding them")
+	for _, hat in pairs(cmdp.LocalPlayer.Character.Humanoid:GetAccessories()) do
+		if hat.Handle ~= nil then
+			if hat.Name == "Dual SaiAccessory" then
+				local tool = Instance.new("Tool", cmdp.LocalPlayer.Backpack)
+				tool.Name = cmdlp.Name.."'s Sai"
+				tool.Parent = cmdp.LocalPlayer.Character
+				tool.GripForward = Vector3.new(0.035, 0.743, 0.669)
+				tool.GripPos = Vector3.new(1.46, 0.89, -0.97)
+				tool.GripRight = Vector3.new(0.999, -0.026, -0.023)
+				tool.GripUp = Vector3.new(-0, -0.669, 0.743)
+				local hathandle = hat.Handle
+				hathandle:FindFirstChildOfClass("Weld"):Destroy()
+				hathandle.Parent = tool
+				hathandle.Massless = true
+			end
+		end
+	end
+	local Anim = Instance.new("Animation")
+	Anim.AnimationId = "rbxassetid://185824714"
+	local play = cmdlp.Character.Humanoid:LoadAnimation(Anim)
+	play:Play()
+end
+
+function useCommand.present()
+	opx("-","If you had a present you are now holding it")
+	for _, hat in pairs(cmdp.LocalPlayer.Character.Humanoid:GetAccessories()) do
+		if hat.Handle ~= nil then
+			local tool = Instance.new("Tool", cmdp.LocalPlayer.Backpack)
+			tool.Name = cmdp.LocalPlayer.Name.."s present"
+			tool.Parent = cmdp.LocalPlayer.Character
+			tool.GripForward = Vector3.new(0, 0, -1)
+			tool.GripPos = Vector3.new(-0, -0.54, 0.72)
+			tool.GripRight = Vector3.new(1, 0, 0)
+			tool.GripUp = Vector3.new(0, 1, 0)
+			local hathandle = hat.Handle
+			hathandle:FindFirstChildOfClass("Weld"):Destroy()
+			hathandle.Parent = tool
+			hathandle.Massless = true
+		end
+	end
+end
+
+function useCommand.boombox()
+	opx("-","If you had a boombox on your back you are now holding it")
+	for _, hat in pairs(cmdlp.Character.Humanoid:GetAccessories()) do
+		if hat.Handle ~= nil then
+			if hat.Name == "Boomblox Back Boombox" then
+				local tool = Instance.new("Tool", cmdlp.Backpack)
+				tool.Name = cmdlp.Name.."s boombox"
+				tool.Parent = cmdlp.Character
+				tool.GripForward = Vector3.new(0.935, 0.354, -0.03)
+				tool.GripPos = Vector3.new(1.36, -1.05, 0)
+				tool.GripRight = Vector3.new(0.031, 0.003, 1)
+				tool.GripUp = Vector3.new(-0.354, 0.935, 0.008)
+				local hathandle = hat.Handle
+				hathandle:FindFirstChildOfClass("Weld"):Destroy()
+				hathandle.Parent = tool
+				hathandle.Massless = true
+			end
+		end
+	end
+end
+
+function useCommand.gearhat()
+	for i,tool in pairs(cmdlp.Backpack:GetChildren()) do
+		if tool:IsA("Tool") then
+			tool.Parent = cmdlp.Backpack
+			tool.GripForward = Vector3.new(0, 1, 0)
+			tool.GripPos = Vector3.new(1.49, 1.45, -0.97)
+			tool.GripRight = Vector3.new(1, 0, 0)
+			tool.GripUp = Vector3.new(0, 0, 1)
+			tool.Parent = cmdlp.Character
+		end
+	end
+	opx("-","Your gears are now hats")
+end
+
+function useCommand.bypass()
+	if _G.oldhook or _G.soldhook or _G.ssoldhook or _G.sssoldhook or _G.smarthook then
+		opx("*", "Bypass is already enabled.")
+		return
+	end
+	_G.oldhook = mt.__namecall
+	setreadonly(mt, false)
+	mt.__namecall = newcclosure(function(event, ...)
+		if not checkcaller() and event.Name == "SayMessageRequest" and getnamecallmethod() == "FireServer" then
+			local args = {...}
+			local message = args[1]
+			local words = message:split(" ")
+			local c = {}
+			c[1] = "\219\166\219\138"
+			local messagetopass = ""
+			for i = 1, #words do
+				words[i] = words[i]:sub(1,1)..c[1]..words[i]:sub(2,#words[i])
+				messagetopass = messagetopass..words[i].."  "
+			end
+			return _G.oldhook(event, messagetopass, args[2])
+		end
+		return _G.oldhook(event, ...)
+	end)
+	setreadonly(mt, true)
+	opx("-", "Bypass enabled.")
+end
+
+function useCommand.clearcharacter()
+	opx("-","Cleared your characters appearance")
+	cmdlp:ClearCharacterAppearance()
+	cmdlp.Character.Head.face:Destroy()
+end
+
+function useCommand.antiwindowafk()
+	if not getconnections then
+		opx("*","Your executor does not support getconnections!")
+		return
+	end
+	for _,v in pairs(getconnections(cmduis.WindowFocused)) do v:Disable() end
+	for _,v in pairs(getconnections(cmduis.WindowFocusReleased)) do v:Disable() end
+	opx("-","You will no longer window focus afk")
+end
+
+function useCommand.unantiwindowafk()
+	if not getconnections then
+		opx("*","Your executor does not support getconnections!")
+		return
+	end
+	for _,v in pairs(getconnections(cmduis.WindowFocused)) do v:Enable() end
+	for _,v in pairs(getconnections(cmduis.WindowFocusReleased)) do v:Enable() end
+	opx("-","You will now window focus afk")
+end
+
+function useCommand.nilchatcmds()
+	if _G.soldhook or _G.ssoldhook or _G.oldhook or _G.sssoldhook or _G.smarthook then
+		opx("*", "Nil ChatCmds is already enabled.")
+		return
+	end
+	_G.soldhook = mt.__namecall
+	setreadonly(mt, false)
+	mt.__namecall = newcclosure(function(event, ...)
+		if not checkcaller() and event.Name == "SayMessageRequest" and getnamecallmethod() == "FireServer" then
+			local args = {...}
+			local message = args[1]
+			if message:sub(1,#prefix) == prefix or message:sub(1,1) == "." then
+				return require(cmdlp.PlayerScripts.ChatScript.ChatMain).MessagePosted:fire(message)
+			end
+		end
+		return _G.soldhook(event, ...)
+	end)
+	setreadonly(mt, true)
+	opx("-", "Nil ChatCmds enabled.")
+end
+
+function useCommand.smartchat()
+	if _G.soldhook or _G.ssoldhook or _G.oldhook or _G.sssoldhook or _G.smarthook then
+		opx("*", "Smart chat is already enabled.")
+		return
+	end
+	_G.smarthook = mt.__namecall
+	setreadonly(mt, false)
+	mt.__namecall = newcclosure(function(event, ...)
+		if not checkcaller() and event.Name == "SayMessageRequest" and getnamecallmethod() == "FireServer" then
+			local args = {...}
+			local message = args[1]
+			message = message:sub(1,1):upper()..message:sub(2,#message)
+			if message:sub(#message,#message) ~= "." then
+				message = message.."."
+			end
+			return _G.smarthook(event, message, args[2])
+		end
+		return _G.smarthook(event, ...)
+	end)
+	setreadonly(mt, true)
+	opx("-", "Smart chat enabled.")
+end
+
+function useCommand.unsmartchat()
+	if not _G.smarthook then
+		opx("*", "Smart chat is not enabled.")
+		return
+	end
+	setreadonly(mt, false)
+	mt.__namecall = _G.smarthook
+	setreadonly(mt, true)
+	opx("-", "Smart chat disabled.")
+	_G.smarthook = nil
+end
+
+function useCommand.retardchat()
+	if _G.soldhook or _G.ssoldhook or _G.oldhook or _G.sssoldhook or _G.smarthook then
+		opx("*", "Retard chat is already enabled.")
+		return
+	end
+	local stringka = {"UwU","uwu","^w^",">w<","(Â´â€¢Ï‰â€¢`)","><",">>",":3",">:3",":D"}
+	_G.sssoldhook = mt.__namecall
+	setreadonly(mt, false)
+	mt.__namecall = newcclosure(function(event, ...)
+		if not checkcaller() and event.Name == "SayMessageRequest" and getnamecallmethod() == "FireServer" then
+			local args = {...}
+			local message = args[1]:gsub("l","w"):gsub("L","W"):gsub("r","w"):gsub("n","ny"):split(" ")
+			local messagefin = ""
+			for i,v in pairs(message) do
+				if i == 1 then
+					v = (v:sub(1,1).."-"):rep(math.random(1,2))..v:sub(2,#v)
+					messagefin = messagefin..v.." "
+				else
+					messagefin = messagefin..v.." "
+				end
+			end
+			messagefin = messagefin..stringka[math.random(1,#stringka)]
+			return _G.sssoldhook(event, messagefin, args[2])
+		end
+		return _G.sssoldhook(event, ...)
+	end)
+end
+
+function useCommand.unretardchat()
+	if not _G.sssoldhook then
+		opx("*", "Retard chat is not enabled.")
+		return
+	end
+	setreadonly(mt, false)
+	mt.__namecall = _G.sssoldhook
+	setreadonly(mt, true)
+	opx("-", "Retard chat disabled.")
+	_G.sssoldhook = nil
+end
+
+function useCommand.reverse()
+	if arguments[2] then
+			opx("-","Now Reversing credit to plaisoundz")
+			local reversesettings = {
+			delay = arguments[2];
+			}
+
+		repeat until game.Players.LocalPlayer.Character
+		local rp = game.Players.LocalPlayer.Character.HumanoidRootPart
+		local health = game.Players.LocalPlayer.Character.Humanoid.Health
+		local Table={rp.CFrame}
+		for i=1, #Table do
+			for count = 1, reversesettings.delay-1 do
+				game:GetService("RunService").RenderStepped:Wait()
+				table.insert(Table, rp.CFrame)
+			end
+
+			local hyro = Instance.new("BodyGyro")
+			hyro.Parent = rp
+			hyro.MaxTorque = Vector3.new(1000,1000,1000)
+			hyro.D = Vector3.new(0,0,0)
+  
+	  rp.CFrame = (rp.CFrame)
+			local number = reversesettings.delay+1
+			for count = 1, reversesettings.delay do
+				game:GetService("RunService").RenderStepped:Wait()
+				number = number-1
+				rp.CFrame = (Table[number])
+				hyro.CFrame = (Table[number])
+			end
+			for i,v in pairs(game.Players.LocalPlayer.Character:GetDescendants()) do
+			if v:IsA("BodyVelocity") or v:IsA("BodyGyro") or v:IsA("RocketPropulsion") or v:IsA("BodyThrust") or v:IsA("BodyAngularVelocity") or v:IsA("AngularVelocity") or v:IsA("BodyForce") or v:IsA("VectorForce") or v:IsA("LineForce") then
+				v:Destroy()
+			end
+		end
+		end
+	else
+		opx("*","2 arguments are required for this command!")
+	end
+end
+
+function useCommand.unbypass()
+	if not _G.oldhook then
+		opx("*", "Bypass is not enabled.")
+		return
+	end
+	setreadonly(mt, false)
+	mt.__namecall = _G.oldhook
+	setreadonly(mt, true)
+	opx("-", "Bypass disabled.")
+	_G.oldhook = nil
+end
+
+
+function useCommand.unnilchatcmds()
+	if not _G.soldhook then
+		opx("*", "Nil ChatCmds is not enabled.")
+		return
+	end
+	setreadonly(mt, false)
+	mt.__namecall = _G.soldhook
+	setreadonly(mt, true)
+	opx("-", "Nil ChatCmds disabled.")
+	_G.soldhook = nil
+end
+
+function useCommand.thirdperson()
+	opx("-","Third person enabled")
+	cmdlp.CameraMode = "Classic"
+end
+
+function useCommand.firstperson()
+	opx("-","First person enabled")
+	cmdlp.CameraMode = "LockFirstPerson"
+end
+
+function useCommand.xraycamera()
+	opx("-","X-Ray camera enabled")
+	-- Não use NaN em propriedades de zoom: isso pode quebrar a câmera padrão.
+	SavedCamera = {Min = cmdlp.CameraMinZoomDistance, Max = cmdlp.CameraMaxZoomDistance}
+	cmdlp.CameraMinZoomDistance = 0.5
+	cmdlp.CameraMaxZoomDistance = 128
+end
+
+function useCommand.unxraycamera()
+	opx("-","X-Ray camera disabled")
+	if SavedCamera then
+		cmdlp.CameraMinZoomDistance = SavedCamera.Min or 0.5
+		cmdlp.CameraMaxZoomDistance = SavedCamera.Max or 128
+		SavedCamera = nil
+	end
+end
+
+local animationlist = {}
+
+function useCommand.emote()
+	if arguments[2] then
+		if cmd15(cmdlp) then
+			animationdebounce = false
+			cmdlp.Character.Animate.Disabled = true
+			for i,v in pairs(cmdlp.Character.Humanoid:GetPlayingAnimationTracks()) do
+				v:Stop()
+			end
+            local emote_name = {unpack(arguments)}
+            table.remove(emote_name, 1)
+            emote_name = table.concat(emote_name, " ")
+            
+			lower = string.lower(emote_name)
+			for i,animid in pairs(animationlist) do
+				if lower == string.sub(string.lower(tostring(i)), 1, #lower) then
+					
+					animationdebounce = true
+					local Anim = Instance.new("Animation")
+					Anim.AnimationId = game:GetObjects("rbxassetid://"..animid)[1].AnimationId
+					local anim = cmdlp.Character.Humanoid:LoadAnimation(Anim)
+					anim:Play()
+                    anim:AdjustWeight(10)
+					anim.Stopped:Connect(function()
+						cmdlp.Character.Animate.Disabled = false
+						animationdebounce = false
+					end)
+					break
+				end
+			end
+			cmdlp.Character.Humanoid:GetPropertyChangedSignal("MoveDirection"):Connect(function()
+				if cmdlp.Character.Humanoid.MoveDirection ~= VectorZero and animationdebounce == true then
+					for i,v in pairs(cmdlp.Character.Humanoid:GetPlayingAnimationTracks()) do
+						v:Stop()
+					end
+				end
+			end)
+			opx("-","Now playing emote")
+		else
+			opx("*","R15 is needed for this command!")
+		end
+	else
+		opx("*","2 arguments are needed for this command!")
+	end
+end
+
+function useCommand.chatframe()
+	if arguments[2] then
+		target = findplr(arguments[2])
+		if target then
+			game:GetService("Chat"):Chat(target.Character.Head,getstring(3),Enum.ChatColor.White)
+			game:GetService("StarterGui"):SetCore("ChatMakeSystemMessage", {
+				Text = "["..target.Name.."]: "..getstring(3);
+				Color = Color3.fromRGB(255,255,255);
+				Font = Enum.Font.SourceSansBold;TextSize = 18
+			})
+			opx("-","Forced "..target.Name.." to say "..getstring(3))
+		else
+			opx("*","Player does not exist!")
+		end
+	else
+		opx("*","2 arguments are needed for this command!")
+	end
+end
+
+local fbc = false
+function useCommand.forcebubblechat()
+	fbc = true
+	opx("-","Started bubble chat")
+	if fbc == true then
+		cmdp.PlayerAdded:connect(function(plr)
+			plr.Chatted:connect(function(msg)
+				if fbc == true then
+					game:GetService("Chat"):Chat(plr.Character.Head,msg,Enum.ChatColor.White)
+				end
+			end)
+		end) 
+		for i,v in pairs(cmdp:GetPlayers()) do
+			v.Chatted:connect(function(msg)
+				if fbc == true then
+					game:GetService("Chat"):Chat(v.Character.Head,msg,Enum.ChatColor.White)
+				end
+			end)
+		end
+	end
+end
+
+function useCommand.unforcebubblechat()
+	fbc = false
+	opx("-","Stopped bubble chat")
+end
+
+local IESPenabled = false
+function useCommand.itemesp()
+	opx("-","IESP Enabled")
+	IESPenabled = true
+	for _,i in pairs(workspace:GetDescendants()) do
+		if i:IsA("BasePart") and i.Parent.ClassName ~= "Accessory" then
+			local pi = i.Name:lower()
+			local z = string.find(pi,"handle")
+			local z1 = string.find(pi,"tool")
+			local z2 = string.find(pi,"item")
+			if z ~= nil or z1 ~= nil or z2 ~= nil then
+				IESP(i)
+			end
+		end
+	end
+end
+
+function useCommand.unitemesp()
+	opx("-","IESP Disabled")
+	IESPenabled = false
+	for _,i in pairs(workspace:GetDescendants()) do
+		for a,v in pairs(cmdlp.PlayerGui:GetChildren()) do
+			if v.Name == i:GetFullName()..'_IESP' then
+				v:Destroy()
+			end
+		end
+	end
+end
+
+function useCommand.setdiscord()
+	if arguments[2] then
+		arguments[2] = arguments[2]:gsub('#',' ')
+		discordTag = arguments[2]
+		updatesaves()
+		opx("-","Set discord to "..arguments[2])
+	else
+		opx("*","2 arguments are needed for this command!")
+	end
+end
+
+function useCommand.saydiscord()
+	if arguments[2] == "cb" or arguments[2] == "copy" then
+		setclipboard(discordTag)
+	end
+	sayremote:FireServer(discordTag, "All")
+	opx("-","Said discord in chat")
+end
+
+function useCommand.removecustombodyparts()
+	if cmd6(cmdlp) then
+		opx("-","Removed all custom body parts")
+		for i,c in pairs(cmdlp.Character:GetChildren()) do
+			if c:IsA("CharacterMesh") then
+				c:Destroy()
+			end
+		end
+	else
+		opx("*","You need to be R6 for this command!")
+	end
+end
+
+function useCommand.insane()
+	if cmdlp.Character:FindFirstChild("Humanoid").RigType == Enum.HumanoidRigType.R6 then
+		opx("-","You are now insane")
+		local pc = cmdlp.Character
+		Spas = Instance.new("Animation")
+		Spas.AnimationId = "rbxassetid://33796059"
+		insane = pc.Humanoid:LoadAnimation(Spas)
+		insane:Play()
+		insane:AdjustSpeed(99)
+	else
+		opx("*","R6 is needed for this command")
+	end
+end
+
+function useCommand.hotkeyaimbot()
+	if arguments[2] then
+		hotkeyaimbot = arguments[2]
+		updatesaves()
+		opx("-","Hotkey set to "..arguments[2])
+	else
+		opx("*","A key is required")
+	end
+end
+
+function useCommand.hotkeyesp()
+	if arguments[2] then
+		hotkeyesp = arguments[2]
+		updatesaves()
+		opx("-","Hotkey set to "..arguments[2])
+	else
+		opx("*","A key is required")
+	end
+end
+
+function useCommand.admindetect()
+	Scrollingad:ClearAllChildren()
+	if cmdlp.PlayerGui:FindFirstChild("HDAdminGUIs") then
+		opx("-","HDADMIN found, make sure to run the command 'admins' in it")
+		adframe.Visible = true
+		CreateADLabel("","")
+		CreateADLabel("","")
+		for i,v in pairs(cmdrs.HDAdminClient.Signals.RetrieveServerRanks:InvokeServer()) do
+			CreateADLabel(v.Player.Name.." | HDADMIN")
+	 end
+		cmdp.PlayerAdded:Connect(function(JoinedPlayer)
+			for i,v in pairs(cmdrs.HDAdminClient.Signals.RetrieveServerRanks:InvokeServer()) do
+				if v.Player == JoinedPlayer then
+					CreateADLabel(v.Player.Name.." | HDADMIN")
+				end
+			end
+		end)
+	elseif workspace:FindFirstChild("Kohl's Admin Infinite") then
+		opx("-","KOHL'S found")
+		adframe.Visible = true
+		CreateADLabel("","")
+		CreateADLabel("","")
+		for i,v in pairs(cmdrs:GetDescendants()) do
+			if v.Name == "log" then
+				adminTable = v.Parent:FindFirstChildOfClass("StringValue")
+			end
+		end
+		local adminTableS = {{N = "", I = ""}}
+		adminTableS.N = adminTable.Value:split(" ")
+		for i,v in pairs(adminTableS.N) do
+			adminTableS.N[i] = adminTableS.N[i]:gsub("-","")
+			adminTableS.N[i] = adminTableS.N[i]:sub(0,#adminTableS.N[i]-2)
+			for _,n in pairs(cmdp:GetPlayers()) do 
+				vID = n.UserId
+				z = string.find(adminTableS.N[i],vID)
+				if z ~= nil then
+					CreateADLabel(n.Name,"Staff | KOHLS")
+				end
+			end
+		end 
+		cmdp.PlayerAdded:Connect(function(plr)
+			for i,v in pairs(cmdrs:GetDescendants()) do
+				if v.Name == "log" then
+					adminTable = v.Parent:FindFirstChildOfClass("StringValue")
+				end
+			end
+			local adminTableS = {{N = "", I = ""}}
+			adminTableS.N = adminTable.Value:split(" ")
+			for i,v in pairs(adminTableS.N) do
+				adminTableS.N[i] = adminTableS.N[i]:gsub("-","")
+				adminTableS.N[i] = adminTableS.N[i]:sub(0,#adminTableS.N[i]-2)
+				vID = plr.UserId
+				z = string.find(adminTableS.N[i],vID)
+				if z ~= nil then
+					CreateADLabel(plr.Name,"Staff | KOHLS")
+				end
+			end
+		end)
+	else
+		opx("*","Unable to detect an adminGUI")
+	end
+end
+
+function useCommand.futurelighting()
+	opx("-","Set lighting to future")
+	savedLight = gethiddenproperty(game.Lighting, "Technology")
+	sethiddenproperty(game.Lighting, "Technology", Enum.Technology.Future)
+end
+
+function useCommand.unfuturelighting()
+	opx("-","Set lighting back to normal")
+	sethiddenproperty(game.Lighting, "Technology", savedLight)
+end
+
+function useCommand.streamermode()
+	opx("-","Streamer Mode enabled")
+	for i,v in pairs(cmdp:GetChildren()) do
+		if v.Name ~= cmdlp.Name and v.Character and v.Character:FindFirstChild("Head") then 
+			local char = v.Character
+			local head = char:FindFirstChild('Head')
+			local m = Instance.new("Model", char) m.Name = ""
+			local cl = char.Head:Clone() cl.Parent = m 
+			local hum = Instance.new("Humanoid", m) 
+			hum.Name = "NameTag" 
+			hum.MaxHealth = v.Character.Humanoid.MaxHealth
+			wait()
+			hum.Health = v.Character.Humanoid.Health
+			cl.CanCollide = false
+			local weld = Instance.new("Weld", cl) weld.Part0 = cl weld.Part1 = char.Head
+			char.Head.Transparency = 1
+		end
+	end
+	for i,v in pairs(cmdp:GetChildren()) do
+		v.CharacterAdded:Connect(function(v)
+			wait(2)
+			local char = v
+			local head = char.Head
+			local m = Instance.new("Model", char) m.Name = ""
+			local cl = char.Head:Clone() cl.Parent = m 
+			local hum = Instance.new("Humanoid", m) 
+			hum.Name = "NameTag" 
+			hum.MaxHealth = char.Humanoid.MaxHealth
+			wait()
+			hum.Health = char.Humanoid.Health
+			cl.CanCollide = false
+			local weld = Instance.new("Weld", cl) weld.Part0 = cl weld.Part1 = char.Head
+			char.Head.Transparency = 1
+		end)
+	end 
+	cmdp.PlayerAdded:Connect(function(v)
+		wait(2)
+		local char = v.Character
+		local head = char.Head
+		local m = Instance.new("Model", char) m.Name = ""
+		local cl = char.Head:Clone() cl.Parent = m 
+		local hum = Instance.new("Humanoid", m) 
+		hum.Name = "NameTag" 
+		hum.MaxHealth = char.Humanoid.MaxHealth
+		wait()
+		hum.Health = char.Humanoid.Health
+		cl.CanCollide = false
+		local weld = Instance.new("Weld", cl) weld.Part0 = cl weld.Part1 = char.Head
+		char.Head.Transparency = 1
+	end)
+	local Chat = cmdlp.PlayerGui.Chat:WaitForChild("Frame").ChatChannelParentFrame["Frame_MessageLogDisplay"].Scroller
+	Chat.ChildAdded:Connect(function(fr)
+		if fr:IsA("Frame") then
+			local frg = fr.TextLabel.TextButton.Text
+			fr.TextLabel.TextButton.Text = ""
+		end
+	end)
+	local Players = game:GetService("CoreGui").RobloxGui.PlayerListMaster.OffsetFrame.PlayerScrollList.SizeOffsetFrame.ScrollingFrameContainer.ScrollingFrameClippingFrame.ScollingFrame.OffsetUndoFrame
+	for i,fr in pairs(Players:GetDescendants()) do
+		if fr:IsA("TextLabel") then
+			fr.Text = ""
+		end
+	end
+	Players.DescendantAdded:Connect(function(fr)
+		if fr:IsA("TextLabel") then
+			fr.Text = ""
+		end
+	end)
+end
+
+function useCommand.permflyspeed()
+	if cmdnum(arguments[2]) then
+		opx("-","Perm fly speed updated to "..arguments[2])
+		permflyspeed = arguments[2]
+		updatesaves()
+	else
+		opx("*","2 arguments are required for this command")
+	end
+end
+
+local Loopto = false
+function useCommand.loopgoto()
+	if arguments[2] then
+		target = findplr(arguments[2])
+		if target then
+			if target.Character and target.Character:FindFirstChild('Humanoid') then
+				Loopto = true
+				opx("-","Now LoopTping "..target.Name)
+				while Loopto do
+					cmdlp.Character.HumanoidRootPart.CFrame = target.Character.HumanoidRootPart.CFrame
+					wait()
+				end
+			end
+		else
+			opx("*","Player does not exist!")
+		end
+	else
+		opx("*","2 arguments are needed for this command!")
+	end
+end
+
+function useCommand.unloopgoto()
+	Loopto = false
+	opx("-","No longer LoopTping")
+end
+
+stopDupeMid = false
+function useCommand.dupegears()
+	if cmdnum(arguments[2]) then
+		local DroppedTools = {}
+		opx("-","Duping tools until it reaches "..arguments[2])
+		stopDupeMid = false
+		local savepos = cmdlp.Character.HumanoidRootPart.CFrame
+		cmdlp.Character.HumanoidRootPart.CFrame = CFrame.new(0,10000000,0)
+		wait(.2)
+		for i = 1,arguments[2] do
+			if stopDupeMid then break end
+			cmdlp.Character.HumanoidRootPart.CFrame = CFrame.new(0,10000000,0)
+			for i,a in pairs(cmdlp.Backpack:GetDescendants()) do
+				if a:IsA("Tool") then
+					a.Parent = cmdlp.Character
+					wait(.1)
+					a.Parent = workspace
+					table.insert(DroppedTools, a)
+				end
+			end
+			cmdlp.Character:BreakJoints()
+			cmdlp.CharacterAdded:wait()
+			cmdlp.Character:WaitForChild("HumanoidRootPart").CFrame = savepos
+			wait(.1)
+			if stopDupeMid then break end
+		end
+		for _,v in pairs(DroppedTools) do
+			firetouchinterestX(v.Handle)
+		end
+		cmdlp.Character.HumanoidRootPart.CFrame = savepos
+	else
+		opx("*","This command requires 2 arguments")
+	end
+end
+
+function useCommand.stopdupegears()
+	stopDupeMid = true
+	opx("-","Stopped dupe tools")
+end
+
+function useCommand.permwalkspeed()
+	if cmdnum(arguments[2]) then
+		opx("-","Perm walkspeed updated to "..arguments[2])
+		permwalkspeed = arguments[2]
+		updatesaves()
+	else
+		opx("*","2 arguments are required for this command")
+	end
+end
+
+function useCommand.permmaxslopeangle()
+	if cmdnum(arguments[2]) then
+		opx("-","Perm maxslopeangle updated to "..arguments[2])
+		permmaxsl = arguments[2]
+		updatesaves()
+	else
+		opx("*","2 arguments are required for this command")
+	end
+end
+
+function useCommand.permjumppower()
+	if cmdnum(arguments[2]) then
+		opx("-","Perm jumppower updated to "..arguments[2])
+		permjumppower = arguments[2]
+		updatesaves()
+	else
+		opx("*","2 arguments are required for this command")
+	end
+end
+
+function useCommand.permhipheight()
+	if cmdnum(arguments[2]) then
+		opx("-","Perm hipheight updated to "..arguments[2])
+		permhipheight = arguments[2]
+		updatesaves()
+	else
+		opx("*","2 arguments are required for this command")
+	end
+end
+
+function useCommand.permgravity()
+	if cmdnum(arguments[2]) then
+		opx("-","Perm gravity updated to "..arguments[2])
+		permgravity = arguments[2]
+		updatesaves()
+	else
+		opx("*","2 arguments are required for this command")
+	end
+end
+
+function useCommand.clearoutput()
+	output1.Text = "";output2.Text = "";output3.Text = "";output4.Text = "";output5.Text = "";output6.Text = "";output7.Text = "";output8.Text = "";output9.Text = ""
+end
+
+function useCommand.gotospawn()
+	opx("-","Teleported to spawn")
+	for i,v in pairs(workspace:GetDescendants()) do
+		if v:IsA("SpawnLocation") then
+			cmdlp.Character.HumanoidRootPart.CFrame = v.CFrame
+			break
+		end
+	end
+end
+
+function useCommand.gotobp()
+	if arguments[2] then
+		target = findplr(arguments[2])
+		if target then
+			game:GetService("TweenService"):Create(cmdlp.Character.HumanoidRootPart, TweenInfo.new(1, Enum.EasingStyle.Linear), {CFrame = target.Character.HumanoidRootPart.CFrame}):Play()
+			opx("-","Now bypass teleporting to "..target.Name)
+		else
+			opx("*","Player does not exist!")
+		end
+	else
+		opx("*","2 arguments are needed for this command!")
+	end
+end
+
+Muted = {}
+
+function useCommand.supermute()
+	opx("-","Super muted game")
+	mutealls = true
+	repeat wait()
+		for i,v in pairs(workspace:GetDescendants()) do
+			if v:IsA("Sound") then
+				v.Playing = false
+			end
+		end
+	until mutealls == false
+end
+
+function ReloadGui(plr)
+	arguments = {"unmute",plr}
+	useCommand[arguments[1]]()
+	useCommand["unsupermute"]()
+end
+
+function useCommand.unsupermute()
+	opx("-","UnSuper muted game")
+	mutealls = false
+end
+
+local forceplayConns = {}
+local allForcePlayConn = nil
+local forcePlayLoop = nil
+
+function ForcePlayFind(v, tablex, once)
+	if once then
+		local onceAudios = {}
+		for x,y in pairs(v.Character:GetChildren()) do
+			if y:IsA("Tool") then
+				for c,m in pairs(y:GetDescendants()) do
+					if m:IsA("Sound") then
+						m.Playing = true
+					end
+				end
+			end
+		end
+		for x,y in pairs(v.Backpack:GetDescendants()) do
+			if y:IsA("Sound") then
+				y.Playing = true
+			end
+		end
+		return
+	end
+	pcall(function()
+		for x,y in pairs(v.Character:GetChildren()) do
+			if y:IsA("Tool") then
+				for c,m in pairs(y:GetDescendants()) do
+					if m:IsA("Sound") then
+						m.Playing = true
+					end
+				end
+			end
+		end
+		for x,y in pairs(v.Backpack:GetDescendants()) do
+			if y:IsA("Sound") then
+				y.Playing = true
+			end
+		end
+	end)
+end
+
+function ForcePlayLoop()
+   	forcePlayLoop = game:GetService("RunService").RenderStepped:Connect(function()
+		for i,v in pairs(forceplayConns) do
+			ForcePlayFind(v[1], v)
+		end
+	end)
+end
+
+function useCommand.backpackplay()
+	if allForcePlayConn then
+		forceplayConns = {}
+		allForcePlayConn:Disconnect()
+		allForcePlayConn = nil
+		forcePlayLoop:Disconnect()
+		forcePlayLoop = nil
+		opx("-","Backpack play all is no longer enabled")
+		return
+	end
+	if not arguments[2] or arguments[2] == "all" then
+		opx("-","Backpack play all is now enabled")
+		forceplayConns = {}
+		for i,v in pairs(cmdp:GetPlayers()) do
+			table.insert(forceplayConns, {v, x = {}})
+		end
+		allForcePlayConn = cmdp.PlayerAdded:Connect(function(v)
+			table.insert(forceplayConns, {v, x = {}})
+		end)
+		if not forcePlayLoop then
+			ForcePlayLoop()
+		end
+	elseif arguments[2] and arguments[2] ~= "all" then
+		local target = findplr(arguments[2])
+		if not target then
+			opx("*","Player does not exist!")
+			return
+		end
+		local targetWasIn = false
+		for i,v in pairs(forceplayConns) do
+			if target == v[1] then
+				targetWasIn = true
+				table.remove(forceplayConns, i)
+			end
+		end
+		if targetWasIn then
+			if #forceplayConns == 0 then
+				forcePlayLoop:Disconnect()
+				forcePlayLoop = nil
+			end
+			opx("-","Backpack play "..target.Name.." is no longer enabled")
+			return
+		end
+		opx("-","Backpack play "..target.Name.." is now enabled")
+		table.insert(forceplayConns, {target, x = {}})
+		if not forcePlayLoop then
+			ForcePlayLoop()
+		end
+	end
+end
+
+function useCommand.unforceplay()
+	if not arguments[2] or arguments[2] == "all" then
+		forceplayConns = {}
+		pcall(function() allForcePlayConn:Disconnect()
+		allForcePlayConn = nil  end)
+		pcall(function() forcePlayLoop:Disconnect()
+		forcePlayLoop = nil end)
+		opx("-","Force play all is no longer enabled")
+	elseif arguments[2] and arguments[2] ~= "all" then
+		local target = findplr(arguments[2])
+		if not target then
+			opx("*","Player does not exist!")
+			return
+		end
+		local targetWasIn = false
+		for i,v in pairs(forceplayConns) do
+			if target == v[1] then
+				targetWasIn = true
+				table.remove(forceplayConns, i)
+			end
+		end
+		if targetWasIn then
+			if #forceplayConns == 0 then
+				forcePlayLoop:Disconnect()
+				forcePlayLoop = nil
+			end
+			opx("-","Force play "..target.Name.." is no longer enabled")
+			return
+		else
+			opx("*","Force play "..target.Name.." was not enabled")
+		end
+	end
+end
+
+local allMuteConn = nil
+local muteConns = {}
+local muteLoop = nil
+
+function MuteFind(v, tablex, once)
+	if once then
+		local onceAudios = {}
+		for x,y in pairs(v.Character:GetChildren()) do
+			if y:IsA("Tool") then
+				for c,m in pairs(y:GetDescendants()) do
+					if m:IsA("Sound") then
+						m.Playing = false
+					end
+				end
+			end
+		end
+		for x,y in pairs(v.Backpack:GetDescendants()) do
+			if y:IsA("Sound") then
+				y.Playing = false
+			end
+		end
+		return
+	end
+	pcall(function()
+		for x,y in pairs(v.Character:GetChildren()) do
+			if y:IsA("Tool") then
+				for c,m in pairs(y:GetDescendants()) do
+					if m:IsA("Sound") then
+						m.Playing = false
+					end
+				end
+			end
+		end
+		for x,y in pairs(v.Backpack:GetDescendants()) do
+			if y:IsA("Sound") then
+				y.Playing = false
+			end
+		end
+	end)
+end
+
+function MuteLoop()
+   	muteLoop = game:GetService("RunService").RenderStepped:Connect(function()
+		for i,v in pairs(muteConns) do
+			MuteFind(v[1], v)
+		end
+	end)
+end
+
+function useCommand.mute()
+	if allMuteConn then
+		muteConns = {}
+		allMuteConn:Disconnect()
+		allMuteConn = nil
+		muteLoop:Disconnect()
+		muteLoop = nil
+		opx("-","Mute all is no longer enabled")
+		return
+	end
+	if not arguments[2] or arguments[2] == "all" then
+		opx("-","Mute all is now enabled")
+		muteConns = {}
+		for i,v in pairs(cmdp:GetPlayers()) do
+			table.insert(muteConns, {v, x = {}})
+		end
+		allMuteConn = cmdp.PlayerAdded:Connect(function(v)
+			table.insert(muteConns, {v, x = {}})
+		end)
+		if not muteLoop then
+			MuteLoop()
+		end
+	elseif arguments[2] and arguments[2] ~= "all" then
+		local target = findplr(arguments[2])
+		if not target then
+			opx("*","Player does not exist!")
+			return
+		end
+		local targetWasIn = false
+		for i,v in pairs(muteConns) do
+			if target == v[1] then
+				targetWasIn = true
+				table.remove(muteConns, i)
+			end
+		end
+		if targetWasIn then
+			if #muteConns == 0 then
+				muteLoop:Disconnect()
+				muteLoop = nil
+			end
+			opx("-","Mute "..target.Name.." is no longer enabled")
+			return
+		end
+		opx("-","Mute "..target.Name.." is now enabled")
+		table.insert(muteConns, {target, x = {}})
+		if not muteLoop then
+			MuteLoop()
+		end
+	end
+end
+
+function useCommand.unmute()
+	if not arguments[2] or arguments[2] == "all" then
+		muteConns = {}
+		pcall(function() allMuteConn:Disconnect()
+		allMuteConn = nil  end)
+		pcall(function() muteLoop:Disconnect()
+		muteLoop = nil end)
+		opx("-","Mute all is no longer enabled")
+	elseif arguments[2] and arguments[2] ~= "all" then
+		local target = findplr(arguments[2])
+		if not target then
+			opx("*","Player does not exist!")
+			return
+		end
+		local targetWasIn = false
+		for i,v in pairs(muteConns) do
+			if target == v[1] then
+				targetWasIn = true
+				table.remove(muteConns, i)
+			end
+		end
+		if targetWasIn then
+			if #muteConns == 0 then
+				muteLoop:Disconnect()
+				muteLoop = nil
+			end
+			opx("-","Mute "..target.Name.." is no longer enabled")
+			return
+		else
+			opx("*","Mute "..target.Name.." was not enabled")
+		end
+	end
+end
+
+cmdp.PlayerRemoving:Connect(function(targ)
+	for i,v in pairs(muteConns) do
+		if v[1] == targ then
+			table.remove(muteConns, i)
+		end
+	end
+	for i,v in pairs(forceplayConns) do
+		if v[1] == targ then
+			table.remove(forceplayConns, i)
+		end
+	end
+end)
+
+function useCommand.cutmuteloop()
+	muteall = false
+	opx("-","Stopped mute loop")
+end
+
+xAtt = {}
+function useCommand.attachmenttruesight()
+	opx("-","Attachment truesight is now active")
+	for i,v in pairs(workspace:GetDescendants()) do
+		if v:IsA("Attachment") then
+			v.Visible = true
+			table.insert(xAtt, v)
+		end
+	end
+end
+
+function useCommand.unattachmenttruesight()
+	opx("-","Attachment truesight is no longer active")
+	for i,v in pairs(xAtt) do
+		v.Visible = true
+	end
+	xAtt = {}
+end
+
+function useCommand.vgoto()
+	if arguments[2] then
+		target = findplr(arguments[2])
+		if target then
+			opx("-","Now vehicle teleporting to "..target.Name)
+			local Car = cmdlp.Character.Humanoid.SeatPart
+			Car.Parent.Parent:MoveTo(target.Character.HumanoidRootPart.Position)
+		else
+			opx("*","Player does not exist!")
+		end
+	else
+		opx("*","2 arguments are needed for this command!")
+	end
+end
+
+function useCommand.vfreegoto()
+	if arguments[4] then
+		opx("-","Now vehicle teleporting to pos")
+		local Car = cmdlp.Character.Humanoid.SeatPart
+		Car.Parent.Parent:MoveTo(arguments[2], arguments[3], arguments[4])
+	else
+		opx("*","4 arguments are needed for this command!")
+	end
+end
+
+function useCommand.vloadpos()
+	if arguments[2] then
+		wpNS = getstring(2)
+		for i,v in pairs(WPs) do
+			local xc = WPs[i].C[1]
+			local yc = WPs[i].C[2]
+			local zc = WPs[i].C[3]
+			if tostring(WPs[i].N) == tostring(wpNS) then
+				local Car = cmdlp.Character.Humanoid.SeatPart
+				Car.Parent.Parent:MoveTo(xc,yc,zc)
+			end
+		end
+		opx("Teleported to "..tostring(wpNS))
+	else
+		opx("*","2 arguments are needed for this command!")
+	end
+end
+
+function useCommand.vgotopart()
+	if arguments[2] then
+		opx("-","Now vehicle teleporting to part")
+		for i,v in pairs(workspace:GetDescendants()) do
+			if v.Name == getstring(2) then
+				local Car = cmdlp.Character.Humanoid.SeatPart
+				Car.Parent.Parent:MoveTo(v.Position)
+				break
+			end
+		end
+	else
+		opx("*","2 arguments are needed for this command!")
+	end
+end
+
+function useCommand.vgotoclass()
+	if arguments[2] then
+		opx("-","Now vehicle teleporting to class")
+		for i,v in pairs(workspace:GetDescendants()) do
+			if v.ClassName == getstring(2) then
+				local Car = cmdlp.Character.Humanoid.SeatPart
+				Car.Parent.Parent:MoveTo(v.Position)
+				break
+			else
+				opx("*","Part does not exist")
+			end
+		end
+	else
+		opx("*","2 arguments are needed for this command!")
+	end
+end
+
+carParts = {}
+function useCommand.vnoclip()
+	opx("-","Now vehicle noclipping")
+	local Car = cmdlp.Character.Humanoid.SeatPart
+	for i,v in pairs(Car.Parent.Parent:GetDescendants()) do
+		if v:IsA("BasePart") then
+			if v.CanCollide then
+				v.CanCollide = false
+				table.insert(carParts, v)
+			end
+		end
+	end
+end
+
+function useCommand.vclip()
+	opx("-","No longer vehicle noclipping")
+	local Car = cmdlp.Character.Humanoid.SeatPart
+	for i,v in pairs(carParts) do
+		if v:IsA("BasePart") then
+			v.CanCollide = true
+		end
+	end
+end
+
+function useCommand.robloxversion()
+	opx("-","Roblox is on version: "..version().." - ".._VERSION)
+end
+
+
+ManageHolderHotkey = Instance.new("Frame", getParent)
+MangeScrollHotkey = Instance.new("ScrollingFrame", getParent)
+BtnAddHotkey = Instance.new("TextButton", getParent)
+BtnClearHotkey = Instance.new("TextButton", getParent)
+ManageTitleHotkey = Instance.new("TextLabel", getParent)
+SlideOutHotkey = Instance.new("Frame", getParent)
+Edit1Hotkey = Instance.new("TextBox", getParent)
+Edit2Hotkey = Instance.new("TextBox", getParent)
+Edit3Hotkey = Instance.new("TextBox", getParent)
+TitleSlideHotkey = Instance.new("TextLabel", getParent)
+CancelBtnHotkey = Instance.new("TextButton", getParent)
+ApplyBtnHotkey = Instance.new("TextButton", getParent)
+BtnExitHotkey = Instance.new("TextButton", getParent)
+
+ManageHolderHotkey.Name = "ManageHolderHotkey"
+ManageHolderHotkey.Parent = Unnamed
+ManageHolderHotkey.BackgroundColor3 = Color3.fromRGB(52, 52, 52)
+ManageHolderHotkey.BackgroundTransparency = -0.010
+ManageHolderHotkey.BorderSizePixel = 0
+ManageHolderHotkey.Position = UDim2.new(0.33610791, 0, 0.279678553, 0)
+ManageHolderHotkey.Size = UDim2.new(0, 424, 0, 294)
+ManageHolderHotkey.Active = true
+createDrag(ManageHolderHotkey)
+ManageHolderHotkey.Visible = false
+
+MangeScrollHotkey.Name = "MangeScrollHotkey"
+MangeScrollHotkey.Parent = ManageHolderHotkey
+MangeScrollHotkey.BackgroundColor3 = Color3.fromRGB(58, 58, 58)
+MangeScrollHotkey.BorderSizePixel = 0
+MangeScrollHotkey.Position = UDim2.new(0.0268278271, 0, 0.10493198, 0)
+MangeScrollHotkey.Size = UDim2.new(0, 401, 0, 214)
+
+function Template1(name,entry)
+	local TemplateFrame = Instance.new("Frame", getParent)
+	local TemplateName = Instance.new("TextLabel", getParent)
+	local TemplateBtnRemove = Instance.new("TextButton", getParent)
+	local TemplateBtnAdd = Instance.new("TextButton", getParent)
+	local alls2 = 5
+	for i,v in pairs(MangeScrollHotkey:GetChildren()) do
+		if v then
+			alls2 = v.Size.Y.Offset + alls2+5
+		end
+		if not v then
+			alls2 = 5
+		end
+	end
+	TemplateFrame.Name = name
+	TemplateFrame.Parent = MangeScrollHotkey
+	TemplateFrame.BackgroundColor3 = Color3.fromRGB(77, 77, 77)
+	TemplateFrame.BorderSizePixel = 0
+	TemplateFrame.Position = UDim2.new(-1,0,0,alls2)
+	TemplateFrame.Size = UDim2.new(0, 368, 0, 19)
+
+	TemplateName.Name = "TemplateName"
+	TemplateName.Parent = TemplateFrame
+	TemplateName.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+	TemplateName.BackgroundTransparency = 1.000
+	TemplateName.BorderSizePixel = 0
+	TemplateName.Position = UDim2.new(0.0231884252, 0, 0, 0)
+	TemplateName.Size = UDim2.new(0, 191, 0, 19)
+	TemplateName.Font = Enum.Font.GothamBlack
+	TemplateName.Text = name.."|"..entry
+	TemplateName.TextColor3 = Color3.fromRGB(255, 255, 255)
+	TemplateName.TextSize = 14.000
+	TemplateName.TextXAlignment = Enum.TextXAlignment.Left
+
+	TemplateBtnRemove.Name = "TemplateBtnRemove"
+	TemplateBtnRemove.Parent = TemplateFrame
+	TemplateBtnRemove.BackgroundColor3 = Color3.fromRGB(176, 176, 176)
+	TemplateBtnRemove.BackgroundTransparency = 0.700
+	TemplateBtnRemove.BorderSizePixel = 0
+	TemplateBtnRemove.Position = UDim2.new(0.859420359, 0, 0, 0)
+	TemplateBtnRemove.Size = UDim2.new(0, 51, 0, 19)
+	TemplateBtnRemove.Font = Enum.Font.Gotham
+	TemplateBtnRemove.Text = "Remove"
+	TemplateBtnRemove.TextColor3 = Color3.fromRGB(255, 255, 255)
+	TemplateBtnRemove.TextSize = 12.000
+	TemplateBtnRemove.MouseButton1Down:Connect(function()
+		table.remove(hkBinds,entry)
+		TemplateBtnRemove.Parent:Destroy()
+		updatesaves()
+	end)
+
+	TemplateBtnAdd.Name = "TemplateBtnAdd"
+	TemplateBtnAdd.Parent = TemplateFrame
+	TemplateBtnAdd.BackgroundColor3 = Color3.fromRGB(176, 176, 176)
+	TemplateBtnAdd.BackgroundTransparency = 0.700
+	TemplateBtnAdd.BorderSizePixel = 0
+	TemplateBtnAdd.Position = UDim2.new(0.699094296, 0, 0, 0)
+	TemplateBtnAdd.Size = UDim2.new(0, 51, 0, 19)
+	TemplateBtnAdd.Font = Enum.Font.Gotham
+	TemplateBtnAdd.Text = "Edit"
+	TemplateBtnAdd.TextColor3 = Color3.fromRGB(255, 255, 255)
+	TemplateBtnAdd.TextSize = 12.000
+	TemplateBtnAdd.MouseButton1Down:Connect(function()
+		SlideOutHotkey.Visible = true
+		SlideOutHotkey:TweenSize(UDim2.new(0, 215, 0, 294), 'In', 'Quint', 0.5)
+		CurrentEdit = entry
+		TitleSlideHotkey.Text = hkBinds[entry].C
+		updatesaves()
+	end)
+
+	TemplateFrame:TweenPosition(UDim2.new(0,3,0,alls2), 'In', 'Quint', 0.5)
+end
+
+BtnAddHotkey.Name = "BtnAddHotkey"
+BtnAddHotkey.Parent = ManageHolderHotkey
+BtnAddHotkey.BackgroundColor3 = Color3.fromRGB(58, 58, 58)
+BtnAddHotkey.BorderSizePixel = 0
+BtnAddHotkey.Position = UDim2.new(0.026827829, 0, 0.864668369, 0)
+BtnAddHotkey.Size = UDim2.new(0, 85, 0, 33)
+BtnAddHotkey.Font = Enum.Font.Gotham
+BtnAddHotkey.Text = "Add"
+BtnAddHotkey.TextColor3 = Color3.fromRGB(255, 255, 255)
+BtnAddHotkey.TextSize = 14.000
+BtnAddHotkey.MouseButton1Down:Connect(function()
+	SlideOutHotkey.Visible = true
+	SlideOutHotkey:TweenSize(UDim2.new(0, 215, 0, 294), 'In', 'Quint', 0.5)
+	hkBinds[#hkBinds+1] = {K = "N/A", C = "Unnamed"}
+	CurrentEdit = #hkBinds
+	TitleSlideHotkey.Text = hkBinds[#hkBinds].C
+	Template1(hkBinds[#hkBinds].C,#hkBinds)
+	updatesaves()
+end)
+
+BtnClearHotkey.Name = "BtnClearHotkey"
+BtnClearHotkey.Parent = ManageHolderHotkey
+BtnClearHotkey.BackgroundColor3 = Color3.fromRGB(58, 58, 58)
+BtnClearHotkey.BorderSizePixel = 0
+BtnClearHotkey.Position = UDim2.new(0.244457483, 0, 0.864668369, 0)
+BtnClearHotkey.Size = UDim2.new(0, 85, 0, 33)
+BtnClearHotkey.Font = Enum.Font.Gotham
+BtnClearHotkey.Text = "Clear"
+BtnClearHotkey.TextColor3 = Color3.fromRGB(255, 255, 255)
+BtnClearHotkey.TextSize = 14.000
+BtnClearHotkey.MouseButton1Down:Connect(function()
+	MangeScrollHotkey:ClearAllChildren()
+	hkBinds = {}
+	Edit1Hotkey.Text = ""
+	Edit2Hotkey.Text = ""
+	Edit3Hotkey.Text = ""
+	SlideOutHotkey.Visible = false
+	SlideOutHotkey:TweenSize(UDim2.new(0, 0, 0, 294), 'Out', 'Quint', 0.5)
+	CurrentEdit = ""
+	updatesaves()
+end)
+
+ManageTitleHotkey.Name = "ManageTitleHotkey"
+ManageTitleHotkey.Parent = ManageHolderHotkey
+ManageTitleHotkey.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+ManageTitleHotkey.BackgroundTransparency = 1.000
+ManageTitleHotkey.Position = UDim2.new(0.263266504, 0, 0.00765306223, 0)
+ManageTitleHotkey.Size = UDim2.new(0, 200, 0, 32)
+ManageTitleHotkey.Font = Enum.Font.GothamSemibold
+ManageTitleHotkey.Text = "Tobi Hub Hotkey MANAGER"
+ManageTitleHotkey.TextColor3 = Color3.fromRGB(255, 255, 255)
+ManageTitleHotkey.TextSize = 14.000
+
+SlideOutHotkey.Name = "SlideOutHotkey"
+SlideOutHotkey.Parent = ManageHolderHotkey
+SlideOutHotkey.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+SlideOutHotkey.BackgroundTransparency = 0.500
+SlideOutHotkey.BorderSizePixel = 0
+SlideOutHotkey.Position = UDim2.new(-0.507332683, 0, 0, 0)
+SlideOutHotkey.Size = UDim2.new(0, 0, 0, 294)
+SlideOutHotkey.Visible = false
+
+Edit1Hotkey.Name = "Edit1Hotkey"
+Edit1Hotkey.Parent = SlideOutHotkey
+Edit1Hotkey.BackgroundColor3 = Color3.fromRGB(71, 71, 71)
+Edit1Hotkey.BorderSizePixel = 0
+Edit1Hotkey.Position = UDim2.new(0.0325581394, 0, 0.0850340128, 0)
+Edit1Hotkey.Size = UDim2.new(0, 200, 0, 26)
+Edit1Hotkey.Font = Enum.Font.Gotham
+Edit1Hotkey.PlaceholderColor3 = Color3.fromRGB(230, 230, 230)
+Edit1Hotkey.PlaceholderText = "Enter key here"
+Edit1Hotkey.Text = ""
+Edit1Hotkey.TextColor3 = Color3.fromRGB(255, 255, 255)
+Edit1Hotkey.TextSize = 14.000
+
+Edit2Hotkey.Name = "Edit2Hotkey"
+Edit2Hotkey.Parent = SlideOutHotkey
+Edit2Hotkey.BackgroundColor3 = Color3.fromRGB(71, 71, 71)
+Edit2Hotkey.BorderSizePixel = 0
+Edit2Hotkey.Position = UDim2.new(0.0325581394, 0, 0.204081625, 0)
+Edit2Hotkey.Size = UDim2.new(0, 200, 0, 26)
+Edit2Hotkey.Font = Enum.Font.Gotham
+Edit2Hotkey.PlaceholderColor3 = Color3.fromRGB(230, 230, 230)
+Edit2Hotkey.PlaceholderText = "Enter command here"
+Edit2Hotkey.Text = ""
+Edit2Hotkey.TextColor3 = Color3.fromRGB(255, 255, 255)
+Edit2Hotkey.TextSize = 14.000
+
+Edit3Hotkey.Name = "Edit3Hotkey"
+Edit3Hotkey.Parent = SlideOutHotkey
+Edit3Hotkey.BackgroundColor3 = Color3.fromRGB(71, 71, 71)
+Edit3Hotkey.BorderSizePixel = 0
+Edit3Hotkey.Position = UDim2.new(0.0325581394, 0, 0.31292516, 0)
+Edit3Hotkey.Size = UDim2.new(0, 200, 0, 26)
+Edit3Hotkey.Font = Enum.Font.Gotham
+Edit3Hotkey.PlaceholderColor3 = Color3.fromRGB(230, 230, 230)
+Edit3Hotkey.PlaceholderText = "Enter ... here"
+Edit3Hotkey.Text = ""
+Edit3Hotkey.TextColor3 = Color3.fromRGB(255, 255, 255)
+Edit3Hotkey.TextSize = 14.000
+
+TitleSlideHotkey.Name = "TitleSlideHotkey"
+TitleSlideHotkey.Parent = SlideOutHotkey
+TitleSlideHotkey.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+TitleSlideHotkey.BackgroundTransparency = 1.000
+TitleSlideHotkey.Position = UDim2.new(0.0307083577, 0, -0.0161564611, 0)
+TitleSlideHotkey.Size = UDim2.new(0, 200, 0, 32)
+TitleSlideHotkey.Font = Enum.Font.GothamSemibold
+TitleSlideHotkey.Text = "..."
+TitleSlideHotkey.TextColor3 = Color3.fromRGB(255, 255, 255)
+TitleSlideHotkey.TextSize = 14.000
+
+CancelBtnHotkey.Name = "CancelBtnHotkey"
+CancelBtnHotkey.Parent = SlideOutHotkey
+CancelBtnHotkey.BackgroundColor3 = Color3.fromRGB(58, 58, 58)
+CancelBtnHotkey.BorderSizePixel = 0
+CancelBtnHotkey.Position = UDim2.new(0.561230242, 0, 0.442899674, 0)
+CancelBtnHotkey.Size = UDim2.new(0, 85, 0, 33)
+CancelBtnHotkey.Font = Enum.Font.Gotham
+CancelBtnHotkey.Text = "Cancel"
+CancelBtnHotkey.TextColor3 = Color3.fromRGB(255, 255, 255)
+CancelBtnHotkey.TextSize = 14.000
+CancelBtnHotkey.MouseButton1Down:Connect(function()
+	Edit1Hotkey.Text = ""
+	Edit2Hotkey.Text = ""
+	Edit3Hotkey.Text = ""
+	SlideOutHotkey.Visible = false
+	CurrentEdit = ""
+end)
+
+function MakeChanges(title,new)
+	for i,v in pairs(MangeScrollHotkey:GetChildren()) do
+		if v.Name == title then
+			v.Name = new
+			xText = v.TemplateName.Text:split("|")
+			v.TemplateName.Text = new.."|"..xText[2]
+		end
+	end
+end
+
+ApplyBtnHotkey.Name = "ApplyBtnHotkey"
+ApplyBtnHotkey.Parent = SlideOutHotkey
+ApplyBtnHotkey.BackgroundColor3 = Color3.fromRGB(58, 58, 58)
+ApplyBtnHotkey.BorderSizePixel = 0
+ApplyBtnHotkey.Position = UDim2.new(0.0318313837, 0, 0.442899674, 0)
+ApplyBtnHotkey.Size = UDim2.new(0, 85, 0, 33)
+ApplyBtnHotkey.Font = Enum.Font.Gotham
+ApplyBtnHotkey.Text = "Apply"
+ApplyBtnHotkey.TextColor3 = Color3.fromRGB(255, 255, 255)
+ApplyBtnHotkey.TextSize = 14.000
+ApplyBtnHotkey.MouseButton1Down:Connect(function()
+	hkBinds[CurrentEdit] = {K = Edit1Hotkey.Text, C = Edit2Hotkey.Text}
+	MakeChanges(TitleSlideHotkey.Text,Edit2Hotkey.Text)
+	Edit1Hotkey.Text = ""
+	Edit2Hotkey.Text = ""
+	Edit3Hotkey.Text = ""
+	SlideOutHotkey.Visible = false
+	SlideOutHotkey:TweenSize(UDim2.new(0, 0, 0, 294), 'Out', 'Quint', 0.5)
+	CurrentEdit = ""
+	updatesaves()
+end)
+
+BtnExitHotkey.Name = "BtnExitHotkey"
+BtnExitHotkey.Parent = ManageHolderHotkey
+BtnExitHotkey.BackgroundColor3 = Color3.fromRGB(58, 58, 58)
+BtnExitHotkey.BackgroundTransparency = 1.000
+BtnExitHotkey.BorderSizePixel = 0
+BtnExitHotkey.Position = UDim2.new(0.950231194, 0, -0.00778063387, 0)
+BtnExitHotkey.Size = UDim2.new(0, 28, 0, 26)
+BtnExitHotkey.Font = Enum.Font.GothamBold
+BtnExitHotkey.Text = "X"
+BtnExitHotkey.TextColor3 = Color3.fromRGB(255, 255, 255)
+BtnExitHotkey.TextSize = 14.000
+BtnExitHotkey.MouseButton1Down:Connect(function()
+	for i,v in pairs(hkBinds) do
+		if hkBinds.C == "Unnamed" then
+			table.remove(hkBinds,i)
+		end
+	end
+	ManageHolderHotkey.Visible = false
+	Edit1Hotkey.Text = ""
+	Edit2Hotkey.Text = ""
+	Edit3Hotkey.Text = ""
+	SlideOutHotkey.Visible = false
+	SlideOutHotkey:TweenSize(UDim2.new(0, 0, 0, 294), 'Out', 'Quint', 0.5)
+	CurrentEdit = ""
+	updatesaves()
+end)
+
+function useCommand.hotkeynew()
+	if arguments[3] then
+		arguments[2] = arguments[2]:lower()
+		hkBinds[#hkBinds+1] = {K = arguments[2], C = arguments[3]}
+		updatesaves()
+		opx("-","Added "..arguments[3].." to hotkeys")
+	else
+		opx("*","3 arguments are needed for this command!")
+	end
+end
+
+function useCommand.hotkeys()
+	opx("-","Hotkeys opened")
+	MangeScrollHotkey:ClearAllChildren()
+	ManageHolderHotkey.Visible = true
+	for i,v in pairs(hkBinds) do
+		Template1(hkBinds[i].C,i)
+	end
+end
+
+function useCommand.listhotkeys()
+	xHK = #hkBinds.." | "
+	for i = 1,#hkBinds do
+		xHK = xHK..hkBinds[i].K.." - "..hkBinds[i].C..", "
+	end
+	opx("-","Listed hotkeys")
+	opxL("Hotkeys",xHK)
+end
+
+function useCommand.hotkeydel()
+	if arguments[2] then
+		for i = 1,#hkBinds do
+			if hkBinds[i].C == arguments[2] then
+				table.remove(hkBinds[i])
+				updatesaves()
+			end
+		end
+		opx("-","Removed "..arguments[2].." from hotkeys")
+	else
+		opx("*","2 arguments are needed for this command!")
+	end
+end
+
+function useCommand.hotkeysclr()
+	hkBinds = {}
+	updatesaves()
+	opx("-","Cleared all hotkeys")
+end
+
+function useCommand.changestyle()
+	if arguments[2] then
+		opx("-","Style set to "..arguments[2])
+		for i,v in pairs(Unnamed.holder.output:GetChildren()) do
+			if v:IsA("ImageLabel") then
+				output1.Parent = output
+				output2.Parent = output
+				output3.Parent = output
+				output4.Parent = output
+				output5.Parent = output
+				output6.Parent = output
+				output7.Parent = output
+				output8.Parent = output
+				output9.Parent = output
+				v:Destroy()
+			end
+		end
+		entry.BackgroundColor3 = Color3.new(0.117647, 0.117647, 0.117647)
+		output1.TextColor3 = Color3.fromRGB(177, 177, 177)
+		output2.TextColor3 = Color3.fromRGB(177, 177, 177)
+		output3.TextColor3 = Color3.fromRGB(177, 177, 177)
+		output4.TextColor3 = Color3.fromRGB(177, 177, 177)
+		output5.TextColor3 = Color3.fromRGB(177, 177, 177)
+		output6.TextColor3 = Color3.fromRGB(177, 177, 177)
+		output7.TextColor3 = Color3.fromRGB(177, 177, 177)
+		output8.TextColor3 = Color3.fromRGB(177, 177, 177)
+		output9.TextColor3 = Color3.fromRGB(177, 177, 177)
+		cmd.TextColor3 = Color3.fromRGB(177,177,177)
+		cmd.PlaceholderColor3 = Color3.fromRGB(177,177,177)
+		if arguments[2] == "default" or arguments[2] == "rounded" then
+			output.Style = Enum.FrameStyle.RobloxRound
+			dStyle = "rounded"
+			updatesaves()
+		elseif arguments[2] == "bg" then
+			function getAsset(ID)
+				return("http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=420&height=420&assetId="..ID)
+			end
+			output.Style = Enum.FrameStyle.Custom
+			dStyle = "bg "..arguments[3]
+			updatesaves()
+			local iBG = Instance.new("ImageLabel", output)
+			iBG.BackgroundColor3 = Color3.fromRGB(163,182,165)
+			iBG.BackgroundTransparency = 1
+			iBG.BorderSizePixel = 0
+			iBG.Size = UDim2.new(0, 525, 0, 253)
+			output1.Parent = iBG
+			output2.Parent = iBG
+			output3.Parent = iBG
+			output4.Parent = iBG
+			output5.Parent = iBG
+			output6.Parent = iBG
+			output7.Parent = iBG
+			output8.Parent = iBG
+			output9.Parent = iBG
+			iBG.Image = getAsset(arguments[3])
+			iBG.ScaleType = Enum.ScaleType.Crop
+		elseif arguments[2] == "squared" then
+			output.Style = Enum.FrameStyle.RobloxSquare
+			dStyle = "squared"
+			updatesaves()
+		elseif arguments[2] == "blended" then
+			output.Style = Enum.FrameStyle.Custom
+			dStyle = "blended"
+			updatesaves()
+		elseif arguments[2] == "smalled" then
+			output.Style = Enum.FrameStyle.DropShadow
+			dStyle = "smalled"
+			updatesaves()
+		elseif arguments[2] == "light" or arguments[2] == "lightmode" then
+			entry.BackgroundColor3 = Color3.fromRGB(170, 170, 170)
+			output1.TextColor3 = Color3.fromRGB(1, 1, 1)
+			output2.TextColor3 = Color3.fromRGB(1, 1, 1)
+			output3.TextColor3 = Color3.fromRGB(1, 1, 1)
+			output4.TextColor3 = Color3.fromRGB(1, 1, 1)
+			output5.TextColor3 = Color3.fromRGB(1, 1, 1)
+			output6.TextColor3 = Color3.fromRGB(1, 1, 1)
+			output7.TextColor3 = Color3.fromRGB(1, 1, 1)
+			output8.TextColor3 = Color3.fromRGB(1, 1, 1)
+			output9.TextColor3 = Color3.fromRGB(1, 1, 1)
+			cmd.TextColor3 = Color3.fromRGB(1,1,1)
+			cmd.PlaceholderColor3 = Color3.fromRGB(1,1,1)
+			if arguments[3] then
+				if arguments[3] == "blue" then
+					output.Style = Enum.FrameStyle.ChatBlue
+					dStyle = "lightblue"
+					updatesaves()
+				elseif arguments[3] == "green" then
+					output.Style = Enum.FrameStyle.ChatGreen
+					dStyle = "lightgreen"
+					updatesaves()
+				elseif arguments[3] == "red" then
+					output.Style = Enum.FrameStyle.ChatRed
+					dStyle = "lightred"
+					updatesaves()
+				else
+					output.Style = Enum.FrameStyle.ChatBlue
+					dStyle = "lightblue"
+					updatesaves()
+				end
+			else
+				output.Style = Enum.FrameStyle.ChatBlue
+				dStyle = "lightblue"
+				updatesaves()
+			end
+		end
+	else
+		opx("*","2 arguments are needed for this command!")
+	end
+end
+
+function useCommand.chat()
+	if arguments[2] then
+		local chatString = getstring(2)
+		sayremote:FireServer(chatString, "All")
+		opx("-","Said message in chat")
+	else
+		opx("*","2 arguments are needed for this command!")
+	end
+end
+
+function useCommand.curvetools()
+	local currentTool = cmdlp.Character:FindFirstChildOfClass("Tool")
+	currentTool.Parent = cmdlp.Backpack
+	Number = 1
+	for i,v in pairs(cmdlp.Backpack:GetChildren()) do
+		if v.Name == currentTool.Name then
+			v.GripPos = Vector3.new(0,0,0)
+			v.GripRight = Vector3.new(0,0,0)
+			v.GripPos = Vector3.new(0,-Number,Number)
+			v.GripRight = Vector3.new(math.rad(10+-Number),math.rad(Number),math.rad(90+-Number))
+			Number = Number + 1.4
+			v.Parent = cmdlp.Character
+		end
+	end
+	opx("-","Now curving tools")
+end
+
+function useCommand.spiraltools()
+	local currentTool = cmdlp.Character:FindFirstChildOfClass("Tool")
+	currentTool.Parent = cmdlp.Backpack
+	Number = 1
+	for i,v in pairs(cmdlp.Backpack:GetChildren()) do
+		if v.Name == currentTool.Name then
+			v.GripPos = Vector3.new(0,0,0)
+			v.GripRight = Vector3.new(0,0,0)
+			v.GripPos = Vector3.new(0,Number,-Number)
+			v.GripRight = Vector3.new(math.rad(Number),math.rad(180/Number),math.rad(180/Number))
+			Number = Number + 1.4
+			v.Parent = cmdlp.Character
+		end
+	end
+	opx("-","Now spiraling tools")
+end
+
+function useCommand.parts()
+	if arguments[2] then
+		opx("-","Now listing all parts in "..arguments[2])
+		for i,v in pairs(workspace:GetDescendants()) do
+			if v.Name == arguments[2] then
+				xName = v
+			end
+		end
+		local xParts = #xName:GetDescendants().." | "
+		for i,v in pairs(xName:GetDescendants()) do
+			xParts = xParts..v.Name..", "
+		end
+		opxL("Parts",xParts)
+	else
+		opx("-","Now listing all parts")
+		local xParts = #workspace:GetDescendants().." | "
+		for i,v in pairs(workspace:GetDescendants()) do
+			xParts = xParts..v.Name..", "
+		end
+		opxL("Parts",xParts)
+	end
+end
+
+function useCommand.toggleconfly()
+	if arguments[2] then
+		if arguments[2] == "on" then
+			conFly = true
+			updatesaves()
+			opx("-","Continuous fly was toggled to on")
+		elseif arguments[2] == "off" then
+			conFly = false
+			updatesaves()
+			opx("-","Continuous fly was toggled to off")
+		else
+			opx("*","The second argument must contain 'on' or 'off'")
+		end
+	else
+		opx("*","2 arguments are required for this command")
+	end
+end
+
+local chatlag = false
+function useCommand.lagchat()
+	opx("-","Now lagging chat")
+	chatlag = true
+	while chatlag do
+		wait()
+		sayremote:FireServer("_______________________________________", "All")
+	end
+end
+
+function useCommand.funfact()
+	local URL = ("https://uselessfacts.jsph.pl/random.json?language=en")
+	local fuck = game:HttpGet(URL)
+	local Http = game:GetService("HttpService"):JSONDecode(fuck)
+	opx("-",Http.text)
+	sayremote:FireServer(Http.text,"All")
+end
+
+function useCommand.trollchat()
+	trollChat = {
+		"Roses are red, silent as a mouse, your door is unlocked, I'm inside your house",
+		"my dads's uncle owens fortnite his gonna get you banned ###### noob",
+		"Ok that one was funny, say it again it gets funnier each time you say it.",
+		"nvm just found out ur a girl",
+		"I have more chromosomes than you wetard.",
+		"What's a _G statement?",
+		"Can somebody give me robux my dad is builderman!",
+		"Can someone please buy my shirt from my group?",
+		"Turn down the music please! My mom said so.",
+		"My favorite type of ice cream is glue.",
+		"May I join you guys?",
+		"What's a GUI?",
+		"I'm level 126 on Clockwork's Level Calculator",
+		"This game is honestly so bad, don't know why people play it.",
+		"Anyone else play Roblox here?",
+		"I'm new, any help?",
+		"Can you give me Robux, please?",
+		"Please stop trolling!",
+		"You aren't cool stop trying to kill me.",
+		"Why are you so mean?",
+		"Guys, kill the bacon for free Cheez-Its.",
+		"Why do people even buy headless? It's really useless!",
+		"Stop!!!!!!!",
+		"_____________________",
+		"Please leave me alone?",
+		"Sources say David Baszucki is looking at a 20 year sentence for fiddling with kids.",
+		"Why do people even hate on Fortnite?",
+		"I heard Erik Cassel has been working on an update for 7 years.",
+		"Welcome to Roblox!",
+		"I'm considering picking up Roblox as a long term job.",
+		"Club Iris's owner, SoulJem is adding more backdoors in his game today.",
+		"I use JJSploit, It's way better than Synapse X.",
+		"Why am I getting so much attention?",
+		"Everyone hates me. :(",
+		"Flamingo is a good youtuber he is my favourite, YO TENGO!",
+		"Why is no one talking to me? I'm famous you know?",
+		"You are all poor, I have 10 robux.",
+		"I have 100 followers, you are a nobody.",
+		"I heard maplestick feeds exploiters with his hats, is this true?",
+		"Removing TIX was a good idea like that thing was so useless, XD.",
+		"What is TIX? xd? Sounds stupid XD.",
+		"I heard InceptionTime is in the gzxy bar right now.",
+		"Guys use the weakest weapons, it raises your chance to deal 100 damage.",
+		"Guys is Synapse X a virus?",
+		"Hello. Im Am. Play. Roblox,",
+		"Hi Youtube today we are playing this game.",
+		"Poor people are the bane of this game, pls nerf.",
+		"I am on the leaderboards of this game, everyone here is bad.",
+		"My dads goldfish works for Roblox.",
+		"Guys how do I fake cxncer to get a Sinister Valk?",
+		"Why are you bald? Are you planning to get Sinister Valk?",
+		"Guys my bed time is in 10 minutes, please hurry up.",
+		"Why are you taking so long?",
+		"Can you be quiet? Stop talking.",
+		"What is Builders Club XD? It sounds stupid tbh.",
+		"I have the best score on this game, plus I know the owner.",
+		"Guys you can all leave you are useless I can do this on my own.",
+		"This game is pretty bad tbh XD, I could make better.",
+		"You have trash scripts XD I use JJSploit and invisible fling.",
+		"......... bad. xd",
+		"I'm considering building a game about breaking out of a jail and robbing stuff, should I?",
+		"I'm considering making a game about breaking bones, should I?",
+		"I'm considering making Roblox streaming a full time job, I got a 2$ donation.",
+		"I use UltimateDLLInjector, what DLL's do you use? Can you send me them?",
+		"All old games are bad, why would you even play them they are glitchy.",
+		"Old robloxians, are stupid I bet they can't even play Bloxburg as well as me",
+		"I love DenisDaily I want to meet him."
+	}
+	local value = math.random(1,#trollChat)
+	local picked_value = trollChat[value]
+	opx("-","You troll chatted")
+	sayremote:FireServer(tostring(picked_value), "All")
+end
+
+function useCommand.unbodypositionwalkspeed()
+	bodyPos = false
+	for i,v in pairs(cmdlp.Character:GetDescendants()) do
+		if v.Name == "rocket" then
+			v:Destroy()
+		end
+	end
+	opx("-","BodyPositionWalkSpeed disabled")
+end
+
+function useCommand.removegears()
+	opx("-","Removed gears")
+	for i,v in pairs(cmdlp.Backpack:GetChildren()) do
+		if v:IsA("Tool") then
+			v:Destroy()
+		end
+	end
+end
+
+function useCommand.unclicktp()
+	opx("-","No longer clicktping")
+	clicktps = false
+end
+
+for i,v in pairs(cmdp:GetPlayers()) do
+	v.Chatted:Connect(function(t)
+		if t:sub(1,19) == "SCHAT/console/type/" then
+			local msg = t:sub(20,#t)
+			CreateSCLabel("USER",v.Name..": "..msg)
+		end
+	end)
+end
+
+cmdp.PlayerAdded:Connect(function(v)
+	v.Chatted:Connect(function(t)
+		if t:sub(1,19) == "SCHAT/console/type/" then
+			local msg = t:sub(20,#t)
+			if t:sub(1,19) == "SCHAT/console/type/" then
+				local msg = t:sub(20,#t)
+				CreateSCLabel("USER",v.Name..": "..msg)
+			end
+		end
+	end)
+end)
+
+function useCommand.scriptusers()
+	if sDetect then
+		opx("-","This may take a while...")
+		local xUsing = ""
+		local xUsingCount = 0
+		for i,v in pairs(cmdp:GetPlayers()) do
+			local check1 = v.Character:FindFirstChild("Head")
+			if check1 then
+				local check2 = check1:FindFirstChild(AntiCheat.Attachment)
+				if not check2 then
+					local v = v.UserId
+					if Devs[v] then
+						xUsing = xUsing.."["..Devs[v]:upper().."]"..Players:GetNameFromUserIdAsync(v).."\n"
+					elseif Donors[v] then
+						xUsing = xUsing.."["..Tier[Donors[v]].SCHAT.."]"..Players:GetNameFromUserIdAsync(v).."\n"
+					else
+						xUsing = xUsing.."[USER]"..Players:GetNameFromUserIdAsync(v).."\n"
+					end
+					xUsingCount = xUsingCount + 1
+				end
+			end
+	   end
+		opx("-","Now showing users using Tobi Hub")
+		opxL("Using ["..xUsingCount.."]",xUsing)
+	else
+		opx("*","Turn noshow off to see other users")
+	end
+end
+
+function useCommand.cleanhats()
+	opx("-","Cleaning up any hats...")
+	for _,v in pairs(cmdlp.Character:GetChildren()) do if v:IsA("Accessory") then v:Destroy() end end
+	local hatConnection = cmdlp.Character.ChildAdded:Connect(function(c)
+		if c:IsA("Accessory") then
+			game:GetService("RunService").Heartbeat:wait()
+			c:Destroy()
+		end
+	end)
+	while workspace:FindFirstChildOfClass("Accessory") do
+		for _,v in pairs(workspace:GetChildren()) do
+			if v:IsA("Accessory") and v:FindFirstChild("Handle") then
+				firetouchinterest(cmdlp.Character.HumanoidRootPart, v.Handle, 0)
+				firetouchinterest(cmdlp.Character.HumanoidRootPart, v.Handle, 1)
+			end
+		end
+		game:GetService("RunService").Heartbeat:wait()
+	end
+	hatConnection:Disconnect()
+	opx("-","All hats cleaned")
+end
+
+function useCommand.mentions()
+	if arguments[2] == "on" then
+		mentions = true
+		updatesaves()
+		opx("-","Turned on mentions")
+	elseif arguments[2] == "off" then
+		mentions = false
+		updatesaves()
+		opx("-","Turned off mentions")
+	else
+		opx("*","Not a valid preset!")
+	end
+end
+
+function useCommand.schatbp()
+	opx("*","No longer used")
+end
+
+function useCommand.whisperlogs()
+	logsEnabled = false
+	pLogs = false
+	opx("-","Whipser-Logs have been loaded")
+	wLogs = true
+	logsholding.Visible = true
+end
+
+CurrentPLog = {}
+
+function useCommand.playerlogs()
+	if arguments[2] then
+		target = findplr(arguments[2])
+		if target then
+			logsEnabled = false
+			wLogs = false
+			opx("-","Player-Logs have been loaded")
+			table.insert(CurrentPLog,target)
+			pLogs = true
+			logsholding.Visible = true
+			target.Chatted:Connect(function(msg)
+				if pLogs == true then
+					CreateLabel(target.Name,msg)
+				end
+			end)
+		else
+			opx("*","Player does not exist!")
+		end
+	else
+		opx("*","2 arguments are needed for this command!")
+	end
+end
+
+function useCommand.scriptchat()
+	logsholding2.Visible = true
+	opx("-","Script chat is now active")
+end
+
+function useCommand.unswimwalk()
+	workspace.Gravity = 198
+	cmdlp.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Climbing,true)
+	cmdlp.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.FallingDown,true)
+	cmdlp.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Flying,true)
+	cmdlp.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Freefall,true)
+	cmdlp.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.GettingUp,true)
+	cmdlp.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Jumping,true)
+	cmdlp.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Landed,true)
+	cmdlp.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Physics,true)
+	cmdlp.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.PlatformStanding,true)
+	cmdlp.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Ragdoll,true)
+	cmdlp.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Running,true)
+	cmdlp.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.RunningNoPhysics,true)
+	cmdlp.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Seated,true)
+	cmdlp.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.StrafingNoPhysics,true)
+	cmdlp.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Swimming,true)
+	cmdlp.Character.Humanoid:ChangeState(Enum.HumanoidStateType.RunningNoPhysics)
+	opx("-","No longer swimming")
+end
+
+function useCommand.fakelag()
+	opx("-","Now fake lagging, do anything you want")
+	settings():GetService("NetworkSettings").IncommingReplicationLag = 100
+end
+
+function useCommand.unfakelag()
+	opx("-","No longer fake lagging")
+	settings():GetService("NetworkSettings").IncommingReplicationLag = 0
+end
+
+function useCommand.hitboxes()
+	opx("-","Now showing hitboxes")
+	settings():GetService("RenderSettings").ShowBoundingBoxes = true
+end
+
+function useCommand.unhitboxes()
+	opx("-","No longer showing hitboxes")
+	settings():GetService("RenderSettings").ShowBoundingBoxes = false
+end
+
+function useCommand.animdata()
+	opx("-","Now showing animation data")
+	settings():GetService("NetworkSettings").ShowActiveAnimationAsset = true
+end
+
+function useCommand.unanimdata()
+	opx("-","No longer showing animation data")
+	settings():GetService("NetworkSettings").ShowActiveAnimationAsset = false
+end
+
+function useCommand.unlagchat()
+	opx("-","No longer lagging chat")
+	chatlag = false
+end
+
+function useCommand.sniper()
+	opx("-","If you had a sniper then you are now holding it")
+	for _, hat in pairs(cmdlp.Character.Humanoid:GetAccessories()) do
+		if hat.Handle ~= nil then
+			local tool = Instance.new("Tool", cmdlp.Backpack)
+			tool.Name = hat.Name
+			tool.GripPos = Vector3.new(0, -1, 0)
+			tool.GripRight = Vector3.new(-0.005, 0.004, -1)
+			tool.GripUp = Vector3.new(0.758, 0.653, -0.001)
+			tool.GripForward = Vector3.new(-0.653, 0.758, 0.006) 
+			local hathandle = hat.Handle
+			hathandle:FindFirstChildOfClass("Weld"):Destroy()
+			hathandle.Parent = tool
+			hathandle.Massless = true
+		end
+	end
+end
+
+function useCommand.rocket()
+	opx("-","If you had a rocket then you are now holding it")
+	for _, hat in pairs(cmdlp.Character.Humanoid:GetAccessories()) do
+		if hat.Handle ~= nil then
+			local tool = Instance.new("Tool", cmdlp.Backpack)
+			tool.Name = hat.Name
+			tool.GripPos = Vector3.new(1, 0, 0)
+			tool.GripRight = Vector3.new(-0.245, 0, 0.969)
+			tool.GripUp = Vector3.new(-0.749, 0.634, -0.19)
+			tool.GripForward = Vector3.new(0.615, 0.773, 0.156)
+			local hathandle = hat.Handle
+			hathandle:FindFirstChildOfClass("Weld"):Destroy()
+			hathandle.Parent = tool
+			hathandle.Massless = true
+		end
+	end
+end
+
+function useCommand.clip()
+	if Noclipping then
+		Noclipping:Disconnect()
+	end
+	Clip = true
+	opx("-","Noclip disabled")
+end
+
+function useCommand.closeorbit()
+	if arguments[2] then
+		target = findplr(arguments[2])
+		if target then
+			local rp = Instance.new("RocketPropulsion")
+			rp.Parent = cmdlp.Character.HumanoidRootPart
+			rp.CartoonFactor = 1
+			rp.MaxThrust = 5000
+			rp.MaxSpeed = 100
+			rp.ThrustP = 5000
+			rp.Name = "OrbitalDestruction"
+			rp.Target = target.Character.HumanoidRootPart
+			rp:Fire()
+			cmdlp.Character.Humanoid.Sit = true
+			opx("-","Now orbiting: "..target.Name)
+		else
+			opx("*","Player does not exist!")
+		end
+	else
+		opx("*","2 arguments are needed for this command!")
+	end
+end
+
+function useCommand.orbit()
+	if arguments[2] then
+		target = findplr(arguments[2])
+		if target then
+			opx("-","Now orbiting: "..target.Name)
+			local P = Instance.new("Part", target.Character)
+			P.Transparency = 1
+			P.Name = "ThePart"
+			P.Size = Vector3.new(1.7,1.7,1.7)
+			P.Massless = true
+			P.CanCollide = false
+			local W = Instance.new("Weld", P)
+			W.Part1 = target.Character.HumanoidRootPart
+			W.Part0 = P
+			local sine = 0
+			local change = 1
+			local spin = 0
+			local spin2 = 0
+			local rp = Instance.new("RocketPropulsion")
+			rp.Parent = cmdlp.Character.HumanoidRootPart
+			rp.CartoonFactor = 1
+			rp.MaxThrust = 5000
+			rp.MaxSpeed = 100
+			rp.ThrustP = 5000
+			rp.Name = "OrbitalDestructionPart"
+			rp.Target = target.Character.ThePart
+			rp:Fire()
+			cmdlp.Character.Humanoid.PlatformStand = true
+			while true do
+				game:GetService("RunService").RenderStepped:wait()
+				sine = sine + change
+				spin2 = spin2 + 0.6
+				spin = spin + 1
+				W.C0 = CFrame.new(7 * math.cos(20),-2 - 2 * math.sin(sine/10),7 * math.sin(20))*CFrame.Angles(math.rad(0),math.rad(spin),math.rad(0))
+			end
+		else
+			opx("*","Player does not exist!")
+		end
+	else
+		opx("*","2 arguments are needed for this command!")
+	end
+end
+
+function useCommand.unorbit()
+	for i,v in pairs(cmdlp.Character:GetDescendants()) do
+		if v.Name == "OrbitalDestructionPart" or v.Name == "OrbitalDestruction" then
+			v:Destroy()
+		end
+	end
+	cmdlp.Character.Humanoid.PlatformStand = false
+	cmdlp.Character.Humanoid.Sit = false
+	opx("-","Stopped orbiting")
+end
+
+function useCommand.suggestions()
+	if arguments[2] == "on" then
+		suggestions = true
+		updatesaves()
+		opx("-","Suggestions set to on")
+	elseif arguments[2] == "off" then
+		suggestions = false
+		updatesaves()
+		opx("-","Suggestions set to off")
+	else
+		opx("*","A valid preset is needed!")
+	end
+end
+
+local bringc = {}
+function useCommand.clientbring()
+	if arguments[2] then
+		target = findplr(arguments[2])
+		if target then
+			opx("-","Bringing "..target.Name.." on client.")
+			bringc[target] = game:GetService("RunService").RenderStepped:Connect(function()
+				if target.Character and target.Character:FindFirstChild("HumanoidRootPart") then
+					target.Character.HumanoidRootPart.CFrame = cmdlp.Character.HumanoidRootPart.CFrame + cmdlp.Character.HumanoidRootPart.CFrame.lookVector * 3
+				end
+			end)
+		else
+			opx("*","Player does not exist!")
+		end
+	else
+		opx("*","2 arguments are required for this command!")
+	end
+end
+
+function useCommand.unclientbring()
+	if arguments[2] then
+		target = findplr(arguments[2])
+		if target then
+			bringc[target]:Disconnect()
+			opx("-","Stopped client bringing "..target.Name)
+		else
+			opx("*","Player does not exist!")
+		end
+	else
+		opx("*","2 arguments are required for this command!")
+	end
+end
+
+function useCommand.clientfreeze()
+	if arguments[2] then
+		target = findplr(arguments[2])
+		if target then
+			opx("-","Now client freezing "..target.Name)
+			for i,v in pairs(target.Character:GetChildren()) do
+				if v:IsA("BasePart") then
+					v.Anchored = true
+				end
+			end
+		else
+			opx("*","Player does not exist!")
+		end
+	else
+		opx("*","2 arguments are required for this command!")
+	end
+end
+
+function useCommand.unclientfreeze()
+	if arguments[2] then
+		target = findplr(arguments[2])
+		if target then
+			opx("-","No longer client freezing "..target.Name)
+			for i,v in pairs(target.Character:GetChildren()) do
+				if v:IsA("BasePart") then
+					v.Anchored = false
+				end
+			end
+		else
+			opx("*","Player does not exist!")
+		end
+	else
+		opx("*","2 arguments are required for this command!")
+	end
+end
+
+function useCommand.removefog()
+	opx("-","Removed fog")
+	cmdl.FogStart = 0
+	cmdl.FogEnd = 9999999999999
+end
+
+local animsyncconnection
+function useCommand.animsync()
+	if arguments[2] then
+		target = findplr(arguments[2])
+		if target then
+			animsyncconnection = target.Character.Humanoid.AnimationPlayed:Connect(function(track)
+				local animID = track.Animation.AnimationId
+				for _, animationTrack in pairs(cmdlp.Character.Humanoid:GetPlayingAnimationTracks()) do
+					animationTrack:Stop()
+				end
+				cmdlp.Character.Animate.Disabled = true
+				local Anim = Instance.new("Animation")
+				Anim.AnimationId = animID
+				local salute = cmdlp.Character.Humanoid:LoadAnimation(Anim)
+				salute:Play()
+                salute:AdjustWeight(10)
+				salute.Stopped:Connect(function()
+					cmdlp.Character.Animate.Disabled = false
+				end)
+			end)
+			opx("-","Now syncing with "..target.Name)
+		else
+			opx("*","Player does not exist!")
+		end
+	else
+		opx("*","2 arguments are required for this command!")
+	end
+end
+
+function useCommand.unanimsync()
+	if animsyncconnection == nil then
+		return opx("*", "Not currently syncing")
+	end
+	animsyncconnection:Disconnect()
+	opx("-","No longer syncing")
+end
+
+function useCommand.playercases()
+	opx("-","Listed player cases")
+	opxL("Player-cases","me - Chooses you\
+	random - Chooses a random player\
+	new - Chooses a player under the age of 30\
+	old - Chooses a player over the age of 30\
+	bacon - Chooses a player with a bacon hair\
+	friend - Chooses a player that is friends with you\
+	notfriend - Chooses a player that is not friends with you\
+	ally - Chooses a player that is on the same team as you\
+	enemy - Chooses a player that is not on the same team as you\
+	near - Chooses a player that is close to you\
+	far - Chooses a player that is not close to you\
+	using - Chooses a player that is using Tobi Hub")
+end
+
+function useCommand.nomessages()
+	if _G.connections["MessageGame"] then
+		opx("*","NoMessages is already loaded!")
+		return
+	end
+	opx("-","NoMessages is now on")
+	_G.connections.MesssageGame = workspace.DescendantAdded:Connect(function(v) if v:IsA("Message") then v:Destroy() end end)
+	_G.connections.MessagesHD = cmdlp.PlayerGui.HDAdminGUIs.MessageContainer.Messages.ChildAdded:Connect(function(v) v:Destroy() end)
+end
+
+function useCommand.yesmessages()
+	if not _G.connections.MessageGame then
+		opx("*","NoMessages is not already loaded!")
+		return
+	end
+	opx("-","NoMessages is no longer on")
+	_G.connections.MessageGame:Disconnect()
+	_G.connections.MessageHD:Disconnect()
+end
+
+function useCommand.ppsize()
+	if arguments[2] then
+		target = findplr(arguments[2])
+		if target then
+			local PPTable = {"Non-Existant","Microscopic","Tiny","Very Small","Small","Moderate","Average","Above Average","Big","Massive","Hugh Mungus","Gut Destroyer"}
+			math.randomseed(target.UserId + 2131)
+			local pickPP = math.random(1,#PPTable)
+			opx("-",target.Name.." has a "..PPTable[pickPP].." sizePP")
+			sayremote:FireServer(target.Name.." has a "..PPTable[pickPP].." sized sausage","All")
+		else
+			opx("*","Player does not exist!")
+		end
+	else
+		opx("*","2 arguments are required for this command!")
+	end
+end
+
+function useCommand.gaysize()
+	if arguments[2] then
+		target = findplr(arguments[2])
+		if target then
+			math.randomseed(target.UserId + 23095)
+			local gayREAL = math.random(0,100)
+			opx("-",target.Name.." is "..gayREAL.."% gay")
+			sayremote:FireServer(target.Name.." is "..gayREAL.."% gay","All")
+		else
+			opx("*","Player does not exist!")
+		end
+	else
+		opx("*","2 arguments are required for this command!")
+	end
+end
+
+function useCommand.matchmake()
+	if arguments[3] then
+		target = findplr(arguments[2])
+		local target2 = findplr(arguments[3])
+		if target and target2 then
+			math.randomseed(target2.UserId + target.UserId + 111)
+			local matchREAL = math.random(0,100)
+			opx("-",target.Name.." and "..target2.Name.." are a "..matchREAL.."% match")
+			sayremote:FireServer(target.Name.." and "..target2.Name.." are a "..matchREAL.."% match","All")
+		else
+			opx("*","Player does not exist!")
+		end
+	else
+		opx("*","3 arguments are required for this command!")
+	end
+end
+
+function useCommand.height()
+	if arguments[2] then
+		target = findplr(arguments[2])
+		if target then
+			math.randomseed(target.UserId + 10111)
+			local height1 = math.random(4,7)
+			local height2 = math.random(0,11)
+			opx("-",target.Name.." is "..height1.."'"..height2)
+			sayremote:FireServer(target.Name.." is "..height1.."'"..height2,"All")
+		else
+			opx("*","Player does not exist!")
+		end
+	else
+		opx("*","2 arguments are required for this command!")
+	end
+end
+
+local deadRefresh = {}
+function useCommand.refreshdead()
+	if deadRefresh.died then
+		return opx("*", "Already active")
+	end
+	deadRefresh.pos = cmdlp.Character.HumanoidRootPart.CFrame
+	
+	deadRefresh.died = cmdlp.Character.Humanoid.Died:Connect(function()
+		deadRefresh.pos = cmdlp.Character.HumanoidRootPart.CFrame
+	end)
+	deadRefresh.respawned = cmdlp.CharacterAdded:Connect(function(character)
+		character:WaitForChild("HumanoidRootPart").CFrame = deadRefresh.pos
+		deadRefresh.died = cmdlp.Character.Humanoid.Died:Connect(function()
+			deadRefresh.pos = cmdlp.Character.HumanoidRootPart.CFrame
+		end)
+	end)
+	opx("-","Refresh dead is now on")
+end
+
+function useCommand.unrefreshdead()
+	deadRefresh.pos = nil
+	deadRefresh.died:Disconnect()
+	deadRefresh.respawned:Disconnect()
+	opx("-", "Refresh dead is now off")
+end
+
+function useCommand.enablereset()
+	opx("-","Force enabled reset button")
+	game:GetService("StarterGui"):SetCore("ResetButtonCallback", true)
+end
+
+function useCommand.disablereset()
+	opx("-","Force disabled reset button")
+	game:GetService("StarterGui"):SetCore("ResetButtonCallback", false)
+end
+
+local looping = false
+function useCommand.loop()
+	if arguments[2] then
+		looping = true
+		loopStat = getstring(2)
+		perCmd = arguments[2]
+		GoodNew = findCmd(perCmd)
+		opx("-","Now looping that command")
+		while looping do
+			wait()
+			arguments = loopStat:split(" ")
+			useCommand[GoodNew]()
+		end
+	else
+		opx("*","2 arguments are needed!")
+	end
+end
+
+function useCommand.unloop()
+	looping = false
+	wait(.1)
+	opx("-","No longer looping commands")
+end
+
+function useCommand.savetools()
+	opx("-","Saved tools")
+	for i,a in pairs(cmdlp.Backpack:GetDescendants()) do
+		if a:IsA("Tool") then
+			a.Parent = cmdlp.Character
+			a.Parent = workspace
+			a.Handle.Anchored = true
+		end
+	end
+end
+
+function useCommand.loadtools()
+	opx("-","Loaded tools")
+	for i,v in pairs(workspace:GetChildren()) do
+		if v:IsA("Tool") and v.Handle.Anchored == true then
+			v.Handle.Anchored = false
+			v.Handle.CFrame = cmdlp.Character.HumanoidRootPart.CFrame
+		end
+	end
+end
+
+function useCommand.hotkeyfly()
+	if arguments[2] then
+		opx("Hotkey set to "..arguments[2])
+		hotkeyfly = arguments[2]
+		updatesaves()
+	else
+		opx("A key is required")
+	end
+end
+
+function useCommand.plague()
+	if arguments[2] then
+		opx("-","You started a plague!")
+		cureFound = false
+		plaguename = arguments[2] 
+		if #cmdp:GetPlayers() > 6 then  
+			for i,v in pairs(cmdp:GetPlayers()) do 
+				wait(math.random(1,15))
+				if i == 1 then
+					cmdrs.DefaultChatSystemChatEvents.SayMessageRequest:FireServer(v.Name.." is the ZeroDay of "..plaguename, "All")
+				elseif i == 2 then
+					cmdrs.DefaultChatSystemChatEvents.SayMessageRequest:FireServer(plaguename.." was put on the watchlist by RHO", "All")
+					cmdrs.DefaultChatSystemChatEvents.SayMessageRequest:FireServer(v.Name.." was infected by "..plaguename, "All")			
+				elseif i == #cmdp:GetPlayers()-3 then 
+					randomss = math.random(1,2)
+					if randomss == 2 then
+						cmdrs.DefaultChatSystemChatEvents.SayMessageRequest:FireServer("A cure was found for "..plaguename.." RHO says it will be over soon", "All")
+						cureFound = true
+					else
+						cmdrs.DefaultChatSystemChatEvents.SayMessageRequest:FireServer("Roblox begins breaking down as "..plaguename.." infects the majority of the population", "All")
+					end
+				elseif i == #cmdp:GetPlayers() then 
+					if cureFound == false then
+						cmdrs.DefaultChatSystemChatEvents.SayMessageRequest:FireServer("Roblox was completely infected by "..plaguename, "All")
+					else
+						cmdrs.DefaultChatSystemChatEvents.SayMessageRequest:FireServer("Roblox won against "..plaguename, "All")
+					end
+				else
+					if cureFound == false then
+						cmdrs.DefaultChatSystemChatEvents.SayMessageRequest:FireServer(v.Name.." was infected by "..plaguename, "All")
+					end
+				end
+			end
+		else
+			opx("*","You need 6 plus players!")
+		end
+	else
+		opx("*","You need 2 arguments!")
+	end
+end
+
+function useCommand.removecmd()
+	local removingcmd = findCmd(arguments[2])
+	if not removingcmd then
+		opx("*","Command does not exist!")
+		return
+	end
+	opx("-","Removed command")
+	useCommand[removingcmd] = function() wait() end
+end
+
+function useCommand.removecustomnametag()
+	opx("-","Removed any custom name tags")
+	for i,v in pairs(cmdlp.Character:GetDescendants()) do
+		if v:IsA("BillboardGui") then
+			v:Destroy()
+		end
+	end
+end
+
+function useCommand.stubby()
+	opx("-","You are now stubby")
+	cmdlp.Character.RightHand:Destroy()
+	cmdlp.Character.LeftHand:Destroy()
+	cmdlp.Character.RightFoot:Destroy()
+	cmdlp.Character.LeftFoot:Destroy()
+end
+
+function useCommand.listunanchored()
+	opx("-","Listing unanchored parts")
+	xUnanchored = ""
+	Num = 0
+	for i,v in pairs(workspace:GetDescendants()) do
+		if v:IsA("BasePart" or "UnionOperation") and v.Anchored == false and v:IsDescendantOf(cmdlp.Character) == false then
+			xUnanchored = xUnanchored..v.Name..", "
+			Num = Num + 1
+		end
+	end
+	xUnanchored = Num.." | "..xUnanchored
+	opxL("Unanchored Parts",xUnanchored)
+end
+
+function useCommand.iq()
+	if arguments[2] then
+		target = findplr(arguments[2])
+		if target then
+			math.randomseed(target.UserId + 24839)
+			local iq1 = math.random(1,200)
+			opx("-",target.Name.." has "..iq1.." IQ")
+			cmdrs.DefaultChatSystemChatEvents.SayMessageRequest:FireServer(target.Name.." has "..iq1.." IQ","All")
+		else
+			opx("*","Player does not exist!")
+		end
+	else
+		opx("*","2 arguments are required for this command!")
+	end
+end
+
+function useCommand.credits()
+	opx("-","Opened credits")
+	opxL("Credits","Note: Some discords may be out of date due to consistent changing;\
+	Owner - "..DevCords[1].." & pigeon\
+	Dev - "..DevCords[2].."\
+	Thank you to IY for some functions inside Tobi Hub\
+	Thank you to Bannable for animpack\
+	Thank you to 6033 for old-aimbot")
+end
+
+function useCommand.outputlarger()
+	if arguments[2] then
+		opxString = getstring(2)
+		opx("-","Opened output-larger")
+		opxL("Output-Longer",opxString)
+	else
+		opx("*","2 arguments are required!")
+	end
+end
+
+local funa = false
+function useCommand.freezeunanchored()
+	sethiddenproperty = sethiddenproperty or set_hidden_prop
+	gethiddenproperty = gethiddenproperty or get_hidden_prop
+	if not sethiddenproperty or not gethiddenproperty then
+		opx("*","Your exploit does not support this command. There is nothing we can do.")
+		return
+	end
+	opx("-","Froze unanchored parts")
+	funa = true
+	cmdlp.MaximumSimulationRadius = math.huge
+	sethiddenproperty(cmdlp, "SimulationRadius", math.huge)
+	local unanchoredparts = {}
+	local movers = {}
+	for index, part in pairs(workspace:GetDescendants()) do
+		if part:IsA("BasePart" or "UnionOperation" or "Model") and part.Anchored == false and part:IsDescendantOf(cmdlp.Character) == false then
+			table.insert(unanchoredparts, part)
+			part.Massless = true
+			part.CanCollide = false
+			if part:FindFirstChildOfClass("BodyPosition") ~= nil then
+				part:FindFirstChildOfClass("BodyPosition"):Destroy()
+			end
+		end
+	end
+	for index, part in pairs(unanchoredparts) do
+		local mover = Instance.new("BodyPosition", part)
+		table.insert(movers, mover)
+		mover.MaxForce = Vector3.new(math.huge, math.huge, math.huge)
+	end
+	repeat
+		for index, mover in pairs(movers) do
+			mover.Position = mover.Position
+		end
+		wait(.1)
+	until funa == false
+	cmdlp.MaximumSimulationRadius = 139
+	sethiddenproperty(cmdlp, "SimulationRadius", 139)
+end
+
+function useCommand.thawunanchored()
+	opx("-","Thawed unanchored parts")
+	funa = false
+end
+
+function useCommand.massjoindate()
+	opx("-","Showing join dates")
+	xJD = ""
+	for i,v in pairs(cmdp:GetPlayers()) do
+		local tbl = game:GetService("HttpService"):JSONDecode(game:HttpGet("https://users.roblox.com/v1/users/"..v.UserId))
+		local Created = tbl["created"]:split("T")
+		local Created2 = Created[2]:split(".")
+		xJD = xJD..v.Name.." joined on: "..Created[1].." "..Created2[1].."\n"
+	end
+	opxL("Join dates",xJD)
+end
+
+function useCommand.massage()
+	opx("-","Showing ages")
+	xAge = ""
+	for i,v in pairs(cmdp:GetPlayers()) do 
+		local Years = string.split(v.AccountAge/365,".")
+		xAge = xAge..v.Name.."(s) account is "..Years[1].." year(s) old or "..v.AccountAge.." day(s) old\n"
+	end
+	opxL("Account ages",xAge)
+end
+
+function useCommand.massid()
+	opx("-","Showing IDs")
+	xID = ""
+	for i,v in pairs(cmdp:GetPlayers()) do 
+		xID = xID..v.Name.."s User ID is "..v.UserId.."\n"
+	end
+	opxL("User IDs",xID)
+end
+
+function useCommand.rejoindiff()
+	rejoining = true
+	if syn.queue_on_teleport then
+		syn.queue_on_teleport('game:GetService("ReplicatedFirst"):RemoveDefaultLoadingScreen()')
+	end
+	opx("-","Starting rejoin different...")
+	local Decision = arguments[2] or "any"
+	local GUIDs = {}
+	local maxPlayers = 0
+	local pagesToSearch = 100
+	if Decision == "fast" then pagesToSearch = 5 end
+	local Http = game:GetService("HttpService"):JSONDecode(game:HttpGet("https://games.roblox.com/v1/games/"..game.PlaceId.."/servers/Public?sortOrder=Asc&limit=100&cursor="))
+	for i = 1,pagesToSearch do
+		for i,v in pairs(Http.data) do
+			if v.playing ~= v.maxPlayers and v.id ~= game.JobId then
+				maxPlayers = v.maxPlayers
+				table.insert(GUIDs, {id = v.id, users = v.playing})
+			end
+		end
+		opx("-","Page searched...")
+		if Http.nextPageCursor ~= null then Http = game:GetService("HttpService"):JSONDecode(game:HttpGet("https://games.roblox.com/v1/games/"..game.PlaceId.."/servers/Public?sortOrder=Asc&limit=100&cursor="..Http.nextPageCursor)) else break end
+	end
+	opx("-","Attempting teleport...")
+	if Decision == "any" or Decision == "fast" then
+		game:GetService("TeleportService"):TeleportToPlaceInstance(game.PlaceId, GUIDs[math.random(1,#GUIDs)].id, cmdlp)
+	elseif Decision == "smallest" then
+		game:GetService("TeleportService"):TeleportToPlaceInstance(game.PlaceId, GUIDs[#GUIDs].id, cmdlp)
+	elseif Decision == "largest" then
+		game:GetService("TeleportService"):TeleportToPlaceInstance(game.PlaceId, GUIDs[1].id, cmdlp)
+	else
+		opx("*","A valid preset was required!")
+	end
+	wait(3)
+	rejoining = false
+end
+
+function useCommand.streamsnipe()
+	rejoining = true
+	if syn.queue_on_teleport then
+		syn.queue_on_teleport('game:GetService("ReplicatedFirst"):RemoveDefaultLoadingScreen()')
+	end
+	if not arguments[3] then
+		opx("*","2 arguments are required!")
+		return
+	end
+	local placeid = arguments[3]
+	if arguments[3] == "this" then placeid = game.PlaceId end
+	local Decision = tonumber(cmdp:GetUserIdFromNameAsync(arguments[2]))
+	opx("-","Starting streamsnipe on "..arguments[2].."...")
+	local GUIDs = {}
+	local maxPlayers = 0
+	local Http = game:GetService("HttpService"):JSONDecode(game:HttpGet("https://games.roblox.com/v1/games/"..placeid.."/servers/Public?sortOrder=Asc&limit=100&cursor="))
+	for i = 1,100 do
+		for i,v in pairs(Http.data) do
+			for x,y in pairs(v.playerIds) do
+				if tonumber(y) == Decision then
+					userFound = true
+					opx("-","Found user! Teleporting...")
+					game:GetService("TeleportService"):TeleportToPlaceInstance(placeid, v.id, cmdlp)
+					break
+				end
+			end
+			if userFound then break end
+		end
+		if userFound then break end
+		opx("-","Page searched...")
+		if Http.nextPageCursor ~= null then Http = game:GetService("HttpService"):JSONDecode(game:HttpGet("https://games.roblox.com/v1/games/"..placeid.."/servers/Public?sortOrder=Asc&limit=100&cursor="..Http.nextPageCursor)) else break end
+	end
+	wait(3)
+	opx("*","User not found!")
+	rejoining = false
+end
+
+function useCommand.irltime()
+	opx("-","Set time to IRL")
+	for i,v in pairs(game:GetService("Lighting"):GetChildren()) do
+		if v:IsA("Sky") then v:Destroy() end
+	end
+	local reg = game:GetService("LocalizationService"):GetCountryRegionForPlayerAsync(cmdlp)
+	local URL = ("https://restcountries.eu/rest/v2/alpha/"..reg)
+	local fuck = game:HttpGet(URL)
+	local Http = game:GetService("HttpService"):JSONDecode(fuck)
+	game:GetService("Lighting").GeographicLatitude = Http.latlng[1]
+	while wait(1) do
+		game:GetService("Lighting").TimeOfDay = os.date("!*t").hour + 1 ..":"..os.date("!*t").min..":00"
+	end
+end
+
+function useCommand.transparentbubbles()
+	if arguments[2] then
+		if _G.transbubbles then
+			opx("*","Transparent bubbles are already enabled.")
+			return
+		end
+		local Transparency = arguments[2]
+		if cmdlp.PlayerGui:FindFirstChild("BubbleChat") then
+			_G.transbubbles = cmdlp.PlayerGui:FindFirstChild("BubbleChat").DescendantAdded:connect(function(msg)
+				if msg:IsA("ImageLabel") and msg.Name == "ChatBubble" or msg:IsA("ImageLabel") and msg.Name == "ChatBubbleTail" or msg:IsA("ImageLabel") and msg.Name == "SmallTalkBubble" then
+					msg.ImageTransparency = Transparency
+				end
+			end)
+		end
+		opx("-","Transparent bubbles have been enabled.")
+	else
+		opx("*","2 arguments are required!")
+end
+end
+
+function useCommand.untransparentbubbles()
+	if not _G.transbubbles then
+		opx("*","Transparent bubbles are not enabled.")
+	end
+	_G.transbubbles:Disconnect()
+	_G.transbubbles = nil
+	opx("-","Transparent bubbles have been disabled.")
+end
+
+function useCommand.directjoin()
+	if arguments[3] then
+		rejoining = true
+		if syn.queue_on_teleport then
+			syn.queue_on_teleport('game:GetService("ReplicatedFirst"):RemoveDefaultLoadingScreen()')
+		end
+		opx("-","Joining server")
+		if arguments[2] == "this" then arguments[2] = game.PlaceId end
+		game:GetService("TeleportService"):TeleportToPlaceInstance(arguments[2],arguments[3],cmdlp)
+		wait(3)
+		rejoining = false
+	else
+		opx("*","3 arguments are required!")
+	end
+end
+
+pcall(function() loadstring(game:HttpGet("https://raw.githubusercontent.com/CMD-X/CMD-X/master/others/depthoffield.lua",true))() end)
+-- Thanks to MrAsyncRoblox on github, full credits.
+
+function useCommand.timedcmd()
+	if arguments[3] then
+		opx("-","Executing command after time given")
+		local newarguments = getstring(3)
+		wait(arguments[2])
+		arguments = newarguments:split(" ")
+		useCommand[arguments[1]]()
+	else
+		opx("*","2 arguments are required!")
+	end
+end
+
+function useCommand.depth()
+	DynamicDepth:Enable()
+	if arguments[2] then
+		opx("-","Set DepthOfField to "..arguments[2])
+		DynamicDepth:SetFocusRadius(arguments[2])
+	else
+		opx("-","Set DepthOfField to 15")
+		DynamicDepth:SetFocusRadius(15)
+	end
+end
+
+function useCommand.undepth()
+	opx("-","Disabled DepthOfField")
+	DynamicDepth:SetFocusRadius(10000)
+end
+
+function useCommand.cinematic()
+	game:GetService("CoreGui").TopBar.Enabled = false
+	game:GetService("CoreGui").RobloxGui.Backpack.Visible = false
+	game:GetService("CoreGui").RobloxGui.PlayerListMaster.Visible = false
+	opx("-","Enabled cinematic mode")
+end
+
+function useCommand.uncinematic()
+	game:GetService("CoreGui").TopBar.Enabled = true
+	game:GetService("CoreGui").RobloxGui.Backpack.Visible = true
+	game:GetService("CoreGui").RobloxGui.PlayerListMaster.Visible = true
+	opx("-","Disabled cinematic mode")
+end
+-- freecam by roblox ty roblox lol
+pi    = math.pi
+abs   = math.abs
+clamp = math.clamp
+exp   = math.exp
+rad   = math.rad
+sign  = math.sign
+sqrt  = math.sqrt
+tan   = math.tan
+
+ContextActionService = game:GetService("ContextActionService")
+Players = cmdp
+RunService = game:GetService("RunService")
+StarterGui = game:GetService("StarterGui")
+Workspace = workspace
+
+LocalPlayer = cmdlp
+if not LocalPlayer then
+	Players:GetPropertyChangedSignal("LocalPlayer"):Wait()
+	LocalPlayer = cmdlp
+end
+
+Camera = Workspace.CurrentCamera
+Workspace:GetPropertyChangedSignal("CurrentCamera"):Connect(function()
+	local newCamera = Workspace.CurrentCamera
+	if newCamera then
+		Camera = newCamera
+	end
+end)
+
+TOGGLE_INPUT_PRIORITY = Enum.ContextActionPriority.Low.Value
+INPUT_PRIORITY = Enum.ContextActionPriority.High.Value
+FREECAM_MACRO_KB = {Enum.KeyCode.LeftShift, Enum.KeyCode.P}
+
+NAV_GAIN = Vector3.new(1, 1, 1)*64
+PAN_GAIN = Vector2.new(0.75, 1)*8
+FOV_GAIN = 300
+
+PITCH_LIMIT = rad(90)
+
+VEL_STIFFNESS = 1.5
+PAN_STIFFNESS = 1.0
+FOV_STIFFNESS = 4.0
+
+Spring = {} do
+	Spring.__index = Spring
+
+	function Spring.new(freq, pos)
+		local self = setmetatable({}, Spring)
+		self.f = freq
+		self.p = pos
+		self.v = pos*0
+		return self
+	end
+
+	function Spring:Update(dt, goal)
+		local f = self.f*2*pi
+		local p0 = self.p
+		local v0 = self.v
+
+		local offset = goal - p0
+		local decay = exp(-f*dt)
+
+		local p1 = goal + (v0*dt - offset*(f*dt + 1))*decay
+		local v1 = (f*dt*(offset*f - v0) + v0)*decay
+
+		self.p = p1
+		self.v = v1
+
+		return p1
+	end
+
+	function Spring:Reset(pos)
+		self.p = pos
+		self.v = pos*0
+	end
+end
+
+cameraPos = Vector3.new()
+cameraRot = Vector2.new()
+cameraFov = 0
+
+velSpring = Spring.new(VEL_STIFFNESS, Vector3.new())
+panSpring = Spring.new(PAN_STIFFNESS, Vector2.new())
+fovSpring = Spring.new(FOV_STIFFNESS, 0)
+
+Input = {} do
+	local thumbstickCurve do
+		K_CURVATURE = 2.0
+		K_DEADZONE = 0.15
+
+		function fCurve(x)
+			return (exp(K_CURVATURE*x) - 1)/(exp(K_CURVATURE) - 1)
+		end
+
+		function fDeadzone(x)
+			return fCurve((x - K_DEADZONE)/(1 - K_DEADZONE))
+		end
+
+		function thumbstickCurve(x)
+			return sign(x)*clamp(fDeadzone(abs(x)), 0, 1)
+		end
+	end
+
+	gamepad = {
+		ButtonX = 0,
+		ButtonY = 0,
+		DPadDown = 0,
+		DPadUp = 0,
+		ButtonL2 = 0,
+		ButtonR2 = 0,
+		Thumbstick1 = Vector2.new(),
+		Thumbstick2 = Vector2.new(),
+	}
+
+	keyboard = {
+		W = 0,
+		A = 0,
+		S = 0,
+		D = 0,
+		E = 0,
+		Q = 0,
+		U = 0,
+		H = 0,
+		J = 0,
+		K = 0,
+		I = 0,
+		Y = 0,
+		Up = 0,
+		Down = 0,
+		LeftShift = 0,
+		RightShift = 0,
+	}
+
+	mouse = {
+		Delta = Vector2.new(),
+		MouseWheel = 0,
+	}
+
+	NAV_GAMEPAD_SPEED  = Vector3.new(1, 1, 1)
+	NAV_KEYBOARD_SPEED = Vector3.new(1, 1, 1)
+	PAN_MOUSE_SPEED    = Vector2.new(1, 1)*(pi/64)
+	PAN_GAMEPAD_SPEED  = Vector2.new(1, 1)*(pi/8)
+	FOV_WHEEL_SPEED    = 1.0
+	FOV_GAMEPAD_SPEED  = 0.25
+	NAV_ADJ_SPEED      = 0.75
+	NAV_SHIFT_MUL      = 0.25
+
+	navSpeed = 1
+
+	function Input.Vel(dt)
+		navSpeed = clamp(navSpeed + dt*(keyboard.Up - keyboard.Down)*NAV_ADJ_SPEED, 0.01, 4)
+
+		kGamepad = Vector3.new(
+			thumbstickCurve(gamepad.Thumbstick1.x),
+			thumbstickCurve(gamepad.ButtonR2) - thumbstickCurve(gamepad.ButtonL2),
+			thumbstickCurve(-gamepad.Thumbstick1.y)
+		)*NAV_GAMEPAD_SPEED
+
+		kKeyboard = Vector3.new(
+			keyboard.D - keyboard.A + keyboard.K - keyboard.H,
+			keyboard.E - keyboard.Q + keyboard.I - keyboard.Y,
+			keyboard.S - keyboard.W + keyboard.J - keyboard.U
+		)*NAV_KEYBOARD_SPEED
+
+		shift = cmduis:IsKeyDown(Enum.KeyCode.LeftShift) or cmduis:IsKeyDown(Enum.KeyCode.RightShift)
+
+		return (kGamepad + kKeyboard)*(navSpeed*(shift and NAV_SHIFT_MUL or 1))
+	end
+
+	function Input.Pan(dt)
+		kGamepad = Vector2.new(
+			thumbstickCurve(gamepad.Thumbstick2.y),
+			thumbstickCurve(-gamepad.Thumbstick2.x)
+		)*PAN_GAMEPAD_SPEED
+		kMouse = mouse.Delta*PAN_MOUSE_SPEED
+		mouse.Delta = Vector2.new()
+		return kGamepad + kMouse
+	end
+
+	function Input.Fov(dt)
+		kGamepad = (gamepad.ButtonX - gamepad.ButtonY)*FOV_GAMEPAD_SPEED
+		kMouse = mouse.MouseWheel*FOV_WHEEL_SPEED
+		mouse.MouseWheel = 0
+		return kGamepad + kMouse
+	end
+
+	do
+		function Keypress(action, state, input)
+			keyboard[input.KeyCode.Name] = state == Enum.UserInputState.Begin and 1 or 0
+			return Enum.ContextActionResult.Sink
+		end
+
+		function GpButton(action, state, input)
+			gamepad[input.KeyCode.Name] = state == Enum.UserInputState.Begin and 1 or 0
+			return Enum.ContextActionResult.Sink
+		end
+
+		function MousePan(action, state, input)
+			delta = input.Delta
+			mouse.Delta = Vector2.new(-delta.y, -delta.x)
+			return Enum.ContextActionResult.Sink
+		end
+
+		function Thumb(action, state, input)
+			gamepad[input.KeyCode.Name] = input.Position
+			return Enum.ContextActionResult.Sink
+		end
+
+		function Trigger(action, state, input)
+			gamepad[input.KeyCode.Name] = input.Position.z
+			return Enum.ContextActionResult.Sink
+		end
+
+		function MouseWheel(action, state, input)
+			mouse[input.UserInputType.Name] = -input.Position.z
+			return Enum.ContextActionResult.Sink
+		end
+
+		function Zero(t)
+			for k, v in pairs(t) do
+				t[k] = v*0
+			end
+		end
+
+		function Input.StartCapture()
+			ContextActionService:BindActionAtPriority("FreecamKeyboard", Keypress, false, INPUT_PRIORITY,
+				Enum.KeyCode.W, Enum.KeyCode.U,
+				Enum.KeyCode.A, Enum.KeyCode.H,
+				Enum.KeyCode.S, Enum.KeyCode.J,
+				Enum.KeyCode.D, Enum.KeyCode.K,
+				Enum.KeyCode.E, Enum.KeyCode.I,
+				Enum.KeyCode.Q, Enum.KeyCode.Y,
+				Enum.KeyCode.Up, Enum.KeyCode.Down
+			)
+			ContextActionService:BindActionAtPriority("FreecamMousePan",          MousePan,   false, INPUT_PRIORITY, Enum.UserInputType.MouseMovement)
+			ContextActionService:BindActionAtPriority("FreecamMouseWheel",        MouseWheel, false, INPUT_PRIORITY, Enum.UserInputType.MouseWheel)
+			ContextActionService:BindActionAtPriority("FreecamGamepadButton",     GpButton,   false, INPUT_PRIORITY, Enum.KeyCode.ButtonX, Enum.KeyCode.ButtonY)
+			ContextActionService:BindActionAtPriority("FreecamGamepadTrigger",    Trigger,    false, INPUT_PRIORITY, Enum.KeyCode.ButtonR2, Enum.KeyCode.ButtonL2)
+			ContextActionService:BindActionAtPriority("FreecamGamepadThumbstick", Thumb,      false, INPUT_PRIORITY, Enum.KeyCode.Thumbstick1, Enum.KeyCode.Thumbstick2)
+		end
+
+		function Input.StopCapture()
+			navSpeed = 1
+			Zero(gamepad)
+			Zero(keyboard)
+			Zero(mouse)
+			ContextActionService:UnbindAction("FreecamKeyboard")
+			ContextActionService:UnbindAction("FreecamMousePan")
+			ContextActionService:UnbindAction("FreecamMouseWheel")
+			ContextActionService:UnbindAction("FreecamGamepadButton")
+			ContextActionService:UnbindAction("FreecamGamepadTrigger")
+			ContextActionService:UnbindAction("FreecamGamepadThumbstick")
+		end
+	end
+end
+
+function GetFocusDistance(cameraFrame)
+	local znear = 0.1
+	local viewport = Camera.ViewportSize
+	local projy = 2*tan(cameraFov/2)
+	local projx = viewport.x/viewport.y*projy
+	local fx = cameraFrame.rightVector
+	local fy = cameraFrame.upVector
+	local fz = cameraFrame.lookVector
+
+	local minVect = Vector3.new()
+	local minDist = 512
+
+	for x = 0, 1, 0.5 do
+		for y = 0, 1, 0.5 do
+			local cx = (x - 0.5)*projx
+			local cy = (y - 0.5)*projy
+			local offset = fx*cx - fy*cy + fz
+			local origin = cameraFrame.p + offset*znear
+			local _, hit = Workspace:FindPartOnRay(Ray.new(origin, offset.unit*minDist))
+			local dist = (hit - origin).magnitude
+			if minDist > dist then
+				minDist = dist
+				minVect = offset.unit
+			end
+		end
+	end
+	return fz:Dot(minVect)*minDist
+end
+
+local function StepFreecam(dt)
+	local vel = velSpring:Update(dt, Input.Vel(dt))
+	local pan = panSpring:Update(dt, Input.Pan(dt))
+	local fov = fovSpring:Update(dt, Input.Fov(dt))
+
+	local zoomFactor = sqrt(tan(rad(70/2))/tan(rad(cameraFov/2)))
+
+	cameraFov = clamp(cameraFov + fov*FOV_GAIN*(dt/zoomFactor), 1, 120)
+	cameraRot = cameraRot + pan*PAN_GAIN*(dt/zoomFactor)
+	cameraRot = Vector2.new(clamp(cameraRot.x, -PITCH_LIMIT, PITCH_LIMIT), cameraRot.y%(2*pi))
+
+	local cameraCFrame = CFrame.new(cameraPos)*CFrame.fromOrientation(cameraRot.x, cameraRot.y, 0)*CFrame.new(vel*NAV_GAIN*dt)
+	cameraPos = cameraCFrame.p
+
+	Camera.CFrame = cameraCFrame
+	Camera.Focus = cameraCFrame*CFrame.new(0, 0, -GetFocusDistance(cameraCFrame))
+	Camera.FieldOfView = cameraFov
+end
+
+local PlayerState = {} do
+	mouseBehavior = ""
+	mouseIconEnabled = ""
+	cameraType = ""
+	cameraFocus = ""
+	cameraCFrame = ""
+	cameraFieldOfView =  ""
+	screenGuis = {}
+
+	function PlayerState.Push()
+		cameraFieldOfView = Camera.FieldOfView
+		Camera.FieldOfView = 70
+
+		cameraType = Camera.CameraType
+		Camera.CameraType = Enum.CameraType.Custom
+
+		cameraCFrame = Camera.CFrame
+		cameraFocus = Camera.Focus
+
+		mouseIconEnabled = cmduis.MouseIconEnabled
+		cmduis.MouseIconEnabled = true
+
+		mouseBehavior = cmduis.MouseBehavior
+		cmduis.MouseBehavior = Enum.MouseBehavior.Default
+	end
+
+	function PlayerState.Pop()
+        if cameraFieldOfView then Camera.FieldOfView = cameraFieldOfView end
+
+		Camera.CameraType = cameraType
+		cameraType = nil
+
+		Camera.CFrame = cameraCFrame
+		cameraCFrame = nil
+
+		Camera.Focus = cameraFocus
+		cameraFocus = nil
+
+		cmduis.MouseIconEnabled = mouseIconEnabled
+		mouseIconEnabled = nil
+
+		cmduis.MouseBehavior = mouseBehavior
+		mouseBehavior = nil
+	end
+end
+
+function StartFreecam(p)
+	local cameraCFrame = Camera.CFrame
+	if p then
+		cameraCFrame = p
+	end
+	cameraRot = Vector2.new()
+	cameraPos = cameraCFrame.p
+	cameraFov = Camera.FieldOfView
+
+	velSpring:Reset(Vector3.new())
+	panSpring:Reset(Vector2.new())
+	fovSpring:Reset(0)
+
+	PlayerState.Push()
+	RunService:BindToRenderStep("Freecam", Enum.RenderPriority.Camera.Value, StepFreecam)
+	Input.StartCapture()
+end
+
+function StopFreecam()
+	Input.StopCapture()
+	RunService:UnbindFromRenderStep("Freecam")
+	PlayerState.Pop()
+	workspace.Camera.FieldOfView = 70
+end
+
+FreecamOn = false
+function useCommand.freecam()
+	opx("-","Activated freecam")
+	StartFreecam()
+	wait(.1)
+	navSpeed = permfcspeed
+	FreecamOn = true
+	NAV_KEYBOARD_SPEED = Vector3.new(permfcspeed, permfcspeed, permfcspeed)
+end
+
+function useCommand.freecamspeed()
+	if cmdnum(arguments[2]) then
+		opx("-","Freecam speed set to "..arguments[2])
+		navSpeed = arguments[2]
+		NAV_KEYBOARD_SPEED = Vector3.new(arguments[2], arguments[2], arguments[2])
+	else
+		opx("*","2 arguments are required!")
+	end
+end
+
+function useCommand.permfreecamspeed()
+	if cmdnum(arguments[2]) then
+		opx("-","Set perm free cam speed")
+		permfcspeed = arguments[2]
+		updatesaves()
+	else
+		opx("*","2 arguments are required!")
+	end
+end
+
+function useCommand.unfreecam()
+	opx("-","De-Activated freecam")
+	StopFreecam()
+	FreecamOn = false
+	wait(1)
+	workspace.Camera.FieldOfView = 70
+end
+
+function useCommand.freecamgoto()
+	if FreecamOn then
+		if arguments[2] then
+			local target = findplr(arguments[2])
+			if target then
+				StopFreecam()
+				wait(.1)
+				opx("-","Teleported freecam to "..target.Name)
+				StartFreecam(target.Character.HumanoidRootPart.CFrame)
+				navSpeed = permfcspeed
+				NAV_KEYBOARD_SPEED = Vector3.new(permfcspeed, permfcspeed, permfcspeed)
+			else
+				opx("*","Player does not exist!")
+			end
+		else
+			opx("*","2 arguments are required!")
+		end
+	else
+		opx("*","Freecam isnt running!")
+	end
+end
+
+function useCommand.freecamfreegoto()
+	if FreecamOn then
+		if arguments[4] then
+			StopFreecam()
+			wait(.1)
+			opx("-","Teleported freecam to pos")
+			StartFreecam(arguments[2],arguments[3],arguments[4])
+			navSpeed = permfcspeed
+			NAV_KEYBOARD_SPEED = Vector3.new(permfcspeed, permfcspeed, permfcspeed)
+		else
+			opx("*","2 arguments are required!")
+		end
+	else
+		opx("*","Freecam isnt running!")
+	end
+end
+
+function useCommand.freecamloadpos()
+	if FreecamOn then
+		if arguments[2] then
+			StopFreecam()
+			wait(.1)
+			wpNS = getstring(2)
+			for i,v in pairs(WPs) do
+				local xc = WPs[i].C[1]
+				local yc = WPs[i].C[2]
+				local zc = WPs[i].C[3]
+				if tostring(WPs[i].N) == tostring(wpNS) then
+					StartFreecam(xc,yc,zc)
+					navSpeed = permfcspeed
+					NAV_KEYBOARD_SPEED = Vector3.new(permfcspeed, permfcspeed, permfcspeed)
+				end
+			end
+			opx("Teleported to "..tostring(wpNS))
+		else
+			opx("*","2 arguments are needed for this command!")
+		end
+	else
+		opx("*","Freecam isnt running!")
+	end
+end
+
+function useCommand.freecamgotopart()
+	if FreecamOn then
+		if arguments[2] then
+			StopFreecam()
+			wait(.1)
+			opx("-","Teleported freecam to part")
+			for i,v in pairs(workspace:GetDescendants()) do
+				if v.Name == getstring(2) then
+					StartFreecam(v.CFrame)
+					navSpeed = permfcspeed
+					NAV_KEYBOARD_SPEED = Vector3.new(permfcspeed, permfcspeed, permfcspeed)
+					break
+				end
+			end
+		else
+			opx("*","2 arguments are required!")
+		end
+	else
+		opx("*","Freecam isnt running!")
+	end
+end
+
+function useCommand.freecamgotoclass()
+	if FreecamOn then
+		if arguments[2] then
+			StopFreecam()
+			wait(.1)
+			opx("-","Teleported freecam to class")
+			for i,v in pairs(workspace:GetDescendants()) do
+				if v.ClassName == getstring(2) then
+					StartFreecam(v.CFrame)
+					navSpeed = permfcspeed
+					NAV_KEYBOARD_SPEED = Vector3.new(permfcspeed, permfcspeed, permfcspeed)
+					break
+				else
+					opx("*","Part does not exist")
+				end
+			end
+		else
+			opx("*","2 arguments are required!")
+		end
+	else
+		opx("*","Freecam isnt running!")
+	end
+end
+
+function useCommand.spotify()
+	opx("-","Spotify Premium is needed to run Spotify Presence")
+	loadstring(game:HttpGet("https://raw.githubusercontent.com/CMD-X/CMD-X/master/projects/spotify.lua"))()
+end
+
+function useCommand.friendjoin()
+	rejoining = true
+	if arguments[2] then
+		opx("-","Scanning friends, this may take some time")
+		local target = findplr(arguments[2], cmdlp:GetFriendsOnline())
+		if target then
+			if target.LastLocation then
+				if syn.queue_on_teleport then
+					syn.queue_on_teleport('game:GetService("ReplicatedFirst"):RemoveDefaultLoadingScreen()')
+				end
+				opx("-","Joining friend")
+				game:GetService("TeleportService"):TeleportToPlaceInstance(target.PlaceId, target.GameId, cmdlp)
+			else
+				opx("*","Friend isnt in a game!")
+			end
+		end
+		opx("*","Friend dosent exist!")
+	else
+		opx("*","2 arguments are required!")
+	end
+	wait(3)
+	rejoining = false
+end
+
+function useCommand.hotkeynoclip()
+	if arguments[2] then
+		opx("-","Added key to noclip")
+		hotkeynoclip = arguments[2]
+		updatesaves()
+	else
+		opx("*","2 arguments are required!")
+	end
+end
+
+function useCommand.spoofos()
+	if arguments[2] then
+		opx("-","Spoofed OS to "..getstring(2))
+		cmdlp.OsPlatform = getstring(2)
+	else
+		opx("*","2 arguments are required!")
+	end
+end
+
+function useCommand.noshow()
+	if arguments[2] == "on" then
+		opx("-","No-Show is now on")
+		opx("-","Make sure to reset your character!")
+		sDetect = false
+		updatesaves()
+	elseif arguments[2] == "off" then
+		opx("-","No-Show is now off")
+		opx("-","Make sure to reset your character!")
+		sDetect = true
+		updatesaves()
+	else
+		opx("*","A valid preset is needed!")
+	end
+end
+
+function useCommand.players()
+	opx("Listed players in game")
+	xPlayers = #cmdp:GetPlayers().." | "
+	for i,v in pairs(cmdp:GetPlayers()) do
+		xPlayers = xPlayers..v.Name..", "
+	end
+	opxL("Players",xPlayers)
+end
+
+function useCommand.viewserver()
+	if not arguments[3] then
+		opx("*","3 arguments are required!")
+		return
+	end
+	local xPlayers = ""
+	local placeid,guid = arguments[2],arguments[3]
+	local serverFound = false
+	if arguments[2] == "this" then placeid = game.PlaceId end
+	local Http = game:GetService("HttpService"):JSONDecode(game:HttpGet("https://games.roblox.com/v1/games/"..placeid.."/servers/Public?sortOrder=Asc&limit=100&cursor="))
+	for i = 1,100 do
+		for i,v in pairs(Http.data) do
+			if v.id ~= guid then
+				serverFound = true
+				for x,y in pairs(v.playerIds) do
+					xPlayers = xPlayers..cmdp:GetNameFromUserIdAsync(y)..", "
+				end
+				break
+			end
+			if serverFound then break end
+		end
+		if serverFound then break end
+		if Http.nextPageCursor ~= null then Http = game:GetService("HttpService"):JSONDecode(game:HttpGet("https://games.roblox.com/v1/games/"..placeid.."/servers/Public?sortOrder=Asc&limit=100&cursor="..Http.nextPageCursor)) else break end
+	end
+	opx("-","Listed all players in "..guid)
+	opxL("Players "..guid,xPlayers)
+end
+
+function useCommand.servers()
+	if not arguments[2] then
+		opx("*","2 arguments are required!")
+		return
+	end
+	local placeid = arguments[2]
+	if arguments[2] == "this" then
+		placeid = game.PlaceId
+	end
+	local xServers = ""
+	local Http = game:GetService("HttpService"):JSONDecode(game:HttpGet("https://games.roblox.com/v1/games/"..placeid.."/servers/Public?sortOrder=Asc&limit=100&cursor="))
+	for i = 1,100 do
+		for i,v in pairs(Http.data) do
+			xServers = xServers..v.playing.."/"..v.maxPlayers.." {"..v.id.."}".."\n"
+		end
+		opx("-","Page searched...")
+		if Http.nextPageCursor then
+			Http = game:GetService("HttpService"):JSONDecode(game:HttpGet("https://games.roblox.com/v1/games/"..placeid.."/servers/Public?sortOrder=Asc&limit=100&cursor="..Http.nextPageCursor))
+		else
+			break
+		end
+	end
+	opx("-","Listed all servers")
+	opxL("Servers",xServers)
+end
+function useCommand.antikick()
+	opx("-","Anti-Kick enabled")
+	local ncallsa = mt.__namecall
+	setreadonly(mt, false)
+	mt.__namecall = newcclosure(function(...)
+		local args = {...}
+		if not checkcaller() and getnamecallmethod() == "Kick" then
+			return nil
+		end
+		return ncallsa(...)
+	end)
+	setreadonly(mt, true)
+end
+
+function useCommand.cmdinfo()
+	local cmdinfo = {}
+	if CMDS.commands[arguments[2]] then
+		cmdinfo.description = CMDS.commands[findCmd(arguments[2])]
+		cmdinfo.name = findCmd(arguments[2])
+		cmdinfo.usage = CMDS.usage[findCmd(arguments[2])]
+	elseif CMDS.aliases[arguments[2]] then
+		cmdinfo.description = CMDS.commands[CMDS.aliases[arguments[2]]]
+		cmdinfo.name = CMDS.aliases[arguments[2]]
+		cmdinfo.usage = CMDS.usage[CMDS.aliases[arguments[2]]]
+	end
+	if not cmdinfo.description or not cmdinfo.name then
+		opx("*","Invalid command "..arguments[2]..".")
+		return
+	end
+	if not cmdinfo.usage then
+		cmdinfo.usage = "()"
+	end
+	opxL("Command","."..cmdinfo.name.." | "..cmdinfo.usage.." "..cmdinfo.description)
+end
+
+Pxrts = {}
+function useCommand.truesight()
+	opx("-","Truesight is now on")
+	for i,v in pairs(workspace:GetDescendants()) do
+		if v:IsA("BasePart") and v.Transparency == 1 then
+			v.Transparency = 0
+			Pxrts[#Pxrts+1] = v
+		end
+	end
+end
+
+LoopFling = false
+function useCommand.loopfling()
+	if arguments[2] then
+		target = findplr(arguments[2])
+		if target then
+			while LoopFling do
+				arguments = {"fling",target.Name}
+				useCommand.fling()
+				repeat wait(.1) until target.Character ~= nil and target.Character:FindFirstChild('HumanoidRootPart')
+			end
+		else
+			opx("*","Player does not exist!")    
+		end
+	else
+		opx("*","2 arguments are required!")
+	end
+end
+
+function useCommand.unloopfling()
+	opx("-","Stopped loop flinging")
+	LoopFling = false
+end
+
+function useCommand.nomouse()
+	opx("-","Mouse disabled, use ; to focus back on the CMDbar")
+	cmduis.MouseIconEnabled = false
+end
+
+function useCommand.yesmouse()
+	opx("-","Mouse enabled")
+	cmduis.MouseIconEnabled = true
+end
+
+function useCommand.untruesight()
+	opx("-","Truesight is now off")
+	for i,v in pairs(Pxrts) do
+		v.Transparency = 1
+	end
+end
+
+local PDisabled = {}
+function useCommand.disableplayer()
+	if arguments[2] then
+		local target = findplr(arguments[2])
+		if target then
+			target.Character.Head.face.Transparency = 1
+			opx("-","Disabled "..target.Name)
+			PDisabled[#PDisabled+1] = target
+			local UserNum = #PDisabled
+			for i,v in pairs(target.Character:GetDescendants()) do
+				if v:IsA("BasePart") then
+					v.Transparency = 1
+				end
+			end
+			target.CharacterAdded:Connect(function(Character)
+				if PDisabled[UserNum] ~= nil then
+					for i,v in pairs(Character:GetDescendants()) do
+						if v:IsA("BasePart") then
+							v.Transparency = 1
+						end
+					end
+				end
+			end)
+		else
+			opx("*","Player does not exist!")
+		end
+	else
+		opx("*","2 arguments are required!")
+	end
+end
+
+function useCommand.enableplayer()
+	if arguments[2] then
+		local target = findplr(arguments[2])
+		if target then
+			target.Character.Head.face.Transparency = 0
+			opx("-","Enabled "..target.Name)
+			for i,v in pairs(target.Character:GetDescendants()) do
+				if v:IsA("BasePart") and v.Name ~= "HumanoidRootPart" then
+					v.Transparency = 0
+				end
+			end
+			for i,v in pairs(PDisabled) do
+				if target == PDisabled[i] then
+					table.remove(PDisabled,i)
+				end
+			end
+		else
+			opx("*","Player does not exist!")
+		end
+	else
+		opx("*","2 arguments are required!")
+	end
+end
+
+function useCommand.gotopart()
+	if arguments[2] then
+		for i,v in pairs(workspace:GetDescendants()) do
+			if v.Name == getstring(2) then
+				opx("-","Teleported to part")
+				cmdlp.Character.Humanoid.Jump = true
+				cmdlp.Character.HumanoidRootPart.CFrame = v.CFrame
+				break
+			end
+		end
+	else
+		opx("*","2 arguments are required!")
+	end
+end
+
+function useCommand.clientbringpart()
+	if arguments[2] then
+		for i,v in pairs(workspace:GetDescendants()) do
+			if v.Name == getstring(2) then
+				opx("-","Brought part")
+				v.CFrame = cmdlp.Character.HumanoidRootPart.CFrame
+				break
+			else
+				opx("*","Part does not exist")
+			end
+		end
+	else
+		opx("*","2 arguments are required!")
+	end
+end
+
+function useCommand.clientdeletepart()
+	if arguments[2] then
+		local broke = false
+		for i,v in pairs(workspace:GetDescendants()) do
+			if v.Name == getstring(2) then
+				v:Destroy()
+				broke = true
+				break
+			end
+		end
+		if not broke then
+			opx("*","Part does not exist")
+			return
+		end
+		opx("-","Deleted part")
+		return
+	end
+	opx("*","2 arguments are required!")
+end
+
+function useCommand.copyoutput()
+	if cmdnum(arguments[3]) then
+		local start = arguments[2]
+		local breaker = arguments[3]
+		setclipboard(output1.Text:sub(start,breaker))
+		opx("-","Copied latest output")
+	else
+		setclipboard(output1.Text)
+		opx("-","Copied latest output")
+	end
+end
+
+function useCommand.copypath()
+	if arguments[2] then
+		for i,v in pairs(workspace:GetDescendants()) do
+			if v.Name == getstring(2) then
+				opx("-","Copied path of part")
+				setclipboard(v:GetFullName())
+				break
+			else
+				opx("*","Part does not exist")
+			end
+		end
+	else
+		opx("*","2 arguments are required!")
+	end
+end
+
+function useCommand.outputbind()
+	if arguments[2] == "chat" then
+		ChatBind = true
+		updatesaves()
+		opx("-","Output switched to chat")
+	elseif arguments[2] == "default" then
+		ChatBind = false
+		updatesaves()
+		opx("-","Output switched to default")
+	else
+		opx("*","2 arguments are required!")
+	end
+end
+
+function useCommand.clearwaves()
+	opx("-","Made all waves clear")
+	workspace.Terrain.WaterReflectance = 0
+	workspace.Terrain.WaterTransparency = 1
+	workspace.Terrain.WaterColor = Color3.fromRGB(255,255,255)
+end
+
+function useCommand.calmwaves()
+	opx("-","Made all waves calm")
+	workspace.Terrain.WaterWaveSize = 0
+	workspace.Terrain.WaterWaveSpeed = 10
+end
+
+function useCommand.fov()
+	if cmdnum(arguments[2]) then
+		workspace.Camera.FieldOfView = arguments[2]
+		opx("-","Set field of view to "..arguments[2])
+	else
+		opx("*","2 arguments are required!")
+	end
+end
+
+function useCommand.volume()
+	if cmdnum(arguments[2]) then
+		opx("-","System Volume is now "..arguments[2])
+		UserSettings():GetService("UserGameSettings").MasterVolume = arguments[2]/100
+	else
+		opx("*","2 arguments are required!")
+	end
+end
+
+function useCommand.graphics()
+	if cmdnum(arguments[2]) then
+		opx("-","System Graphics is now "..arguments[2])
+		settings().Rendering.QualityLevel = arguments[2]
+	else
+		opx("*","2 arguments are required!")
+	end
+end
+
+function useCommand.mousesensitivity()
+	if cmdnum(arguments[2]) then
+		opx("-","Changed mouse sensitivity to "..arguments[2])
+		cmduis.MouseDeltaSensitivity = arguments[2]
+	else
+		opx("*","2 arguments are required!")
+	end
+end
+
+function useCommand.animspeed()
+	if arguments[2] then
+		opx("-","Sped up animations")
+		for i,v in pairs(cmdlp.Character.Humanoid:GetPlayingAnimationTracks()) do
+			v:AdjustSpeed(arguments[2])
+		end
+	else
+		opx("-","2 arguments are required!")
+	end
+end
+
+NoPrompt = nil
+function useCommand.noprompt()
+	opx("-","No prompt enabled")
+	NoPrompt = game:GetService("CoreGui").PurchasePromptApp.ProductPurchase.ChildAdded:Connect(function(v) 
+		v:Destroy() 
+	end)
+end
+
+function useCommand.yesprompt()
+	opx("-","No prompt disabled")
+	NoPrompt:Disconnect()
+	NoPrompt = nil
+end
+
+function useCommand.rappu()
+	if arguments[2] then
+		local target = findplr(arguments[2])
+		if target then
+			local URL = ("https://inventory.roblox.com/v1/users/"..target.UserId.."/assets/collectibles?sortOrder=Asc&limit=100")
+			local fuck = game:HttpGet(URL)
+			local Http = game:GetService("HttpService"):JSONDecode(fuck)
+			local RAP = 0
+			function ListItems(Look)
+				for i,v in pairs(Look.data) do
+					if v.recentAveragePrice ~= nil then
+						RAP = RAP+v.recentAveragePrice
+					end
+				end
+			end
+			ListItems(Http)
+			Pages = 1
+			for i = 1,500 do
+				if Http.nextPageCursor ~= null then
+					local fuck = game:HttpGet(URL.."&cursor="..Http.nextPageCursor)
+					Http = game:GetService("HttpService"):JSONDecode(fuck)
+					ListItems(Http)
+					Pages = Pages+1
+				else
+					cmdrs.DefaultChatSystemChatEvents.SayMessageRequest:FireServer(target.Name.." has "..RAP.."RAP, "..Pages.."pgs checked","All")
+					opx("-",target.Name.." has "..RAP.."RAP, "..Pages.."pgs checked")
+					break
+				end
+			end
+		else
+			opx("*","Player does not exist!")
+		end
+	else
+		opx("*","2 arguments are required!")
+	end
+end
+
+function useCommand.rappr()
+	if arguments[2] then
+		local target = findplr(arguments[2])
+		if target then
+			local URL = ("https://inventory.roblox.com/v1/users/"..target.UserId.."/assets/collectibles?sortOrder=Asc&limit=100")
+			local fuck = game:HttpGet(URL)
+			local Http = game:GetService("HttpService"):JSONDecode(fuck)
+			local RAP = 0
+			function ListItems(Look)
+				for i,v in pairs(Look.data) do
+					if v.recentAveragePrice ~= nil then
+						RAP = RAP+v.recentAveragePrice
+					end
+				end
+			end
+			ListItems(Http)
+			Pages = 1
+			for i = 1,500 do
+				if Http.nextPageCursor ~= null then
+					local fuck = game:HttpGet(URL.."&cursor="..Http.nextPageCursor)
+					Http = game:GetService("HttpService"):JSONDecode(fuck)
+					ListItems(Http)
+					Pages = Pages+1
+				else
+					opx("-",target.Name.." has "..RAP.."RAP, "..Pages.."pgs checked")
+					break
+				end
+			end
+		else
+			opx("*","Player does not exist!")
+		end
+	else
+		opx("*","2 arguments are required!")
+	end
+end
+
+PGUI = {}
+function useCommand.noguis()
+	opx("-","No guis enabled")
+	for i,v in pairs(cmdlp.PlayerGui:GetDescendants()) do
+		if v:IsA("Frame") and v.Visible == true then
+			v.Visible = false
+			PGUI[#PGUI+1] = v
+		end
+	end
+end
+
+function useCommand.yesguis()
+	opx("-","No guis disabled")
+	for i,v in pairs(PGUI) do
+		v.Visible = true
+	end
+end
+
+GTS = {}
+function useCommand.guitruesight()
+	opx("-","Gui truesight enabled")
+	for i,v in pairs(cmdlp.PlayerGui:GetDescendants()) do
+		if v:IsA("Frame") and v.Visible == false then
+			v.Visible = true
+			GTS[#GTS+1] = v
+		end
+	end
+end
+
+function useCommand.unguitruesight()
+	opx("-","Gui truesight disabled")
+	for i,v in pairs(GTS) do
+		v.Visible = false
+	end
+end
+
+BGs = {}
+function useCommand.nobillboardguis()
+	opx("-","Turned off all billboardguis")
+	YesBgs = true
+	for i,v in pairs(workspace:GetDescendants()) do
+		if v:IsA("BillboardGui") or v:IsA("SurfaceGui") then
+			v.Enabled = false
+			BGs[#BGs+1] = v
+		end
+	end
+end
+
+function useCommand.yesbillboardguis()
+	opx("-","Turned on all billboardguis")
+	for i,v in pairs(BGs) do
+		v.Enabled = true
+	end
+end
+
+function useCommand.grippos()
+	if not cmdnum(arguments[4]) then
+		opx("*","4 arguments are required!")
+		return
+	end
+	local tool = cmdlp.Character:FindFirstChildOfClass("Tool")
+	tool.Parent = cmdlp.Backpack
+	tool.GripPos = Vector3.new(arguments[2],arguments[3],arguments[4])
+	tool.Parent = cmdlp.Character
+	opx("-","Set GripPos")
+end
+
+SWs = false
+function useCommand.shiftwalkspeed()
+	if cmdnum(arguments[2]) then
+		opx("-","Shift walkspeed enabled")
+		SWs = true
+		cmduis.InputBegan:Connect(function(input)
+			if SWs == true and cmduis:IsKeyDown(Enum.KeyCode.LeftShift) then
+				cmdlp.Character.Humanoid.WalkSpeed = arguments[2]
+			end
+		end)
+		cmdm.KeyUp:connect(function(key)
+			if SWs == true and key == "0" then
+				cmdlp.Character.Humanoid.WalkSpeed = 16
+			end
+		end)
+	else
+		opx("-","Shift walkspeed enabled")
+		SWs = true
+		cmduis.InputBegan:Connect(function(input)
+			if SWs == true and cmduis:IsKeyDown(Enum.KeyCode.LeftShift) then
+				cmdlp.Character.Humanoid.WalkSpeed = permwalkspeed
+			end
+		end)
+		cmdm.KeyUp:connect(function(key)
+			if SWs == true and key == "0" then
+				cmdlp.Character.Humanoid.WalkSpeed = 16
+			end
+		end)
+	end
+end
+
+function useCommand.unshiftwalkspeed()
+	opx("-","Shift walkspeed disabled")
+	SWs = false
+	cmdlp.Character.Humanoid.WalkSpeed = 16
+end
+
+function useCommand.noresult()
+	output1.Text = output2.Text
+	output2.Text = output3.Text
+	output3.Text = output4.Text
+	output4.Text = output5.Text
+	output5.Text = output6.Text
+	output6.Text = output7.Text
+	output7.Text = output8.Text
+	output8.Text = output9.Text
+end
+
+local bAe = Instance.new("Animation")
+bAe.AnimationId = "rbxassetid://259438880"
+local cAe = Instance.new("Animation")
+cAe.AnimationId = "rbxassetid://181526230"
+local dAe = Instance.new("Animation")
+dAe.AnimationId = "rbxassetid://33796059"
+function useCommand.retard()
+	if arguments[2] == "1" then
+		if btAe then btAe:Stop() end
+		if ctAe then ctAe:Stop() end
+		if dtAe then dtAe:Stop() end
+		btAe = cmdlp.Character.Humanoid:LoadAnimation(bAe)
+		btAe:Play(.1, 1, 1e3)
+	elseif arguments[2] == "2" then
+		if btAe then btAe:Stop() end
+		if ctAe then ctAe:Stop() end
+		if dtAe then dtAe:Stop() end
+		ctAe = cmdlp.Character.Humanoid:LoadAnimation(cAe)
+		ctAe:Play(.1, 1, 1)
+		dtAe = cmdlp.Character.Humanoid:LoadAnimation(dAe)
+		dtAe:Play(.1, 1, 1e8)
+	else
+		if btAe then btAe:Stop() end
+		if ctAe then ctAe:Stop() end
+		if dtAe then dtAe:Stop() end
+		btAe = cmdlp.Character.Humanoid:LoadAnimation(bAe)
+		btAe:Play(.1, 1, 1e3)
+		useCommand.spin()
+	end
+	opx("-","Now being a retard")
+end
+
+function useCommand.unretard()
+	if btAe then btAe:Stop() useCommand.unspin() end
+	if ctAe then ctAe:Stop() end
+	if dtAe then dtAe:Stop() end
+	opx("-","Stopped being a retard")
+end
+
+xAnchored = {}
+xOrig = {}
+
+function grabUnanchored(Model)
+	for i,part in pairs(Model:GetDescendants()) do
+		if part:IsA("BasePart" or "UnionOperation" or "Model") and part.Anchored == false and part:IsDescendantOf(cmdlp.Character) == false then
+			part.Massless = true
+			part.CanCollide = false
+			if part:FindFirstChildOfClass("BodyPosition") == nil then
+				local mover = Instance.new("BodyPosition", part)
+				table.insert(xAnchored, mover)
+				xOrig[#xOrig+1] = {pos = mover.Position, par = mover}
+				mover.MaxForce = Vector3.new(math.huge, math.huge, math.huge)
+			else
+				part.BodyPosition:Destroy()
+				local mover = Instance.new("BodyPosition", part)
+				table.insert(xAnchored, mover)
+				xOrig[#xOrig+1] = {pos = mover.Position, par = mover}
+				mover.MaxForce = Vector3.new(math.huge, math.huge, math.huge)
+			end
+		end
+	end
+end
+
+IHaveSimmed = false
+function useCommand.simulationradius()
+	sethiddenproperty = sethiddenproperty or set_hidden_prop
+	setsimulationradius = setsimulationradius or set_simulation_radius
+	if not sethiddenproperty then
+		opx("*","sethiddenproperty is not supported on your executor!")
+		return
+	end
+	IHaveSimmed = true
+	if setsimulationradius then
+		setsimulationradius(1e308,1/0)
+	else
+		sethiddenproperty(cmdlp,"MaximumSimulationRadius",1/0)
+		sethiddenproperty(cmdlp,"SimulationRadius",1e308)
+	end
+end
+
+IHaveGrabbed = false
+function useCommand.grabunanchored()
+	if not IHaveSimmed then
+		opx("*",".simulationradius is required!")
+		return
+	end
+	IHaveGrabbed = true
+	if arguments[2] then
+		opx("-","Updated anchored parts list from "..arguments[2])
+		for i,v in pairs(worksapce:GetDescendants()) do
+			if v.Name == arguments[2] then
+				UnanchoredPart = v.Name
+				break
+			end
+		end
+		grabUnanchored(UnanchoredPart)
+	else
+		opx("-","Updated anchored parts list from workspace")
+		grabUnanchored(workspace)
+	end
+end
+
+lookingAt = false
+function useCommand.lookat()
+	if not arguments[2] then
+		opx("*","2 arguments are required!")
+		return
+	end
+	target = findplr(arguments[2])
+	if not target then
+		opx("*","Player does not exist!")
+		return
+	end
+	opx("-","Now looking at "..target.Name)
+	lookingAt = true
+	repeat game:GetService("RunService").Heartbeat:Wait()
+		cmdlp.Character.HumanoidRootPart.CFrame = CFrame.new(cmdlp.Character.HumanoidRootPart.Position, target.Character.HumanoidRootPart.Position)
+	until lookingAt == false
+end
+
+function useCommand.unlookat()
+	opx("-","Stopped looking at")
+	lookingAt = false
+end
+
+function useCommand.setbackunanchored()
+	if not IHaveGrabbed then
+		opx("*",".grabunanchored is required!")
+		return
+	end
+	opx("-","Set back unanchored parts")
+	for i,v in pairs(xOrig) do
+		if xAnchored[i] ~= nil then
+			xOrig[i].par.Position = target.Character:FindFirstChild("HumanoidRootPart").CFrame:PointToWorldSpace(xOrig[i].pos)
+		end
+	end
+end
+
+function useCommand.clearunanchored()
+	xAnchored = {}
+	opx("-","Cleared unanchored parts list")
+end
+
+function useCommand.bringunanchored()
+	if not IHaveGrabbed then
+		opx("*",".grabunanchored is required!")
+		return
+	end
+	if not arguments[2] then
+		opx("*","2 arguments are required!")
+		return
+	end
+	target = findplr(arguments[2])
+	if not target then
+		opx("*","Player does not exist!")
+		return
+	end
+	opx("-","Brung unanchored parts")
+	for i,v in pairs(xAnchored) do
+		if xAnchored[i] ~= nil then
+			xAnchored[i].Position = target.Character:FindFirstChild("HumanoidRootPart").CFrame:PointToWorldSpace(Vector3.new(gotoPosSide,gotoPosHead,gotoPos))
+		end
+	end
+end
+
+function useCommand.removeunanchored()
+	if not IHaveGrabbed then
+		opx("*",".grabunanchored is required!")
+		return
+	end
+	opx("-","Removed unanchored parts")
+	for i,v in pairs(xAnchored) do
+		if xAnchored[i] ~= nil then
+			xAnchored[i].Position = target.Character:FindFirstChild("HumanoidRootPart").CFrame:PointToWorldSpace(Vector3.new(0,-500,0))
+		end
+	end
+end
+
+local fullCircle = 2 * math.pi
+local radius = 10
+function getXAndZPositions(angle)
+	local x = math.cos(angle) * radius
+	local z = math.sin(angle) * radius
+	return x, z
+end
+
+ActUp = {}
+SpinningFor = false
+function useCommand.spinunanchored()
+	if not IHaveGrabbed then
+		opx("*",".grabunanchored is required!")
+		return
+	end
+	if not arguments[2] then
+		opx("*","2 arguments are required!")
+		return
+	end
+	ActUp = {}
+	opx("-","Spinning unanchored parts")
+	SpinningFor = true
+	iffy = arguments[2]
+	normspin = 0
+	function RotatePointAtDist(Point, Angle, Dist)
+		local Rotation = CFrame.Angles(0, math.rad(Angle),0)
+		return (CFrame.new(Point) *  Rotation * CFrame.new(0,0,Dist)).Position
+	end
+	for i,v in pairs(xAnchored) do
+		normspin = normspin + 30
+		xAnchored[i].Position = RotatePointAtDist(cmdlp.Character.HumanoidRootPart.Position, normspin, iffy)
+		ActUp[#ActUp+1] = normspin
+	end
+	game:GetService("RunService").RenderStepped:Connect(function()
+		if SpinningFor == true then
+			for i,v in pairs(xAnchored) do
+				xAnchored[i].Position = RotatePointAtDist(cmdlp.Character.HumanoidRootPart.Position, ActUp[i]-.1, iffy)
+				ActUp[i] = ActUp[i]-.1
+			end
+		end
+	end)
+end
+
+function useCommand.unspinunanchored()
+	opx("-","Stopped spinning unanchored parts")
+	SpinningFor = false
+end
+
+function useCommand.animationsteal()
+	if not arguments[2] then
+		opx("*","2 arguments are required!")
+		return
+	end
+	if not cmd15(cmdlp) then
+		opx("*","R15 is required!")
+		return
+	end
+	local target = findplr(arguments[2])
+	if not target then
+		opx("*","Player does not exist!")
+		return
+	end
+	if not cmd15(target) then
+		opx("*",target..", R15 is required!")
+		return
+	end
+	if target.Character:FindFirstChild("Animate") then
+		if cmdlp.Character:FindFirstChild("Animate") then
+				checkifmyanim = cmdlp.Character:FindFirstChild("animstorage")
+			if checkifmyanim then
+				local z = cmdlp.Character:FindFirstChild("Animate")
+				if z then z:Destroy() end
+				checkifmyanim.Name = "Animate"
+				checkifmyanim.Disabled = false
+			end
+		end
+		local z = cmdlp.Character:FindFirstChild("Animate")
+		if z then
+			z.Name = "animstorage"
+			z.Disabled = true
+		end
+		local newanim = target.Character.Animate:Clone()
+		newanim.Parent = cmdlp.Character
+		newanim.Name = "Animate"
+		opx("-","Stole "..target.Name.."'s animations")
+	else
+		opx("*","Target is missing proper animations.")
+	end
+end
+
+function useCommand.unanimationsteal()
+	if not cmd15(cmdlp) then
+		opx("*","R15 is required!")
+		return
+	end
+	if cmdlp.Character:FindFirstChild("animstorage") then
+		if cmdlp.Character:FindFirstChild("Animate") then
+			cmdlp.Character:FindFirstChild("Animate"):Destroy()
+		end
+		local as = cmdlp.Character:FindFirstChild("animstorage")
+		as.Name = "Animate"
+		as.Disabled = false
+		opx("-","Animations reverted to normal.")
+	else
+		opx("*","Animations haven't been stolen!")
+	end
+end
+
+function useCommand.nohurtoverlay()
+	opx("-","Turned off hurt overlay")
+	hurtOverlay = true
+	game:GetService("CoreGui").TopBar.FullScreenFrame.HurtOverlay:GetPropertyChangedSignal("Visible"):Connect(function()
+		if hurtOverlay == true then
+			game:GetService("CoreGui").TopBar.FullScreenFrame.HurtOverlay.Visible = false
+		end
+	end)
+end
+
+function useCommand.yeshurtoverlay()
+	opx("-","Turned on hurt overlay")
+	hurtOverlay = false
+end
+
+function useCommand.atmosphere()
+	if arguments[2] then
+		opx("-","Set Atmosphere to "..arguments[2])
+		local atmsky = Instance.new("Sky",cmdl)
+		local atm = Instance.new("Atmosphere",cmdl)
+		atm.Density = arguments[2]
+	else
+		opx("-","Set Atmosphere to 1")
+		local atmsky = Instance.new("Sky",cmdl)
+		local atm = Instance.new("Atmosphere",cmdl)
+		atm.Density = 1
+	end
+end
+
+function useCommand.unatmosphere()
+	opx("-","Removed atmosphere")
+	local atm = cmdl.Atmosphere
+	atm:Destroy()
+end
+
+function useCommand.removefx()
+	opx("-","Removed FX")
+	for i,v in pairs(cmdl:GetDescendants()) do
+		if v:IsA("Atmosphere") or v:IsA("SunRaysEffect") or v:IsA("BloomEffect") or v:IsA("BlurEffect") then
+			v:Destroy()
+		end
+	end
+end
+
+Chaos = false
+function useCommand.chaos()
+	local chaosspeed = arguments[2]
+	Chaos = true
+	opx("-","Chaos mode is now on")
+	while Chaos do
+		local x = 1
+		local outputx = math.random(1,600)
+		for i,_ in pairs(CMDS.commands) do
+			x = x + 1
+			if x == outputx then
+				if i ~= "exit" and i ~= "rejoin" and i ~= "rejoindiff" and i ~= "fuckoff" and i ~= "quickexit" then
+					if i:sub(1,2) ~= "un" and i:sub(1,3) ~= "yes" then
+						arguments = i:split(" ")
+						opx("-",i.." use .? (cmd) for more info")
+						pcall(function() useCommand[i]() end)
+					end
+				end
+			end
+		end
+		wait(chaosspeed)
+	end
+end	
+function useCommand.unchaos()
+	opx("-","Chaos mode is now off")
+	Chaos = false
+end
+
+function useCommand.gotofreecam()
+	opx("-","Teleported to freecam")
+	cmdlp.Character.HumanoidRootPart.CFrame = workspace.Camera.CFrame
+end
+
+function useCommand.noclaim()
+	opx("-","Turned on noclaim")
+	DHSaved = workspace.FallenPartsDestroyHeight
+	workspace.FallenPartsDestroyHeight = math.huge - math.huge
+end
+
+function useCommand.yesclaim()
+	opx("-","Turned off noclaim")
+	workspace.FallenPartsDestroyHeight = DHSaved
+end
+
+function useCommand.destroyheight()
+	if not cmdnum(arguments[2]) then
+		opx("*","2 arguments are required!")
+		return
+	end
+	opx("-","Set destroyheight to "..arguments[2])
+	workspace.FallenPartsDestroyHeight = arguments[2]
+end
+
+TrackN = false
+
+function CreateN(xPlayer, xHead)
+	local ESP = Instance.new("BillboardGui", cmdlp.PlayerGui)
+	local ESPSquare = Instance.new("Frame", ESP)
+	local ESPText = Instance.new("TextLabel", ESP)
+	ESP.Name = "ESPN"..xPlayer.Name
+	ESP.Adornee = xHead
+	ESP.AlwaysOnTop = true
+	ESP.ExtentsOffset = Vector3.new(0, 1, 0)
+	ESP.Size = UDim2.new(0, 5, 0, 5)
+	ESPText.Name = "NAME"
+	ESPText.BackgroundColor3 = Color3.new(255, 255, 255)
+	ESPText.BackgroundTransparency = 1
+	ESPText.BorderSizePixel = 0
+	ESPText.Position = UDim2.new(0, 0, 0, -40)
+	ESPText.Size = UDim2.new(1, 0, 10, 0)
+	ESPText.Visible = true
+	ESPText.ZIndex = 10
+	ESPText.Font = Enum.Font.SourceSansSemibold
+	ESPText.TextStrokeTransparency = 0.6
+	ESPText.TextSize = 20
+	ESPText.Text = xPlayer.Name
+	ESPText.TextColor = xPlayer.TeamColor
+end
+
+function ClearN()
+	for _,v in pairs(cmdlp.PlayerGui:GetChildren()) do
+		if v.Name:sub(1,4) == "ESPN" and v:IsA("BillboardGui") then
+			v:Destroy()
+		end
+	end
+end
+
+function FindN()
+	ClearN()
+	TrackN = true
+	while wait() do
+		if TrackN then
+			ClearN()
+			for i,v in pairs(cmdp:GetPlayers()) do
+				if v ~= cmdlp then
+					if v.Character and v.Character:FindFirstChild("Head") then
+						CreateN(v, v.Character.Head, true)
+					end
+				end
+			end
+		end
+		wait(1)
+	end
+end
+
+local ESPNEnabled = false
+function useCommand.nameesp()
+	opx("-","Name ESP Enabled")
+	FindN()
+	ESPNEnabled = true
+	repeat
+		wait()
+		if ESPNEnabled == true then
+			FindN()
+		end
+	until ESPNEnabled == false
+end
+
+function useCommand.unnameesp()
+	opx("-","Name ESP Disabled")
+	ESPNEnabled = false
+	TrackN = false
+	for i = 1,10 do
+		ClearN()
+		wait()
+	end
+end
+
+function useCommand.spectatepart()
+	if not arguments[2] then
+		opx("*","2 arguments are required!")
+		return
+	end
+	for i,v in pairs(workspace:GetDescendants()) do
+		if v.Name == getstring(2) then
+			opx("-","Now viewing part")
+			workspace.CurrentCamera.CameraSubject = v
+			break
+		end
+	end
+end
+
+function useCommand.rejoinexecute()
+	if not syn.queue_on_teleport then
+		opx("*","queue_on_teleport is not supported on your executor!")    
+	end
+	rejoining = true
+	syn.queue_on_teleport([[
+		game:GetService('ReplicatedFirst'):RemoveDefaultLoadingScreen()
+		repeat wait(.1) until game:GetService('Players').LocalPlayer
+		loadstring(game:HttpGet("https://raw.githubusercontent.com/CMD-X/CMD-X/master/Source", true))()
+	]])
+	opx("-","Rejoining game")
+	game:GetService('TeleportService'):TeleportToPlaceInstance(game.PlaceId, game.JobId, cmdp)
+	wait(3)
+	rejoining = false
+end
+
+function useCommand.newaudios()
+	local URL = ("https://search.roblox.com/catalog/json?CatalogContext=2&Category=9&SortType=3&IncludeNotForSale=true&ResultsPerPage=")
+	if not arguments[2] then arguments[2] = "10" end
+	local fuck = game:HttpGet(URL..arguments[2])
+	local Http = game:GetService("HttpService"):JSONDecode(fuck)
+	xIds = ""
+	for i,v in pairs(Http) do
+		xIds = xIds..v.AssetId.."\n"
+	end
+	opxL("Newest-IDs",xIds)
+	opx("Listed new audios")
+end
+
+function useCommand.randomcmd()
+	local x = 1
+	local outputx = math.random(1,600)
+	for i,_ in pairs(CMDS.commands) do
+		x = x + 1
+		if x == outputx then
+			if i ~= "exit" and i ~= "rejoin" and i ~= "rejoindiff" and i ~= "fuckoff" and i ~= "quickexit" then
+				if i:sub(1,2) ~= "un" and i:sub(1,3) ~= "yes" then
+					arguments = i:split(" ")
+					opx("-",i.." use .? (cmd) for more info")
+					pcall(function() useCommand[i]() end)
+				end
+			end
+		end
+	end
+end
+
+function useCommand.replayintro()
+	opx("-","Replaying intro")
+	local Sound2 = Instance.new("Sound",game:GetService("Lighting"))
+	Sound2.SoundId = "http://www.roblox.com/asset/?id="..5032588119
+	Sound2:Play()
+	wait(2.638)
+	Sound2:Destroy()
+end
+
+function useCommand.masscmd()
+	opx("-","Executing CMDs")
+	table.remove(arguments,1)
+	for i,v in pairs(arguments) do
+		useCommand[arguments[i]]()
+	end
+end
+
+function useCommand.mass()
+	opx("-","Executing player command in mass")
+	FinalCMD = findCmd(arguments[2])
+	for i,v in pairs(cmdp:GetPlayers()) do
+		arguments = FinalCMD.." "..v.Name
+		arguments = arguments:split(" ")
+		useCommand[FinalCMD]()
+	end
+end
+
+function FindPart(Name)
+	for i,v in pairs(workspace:GetDescendants()) do
+		if v.Name == Name then
+			return v
+		end
+	end
+end
+
+function useCommand.touchinterests()
+	opx("-","Fired touch interests")
+	if arguments[2] then
+		local Part = FindPart(arguments[2])
+		for i,v in pairs(Part:GetDescendants()) do
+			if v:IsA("TouchInterest") then
+				v.Parent.CFrame = cmdlp.Character.HumanoidRootPart.CFrame
+			end
+		end
+	else
+		for i,v in pairs(workspace:GetDescendants()) do
+			if v:IsA("TouchInterest") then
+				v.Parent.CFrame = cmdlp.Character.HumanoidRootPart.CFrame
+			end
+		end
+	end
+end
+
+function useCommand.singletouchinterest()
+	opx("-","Fired touch interest")
+	local touch = FindPart(arguments[2])
+	touch.Parent.CFrame = cmdlp.Character.HumanoidRootPart.CFrame
+end
+
+bgMd = {}
+function useCommand.billboardmaxdistance()
+	opx("-","All billboards now have max distance")
+	for _,v in pairs(workspace:GetDescendants()) do
+		if v:IsA("BillboardGui") then
+			table.insert(bgMd,{p = v, m = v.MaxDistance, a = v.AlwaysOnTop})
+			v.MaxDistance = inf
+			v.AlwaysOnTop = true
+		end
+	end
+end
+
+function useCommand.unbillboardmaxdistance()
+	opx("-","All billboards no longer have max distance")
+	for _,v in pairs(bgMd) do
+		v.p.MaxDistance = m
+		v.p.AlwaysOnTop = a
+	end
+end
+
+bgTs = {}
+function useCommand.billboardtruesight()
+	opx("-","All billboards now showing")
+	for _,v in pairs(workspace:GetDescendants()) do
+		if v:IsA("BillboardGui") then
+			table.insert(bgTs,v)
+			v.Enabled = true
+		end
+	end
+end
+
+function useCommand.unbillboardtruesight()
+	opx("-","All billboards no longer showing")
+	for _,v in pairs(bgTs) do
+		v.Enabled = false
+	end
+end
+
+sgTs = {}
+function useCommand.surfaceguitruesight()
+	opx("-","All surface guis now showing")
+	for _,v in pairs(workspace:GetDescendants()) do
+		if v:IsA("SurfaceGui") then
+			table.insert(sgTs,v)
+			v.Enabled = true
+		end
+	end
+end
+
+function useCommand.unsurfaceguitruesight()
+	opx("-","All surface guis no longer showing")
+	for _,v in pairs(sgTs) do
+		v.Enabled = false
+	end
+end
+
+cdMd = {}
+function useCommand.clickdetectormaxdistance()
+	opx("-","All click detectors now have max distance")
+	for _,v in pairs(workspace:GetDescendants()) do
+		if v:IsA("ClickDetector") then
+			table.insert(cdMd,{p = v, m = v.MaxActivationDistance})
+			v.MaxActivationDistance = 10000
+		end
+	end
+end
+
+function useCommand.unclickdetectormaxdistance()
+	opx("-","All click detectors no longer have max distance")
+	for _,v in pairs(cdMd) do
+		v.p.MaxActivationDistance = m 
+	end
+end
+
+function useCommand.clickdetectors()
+	if not fireclickdetector then
+		opx("*","fireclickdetector is not supported on your executor!")
+		return
+	end
+	opx("-","Fired click detectors")
+	if arguments[2] then
+		local Part = FindPart(arguments[2])
+		for i,v in pairs(Part:GetDescendants()) do
+			if v:IsA("ClickDetector") then
+				fireclickdetector(v)
+			end
+		end
+	else
+		for i,v in pairs(workspace:GetDescendants()) do
+			if v:IsA("ClickDetector") then
+				fireclickdetector(v)
+			end
+		end
+	end
+end
+
+function useCommand.outofbody()
+	if not cmd15(cmdlp) then
+		opx("*","R15 is required!")
+		return
+	end
+	cmdlp.Character.LowerTorso.Anchored = true
+	cmdlp.Character.LowerTorso.Root:Destroy()
+	opx("-","You are now out of your body")
+end
+
+function useCommand.norotate()
+	cmdlp.Character.Humanoid.AutoRotate = false
+	opx("-","You will no longer rotate")
+end
+
+function useCommand.yesrotate()
+	cmdlp.Character.Humanoid.AutoRotate = true
+	opx("-","You will now rotate")
+end
+
+function useCommand.cameraoffset()
+	if not arguments[4] then
+		opx("*","4 arguments are needed!")
+		return
+	end
+	cmdlp.Character.Humanoid.CameraOffset = Vector3.new(arguments[2],arguments[3],arguments[4])
+	opx("-","Set camera offset to "..arguments[2].." "..arguments[3].." "..arguments[4])
+end
+
+function useCommand.singleclickdetector()
+	if not fireclickdetector then
+		opx("*","fireclickdetector is not supported on your executor!")
+		return
+	end
+	opx("-","Fired click detector")
+	local touch = FindPart(arguments[2])
+	fireclickdetector(touch)
+end
+
+function useCommand.gotoclass()
+	if not arguments[2] then
+		opx("*","2 arguments are required!")
+		return
+	end
+	opx("-","Teleported to class part")
+	local Part
+	for i,v in pairs(workspace:GetDescendants()) do
+		if v:IsA(arguments[2]) then Part = v; break end
+	end
+	cmdlp.Character.HumanoidRootPart.CFrame = Part.CFrame
+end
+
+function useCommand.gotobpclass()
+	if not arguments[2] then
+		opx("*","2 arguments are required!")
+		return
+	end
+	for i,v in pairs(workspace:GetDescendants()) do
+		if v.ClassName == getstring(2) then
+			opx("-","Bypass Teleported to part")
+			cmdlp.Character.Humanoid.Jump = true
+			game:GetService("TweenService"):Create(cmdlp.Character.HumanoidRootPart, TweenInfo.new(1, Enum.EasingStyle.Linear), {CFrame = v.CFrame}):Play()
+			break
+		end
+	end
+end
+
+function useCommand.playingaudios()
+	opx("-","Showing playing audios")
+	xaudios = ""
+	for i,v in pairs(workspace:GetDescendants()) do
+		if v:IsA("Sound") and v.Playing then
+			xaudios = xaudios..v.SoundId.."\n"
+		end
+	end
+	opxL("Audios Playing",xaudios)
+end
+
+local notouchTouches = {}
+function useCommand.notouch()
+	opx("-","Disabled all touchinterests")
+	for i,v in pairs(workspace:GetDescendants()) do
+		if v:IsA("TouchTransmitter") then
+			table.insert(notouchTouches, {part = v.Parent, pare = v.Parent.Parent})
+			v.Parent.Parent = game:GetService("PolicyService")
+		end
+	end
+end
+
+function useCommand.yestouch()
+	opx("-","Enabled all touchinterests")
+	for i,v in pairs(notouchTouches) do
+		v.part.Parent = v.pare
+		table.remove(notuchTouches, i)
+	end
+end
+
+function useCommand.testaudio()
+	if not cmdnum(arguments[2]) then
+		opx("*","2 arguments are required!")
+		return
+	end
+	opx("-","Now testing audio")
+	local Sound2 = Instance.new("Sound",game:GetService("Lighting"))
+	Sound2.SoundId = "http://www.roblox.com/asset/?id="..arguments[2]
+	Sound2:Play()
+end
+
+function useCommand.debugging()
+	if arguments[2] == "on" then
+		Debugging = true
+		opx("-","Debugging turned on")
+	elseif arguments[2] == "off" then
+		Debugging = false
+		opx("-","Debugging turned off")
+	else
+		opx("*","2 arguments are required!")
+	end
+end
+
+function useCommand.freereach()
+	if not cmdnum(arguments[4]) then
+		opx("*","4 arguments are required!")
+		return
+	end
+	for i,v in pairs(cmdlp.Character:GetDescendants()) do
+		if v:IsA("Tool") then
+			currentToolSize = v.Handle.Size
+			local a = Instance.new("SelectionBox",v.Handle)
+			a.Name = "SelectionBoxCreated"
+			a.Adornee = v.Handle
+			a.Color3 = Color3.new(255, 255, 255)
+			a.LineThickness = 0.01
+			v.Handle.Massless = true
+			v.Handle.Size = Vector3.new(arguments[2],arguments[3],arguments[4])
+			v.GripPos = Vector3.new(0,0,0)
+			v.Parent = cmdlp.Backpack
+			v.Parent = cmdlp.Character
+		end
+	end
+	opx("-","Reach set")
+end
+
+function useCommand.robloxqtversion()
+	opx("-",game:HttpGet("http://setup.roblox.com/versionQTStudio"))
+end
+
+function useCommand.robloxfromdiscordid()
+	if not cmdnum(arguments[2]) then
+		opx("*","2 arguments are required!")
+		return
+	end
+	pcall(function()
+		local URL = ("https://verify.eryn.io/api/user/"..arguments[2])
+		local Http = game:GetService("HttpService"):JSONDecode(game:HttpGet(URL))
+		opx("-","Rover user: "..cmdp:GetNameFromUserIdAsync(Http.robloxId))
+	end)
+	pcall(function()
+		local URL = ("https://api.blox.link/v1/user/"..arguments[2])
+		local Http = game:GetService("HttpService"):JSONDecode(game:HttpGet(URL))
+		opx("-","Bloxlink user: "..cmdp:GetNameFromUserIdAsync(Http.primaryAccount))
+	end)
+end
+
+function useCommand.teleportstring()
+	if arguments[2] == "cb" or "copy" then
+		opx("-","game:GetService('TeleportService'):TeleportToPlaceInstance("..game.PlaceId..",'"..game.JobId.."',game:GetService('Players').LocalPlayer)")
+		setclipboard("game:GetService('TeleportService'):TeleportToPlaceInstance("..game.PlaceId..",'"..game.JobId.."',game:GetService('Players').LocalPlayer)")
+	else
+		opx("-","game:GetService('TeleportService'):TeleportToPlaceInstance("..game.PlaceId..",'"..game.JobId.."',game:GetService('Players').LocalPlayer)")
+	end
+end
+
+function CheckBadges(UserId)
+	local TopBadge = "1"
+	local Badges = {}
+	local URL = ("https://badges.roblox.com/v1/users/"..UserId.."/badges?limit=100&sortOrder=Asc")
+	local Http = game:GetService("HttpService"):JSONDecode(game:HttpGet(URL))
+	local RAP = 0
+	function ListItems(Look)
+		for i,v in pairs(Look.data) do
+			if v.id ~= nil then Badges[#Badges+1] = v.id end
+		end
+	end
+	opx("-","Checking badges page 0")
+	ListItems(Http)
+	for i = 1,5000 do
+		opx("-","Checking badges page "..i)
+		if NoLongerLooking == true then break end
+		if Http.nextPageCursor ~= null then
+			Http = game:GetService("HttpService"):JSONDecode(game:HttpGet(URL.."&cursor="..Http.nextPageCursor))
+			ListItems(Http)
+		else
+			TopBadge = Badges[#Badges]
+			break
+		end
+	end
+	if TopBadge ~= "1" then return TopBadge else return "sorry" end
+end
+
+local Online = true
+function CheckOnlineStatus(UserId)
+	Online = true
+	pcall(function()
+	   Http2 = game:GetService("HttpService"):JSONDecode(game:HttpGet("http://api.roblox.com/users/"..UserId.."/onlinestatus"))
+	   if Http2.IsOnline == true then Online = "true" else Online = "false" end
+	end)
+	return Online
+end
+
+local NoLongerLooking = true
+function useCommand.badgesnipe()
+	if not arguments[2] then
+		opx("*","2 arguments are required!")
+		return
+	end
+	local UserStr = arguments[2]
+	local User = cmdp:GetUserIdFromNameAsync(arguments[2])
+	NoLongerLooking = false
+	if CheckOnlineStatus(User) ~= "true" then
+		opx("*","User is not online?")
+		return
+	end
+	local i = 0
+	repeat i = i + 1
+		if CheckOnlineStatus(User) ~= "true" then
+			opx("*","User is no longer online.")
+			NoLongerLooking = true
+			break
+		end
+		if NoLongerLooking == true then break end
+		pcall(function()
+		   opx("-","Re-running badge check...")
+			CurrentBadger = CheckBadges(User)
+			if CurrentBadger ~= "sorry" then
+				if CurrentBadge ~= CurrentBadger then
+					opx("-","New badge detected on profile, searching linked game...")
+					pcall(function() HttpBadge = game:GetService("HttpService"):JSONDecode(game:HttpGet("https://badges.roblox.com/v1/badges/"..CurrentBadger)) end)
+					opx("-",HttpBadge.awardingUniverse.rootPlaceId)
+					local PlaceId = HttpBadge.awardingUniverse.rootPlaceId
+					arguments = {"",UserStr,PlaceId}
+					useCommand.streamsnipe()
+				end
+				CurrentBadge = CurrentBadger
+			end
+		end)
+		wait(5)
+	until NoLongerLooking
+end
+
+function useCommand.copyoutputlarger()
+	if cmdnum(arguments[3]) then
+		local start = arguments[2]
+		local breaker = arguments[3]
+		setclipboard(opxScrolling.Text:sub(start,breaker))
+		opx("-","Copied latest output larger")
+	else
+		setclipboard(opxScrolling.Text)
+		opx("-","Copied latest output larger")
+	end
+end
+
+function useCommand.unfriend()
+	if arguments[2] == "all" then
+		opx("-","Removed friendship from everyone")
+		for i,v in pairs(cmdp:GetPlayers()) do
+			cmdlp:RevokeFriendship(v)
+		end
+	else
+		target = findplr(arguments[2])
+		if target then
+			opx("-","Removed friendship from "..target.Name)
+			cmdlp:RevokeFriendship(target)
+		else
+			opx("*","Player does not exist!")
+		end
+	end
+end
+
+function useCommand.cutbackpackplayloop()
+	fpall = false
+	opx("-","Stopped backpackplay loop")
+end
+
+function useCommand.rejoinrefresh()
+	if not syn.queue_on_teleport then
+		opx("*","queue_on_teleport is not supported on your executor!")    
+	end
+	rejoining = true
+	local c = cmdlp.Character.HumanoidRootPart.CFrame
+	syn.queue_on_teleport(string.format([[
+		game:GetService('ReplicatedFirst'):RemoveDefaultLoadingScreen()
+		local playeradded, charadded
+		playeradded = game:GetService('Players').PlayerAdded:Connect(function(plr)
+			charadded = plr.CharacterAdded:Connect(function(char)
+				char:WaitForChild("HumanoidRootPart").CFrame = CFrame.new(%f, %f, %f)
+				charadded:Disconnect()
+			end)
+			playeradded:Disconnect()
+		end)
+	]], c.X, c.Y, c.Z))
+	opx("-","Rejoining game")
+	game:GetService('TeleportService'):TeleportToPlaceInstance(game.PlaceId, game.JobId, cmdp)
+	wait(3)
+	rejoining = false
+end
+
+function useCommand.rejoinrefreshexecute()
+	if not syn.queue_on_teleport then
+		opx("*","queue_on_teleport is not supported on your executor!")    
+	end
+	rejoining = true
+	local c = cmdlp.Character.HumanoidRootPart.CFrame
+	syn.queue_on_teleport(string.format([[
+		game:GetService('ReplicatedFirst'):RemoveDefaultLoadingScreen()
+		local playeradded, charadded
+		playeradded = game:GetService('Players').PlayerAdded:Connect(function(plr)
+			charadded = plr.CharacterAdded:Connect(function(char)
+				char:WaitForChild("HumanoidRootPart").CFrame = CFrame.new(%f, %f, %f)
+				charadded:Disconnect()
+			end)
+			playeradded:Disconnect()
+		end)
+		loadstring(game:HttpGet("https://raw.githubusercontent.com/CMD-X/CMD-X/master/Source", true))()
+	]], c.X, c.Y, c.Z))
+	opx("-","Rejoining game")
+	game:GetService('TeleportService'):TeleportToPlaceInstance(game.PlaceId, game.JobId, cmdp)
+	wait(3)
+	rejoining = false
+end
+
+Lines = {}
+function UpdateTracer()
+	for i,v in pairs(Lines) do
+		v:Remove()
+	end
+	Lines = {}
+	for i,v in pairs(cmdp:GetPlayers()) do 
+		if v ~= cmdlp then
+			if v and v.Character ~= nil then
+				Head = v.Character:FindFirstChild("Head")
+				if Head ~= nil then
+					local PosChar, withinScreenBounds = workspace.Camera:WorldToViewportPoint(Head.Position)
+					if withinScreenBounds then
+						local Line = Drawing.new("Line")
+						Line.Visible = true
+						Line.From = Vector2.new(workspace.Camera.ViewportSize.X / 2, workspace.Camera.ViewportSize.Y)
+						Line.To = Vector2.new(PosChar.X, PosChar.Y)
+						Line.Color = Color3.new(255,255,255)
+						Line.Thickness = 2
+						Line.Transparency = 1
+						Lines[#Lines+1] = Line
+					end
+				end
+			end
+		end
+	end
+end
+
+TracerEnabled = false
+function useCommand.tracers()
+	if not Drawing then
+		opx("*","Drawing API is not supported on your executor!")
+		return
+	end
+	opx("-","Tracers enabled")
+	for i,v in pairs(Lines) do
+		v:Remove()
+	end
+	Lines = {}
+	TracerEnabled = true
+	while TracerEnabled do
+		UpdateTracer()
+		game:GetService("RunService").RenderStepped:Wait()
+	end
+end
+
+function useCommand.untracers()
+	opx("-","Tracers disabled")
+	TracerEnabled = false
+	for i,v in pairs(Lines) do
+		v:Remove()
+	end
+	Lines = {}
+end
+
+PartLines = {}
+function UpdatePartTracer(partarg,partname)
+	for i,v in pairs(PartLines) do
+		v:Remove()
+	end
+	PartLines = {}
+	for i,v in pairs(workspace:GetDescendants()) do
+		if partarg == "class" then
+			if v:IsA("BasePart") and partname == v.ClassName then
+				if partname == "ClickDetector" or partname == "TouchInterest" then v = v.Parent end
+				local PosChar, withinScreenBounds = workspace.Camera:WorldToViewportPoint(v.Position)
+				if withinScreenBounds then
+					local Line = Drawing.new("Line")
+					Line.Visible = true
+					Line.From = Vector2.new(workspace.Camera.ViewportSize.X / 2, workspace.Camera.ViewportSize.Y)
+					Line.To = Vector2.new(PosChar.X, PosChar.Y)
+					Line.Color = Color3.new(255,255,255)
+					Line.Thickness = 2
+					Line.Transparency = 1
+					PartLines[#Lines+1] = Line
+				end
+			end
+		elseif partarg == "name" then
+			if v:IsA("BasePart") and partname == v.Name then
+				local PosChar, withinScreenBounds = workspace.Camera:WorldToViewportPoint(v.Position)
+				if withinScreenBounds then
+					local Line = Drawing.new("Line")
+					Line.Visible = true
+					Line.From = Vector2.new(workspace.Camera.ViewportSize.X / 2, workspace.Camera.ViewportSize.Y)
+					Line.To = Vector2.new(PosChar.X, PosChar.Y)
+					Line.Color = Color3.new(255,255,255)
+					Line.Thickness = 2
+					Line.Transparency = 1
+					PartLines[#Lines+1] = Line
+				end
+			end
+		end
+	end
+end
+
+function useCommand.replicateanim()
+	if not arguments[2] then
+		opx("*","2 arguments are required!")
+		return
+	end
+	if IHaveSimmed == false then
+		opx("*","You need to run .simulationradius first!")
+		return
+	end
+	opx("-","Now replicating anim, creds to Riptxde")
+	local Char = cmdlp.Character
+	local Humanoid = Char.Humanoid
+	local Frame = 60
+	coroutine.wrap(function()
+		cmdlp.Character.HumanoidRootPart.Anchored = true
+		wait(.8)
+		cmdlp.Character.HumanoidRootPart.Anchored = false
+	end)()
+	local Create = function(Obj,Parent)
+		local I = Instance.new(Obj)
+		I.Parent = Parent
+		return I
+	end
+	local Contains = function(Table,KV)
+		for K,V in next, Table do 
+			if rawequal(KV,K) or rawequal(KV,V) then 
+				return true
+			end
+		end
+		return false
+	end
+	local PoseToCF = function(Pose,Motor)
+		return (Motor.Part0.CFrame * Motor.C0 * Pose.CFrame * Motor.C1:Inverse()):ToObjectSpace(Motor.Part0.CFrame)
+	end
+	local Torso = cmdlp.Character.Torso
+	local Joints = {
+		["Torso"] = cmdlp.Character.HumanoidRootPart.RootJoint,
+		["Left Arm"] = Torso["Left Shoulder"],
+		["Right Arm"] = Torso["Right Shoulder"],
+		["Left Leg"] = Torso["Left Hip"],
+		["Right Leg"] = Torso["Right Hip"],
+	}
+	for K,V in next, Char:GetChildren() do 
+		if V:IsA("BasePart") then 
+			coroutine.wrap(function()
+				repeat V.CanCollide = false
+					game:GetService("RunService").Stepped:Wait() 
+				until cmdlp.Character.Humanoid.Health < 1
+			end)()
+		end
+	end
+	for K,V in next, Joints do 
+		local AP, AO, A0, A1 = Create("AlignPosition",V.Part1), Create("AlignOrientation",V.Part1), Create("Attachment",V.Part1), Create("Attachment",V.Part0)
+		AP.RigidityEnabled = true
+		AO.RigidityEnabled = true
+		AP.Attachment0 = A0
+		AP.Attachment1 = A1
+		AO.Attachment0 = A0
+		AO.Attachment1 = A1
+		A0.Name = "CFAttachment0"
+		A1.Name = "CFAttachment1"
+		A0.CFrame = V.C1 * V.C0:Inverse()
+		V:Remove()
+	end
+	local Edit = function(Part,Value,Duration,Style,Direction)
+		Style = Style or "Enum.EasingStyle.Linear"
+		Direction = Direction or "Enum.EasingDirection.In"
+		local Attachment = Part:FindFirstChild("CFAttachment0")
+		if Attachment ~= nil then
+			game:GetService("TweenService"):Create(Attachment,TweenInfo.new(Duration,Enum.EasingStyle[tostring(Style):split('.')[3]],Enum.EasingDirection[tostring(Direction):split('.')[3]],0,false,0),{CFrame = Value}):Play()
+		end
+	end
+	if not game:GetService("RunService"):FindFirstChild("Delta") then
+		local Delta = Create("BindableEvent",game:GetService("RunService"))
+		Delta.Name = "Delta"
+		local A, B = 0, tick()
+		game:GetService("RunService").Delta:Fire()
+		game:GetService("RunService").Heartbeat:Connect(function(C, D)
+			A = A + C
+			if A >= (1/Frame) then
+				for I = 1, math.floor(A / (1/Frame)) do
+					game:GetService("RunService").Delta:Fire()
+				end
+				B = tick()
+				A = A - (1/Frame) * math.floor(A / (1/Frame))
+			end
+		end)
+	end
+	coroutine.wrap(function()
+		Humanoid.Died:Wait()
+		for K,V in next, cmdlp.Character:GetDescendants() do 
+			if V.Name:match("Align") then 
+				V:Destroy()
+			end
+		end
+	end)()
+	local PreloadAnimation = function(AssetId)
+		local Sequence = game:GetObjects("rbxassetid://"..AssetId)[1]
+		wait(.06)
+		local Class = {Speed = 1}
+		local Yield = function(Seconds)
+			local Time = Seconds * (Frame + Sequence:GetKeyframes()[#Sequence:GetKeyframes()].Time)
+			for I = 1,Time,Class.Speed do 
+				game:GetService("RunService").Delta.Event:Wait()
+			end
+		end
+		Class.Stopped = false;
+		Class.Complete = Instance.new("BindableEvent")
+		Class.Play = function()
+			Class.Stopped = false
+			coroutine.wrap(function()
+				repeat
+					for K = 1,#Sequence:GetKeyframes() do 
+						local K0, K1, K2 = Sequence:GetKeyframes()[K-1], Sequence:GetKeyframes()[K], Sequence:GetKeyframes()[K+1]
+						if Class.Stopped ~= true and cmdlp.Character.Humanoid.Health > 0 then
+							if K0 ~= nil then 
+								Yield(K1.Time - K0.Time)
+							end
+							coroutine.wrap(function()
+								for I = 1,#K1:GetDescendants() do 
+									local Pose = K1:GetDescendants()[I]
+									if Contains(Joints,Pose.Name) then 
+										local Duration = K2 ~= nil and (K2.Time - K1.Time)/Class.Speed or .5
+										Edit(Char[Pose.Name],PoseToCF(Pose,Joints[Pose.Name]),Duration,Pose.EasingStyle,Pose.EasingDirection)
+									end
+								end
+							end)()
+						end
+					end
+					Class.Complete:Fire()
+				until Sequence.Loop ~= true or Class.Stopped ~= false or cmdlp.Character.Humanoid.Health < 1
+			end)()
+		end
+		Class.Stop = function()
+			Class.Stopped = true;
+		end
+		Class.Reset = function()
+			coroutine.wrap(function()
+				wait(.02)
+				for K,V in next, Joints do 
+					local Part = Char[K]
+					if Part ~= nil then 
+						local Attachment = Part:FindFirstChild("CFAttachment0")
+						if Attachment ~= nil then 
+							Attachment.CFrame = V.C1 * V.C0:Inverse()
+						end
+					end
+				end
+			end)()
+		end
+		return Class
+	end
+	_G.connections.ReplicatedAnimation = PreloadAnimation(arguments[2])
+	_G.connections.ReplicatedAnimation.Speed = arguments[3] or 1
+	_G.connections.ReplicatedAnimation:Play()
+end
+
+function useCommand.replicateanimspeed()
+	if not arguments[2] then
+		opx("*","2 arguments are required!")
+		return
+	end
+	opx("-","Replicating anim speed is now "..arguments[2])
+	_G.connections.ReplicatedAnimation.Speed = arguments[2]
+end
+
+PartTracerEnabled = false
+function useCommand.parttracers()
+	if not Drawing then
+		opx("*","Drawing API is not supported on your executor!")
+		return
+	end
+	local arg2 = arguments[2]
+	local arg3 = arguments[3]
+	opx("-","Part Tracers enabled")
+	for i,v in pairs(PartLines) do
+		v:Remove()
+	end
+	PartLines = {}
+	PartTracerEnabled = true
+	while PartTracerEnabled do
+		UpdatePartTracer(arg2,arg3)
+		game:GetService("RunService").RenderStepped:Wait()
+	end
+end
+
+function useCommand.unparttracers()
+	opx("-","Part Tracers disabled")
+	PartTracerEnabled = false
+	for i,v in pairs(PartLines) do
+		v:Remove()
+	end
+	PartLines = {}
+end
+
+function useCommand.removeroot()
+	opx("-","Removed HumanoidRootPart")
+	local oind = mt.__index
+	local hrp = cmdlp.Character.HumanoidRootPart
+	local selves = {
+		[hrp.Parent] = true,
+		[cmdlp.Character] = true
+	}
+	local inds = {
+		[hrp.Name] = true,
+		["HumanoidRootPart"] = true,
+		["PrimaryPart"] = true
+	}
+	setreadonly(mt, false)
+	mt.__index = newcclosure(function(self,ind,...)
+		if not checkcaller() and selves[self] and inds[ind] then
+			return hrp
+		end
+		return oind(self,ind,...)
+	end)
+	setreadonly(mt, true)
+	cmdlp.Character.HumanoidRootPart.Parent = workspace
+end
+
+function useCommand.antifling()
+	if antifling == nil then 
+		antifling = true
+	else
+		antifling = not antifling
+	end
+	local function Collisionless(person)
+		if antifling and person.Character then
+			for _,child in pairs(person.Character:GetDescendants()) do
+				if child:IsA("BasePart") and child.CanCollide then
+					child.CanCollide = false
+				end
+			end
+		end
+	end
+	for _,v in pairs(cmdp:GetPlayers()) do
+		if v ~= cmdlp then
+			local antifling = game:GetService('RunService').Stepped:connect(function()
+				Collisionless(v)
+			end)
+		end
+	end
+	cmdp.PlayerAdded:Connect(function()
+		if v ~= cmdlp and antifling then
+			local antifling = game:GetService('RunService').Stepped:connect(function()
+				Collisionless(v)
+			end)
+		end
+	end)
+	if antifling then
+		opx("-","Antifling enabled.")
+	else
+		opx("-","Antifling disabled.")
+	end
+end
+
+function useCommand.nofall()
+	if _G.connections["nofall"] then
+		opx("*", "Nofall is already enabled.")
+		return
+	end
+	cmdlp.Character.Humanoid:SetStateEnabled(1, false)
+	cmdlp.Character.Humanoid:SetStateEnabled(0, false)
+	_G.connections["nofall"] = cmdlp.CharacterAdded:Connect(function(char)
+		wait()
+		char.Humanoid:SetStateEnabled(1, false)
+		char.Humanoid:SetStateEnabled(0, false)
+	end)
+	opx("-","Falling has been disabled.")
+end
+
+function useCommand.yesfall()
+	if not _G.connections["nofall"] then
+		opx("*", "Nofall is not enabled.")
+		return
+	end
+	cmdlp.Character.Humanoid:SetStateEnabled(1, true)
+	cmdlp.Character.Humanoid:SetStateEnabled(0, true)
+	_G.connections["nofall"]:Disconnect()
+	_G.connections["nofall"] = nil
+	opx("-","Falling has been enabled.")
+end
+
+function useCommand.nofallbp()
+	if _G.connections["nofallbp"] then
+		opx("*", "Nofall bypass is already enabled")
+		return
+	end
+	_G.connections["nofallbp"] = cmdlp.Character.Humanoid.StateChanged:Connect(function(z, new)
+		if new == Enum.HumanoidStateType.FallingDown or new == Enum.HumanoidStateType.Ragdoll then
+			cmdlp.Character.Humanoid:ChangeState(z)
+		end
+	end)
+	opx("-","Antifall bypass enabled")
+end
+
+function useCommand.yesfallbp()
+	if not _G.connections["nofallbp"] then
+		opx("*","Antifall has not been enabled yet")
+		return
+	end
+	_G.connections["nofallbp"]:Disconnect()
+	opx("-","Antifall bypass disabled")
+end
+
+function useCommand.fixbubblechat()
+	if _G.connections["bcfix"] then
+		opx("*","Bubble chat has already been fixed")
+		return
+	end
+	if cmdlp.PlayerGui:FindFirstChild("BubbleChat") then
+		_G.connections["bcfix"] = cmdlp.PlayerGui.BubbleChat.DescendantAdded:connect(function(msg)
+			if msg:IsA("TextLabel") and msg.Name == "BubbleText" then
+				msg.TextSize = 21
+			end
+		end)
+	end
+	opx("-","Bubble chat has been fixed.")
+end
+
+function useCommand.unfixbubblechat()
+	if not _G.connections["bcfix"] then
+		opx("*","Bubble chat isn't fixed.")
+		return
+	end
+	_G.connections["bcfix"]:Disconnect()
+	_G.connections["bcfix"] = nil
+	opx("*","Bubble chat has been unfixed.")
+end
+
+function useCommand.darkbubbles()
+	if _G.connections["darkbubbles"] then
+		opx("*","Dark bubbles are already enabled.")
+		return
+	end
+	if cmdlp.PlayerGui:FindFirstChild("BubbleChat") then
+		_G.connections["darkbubbles"] = cmdlp.PlayerGui.BubbleChat.DescendantAdded:connect(function(msg)
+			if msg:IsA("ImageLabel") and msg.Name == "ChatBubble" or msg:IsA("ImageLabel") and msg.Name == "ChatBubbleTail" or msg:IsA("ImageLabel") and msg.Name == "SmallTalkBubble" then
+				msg.ImageColor3 = Color3.fromRGB(0,0,0)
+			end
+			if msg:IsA("TextLabel") and msg.Name == "BubbleText" then
+				msg.TextColor3 = Color3.fromRGB(255,255,255)
+				msg.BackgroundColor3 = Color3.fromRGB(0,0,0)
+			end
+		end)
+	end
+	opx("-","Dark bubbles have been enabled.")
+end
+
+function useCommand.undarkbubbles()
+	if not _G.connections["darkbubbles"] then
+		opx("*","Dark bubbles are not enabled.")
+	end
+	_G.connections["darkbubbles"]:Disconnect()
+	_G.connections["darkbubbles"] = nil
+	opx("-","Dark bubbles have been disabled.")
+end
+
+function useCommand.colourbubbles()
+	if arguments[7] then
+		if _G.connections["darkbubbles"] or _G.connections["colourbubbles"] then
+			opx("*","Coloured bubbles are already enabled.")
+			return
+		end
+		local x,y,z = arguments[2],arguments[3],arguments[4]
+		local c,m,d = arguments[5],arguments[6],arguments[7]
+		if cmdlp.PlayerGui:FindFirstChild("BubbleChat") then
+			_G.connections["colourbubbles"] = cmdlp.PlayerGui.BubbleChat.DescendantAdded:connect(function(msg)
+				if msg:IsA("ImageLabel") and msg.Name == "ChatBubble" or msg:IsA("ImageLabel") and msg.Name == "ChatBubbleTail" or msg:IsA("ImageLabel") and msg.Name == "SmallTalkBubble" then
+					msg.ImageColor3 = Color3.fromRGB(x,y,z)
+				end
+				if msg:IsA("TextLabel") and msg.Name == "BubbleText" then
+					msg.TextColor3 = Color3.fromRGB(c,m,d)
+					msg.BackgroundColor3 = Color3.fromRGB(x,y,z)
+				end
+			end)
+		end
+		opx("-","Colour bubbles have been enabled.")
+	else
+		opx("*","7 arguments are required!")
+end
+end
+
+function useCommand.uncolourbubbles()
+	if not _G.connections["colourbubbles"] then
+		opx("*","Colour bubbles are not enabled.")
+	end
+	_G.connections["colourbubbles"]:Disconnect()
+	_G.connections["colourbubbles"] = nil
+	opx("-","Colour bubbles have been disabled.")
+end
+
+function useCommand.tweenwalkspeed()
+	if arguments[2] then
+		walkspeedSet = arguments[2]
+		opx("-","Tween Walkspeed is now on")
+		WaitTimer = .4
+		cmdlp.Character.Humanoid.WalkSpeed = 4
+		function Accelerate()
+			if cmdlp.Character.Humanoid.MoveDirection ~= Vector3.new(0, 0, 0) and MoveDirDB == false and cmdlp.Character.Humanoid.WalkSpeed < walkspeedSet then
+				MoveDirDB = true
+				while cmdlp.Character.Humanoid.MoveDirection ~= Vector3.new(0, 0, 0) and cmdlp.Character.Humanoid.WalkSpeed < walkspeedSet do
+					cmdlp.Character.Humanoid.WalkSpeed = cmdlp.Character.Humanoid.WalkSpeed + 1
+					wait(WaitTimer)
+					WaitTimer = .4 / 1.1
+				end
+				MoveDirDB = false
+			elseif cmdlp.Character.Humanoid.MoveDirection == Vector3.new(0, 0, 0) then
+				WaitTimer = .4
+				cmdlp.Character.Humanoid.WalkSpeed = 4
+			end
+		end
+		tws = cmdlp.Character.Humanoid:GetPropertyChangedSignal("MoveDirection"):Connect(Accelerate)
+	else
+		opx("*","2 arguments are required!")
+	end
+end
+
+function useCommand.untweenwalkspeed()
+	opx("-","Tween Walkspeed is no longer on")
+	cmdlp.Character.Humanoid.WalkSpeed = 16
+	tws:Disconnect()
+end
+
+function useCommand.combo()
+	if arguments[2] then
+		opx("-","Ran combo "..arguments[2])
+		for i,v in pairs(combos) do
+			if v.N == arguments[2] then
+				arguments = v.CMD:split(" ")
+				useCommand[arguments[1]]()
+			end
+		end
+	else
+		opx("*","2 arguments are required")
+	end
+end
+
+function useCommand.combos()
+	xCombos = ""
+	for i,v in pairs(combos) do
+		xCombos = xCombos..v.N..", "
+	end
+	opx("-","Listed combos")
+	opxL("Combos",xCombos)
+end
+
+function useCommand.combonew()
+	if arguments[3] then
+		opx("-","Added "..arguments[2] .." to combos")
+		table.insert(combos, {N = arguments[2], CMD = getstring(3)})
+	else
+		opx("*","3 arguments are required!")
+	end
+end
+
+function useCommand.combodel()
+	if arguments[2] then
+		for i,v in pairs(combos) do
+			if v.N == arguments[2] then
+				table.remove(combos, i)
+			end
+		end
+		opx("-","Removed "..arguments[2].." from combos")
+	else
+		opx("*","2 arguments are required")
+	end
+end
+
+function useCommand.combosclr()
+	opx("-","Cleared combos list")
+	combos = {}
+	updatesaves()
+end
+
+function useCommand.chatprivacypublic()
+	local gethiddenproperty = gethiddenproperty or get_hidden_property
+	if not gethiddenproperty then
+		opx("*","Gethiddenproperty is needed!")
+		return
+	end
+	if not arguments[2] then
+		opx("*","2 arguments are required!")
+		return
+	end
+	target = findplr(arguments[2])
+	if not target then
+		opx("*","Player does not exist!")
+		return
+	end
+	local GetCPM = gethiddenproperty(target,"ChatPrivacyMode")
+	if GetCPM == Enum.ChatPrivacyMode.AllUsers then
+		opx("-",target.Name.."'s privacy mode is Everyone")
+		cmdrs.DefaultChatSystemChatEvents.SayMessageRequest:FireServer(target.Name.."'s privacy mode is Everyone","All")
+	elseif GetCPM == Enum.ChatPrivacyMode.Friends then
+		opx("-",target.Name.."'s privacy mode is Friends")
+		cmdrs.DefaultChatSystemChatEvents.SayMessageRequest:FireServer(target.Name.."'s privacy mode is Friends","All")
+	elseif GetCPM == Enum.ChatPrivacyMode.NoOne then
+		opx("-",target.Name.."'s privacy mode is No-one")
+		cmdrs.DefaultChatSystemChatEvents.SayMessageRequest:FireServer(target.Name.."'s privacy mode is No-one","All")
+	end
+end
+
+function useCommand.chatprivacyprivate()
+	local gethiddenproperty = gethiddenproperty or get_hidden_property
+	if not gethiddenproperty then
+		opx("*","Gethiddenproperty is needed!")
+		return
+	end
+	if not arguments[2] then
+		opx("*","2 arguments are required!")
+		return
+	end
+	target = findplr(arguments[2])
+	if not target then
+		opx("*","Player does not exist!")
+		return
+	end
+	local GetCPM = gethiddenproperty(target,"ChatPrivacyMode")
+	if GetCPM == Enum.ChatPrivacyMode.AllUsers then
+		opx("-",target.Name.."'s privacy mode is Everyone")
+	elseif GetCPM == Enum.ChatPrivacyMode.Friends then
+		opx("-",target.Name.."'s privacy mode is Friends")
+	elseif GetCPM == Enum.ChatPrivacyMode.NoOne then
+		opx("-",target.Name.."'s privacy mode is No-one")
+	end
+end
+
+function useCommand.chatprivacy()
+	local sethiddenproperty = sethiddenproperty or set_hidden_property
+	if not sethiddenproperty then
+		opx("*","Sethiddenproperty is needed!")
+		return
+	end
+	if not arguments[2] then
+		opx("*","A proper preset is required!")
+		return
+	end
+	opx("-","Set your Chat Privacy to "..arguments[2])
+	sethiddenproperty(cmdlp,"ChatPrivacyMode",Enum.ChatPrivacyMode[arguments[2]])    
+end
+
+function useCommand.masschatprivacy()
+	local gethiddenproperty = gethiddenproperty or get_hidden_property
+	if not gethiddenproperty then
+		opx("*","Gethiddenproperty is needed!")
+		return
+	end
+	local xCPM = ""
+	for i,v in pairs(cmdp:GetPlayers()) do
+		local GetCPM = gethiddenproperty(v,"ChatPrivacyMode")
+		if GetCPM == Enum.ChatPrivacyMode.AllUsers then
+			xCPM = xCPM..v.Name.."'s privacy mode is Everyone\n"
+		elseif GetCPM == Enum.ChatPrivacyMode.Friends then
+			xCPM = xCPM..v.Name.."'s privacy mode is Friends\n"
+		elseif GetCPM == Enum.ChatPrivacyMode.NoOne then
+			xCPM = xCPM..v.Name.."'s privacy mode is No-one\n"
+		end
+	end
+	opxL("Chat Privacy",xCPM)
+end
+
+local gravity = workspace.Gravity
+function useCommand.sitfly()
+	workspace.Gravity = 0
+	cmdlp.Character.Humanoid.Sit = true
+	opx("-", "Now sitflying")
+end
+
+function useCommand.platformfly()
+	workspace.Gravity = 0
+	cmdlp.Character.Humanoid.PlatformStand = true
+	opx("-", "Now platformflying")
+end
+
+function useCommand.unsitfly()
+	workspace.Gravity = gravity
+	cmdlp.Character.Humanoid.Sit = false
+	opx("-", "No longer sitflying")
+end
+
+function useCommand.unplatformfly()
+	workspace.Gravity = gravity
+	cmdlp.Character.Humanoid.PlatformStand = false
+	opx("-", "No longer platformflying")
+end
+
+function useCommand.hotkeysitflyhold()
+	if not arguments[2] then
+		opx("*", "2 arguments required")
+		return
+	end
+	if not _G.connections["sitfly"] then _G.connections["sitfly"] = {} end
+	for _,v in pairs(_G.connections["sitfly"]) do
+		v:Disconnect()
+	end
+	_G.connections["sitfly"] = {}
+	workspace.Gravity = gravity
+	cmdlp.Character.Humanoid.Sit = false
+	cmdlp.Character.Humanoid.PlatformStand = false
+	_G.connections["sitfly"]["down"] = cmduis.InputBegan:Connect(function(input)
+		if input.UserInputType == Enum.UserInputType.Keyboard and input.KeyCode == Enum.KeyCode[arguments[2]:upper()] then
+			workspace.Gravity = 0
+			cmdlp.Character.Humanoid.Sit = true
+		end
+	end)
+	_G.connections["sitfly"]["up"] = cmduis.InputEnded:Connect(function(input)
+		if input.UserInputType == Enum.UserInputType.Keyboard and input.KeyCode == Enum.KeyCode[arguments[2]:upper()] then
+			workspace.Gravity = gravity
+			cmdlp.Character.Humanoid.Sit = false
+		end
+	end)
+	opx("-", "Sitfly enabled on key "..arguments[2]:upper().." on hold")
+end
+
+function useCommand.hotkeyplatformflyhold()
+	if not arguments[2] then
+		opx("*", "2 arguments required")
+		return
+	end
+	if not _G.connections["sitfly"] then _G.connections["sitfly"] = {} end
+	for _,v in pairs(_G.connections["sitfly"]) do
+		v:Disconnect()
+	end
+	_G.connections["sitfly"] = {}
+	workspace.Gravity = gravity
+	cmdlp.Character.Humanoid.Sit = false
+	cmdlp.Character.Humanoid.PlatformStand = false
+	_G.connections["sitfly"]["down"] = cmduis.InputBegan:Connect(function(input)
+		if input.UserInputType == Enum.UserInputType.Keyboard and input.KeyCode == Enum.KeyCode[arguments[2]:upper()] then
+			workspace.Gravity = 0
+			cmdlp.Character.Humanoid.PlatformStand = true
+		end
+	end)
+	_G.connections["sitfly"]["up"] = cmduis.InputEnded:Connect(function(input)
+		if input.UserInputType == Enum.UserInputType.Keyboard and input.KeyCode == Enum.KeyCode[arguments[2]:upper()] then
+			workspace.Gravity = gravity
+			cmdlp.Character.Humanoid.PlatformStand = false
+		end
+	end)
+	opx("-", "Platformfly enabled on key "..arguments[2]:upper().." on hold")
+end
+
+function useCommand.hotkeysitflytoggle()
+	if not arguments[2] then
+		opx("*", "2 arguments required")
+		return
+	end
+	if not _G.connections["sitfly"] then _G.connections["sitfly"] = {} end
+	for _,v in pairs(_G.connections["sitfly"]) do
+		v:Disconnect()
+	end
+	_G.connections["sitfly"] = {}
+	workspace.Gravity = gravity
+	cmdlp.Character.Humanoid.Sit = false
+	cmdlp.Character.Humanoid.PlatformStand = false
+	local toggled = true
+	_G.connections["sitfly"]["down"] = cmduis.InputBegan:Connect(function(input)
+		if input.UserInputType == Enum.UserInputType.Keyboard and input.KeyCode == Enum.KeyCode[arguments[2]:upper()] then
+			toggled = not toggled
+			if not toggled then
+				workspace.Gravity = 0
+				cmdlp.Character.Humanoid.Sit = true
+			else
+				workspace.Gravity = gravity
+				cmdlp.Character.Humanoid.Sit = false
+			end
+		end
+	end)
+	opx("-", "Sitfly enabled on key "..arguments[2]:upper().." on toggle")
+end
+
+function useCommand.hotkeyplatformflytoggle()
+	if not arguments[2] then
+		opx("*", "2 arguments required")
+		return
+	end
+	if not _G.connections["sitfly"] then _G.connections["sitfly"] = {} end
+	for _,v in pairs(_G.connections["sitfly"]) do
+		v:Disconnect()
+	end
+	_G.connections["sitfly"] = {}
+	workspace.Gravity = gravity
+	cmdlp.Character.Humanoid.Sit = false
+	cmdlp.Character.Humanoid.PlatformStand = false
+	local toggled = true
+	_G.connections["sitfly"]["down"] = cmduis.InputBegan:Connect(function(input)
+		if input.UserInputType == Enum.UserInputType.Keyboard and input.KeyCode == Enum.KeyCode[arguments[2]:upper()] then
+			toggled = not toggled
+			if not toggled then
+				workspace.Gravity = 0
+				cmdlp.Character.Humanoid.PlatformStand = true
+			else
+				workspace.Gravity = gravity
+				cmdlp.Character.Humanoid.PlatformStand = false
+			end
+		end
+	end)
+	opx("-", "Platformfly enabled on key "..arguments[2]:upper().." on toggle")
+end
+
+function useCommand.spoofgrouprole()
+	if _G.rolehook then
+		opx("*","Spoof group role already enabled!")
+		return
+	end
+	local xRole = "Owner"
+	if arguments[2] then
+		xRole = arguments[2]    
+	end
+	opx("-","Spoofed role")
+	local mt = getrawmetatable(game)
+	_G.rolehook = mt.__namecall
+	setreadonly(mt, false)
+	mt.__namecall = newcclosure(function(self, ...)
+		if not checkcaller() and self == cmdlp then
+			if getnamecallmethod() == "GetRankInGroup" then
+				return 255
+			elseif getnamecallmethod() == "GetRoleInGroup" then
+				return xRole
+			end
+			return _G.rolehook(self, ...)
+		end
+		return _G.rolehook(self, ...)
+	end)
+	setreadonly(mt, true)
+end
+
+function useCommand.unspoofgrouprole()
+	if not _G.rolehook then
+		opx("*", "Spoof group role is not enabled.")
+		return
+	end
+	setreadonly(mt, false)
+	mt.__namecall = _G.rolehook
+	setreadonly(mt, true)
+	opx("-", "Spoof group role is now disabled.")
+	_G.rolehook = nil    
+end
+
+function useCommand.nogameteleport()
+	if _G.gtphook then
+		opx("*","No game teleport already enabled!")
+		return
+	end
+	opx("-","No game teleport is now enabled")
+	local mt = getrawmetatable(game)
+	_G.gtphook = mt.__namecall
+	setreadonly(mt, false)
+	mt.__namecall = newcclosure(function(self, ...)
+		if not checkcaller() and getnamecallmethod() == "Teleport" then
+			return nil
+		end
+		return _G.gtphook(self, ...)
+	end)
+	setreadonly(mt, true)    
+end
+
+function useCommand.yesgameteleport()
+	if not _G.gtphook then
+		opx("*", "No game teleport is not enabled.")
+		return
+	end
+	setreadonly(mt, false)
+	mt.__namecall = _G.gtphook
+	setreadonly(mt, true)
+	opx("-", "No game teleport is now disabled.")
+	_G.gtphook = nil   
+end
+
+function useCommand.hotkeyflyhold()
+	if not arguments[2] then
+		opx("*", "2 arguments required")
+		return
+	end
+	if not _G.connections["fly"] then _G.connections["fly"] = {} end
+	for _,v in pairs(_G.connections["fly"]) do
+		v:Disconnect()
+	end
+	_G.connections["fly"] = {}
+	_G.connections["fly"]["down"] = cmduis.InputBegan:Connect(function(input)
+		if input.UserInputType == Enum.UserInputType.Keyboard and input.KeyCode == Enum.KeyCode[arguments[2]:upper()] then
+			FLYING = true
+			sFLY()
+		end
+	end)
+	_G.connections["fly"]["up"] = cmduis.InputEnded:Connect(function(input)
+		if input.UserInputType == Enum.UserInputType.Keyboard and input.KeyCode == Enum.KeyCode[arguments[2]:upper()] then
+			FLYING = false
+		end
+	end)
+	opx("-", "Fly enabled on key "..arguments[2]:upper().." on hold")
+end
+
+function useCommand.spooffps()
+	if _G.fpshook then
+		opx("*","Spoof FPS is already enabled!")
+		return
+	end
+	opx("-","Spoof FPS is enabled")
+	local fps = game:GetService("Stats").FrameRateManager.AverageFPS
+	local fakefps = arguments[2] or 60
+	local mt = getrawmetatable(game)
+	_G.fpshook = mt.__namecall
+	setreadonly(mt, false)
+	mt.__namecall = newcclosure(function(self, ...)
+		if self == fps and getnamecallmethod() == "GetValue" then
+			return fakefps
+		elseif self == fps and getnamecallmethod() == "GetValueString" then
+			return fakefps
+		end
+		return _G.fpshook(self, ...)
+	end)
+end
+
+function useCommand.unspooffps()
+	if not _G.fpshook then
+		opx("*","Spoof FPS is not enabled!")
+		return
+	end
+	setreadonly(mt, false)
+	mt.__namecall = _G.fpshook
+	setreadonly(mt, true)
+	opx("-","Spoof FPS is disabled")
+	_G.fpshook = nil
+end
+
+function useCommand.spoofping()
+	if _G.pinghook then
+		opx("*","Spoof ping is already enabled!")
+		return
+	end
+	opx("-","Spoof ping is enabled")
+	local fakeping = arguments[2] or 15
+	local mt = getrawmetatable(game)
+	_G.pinghook = mt.__namecall
+	setreadonly(mt, false)
+	mt.__namecall = newcclosure(function(self, ...)
+		if (self == game:GetService("Stats").PerformanceStats.Ping and getnamecallmethod() == "GetValue") or (self == game:GetService("Stats").PerformanceStats.Ping and getnamecallmethod() == "GetValueString") then
+			return fakeping
+		end
+		return _G.pinghook(self, ...)
+	end)
+end
+
+function useCommand.unspoofping()
+	if not _G.pinghook then
+		opx("*","Spoof ping is not enabled!")
+		return
+	end
+	setreadonly(mt, false)
+	mt.__namecall = _G.pinghook
+	setreadonly(mt, true)
+	opx("-","Spoof ping is disabled")
+	_G.pinghook = nil
+end
+
+function useCommand.spoofmemory()
+	if _G.memoryhook then
+		opx("*","Spoof memory is already enabled!")
+		return
+	end
+	opx("-","Spoof memory is enabled")
+	local fakememory = arguments[2] or 200
+	local mt = getrawmetatable(game)
+	_G.memoryhook = mt.__namecall
+	setreadonly(mt, false)
+	mt.__namecall = newcclosure(function(self, ...)
+		if (self == game:GetService("Stats").PerformanceStats.Memory and getnamecallmethod() == "GetValue") or (self == game:GetService("Stats").PerformanceStats.Memory and getnamecallmethod() == "GetValueString") then
+			return fakememory
+		end
+		return _G.memoryhook(self, ...)
+	end)
+end
+
+function useCommand.unspoofmemory()
+	if not _G.memoryhook then
+		opx("*","Spoof memory is not enabled!")
+		return
+	end
+	setreadonly(mt, false)
+	mt.__namecall = _G.memoryhook
+	setreadonly(mt, true)
+	opx("-","Spoof memory is disabled")
+	_G.memoryhook = nil
+end
+
+function useCommand.drawingnew()
+	if newDrawing == Drawing then
+		opx("*", "Already using new drawing.")
+		return
+	end
+	if Drawing then
+		setreadonly(Drawing, false)
+	end
+	Drawing = newDrawing
+	setreadonly(Drawing, true)
+	opx("-", "Now using new Drawing API")
+end
+
+function useCommand.spoofclientid()
+	if _G.clid then
+		opx("*","ClientID already spoofed")
+		return
+	end
+	opx("-","ClientID spoofed")
+	local mt = getrawmetatable(game)
+	_G.clid = mt.__namecall
+	setreadonly(mt, false)
+	local genid = arguments[2]
+	mt.__namecall = newcclosure(function(self, ...)
+		if getnamecallmethod() == 'GetClientId' then 
+			return genid
+		end
+		return _G.clid(self, ...)
+	end)
+	setreadonly(mt, true)
+end
+
+function useCommand.randomspoofclientid()
+	if _G.clid then
+		opx("*","ClientID already spoofed")
+		return
+	end
+	opx("-","ClientID spoofed")
+	local mt = getrawmetatable(game)
+	_G.clid = mt.__namecall
+	setreadonly(mt, false)
+	local genid = math.random(1,1000000000)
+	mt.__namecall = newcclosure(function(self, ...)
+		if getnamecallmethod() == 'GetClientId' then 
+			return genid
+		end
+			return _G.clid(self, ...)
+	end)
+	setreadonly(mt, true)
+end
+
+function useCommand.unspoofclientid()
+	if not _G.clid then
+		opx("*","ClientID is not already spoofed")
+		return
+	end
+	opx("-","ClientID no longer spoofed")
+	setreadonly(mt, false)
+	mt.__namecall = _G.clid
+	setreadonly(mt, true)
+	_G.clid = nil
+end
+
+function useCommand.drawingold()
+	if not oldDrawing then
+		opx("*", "Your exploit doesn't have it's own Drawing API.")
+		return
+	end
+	if oldDrawing == Drawing then
+		opx("*", "Already using your exploits Drawing API.")
+		return
+	end
+	if Drawing then
+		setreadonly(Drawing, false)
+	end
+	Drawing = oldDrawing
+	setreadonly(Drawing, false)
+	opx("-", "Now using your exploits Drawing API")
+end
+
+function useCommand.discord()
+	setclipboard(cordCode)
+	opx("-", "Copied discord invite to clipboard (invite a friend, too!)")
+end
+
+function useCommand.alias()
+	if arguments[3] == nil then
+		return opx("*", "2 arguments are required! (new_alias, command_name)")
+	end
+	if CMDS.commands[arguments[2]] or CMDS.aliases[arguments[3]] then
+		return opx("*", "Argument 1 is already a registered command/alias")
+	end
+	local command = CMDS.commands[arguments[3]] and arguments[3] or CMDS.aliases[arguments[3]]
+	if command ~= nil then
+		aliases[arguments[2]] = command
+		updatesaves()
+		suggestions_update()
+		return opx("-", ("Created alias (%s) for (%s)"):format(arguments[2], command))
+	else
+		return opx("*", "Argument 2 is an invalid command")
+	end
+end
+
+function useCommand.delalias()
+	if arguments[2] == nil then
+		return opx("*", "1 argument required! (alias)")
+	end
+
+	if aliases[arguments[2]] then
+		aliases[arguments[2]] = nil
+		updatesaves()
+		suggestions_update()
+		return opx("-", ("Removed alias (%s)"):format(arguments[2]))
+	else
+		return opx("*", "Argument 2 is not a valid custom alias")
+	end
+end
+
+function useCommand.aliases()
+	local aliases_str = ""
+	for alias in pairs(aliases) do
+		aliases_str = aliases_str .. alias .. "\n"
+	end
+	opxL("Aliases", aliases_str)
+	return opx("-", "Listed aliases")
+end
+
+user.Changed:connect(function()
+	user.Text = user.Text:sub(1,13)..">"
+end)
+---------------------------------------|
+-- GUI Hotkeys: -----------------------|
+cmdm.KeyDown:connect(function(key)
+	if key == hotkeyopen then
+		if holder.Visible == false then
+			if force == true then
+				wait(.1)
+				output.Visible = true
+			end
+			holder.Visible = true
+		else
+			if output.Visible == true then
+				force = true
+			else
+				force = false
+			end
+			output.Visible = false
+			holder.Visible = false
+		end
+	elseif key == 'u' then
+        output.Visible = not output.Visible
+	elseif key == hotkeyfocus then
+		cmd:CaptureFocus()
+		game:GetService("RunService").RenderStepped:Wait()
+		cmd.Text = ""
+	elseif key == hotkeyfly then
+		FLYING = not FLYING
+		cmdlp.Character.Humanoid.PlatformStand = not FLYING
+		if FLYING then
+			sFLY()
+			speedofthefly = permflyspeed
+		end
+	elseif key == hotkeyxray then
+		if transparent == true then
+			transparent = false
+			x(transparent)
+		else
+			transparent = true
+			x(transparent)
+		end
+	elseif key == hotkeynoclip then
+		if Clip == false then
+			if Noclipping then
+				Noclipping:Disconnect()
+			end
+			Clip = true
+		else
+			noclip()
+		end
+	elseif key == hotkeyaimbot then
+		if AimbotIs == false then
+			wait()
+			BodyAimbot("FFA")
+		else
+			AimbotIs = false
+		end
+	elseif key == hotkeyesp then
+		if ESPenabled == false then
+			Find()
+			ESPEnabled = true
+			while ESPEnabled ~= false do
+				wait()
+				Find()
+			end
+		else
+			ESPEnabled = false
+			Track = false
+			for i = 1,10 do
+				for i,v in pairs(cmdp:GetPlayers()) do
+					for x,y in pairs(v.Character:GetChildren()) do
+						if y:IsA("BasePart") then
+							y.Material = "Plastic"
+						end
+					end
+				end
+				Clear()
+			end
+		end
+	else
+		for i,_ in pairs(hkBinds) do
+			if key == hkBinds[i].K then
+				alignFunctions(hkBinds[i].C)
+				arguments = hkBinds[i].C:split(" ")
+				local cmdsy = findCmd(arguments[1])
+				if cmdsy ~= nil then
+					if Debugging == false then
+						useCommand[cmdsy]()
+					else
+						pcall(function() useCommand[cmdsy]() end)
+					end
+				else
+					local invalidString = getstring(1)
+					if #invalidString > 38 then
+						invalidString = invalidString:sub(1,35).."..."
+					end
+					opx("*",invalidString.." is not a valid command.")
+				end
+			end
+		end
+	end
+end)
+---------------------------------------|
+-- Print Function: --------------------|
+if not AntiCheat.PrintingOff then
+	local StarterGui = game:GetService("StarterGui")
+	StarterGui:SetCore("ChatMakeSystemMessage", {
+		Text = "Welcome to Tobi Hub, "..cmdlp.Name..".";
+		Color = Color3.fromRGB(50, 50, 50);
+		Font = Enum.Font.SourceSansBold;TextSize = 25
+	})
+	StarterGui:SetCore("ChatMakeSystemMessage", {
+		Text = "To use chat commands use the prefix '"..prefix.."'";
+		Color = Color3.fromRGB(200, 200, 200);
+		Font = Enum.Font.SourceSansBold;
+		TextSize = 20
+	})
+end
+
+if AntiCheat.ScriptDetectOff then opx("*","Script detection is off due to anticheat") end
+if AntiCheat.TurboNameSpam then opx("*","Turbo name spam has been turned on due to anticheat") end
+if AntiCheat.HideParentInExploit then opx("*","Hidden parent in exploit due to anticheat") end
+if AntiCheat.HideParentInPG then opx("*","Hidden parent in playergui due to anticheat") end
+if AntiCheat.AutoAntiKick then opx("*","Turned on antikick due to anticheat") end
+if AntiCheat.RemoveScripts then opx("*","Removed local scripts due to anticheat") end
+if AntiCheat.IntroAudioOff then opx("*","Turned intro off due to anticheat") end
+if AntiCheat.DontJumbleNames then opx("*","Jumble names is off due to anticheat") end
+if AntiCheat.OneTimeScramble then opx("*","Scrambled names once due to anticheat") end
+if AntiCheat.PrintingOff then opx("*","Printing has been turned off due to anticheat") end
+if AntiCheat.Warning1 then opx("*","This game is known to have a float/fly anticheat becareful") end
+
+---------------------------------------|
+-- Start CMDs: ------------------------|
+if #enterCMD > 0 then
+	pcall(function()
+		for i = 1,#enterCMD do
+			arguments = enterCMD[i].N:split(" ")
+			local cmdsy = findCmd(arguments[1])
+			if cmdsy ~= nil then
+				if Debugging == false then
+					useCommand[cmdsy]()
+				else
+					pcall(function() useCommand[cmdsy]() end)
+				end
+			else
+				invalidString = enterCMD[i].N
+				if #invalidString > 38 then
+					invalidString = invalidString:sub(1,35).."..."
+				end
+				opx("*",invalidString.." is not a valid command.")
+			end
+		end
+	end)
+end
+user.Changed:connect(function()
+	user.Text = user.Text:sub(1,13)..">"
+end)
+cmd.Focused:connect(function() 
+	local NumberOf = #History
+	cmduis.InputBegan:Connect(function()
+		if cmduis:IsKeyDown(Enum.KeyCode.LeftShift) and cmduis:IsKeyDown(Enum.KeyCode.Backspace) then
+			cmd.Text = ""
+		elseif cmduis:IsKeyDown(Enum.KeyCode.Up) then
+			if #History ~= 0 and NumberOf ~= 0 then
+				cmd.Text = History[NumberOf]
+				NumberOf = NumberOf - 1
+			end
+		end
+	end)
+end)
+
+tabs = holder
+mou = cmdm
+createDrag(tabs)
+
+---------------------------------------|
+-- Themes: ----------------------------|
+ 
+styleAS = dStyle:split(" ")
+
+function getAsset(ID)
+	return("http://www.roblox.com/Thumbs/Asset.ashx?format=png&width=420&height=420&assetId="..ID)
+end
+
+if dStyle == "rounded" then
+	output.Style = Enum.FrameStyle.RobloxRound
+elseif dStyle == "squared" then
+	output.Style = Enum.FrameStyle.RobloxSquare
+elseif dStyle == "blended" then
+	output.Style = Enum.FrameStyle.Custom
+elseif dStyle == "smalled" then
+	output.Style = Enum.FrameStyle.DropShadow
+elseif dStyle == "lightblue" then
+	entry.BackgroundColor3 = Color3.fromRGB(170, 170, 170)
+	output1.TextColor3 = Color3.fromRGB(1, 1, 1)
+	output2.TextColor3 = Color3.fromRGB(1, 1, 1)
+	output3.TextColor3 = Color3.fromRGB(1, 1, 1)
+	output4.TextColor3 = Color3.fromRGB(1, 1, 1)
+	output5.TextColor3 = Color3.fromRGB(1, 1, 1)
+	output6.TextColor3 = Color3.fromRGB(1, 1, 1)
+	output7.TextColor3 = Color3.fromRGB(1, 1, 1)
+	output8.TextColor3 = Color3.fromRGB(1, 1, 1)
+	output9.TextColor3 = Color3.fromRGB(1, 1, 1)
+	cmd.TextColor3 = Color3.fromRGB(1,1,1)
+	cmd.PlaceholderColor3 = Color3.fromRGB(1,1,1)
+	output.Style = Enum.FrameStyle.ChatBlue
+elseif dStyle == "lightgreen" then
+	entry.BackgroundColor3 = Color3.fromRGB(170, 170, 170)
+	output1.TextColor3 = Color3.fromRGB(1, 1, 1)
+	output2.TextColor3 = Color3.fromRGB(1, 1, 1)
+	output3.TextColor3 = Color3.fromRGB(1, 1, 1)
+	output4.TextColor3 = Color3.fromRGB(1, 1, 1)
+	output5.TextColor3 = Color3.fromRGB(1, 1, 1)
+	output6.TextColor3 = Color3.fromRGB(1, 1, 1)
+	output7.TextColor3 = Color3.fromRGB(1, 1, 1)
+	output8.TextColor3 = Color3.fromRGB(1, 1, 1)
+	output9.TextColor3 = Color3.fromRGB(1, 1, 1)
+	cmd.TextColor3 = Color3.fromRGB(1,1,1)
+	cmd.PlaceholderColor3 = Color3.fromRGB(1,1,1)
+	output.Style = Enum.FrameStyle.ChatGreen
+elseif dStyle == "lightred" then
+	entry.BackgroundColor3 = Color3.fromRGB(170, 170, 170)
+	output1.TextColor3 = Color3.fromRGB(1, 1, 1)
+	output2.TextColor3 = Color3.fromRGB(1, 1, 1)
+	output3.TextColor3 = Color3.fromRGB(1, 1, 1)
+	output4.TextColor3 = Color3.fromRGB(1, 1, 1)
+	output5.TextColor3 = Color3.fromRGB(1, 1, 1)
+	output6.TextColor3 = Color3.fromRGB(1, 1, 1)
+	output7.TextColor3 = Color3.fromRGB(1, 1, 1)
+	output8.TextColor3 = Color3.fromRGB(1, 1, 1)
+	output9.TextColor3 = Color3.fromRGB(1, 1, 1)
+	cmd.TextColor3 = Color3.fromRGB(1,1,1)
+	cmd.PlaceholderColor3 = Color3.fromRGB(1,1,1)
+	output.Style = Enum.FrameStyle.ChatRed
+elseif styleAS[1] == "bg" then
+	output.Style = Enum.FrameStyle.Custom
+	local iBG = Instance.new("ImageLabel", output)
+	iBG.BackgroundColor3 = Color3.fromRGB(163,182,165)
+	iBG.BackgroundTransparency = 1
+	iBG.BorderSizePixel = 0
+	iBG.Size = UDim2.new(0, 525, 0, 253)
+	output1.Parent = iBG
+	output2.Parent = iBG
+	output3.Parent = iBG
+	output4.Parent = iBG
+	output5.Parent = iBG
+	output6.Parent = iBG
+	output7.Parent = iBG
+	output8.Parent = iBG
+	output9.Parent = iBG
+	iBG.Image = getAsset(styleAS[2])
+	iBG.ScaleType = Enum.ScaleType.Crop
+end
+ 
+---------------------------------------|
+-- Chat hook: -------------------------|
+pcall(function()
+	local chatbar = cmdlp.PlayerGui.Chat.Frame.ChatBarParentFrame.Frame.BoxFrame.Frame.ChatBar
+	local changed
+	chatbar.Focused:Connect(function()
+		changed = chatbar:GetPropertyChangedSignal("Text"):Connect(function()
+			if chatbar.Text:lower():sub(1,#prefix) == prefix then
+				cmd.Text = chatbar.Text:sub(#prefix+1,#chatbar.Text)
+			elseif chatbar.Text:lower():sub(1,1) == '.' or chatbar.Text:lower():sub(1,1) == ";" then
+				cmd.Text = chatbar.Text:sub(2,#chatbar.Text)
+			else
+				cmd.Text = ""
+			end
+		end)
+	end)
+	chatbar.FocusLost:Connect(function()
+		changed:Disconnect()
+	end)
+end)
+
+cmduis.InputBegan:Connect(function(input)
+	if input.UserInputType == Enum.UserInputType.Gamepad1 then
+		if not _G.capturingFocus then
+			if input.KeyCode == Enum.KeyCode.ButtonB then
+			   _G.capturingFocus = game:GetService("RunService").Stepped:Connect(function()
+					cmd:CaptureFocus()
+				end)
+			end
+		else
+			_G.capturingFocus:Disconnect()
+			_G.capturingFocus = nil
+		end
+	end
+	if input.KeyCode == Enum.KeyCode.Return then
+		asdflkasdfasdf = true
+	else
+		asdflkasdfasdf = false
+	end
+end)
+
+cmdlp.Chatted:connect(function(v)
+	game:GetService("RunService").RenderStepped:Wait()
+	if Inputting and asdflkasdfasdf == true then
+		asdflkasdfasdf = false
+		if v:lower():sub(1,#prefix) == prefix then
+			cmd.Text = v:sub(#prefix + 1, #v)
+		elseif v:lower():sub(1,1) == '.' then
+			cmd.Text = v:sub(2, #v)
+		end
+		executeCommand(cmd.Text)
+		task.wait()
+		cmd.Text = ""
+	end
+end)
+
+pcall(function()
+	if AntiCheat.IntroAudioOff == false then
+		Sound2:Destroy()
+	end
+end)
+
+local counter = 0
+local num = 10
+if not _G.colorSequences then
+	_G.colorSequences = {}
+	while true do
+		local sequence = {}
+		for i = 0, num do
+			table.insert(
+				sequence, i + 1, ColorSequenceKeypoint.new(i / num, Color3.fromRGB(
+					127 * math.sin(0.52 * i + counter) + 128,
+					127 * math.sin(0.52 * i + 2 * math.pi / 3 + counter) + 128,
+					127 * math.sin(0.52 * i + 4 * math.pi / 3 + counter) + 128)
+				)
+			)
+		end
+		local new = ColorSequence.new(sequence)
+		if #_G.colorSequences > 0 then
+			if new == _G.colorSequences[1] then
+				break
+			end
+		end
+		table.insert(_G.colorSequences, new)
+		counter = counter + 0.0785
+		if (counter >= 6.28) then
+			counter = 0
+		end
+	end
+end
+
+if not _G.RGBDev then
+	_G.RGBDev = {Lettering = {}, Connections = {}}
+end
+
+function RGBDev(Player)
+	usid = Player.UserId
+	name = Player.Name
+	if _G.RGBDev.Connections[name] then return end
+	local plm = game:GetService("CoreGui").PlayerList:FindFirstChild("PlayerListMaster")
+	if not plm or not plm:FindFirstChild("OffsetUndoFrame", true) then
+		return
+	else
+		plm = plm:FindFirstChild("OffsetUndoFrame", true)
+	end
+	_G.RGBDev.Connections[name] = game:GetService("RunService").RenderStepped:Connect(function()
+		for _,v in pairs(plm:GetDescendants()) do
+			if v:IsA("TextLabel") and v.Name == "PlayerName" and v.Parent.Parent.Parent.Parent.Parent.Parent.Name == "p_"..Player.UserId then
+				if not _G.RGBDev.Lettering[v] then
+					_G.RGBDev.Lettering[v] = Instance.new("UIGradient", v)
+					v.TextColor3 = Color3.fromRGB(255, 255, 255)
+				elseif math.ceil(tick()) % 0.5 == 0 then
+					_G.RGBDev.Lettering[v].Color = _G.colorSequences[math.ceil((math.fmod(tick(), 1))*80)]
+				end
+				v.Rotation = math.random(-1,1)
+				if Devs[usid] then
+					v.Parent.Parent.PlayerIcon.Image = "rbxasset://textures/ui/icon_admin-16.png"
+				end
+			end
+		end
+	end)
+end
+
+function colorName(Player)
+	wait(1)
+	usid = Player.UserId
+	local plm = game:GetService("CoreGui").PlayerList:FindFirstChild("PlayerListMaster")
+	if not plm then
+		return
+	end
+	plm = plm:FindFirstChild("OffsetUndoFrame", true)
+	for i,v in pairs(plm:GetDescendants()) do
+		if v:IsA("TextLabel") and v.Name == "PlayerName" and v.Parent.Parent.Parent.Parent.Parent.Parent.Name == "p_"..Player.UserId then
+			if Donors[usid] then
+				if Tier[Donors[usid]].Color == "RGBDev" then
+					RGBDev(name)
+				else
+					v.TextColor3 = Tier[Donors[usid]].Color
+				end
+			end
+		end
+	end
+end
+
+for _,v in pairs(cmdp:GetPlayers()) do
+	if Devs[v.UserId] then
+		opx("-",v.Name.." is in your server ("..Devs[v.UserId].." of Tobi Hub)")
+		RGBDev(v)
+	elseif Donors[v.UserId] then
+		opx("-",v.Name.." is in your server ("..Tier[Donors[v.UserId]].Tag..")")
+		colorName(v)
+	end
+end
+
+cmdp.PlayerAdded:Connect(function(v)
+	if Devs[v.UserId] then
+		opx("-",v.Name.." is in your server ("..Devs[v.UserId].." of Tobi Hub)")
+		RGBDev(v)
+	elseif Donors[v.UserId] then
+		opx("-",v.Name.." is in your server ("..Tier[Donors[v.UserId]].Tag..")")
+		colorName(v)
+	end
+end)
+-- End --------------------------------|
+output.Visible = true
+holder.Visible = true
+holder.Active = true
+
+local httpService = game:GetService('HttpService')
+local categories = game:HttpGet('https://catalog.roblox.com/v1/categories')
+local animationCategory = httpService:JSONDecode(categories).AvatarAnimations
+local subCategory = game:HttpGet('https://catalog.roblox.com/v1/subcategories')
+local emoteCategory = httpService:JSONDecode(subCategory).EmoteAnimations
+
+local cursor = ''
+
+while true do
+	local requestString = ('https://catalog.roblox.com/v1/search/items/details?Category=%s&Subcategory=%s&IncludeNotForSale=true&Limit=30&Cursor=%s'):format(
+		animationCategory, emoteCategory, cursor
+	)
+	local response = httpService:JSONDecode(game:HttpGet(requestString))
+	cursor = response.nextPageCursor
+	
+	for _, data in pairs(response.data) do
+		animationlist[data.name] = data.id
+	end
+
+	if not cursor then
+		break
+	end
+	task.wait()
+end
+
+if game:GetService("UserInputService").VREnabled then 
+	getParent = Parents[3]
+	loadstring(game:HttpGet("https://raw.githubusercontent.com/CMD-X/CMD-X/master/projects/nexus_support.lua"))()
+end
+
+]====],
+}
+TOBI_EMBEDDED_SOURCES.Ninja = [======[
+--[[
+  TOBI HUB - Ninja (LocalScript)
+  Coloque em: StarterPlayer > StarterPlayerScripts  (salve em UTF-8)
+  Toggle: cartola desenhada (ou troque a imagem em Config > Imagem do botão).
+  Idiomas: pt, en, es, fr.
+]]
+local TOGGLE_IMAGE = "" -- vazio = cartola
+
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local UIS = game:GetService("UserInputService")
+local ContentProvider = game:GetService("ContentProvider")
+local Lighting = game:GetService("Lighting")
+local HttpService = game:GetService("HttpService")
+local TeleportService = game:GetService("TeleportService")
+local Stats = game:GetService("Stats")
+local VirtualUser = game:GetService("VirtualUser")
+
+local player = Players.LocalPlayer
+local camera = workspace.CurrentCamera
+local mouse = player:GetMouse()
+local baseGravity = workspace.Gravity
+local curGravity = baseGravity
+
+local state = {
+	speedOn = false, speedVal = 16, jumpOn = false, jumpVal = 80,
+	noclip = false, infJump = false, spin = false, antiFling = false,
+	fly = false, cfly = false, swim = false, carpet = false, flySpeed = 60,
+	shiftlock = false, fov = 70,
+	espBox = false, espName = false, invis = false, headless = false, korblox = false,
+	tptool = false, btools = false, tpAll = false, hug = false, hideOthers = false,
+	bunny = false, clickTp = false, freeze = false, rainbow = false, bigHead = false,
+	antiAfk = false, antiVoid = false, fullbright = false, noFog = false, xray = false,
+	zoom = false, firstPerson = false, fpsShow = false, pingShow = false,
+	hideMyName = false, antiNick = false, autoclick = false,
+}
+
+local function getHum() local c = player.Character return c and c:FindFirstChildOfClass("Humanoid") end
+local function getRoot() local c = player.Character return c and c:FindFirstChild("HumanoidRootPart") end
+local function corner(o, r, scale)
+	local c = Instance.new("UICorner")
+	c.CornerRadius = scale and UDim.new(r, 0) or UDim.new(0, r)
+	c.Parent = o
+	return c
+end
+local function keyDown(k) return (not UIS:GetFocusedTextBox()) and UIS:IsKeyDown(k) end
+local tpGrace = 0
+local function myTeleport(cf)
+	local r = getRoot()
+	if r then
+		tpGrace = tick() + 0.7
+		r.CFrame = cf
+	end
+end
+
+-- ================= IDIOMAS =================
+local langIdx = {pt = 1, en = 2, es = 3, fr = 4}
+local LANG = "pt"
+local STR = {}
+local function S(k, pt, en, es, fr) STR[k] = {pt, en, es or en, fr or en} end
+local function T(k) local e = STR[k] return e and (e[langIdx[LANG]] or e[2]) or k end
+
+S("t_move", "Mover", "Move", "Mover", "Bouger")
+S("t_fly", "Voar", "Fly", "Volar", "Voler")
+S("t_vis", "Visual", "Visual", "Visual", "Visuel")
+S("t_ply", "Jogadores", "Players", "Jugadores", "Joueurs")
+S("t_tools", "Tools", "Tools", "Herram.", "Outils")
+S("t_extra", "Extras", "Extras", "Extras", "Extras")
+S("t_cat", "Gatinha", "Kitty", "Gatita", "Chatte")
+S("t_cfg", "Config", "Settings", "Ajustes", "Config")
+
+S("h_move", "MOVIMENTO", "MOVEMENT", "MOVIMIENTO", "MOUVEMENT")
+S("speed_off", "Speed desligado (16)", "Speed off (16)", "Speed apagado (16)", "Speed off (16)")
+S("jumpOn", "Pulo alto", "High jump", "Salto alto", "Saut haut")
+S("noclip", "Noclip", "Noclip", "Noclip", "Noclip")
+S("infJump", "Pulo infinito", "Infinite jump", "Salto infinito", "Saut infini")
+S("spin", "Girar (spin)", "Spin", "Girar", "Tourner")
+S("antiFling", "Anti Fling FORTE", "STRONG Anti Fling", "Anti Fling FUERTE", "Anti Fling FORT")
+S("reset", "Resetar personagem", "Reset character", "Reiniciar personaje", "Reinitialiser")
+S("h_fly", "VOAR", "FLY", "VOLAR", "VOLER")
+S("fly", "Fly", "Fly", "Fly", "Fly")
+S("cfly", "CFly", "CFly", "CFly", "CFly")
+S("swim", "Swim (nadar no ar)", "Swim (in air)", "Swim (en el aire)", "Swim (dans l'air)")
+S("carpet", "Carpet (tapete)", "Carpet", "Alfombra", "Tapis")
+S("sit", "Sentar", "Sit", "Sentarse", "S'asseoir")
+S("l_flyspd", "Vel. de voo (0-500)", "Fly speed (0-500)", "Vel. de vuelo (0-500)", "Vitesse vol (0-500)")
+S("n_fly", "Subir/descer: E / Q (ou Espaço / Ctrl) no PC, botões UP / DN no celular.", "Up/down: E / Q (or Space / Ctrl) on PC, UP / DN buttons on mobile.", "Subir/bajar: E / Q (o Espacio / Ctrl) en PC, botones UP / DN en móvil.", "Haut/bas : E / Q (ou Espace / Ctrl) sur PC, boutons UP / DN sur mobile.")
+S("shiftlock", "Shiftlock", "Shiftlock", "Shiftlock", "Shiftlock")
+S("h_slcolor", "COR DA MIRA (shiftlock)", "CROSSHAIR COLOR (shiftlock)", "COLOR DE LA MIRA (shiftlock)", "COULEUR DU VISEUR (shiftlock)")
+
+S("h_vis", "VISUAL (só você vê)", "VISUAL (only you see)", "VISUAL (solo tú ves)", "VISUEL (toi seul vois)")
+S("espBox", "ESP Box", "ESP Box", "ESP Box", "ESP Box")
+S("espName", "ESP Name", "ESP Name", "ESP Name", "ESP Name")
+S("invis", "Invisibilidade", "Invisibility", "Invisibilidad", "Invisibilité")
+S("headless", "Headless grátis", "Free headless", "Headless gratis", "Headless gratuit")
+S("korblox", "Korblox grátis", "Free Korblox", "Korblox gratis", "Korblox gratuit")
+S("hideOthers", "Esconder outros jogadores", "Hide other players", "Ocultar otros jugadores", "Cacher les autres")
+S("n_vis", "Tudo aqui é local: só aparece na sua tela.", "Everything here is local: only on your screen.", "Todo aquí es local: solo en tu pantalla.", "Tout ici est local : seulement sur ton écran.")
+
+S("h_ply", "JOGADORES", "PLAYERS", "JUGADORES", "JOUEURS")
+S("l_target", "Nome do jogador", "Player name", "Nombre del jugador", "Nom du joueur")
+S("tpTo", "Teleportar até ele", "Teleport to player", "Teletransportar a él", "Se téléporter à lui")
+S("copySkin", "Copiar skin (visual)", "Copy skin (visual)", "Copiar skin (visual)", "Copier le skin (visuel)")
+S("restoreSkin", "Voltar minha skin", "Restore my skin", "Volver a mi skin", "Remettre mon skin")
+S("hug", "Abraço (visual)", "Hug (visual)", "Abrazo (visual)", "Câlin (visuel)")
+S("kickVis", "Kick (visual)", "Kick (visual)", "Kick (visual)", "Kick (visuel)")
+S("unkick", "Desfazer kicks visuais", "Undo visual kicks", "Deshacer kicks visuales", "Annuler les kicks visuels")
+S("tpAll", "TP All (visual)", "TP All (visual)", "TP All (visual)", "TP All (visuel)")
+S("noPlayer", "Jogador não encontrado", "Player not found", "Jugador no encontrado", "Joueur introuvable")
+S("kicked", " foi kickado (visual)", " was kicked (visual)", " fue kickeado (visual)", " a été kické (visuel)")
+S("skinOk", "Skin aplicada (visual)", "Skin applied (visual)", "Skin aplicada (visual)", "Skin appliquée (visuel)")
+S("skinFail", "Não foi possível aplicar a skin", "Could not apply skin", "No se pudo aplicar la skin", "Impossible d'appliquer le skin")
+
+S("h_tools", "FERRAMENTAS", "TOOLS", "HERRAMIENTAS", "OUTILS")
+S("tptool", "TP Tool", "TP Tool", "TP Tool", "TP Tool")
+S("btools", "Btools (visual)", "Btools (visual)", "Btools (visual)", "Btools (visuel)")
+S("autoclick", "Auto click (tool equipada)", "Auto click (equipped tool)", "Auto click (tool equipada)", "Auto click (outil équipé)")
+S("clickTp", "Click TP (Ctrl + clique)", "Click TP (Ctrl + click)", "Click TP (Ctrl + clic)", "Click TP (Ctrl + clic)")
+
+S("h_extra", "EXTRAS", "EXTRAS", "EXTRAS", "EXTRAS")
+S("l_gravity", "Gravidade (0-400)", "Gravity (0-400)", "Gravedad (0-400)", "Gravité (0-400)")
+S("l_jump", "Força do pulo (50-300)", "Jump power (50-300)", "Fuerza de salto (50-300)", "Force de saut (50-300)")
+S("bunny", "Pulo automático (bunny hop)", "Bunny hop", "Salto automático", "Saut auto")
+S("freeze", "Congelar personagem", "Freeze character", "Congelar personaje", "Figer le personnage")
+S("rainbow", "Personagem arco-íris", "Rainbow character", "Personaje arcoíris", "Personnage arc-en-ciel")
+S("bigHead", "Cabeção (visual)", "Big head (visual)", "Cabezón (visual)", "Grosse tête (visuel)")
+S("antiAfk", "Anti-AFK", "Anti-AFK", "Anti-AFK", "Anti-AFK")
+S("antiVoid", "Anti Void", "Anti Void", "Anti Void", "Anti Void")
+S("fullbright", "Fullbright", "Fullbright", "Fullbright", "Fullbright")
+S("noFog", "Sem neblina", "No fog", "Sin niebla", "Sans brouillard")
+S("xray", "Raio-X (paredes transparentes)", "X-ray (see-through walls)", "Rayos X (paredes transparentes)", "Rayons X (murs transparents)")
+S("zoom", "Zoom ilimitado", "Unlimited zoom", "Zoom ilimitado", "Zoom illimité")
+S("firstPerson", "Primeira pessoa", "First person", "Primera persona", "Première personne")
+S("fpsShow", "Mostrar FPS", "Show FPS", "Mostrar FPS", "Afficher FPS")
+S("pingShow", "Mostrar ping", "Show ping", "Mostrar ping", "Afficher ping")
+S("hideMyName", "Esconder meu nome", "Hide my name", "Ocultar mi nombre", "Cacher mon nom")
+S("antiNick", "Anti Nick (esconder nomes)", "Anti Nick (hide names)", "Anti Nick (ocultar nombres)", "Anti Nick (cacher les noms)")
+S("day", "Dia", "Day", "Día", "Jour")
+S("sunset", "Pôr do sol", "Sunset", "Atardecer", "Coucher de soleil")
+S("night", "Noite", "Night", "Noche", "Nuit")
+S("l_time", "Hora do dia (0-24)", "Time of day (0-24)", "Hora del día (0-24)", "Heure du jour (0-24)")
+S("l_fov", "FOV (30-120)", "FOV (30-120)", "FOV (30-120)", "FOV (30-120)")
+S("fpsBoost", "Boost de FPS (gráficos baixos)", "FPS boost (low graphics)", "Boost de FPS (gráficos bajos)", "Boost FPS (graphismes bas)")
+S("em_wave", "Emote: Oi", "Emote: Wave", "Emote: Hola", "Emote : Salut")
+S("em_cheer", "Emote: Comemorar", "Emote: Cheer", "Emote: Celebrar", "Emote : Fêter")
+S("em_dance", "Emote: Dança", "Emote: Dance", "Emote: Baile", "Emote : Danse")
+S("em_laugh", "Emote: Rir", "Emote: Laugh", "Emote: Reír", "Emote : Rire")
+S("em_stop", "Parar animação", "Stop animation", "Parar animación", "Arrêter l'animation")
+S("rejoin", "Rejoin (reentrar)", "Rejoin", "Rejoin (reentrar)", "Rejoin (rentrer)")
+S("rejoinfail", "Rejoin falhou (não funciona no Studio)", "Rejoin failed (not in Studio)", "Rejoin falló (no funciona en Studio)", "Rejoin échoué (pas dans Studio)")
+
+S("h_cat", "MIA, A GATINHA", "MIA THE KITTY", "MIA LA GATITA", "MIA LA CHATTE")
+S("n_cat", "A Mia fica no canto da tela. Toque nela pra conversar! Ela entende comandos como: voar, noclip, speed 100, esp, dia, noite, anti fling.", "Mia lives in the corner of the screen. Tap her to chat! She understands commands like: fly, noclip, speed 100, esp, day, night, anti fling.", "Mia vive en la esquina de la pantalla. ¡Tócala para charlar! Entiende comandos como: volar, noclip, speed 100, esp, día, noche, anti fling.", "Mia vit dans le coin de l'écran. Touche-la pour discuter ! Elle comprend : voler, noclip, speed 100, esp, jour, nuit, anti fling.")
+S("catshow", "Mostrar/esconder a Mia", "Show/hide Mia", "Mostrar/ocultar a Mia", "Afficher/cacher Mia")
+
+S("h_lang", "IDIOMA", "LANGUAGE", "IDIOMA", "LANGUE")
+S("h_name", "NOME DO SCRIPT", "SCRIPT NAME", "NOMBRE DEL SCRIPT", "NOM DU SCRIPT")
+S("l_name", "Novo nome", "New name", "Nuevo nombre", "Nouveau nom")
+S("applyname", "Aplicar nome", "Apply name", "Aplicar nombre", "Appliquer le nom")
+S("h_color", "COR DO MENU", "MENU COLOR", "COLOR DEL MENÚ", "COULEUR DU MENU")
+S("h_tcolor", "COR DO BOTÃO", "BUTTON COLOR", "COLOR DEL BOTÓN", "COULEUR DU BOUTON")
+S("h_img", "IMAGEM DO BOTÃO", "BUTTON IMAGE", "IMAGEN DEL BOTÓN", "IMAGE DU BOUTON")
+S("l_imgid", "ID da imagem", "Image ID", "ID de imagen", "ID de l'image")
+S("applyimg", "Aplicar imagem", "Apply image", "Aplicar imagen", "Appliquer l'image")
+S("hatreset", "Voltar pra cartola", "Back to the top hat", "Volver al sombrero", "Revenir au chapeau")
+S("imgok", "Imagem aplicada", "Image applied", "Imagen aplicada", "Image appliquée")
+S("imgfail", "Imagem não carregou (use uma Image aprovada)", "Image failed (use an approved Image)", "La imagen no cargó (usa una Image aprobada)", "Image non chargée (utilise une Image approuvée)")
+S("h_size", "TAMANHO DO MENU", "MENU SIZE", "TAMAÑO DEL MENÚ", "TAILLE DU MENU")
+S("sz_xs", "Muito pequeno", "Very small", "Muy pequeño", "Très petit")
+S("sz_s", "Pequeno", "Small", "Pequeño", "Petit")
+S("sz_m", "Médio", "Medium", "Mediano", "Moyen")
+S("sz_l", "Grande", "Large", "Grande", "Grand")
+S("l_width", "Largura (200-600)", "Width (200-600)", "Ancho (200-600)", "Largeur (200-600)")
+S("h_save", "SALVAR / CARREGAR", "SAVE / LOAD", "GUARDAR / CARGAR", "SAUVER / CHARGER")
+S("saveCfg", "Salvar configurações", "Save settings", "Guardar ajustes", "Sauver les réglages")
+S("loadCfg", "Carregar configurações", "Load settings", "Cargar ajustes", "Charger les réglages")
+S("saved", "Salvo em: ", "Saved to: ", "Guardado en: ", "Sauvé dans : ")
+S("nosave", "Salvar só funciona com writefile (executor)", "Saving needs writefile (executor)", "Guardar requiere writefile (executor)", "Sauver nécessite writefile (executor)")
+S("loaded", "Configurações carregadas", "Settings loaded", "Ajustes cargados", "Réglages chargés")
+S("noload", "Nada salvo", "Nothing saved", "Nada guardado", "Rien de sauvé")
+
+-- gatinha: falas
+S("c_ph", "Fale com a Mia...", "Talk to Mia...", "Habla con Mia...", "Parle à Mia...")
+S("c_send", "Enviar", "Send", "Enviar", "Envoyer")
+S("c_hi", "Oi, ninja! Eu sou a Mia 🐱 Posso ligar funções pra você. Digite 'ajuda'!", "Hi, ninja! I'm Mia 🐱 I can toggle features for you. Type 'help'!", "¡Hola, ninja! Soy Mia 🐱 Puedo activar funciones por ti. ¡Escribe 'ayuda'!", "Salut ninja ! Moi c'est Mia 🐱 Je peux activer des fonctions. Tape 'aide' !")
+S("c_help", "Eu entendo: voar, noclip, speed 100, esp, dia, noite, anti fling, piada, dica. Ou só converse comigo! 💬", "I understand: fly, noclip, speed 100, esp, day, night, anti fling, joke, tip. Or just chat with me! 💬", "Entiendo: volar, noclip, speed 100, esp, día, noche, anti fling, chiste, consejo. ¡O solo charla conmigo! 💬", "Je comprends : voler, noclip, speed 100, esp, jour, nuit, anti fling, blague, astuce. Ou discute avec moi ! 💬")
+S("c_how", "Estou ótima, ainda mais com você aqui! E você?", "I'm great, especially with you here! And you?", "¡Estoy genial, más contigo aquí! ¿Y tú?", "Je vais super bien, surtout avec toi ! Et toi ?")
+S("c_thx", "De nada! Miau~ 💕", "You're welcome! Meow~ 💕", "¡De nada! Miau~ 💕", "De rien ! Miaou~ 💕")
+S("c_bye", "Até logo, ninja! Vou ficar aqui te esperando. 🐾", "See you, ninja! I'll be waiting here. 🐾", "¡Hasta luego, ninja! Te espero aquí. 🐾", "À bientôt ninja ! Je t'attends ici. 🐾")
+S("c_love", "Aww, eu também gosto de você! 😽", "Aww, I like you too! 😽", "¡Aww, yo también te quiero! 😽", "Aww, moi aussi je t'aime bien ! 😽")
+S("c_name", "Eu me chamo Mia, a gatinha ninja do hub! 🥷🐱", "I'm Mia, the hub's ninja kitty! 🥷🐱", "¡Me llamo Mia, la gatita ninja del hub! 🥷🐱", "Je m'appelle Mia, la chatte ninja du hub ! 🥷🐱")
+S("c_j1", "Por que o gato sentou no computador? Pra ficar de olho no mouse! 🐭", "Why did the cat sit on the computer? To keep an eye on the mouse! 🐭", "¿Por qué el gato se sentó en la computadora? ¡Para vigilar el ratón! 🐭", "Pourquoi le chat s'est assis sur l'ordi ? Pour surveiller la souris ! 🐭")
+S("c_j2", "O que o ninja disse pro gato? Silêncio... miau-ito! 🤫", "What did the ninja tell the cat? Silence... meow-ch! 🤫", "¿Qué le dijo el ninja al gato? Silencio... ¡miau! 🤫", "Que dit le ninja au chat ? Silence... miaou ! 🤫")
+S("c_j3", "Gatos não perdem no jogo, só 'derrubam' as coisas da mesa. 😼", "Cats don't lose games, they just knock things off the table. 😼", "Los gatos no pierden, solo tiran cosas de la mesa. 😼", "Les chats ne perdent pas, ils font juste tomber des trucs de la table. 😼")
+S("c_t1", "Dica: o Anti Fling protege você de ser jogado pra longe!", "Tip: Anti Fling keeps you from being flung away!", "Consejo: ¡el Anti Fling evita que te lancen lejos!", "Astuce : l'Anti Fling t'empêche d'être projeté !")
+S("c_t2", "Dica: tente o Carpet pra voar de um jeito mais seguro.", "Tip: try Carpet for safer flying.", "Consejo: prueba Carpet para volar más seguro.", "Astuce : essaie Carpet pour voler en sécurité.")
+S("c_t3", "Dica: o ESP mostra os jogadores através das paredes (só pra você).", "Tip: ESP shows players through walls (only for you).", "Consejo: el ESP muestra jugadores a través de paredes (solo para ti).", "Astuce : l'ESP montre les joueurs à travers les murs (pour toi seul).")
+S("c_f1", "Hmm, não entendi essa... mas digite 'ajuda' que eu mostro o que sei! 🐱", "Hmm, I didn't get that... type 'help' and I'll show what I know! 🐱", "Hmm, no entendí... ¡escribe 'ayuda' y te muestro lo que sé! 🐱", "Hmm, j'ai pas compris... tape 'aide' et je te montre ! 🐱")
+S("c_f2", "Miau? Pode repetir de outro jeito? 😺", "Meow? Can you say it another way? 😺", "¿Miau? ¿Puedes decirlo de otra forma? 😺", "Miaou ? Tu peux dire autrement ? 😺")
+S("c_f3", "Eu sou só uma gatinha, mas tô aprendendo! Tente 'dica' ou 'piada'. ✨", "I'm just a kitty, but I'm learning! Try 'tip' or 'joke'. ✨", "Solo soy una gatita, ¡pero aprendo! Prueba 'consejo' o 'chiste'. ✨", "Je ne suis qu'une chatte, mais j'apprends ! Essaie 'astuce' ou 'blague'. ✨")
+S("c_fly", "Pronto! Alternei o voo ✈️", "Done! Toggled flight ✈️", "¡Listo! Alterné el vuelo ✈️", "Fait ! Vol basculé ✈️")
+S("c_noclip", "Noclip alternado! Atravessando tudo 👻", "Noclip toggled! Going through everything 👻", "¡Noclip alternado! Atravesando todo 👻", "Noclip basculé ! Je traverse tout 👻")
+S("c_speed", "Speed em %d! 💨", "Speed set to %d! 💨", "¡Speed en %d! 💨", "Speed à %d ! 💨")
+S("c_esp", "ESP alternado! 👀", "ESP toggled! 👀", "¡ESP alternado! 👀", "ESP basculé ! 👀")
+S("c_day", "Ficou de dia! ☀️", "It's day now! ☀️", "¡Ahora es de día! ☀️", "Il fait jour ! ☀️")
+S("c_night", "Ficou de noite! 🌙", "It's night now! 🌙", "¡Ahora es de noche! 🌙", "Il fait nuit ! 🌙")
+S("c_af", "Anti Fling alternado! 🛡️", "Anti Fling toggled! 🛡️", "¡Anti Fling alternado! 🛡️", "Anti Fling basculé ! 🛡️")
+S("r1", "Boa escolha! 😺", "Nice choice! 😺", "¡Buena elección! 😺", "Bon choix ! 😺")
+S("r2", "Uuuh, que legal! ✨", "Ooh, so cool! ✨", "¡Uuuh, qué genial! ✨", "Oh, trop cool ! ✨")
+S("r3", "Miau! Ativado! 🐾", "Meow! Enabled! 🐾", "¡Miau! ¡Activado! 🐾", "Miaou ! Activé ! 🐾")
+
+-- ================= TEMA =================
+local palette = {
+	{Color3.fromRGB(75, 75, 75)}, {Color3.fromRGB(150, 90, 255)}, {Color3.fromRGB(255, 70, 70)},
+	{Color3.fromRGB(60, 220, 120)}, {Color3.fromRGB(60, 150, 255)}, {Color3.fromRGB(255, 100, 190)},
+	{Color3.fromRGB(255, 150, 50)}, {Color3.fromRGB(60, 230, 230)},
+}
+local function shade(c, a) return c:Lerp(Color3.new(0, 0, 0), a) end
+local function tint(c) return c:Lerp(Color3.new(1, 1, 1), 0.45) end
+local menuColor = palette[1][1]
+local toggleColor = palette[1][1]
+local crossColor = Color3.fromRGB(255, 70, 70)
+local OFF, ON = shade(menuColor, 0.55), shade(menuColor, 0.05)
+local scriptName = "TOBI HUB 🥷"
+local reg = {strokes = {}, texts = {}, buttons = {}, i18n = {}, refresh = {}}
+local toggles, pages, tabBtns, cur = {}, {}, {}, nil
+local carpet, carpetY, flyBV, flyBG
+local vertUp, vertDown = false, false
+local vertFrame
+
+-- ================= GUI BASE =================
+local gui = Instance.new("ScreenGui")
+gui.Name = "NINJA_HUB"
+gui.ResetOnSpawn = false
+gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+gui.Parent = player:WaitForChild("PlayerGui")
+
+local function makeDraggable(frame, handle)
+	handle = handle or frame
+	local dragging, dragStart, startPos, moved = false, nil, nil, false
+	handle.InputBegan:Connect(function(i)
+		if i.UserInputType == Enum.UserInputType.MouseButton1 or i.UserInputType == Enum.UserInputType.Touch then
+			dragging, moved = true, false
+			dragStart, startPos = i.Position, frame.Position
+			i.Changed:Connect(function()
+				if i.UserInputState == Enum.UserInputState.End then dragging = false end
+			end)
+		end
+	end)
+	UIS.InputChanged:Connect(function(i)
+		if dragging and (i.UserInputType == Enum.UserInputType.MouseMovement or i.UserInputType == Enum.UserInputType.Touch) then
+			local d = i.Position - dragStart
+			if d.Magnitude > 5 then moved = true end
+			frame.Position = UDim2.new(startPos.X.Scale, startPos.X.Offset + d.X, startPos.Y.Scale, startPos.Y.Offset + d.Y)
+		end
+	end)
+	return function() return moved end
+end
+
+local main = Instance.new("Frame")
+main.Size = UDim2.new(0, 300, 0, 450)
+main.Position = UDim2.new(0.5, -150, 0.5, -225)
+main.BackgroundColor3 = shade(menuColor, 0.9)
+main.BorderSizePixel = 0
+main.Active = true
+main.Visible = false
+main.Parent = gui
+corner(main, 12)
+local uiScale = Instance.new("UIScale")
+uiScale.Parent = main
+local stroke = Instance.new("UIStroke")
+stroke.Color = menuColor
+stroke.Thickness = 2
+stroke.Parent = main
+table.insert(reg.strokes, stroke)
+
+local topbar = Instance.new("Frame")
+topbar.Size = UDim2.new(1, 0, 0, 38)
+topbar.BackgroundTransparency = 1
+topbar.Parent = main
+makeDraggable(main, topbar)
+
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(1, -50, 1, 0)
+title.Position = UDim2.new(0, 12, 0, 0)
+title.BackgroundTransparency = 1
+title.Text = scriptName
+title.TextColor3 = tint(menuColor)
+title.Font = Enum.Font.GothamBlack
+title.TextSize = 18
+title.TextXAlignment = Enum.TextXAlignment.Left
+title.Parent = topbar
+table.insert(reg.texts, title)
+
+local closeBtn = Instance.new("TextButton")
+closeBtn.Size = UDim2.new(0, 28, 0, 28)
+closeBtn.Position = UDim2.new(1, -34, 0, 5)
+closeBtn.BackgroundColor3 = Color3.fromRGB(45, 45, 45)
+closeBtn.Text = "X"
+closeBtn.TextColor3 = Color3.new(1, 1, 1)
+closeBtn.Font = Enum.Font.GothamBold
+closeBtn.TextSize = 14
+closeBtn.Parent = topbar
+corner(closeBtn, 6)
+
+local tabBar = Instance.new("ScrollingFrame")
+tabBar.Size = UDim2.new(1, -16, 0, 28)
+tabBar.Position = UDim2.new(0, 8, 0, 40)
+tabBar.BackgroundTransparency = 1
+tabBar.BorderSizePixel = 0
+tabBar.ScrollBarThickness = 0
+tabBar.ScrollingDirection = Enum.ScrollingDirection.X
+tabBar.AutomaticCanvasSize = Enum.AutomaticSize.X
+tabBar.CanvasSize = UDim2.new()
+tabBar.Parent = main
+local tl = Instance.new("UIListLayout")
+tl.FillDirection = Enum.FillDirection.Horizontal
+tl.Padding = UDim.new(0, 4)
+tl.SortOrder = Enum.SortOrder.LayoutOrder
+tl.Parent = tabBar
+
+local pageHolder = Instance.new("Frame")
+pageHolder.Size = UDim2.new(1, -16, 1, -78)
+pageHolder.Position = UDim2.new(0, 8, 0, 72)
+pageHolder.BackgroundTransparency = 1
+pageHolder.ClipsDescendants = true
+pageHolder.Parent = main
+
+if TOBI_V22_BG_ASSET then
+    local akatsukiWallpaper = Instance.new("ImageLabel")
+    akatsukiWallpaper.Name = "TOBI_HUB_V22_AkatsukiWallpaper"
+    akatsukiWallpaper.BackgroundTransparency = 1
+    akatsukiWallpaper.Size = UDim2.new(1, 0, 1, 0)
+    akatsukiWallpaper.Position = UDim2.new(0, 0, 0, 0)
+    akatsukiWallpaper.Image = TOBI_V22_BG_ASSET
+    akatsukiWallpaper.ScaleType = Enum.ScaleType.Crop
+    akatsukiWallpaper.ImageTransparency = 0.18
+    akatsukiWallpaper.ZIndex = 0
+    akatsukiWallpaper.Parent = pageHolder
+end
+
+
+-- botão flutuante: CARTOLA
+local toggleBtn = Instance.new("ImageButton")
+toggleBtn.Size = UDim2.new(0, 52, 0, 52)
+toggleBtn.Position = UDim2.new(0, 10, 0.5, -26)
+toggleBtn.BackgroundColor3 = shade(toggleColor, 0.6)
+toggleBtn.ScaleType = Enum.ScaleType.Crop
+toggleBtn.Image = TOBI_V22_LOGO_ASSET or ""
+toggleBtn.Parent = gui
+corner(toggleBtn, 1, true)
+local ts = Instance.new("UIStroke")
+ts.Color = toggleColor
+ts.Thickness = 2
+ts.Parent = toggleBtn
+
+local hatFrame = Instance.new("Frame")
+hatFrame.Size = UDim2.new(1, 0, 1, 0)
+hatFrame.BackgroundTransparency = 1
+hatFrame.Parent = toggleBtn
+local function hbox(x, y, w, h, color, r, z)
+	local f = Instance.new("Frame")
+	f.Size = UDim2.new(w, 0, h, 0)
+	f.Position = UDim2.new(x, 0, y, 0)
+	f.BackgroundColor3 = color
+	f.BorderSizePixel = 0
+	f.ZIndex = z or 1
+	f.Parent = hatFrame
+	if r then corner(f, r, true) end
+	return f
+end
+hbox(0.30, 0.16, 0.40, 0.50, Color3.fromRGB(20, 20, 20), 0.12, 2)      -- copa
+hbox(0.30, 0.50, 0.40, 0.11, Color3.fromRGB(200, 40, 50), 0, 3)        -- faixa
+hbox(0.12, 0.62, 0.76, 0.13, Color3.fromRGB(12, 12, 12), 0.5, 4)       -- aba
+hbox(0.36, 0.22, 0.06, 0.22, Color3.fromRGB(80, 80, 80), 0.5, 3)       -- brilho
+hbox(0.50, 0.76, 0.0, 0.0, Color3.new(0, 0, 0), 0, 1)
+
+local wasDragged = makeDraggable(toggleBtn)
+local function toggleMain() main.Visible = not main.Visible end
+toggleBtn.MouseButton1Click:Connect(function()
+	if wasDragged() then return end
+	toggleMain()
+end)
+closeBtn.MouseButton1Click:Connect(toggleMain)
+UIS.InputBegan:Connect(function(i, gp)
+	if not gp and i.KeyCode == Enum.KeyCode.RightShift then toggleMain() end
+end)
+
+local toast = Instance.new("TextLabel")
+toast.Size = UDim2.new(0, 320, 0, 34)
+toast.Position = UDim2.new(0.5, -160, 0, 20)
+toast.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
+toast.TextColor3 = Color3.new(1, 1, 1)
+toast.Font = Enum.Font.GothamMedium
+toast.TextSize = 14
+toast.TextWrapped = true
+toast.Visible = false
+toast.ZIndex = 10
+toast.Parent = gui
+corner(toast, 8)
+local toastId = 0
+local function notify(msg)
+	toastId += 1
+	local id = toastId
+	toast.Text = msg
+	toast.Visible = true
+	task.delay(3, function() if id == toastId then toast.Visible = false end end)
+end
+
+local imageId, imgToken = nil, 0
+local function showHat()
+	toggleBtn.Image = TOBI_V22_LOGO_ASSET or ""
+	hatFrame.Visible = true
+	imageId = nil
+end
+local function loadToggleImage(idStr)
+	local id = tonumber(tostring(idStr or ""):match("%d+"))
+	if not id then return false end
+	imgToken += 1
+	local my = imgToken
+	for _, cand in ipairs({id, id - 1, id + 1}) do
+		toggleBtn.Image = "rbxassetid://" .. cand
+		pcall(function() ContentProvider:PreloadAsync({toggleBtn}) end)
+		if my ~= imgToken then return false end
+		if toggleBtn.IsLoaded then
+			hatFrame.Visible = false
+			imageId = tostring(cand)
+			return true
+		end
+	end
+	showHat()
+	return false
+end
+if TOGGLE_IMAGE ~= "" then task.spawn(loadToggleImage, TOGGLE_IMAGE) end
+
+-- ================= MIA, A GATINHA CHIBI =================
+local catW = Instance.new("Frame")
+catW.Size = UDim2.new(0, 72, 0, 72)
+catW.AnchorPoint = Vector2.new(1, 1)
+catW.Position = UDim2.new(1, -10, 1, -10)
+catW.BackgroundTransparency = 1
+catW.Parent = gui
+
+local function cb(x, y, w, h, color, round, rot, z)
+	local f = Instance.new("Frame")
+	f.Size = UDim2.new(w, 0, h, 0)
+	f.Position = UDim2.new(x, 0, y, 0)
+	f.BackgroundColor3 = color
+	f.BorderSizePixel = 0
+	f.Rotation = rot or 0
+	f.ZIndex = z or 1
+	f.Parent = catW
+	if round then corner(f, round, true) end
+	return f
+end
+local CO, CD, CP = Color3.fromRGB(255, 170, 70), Color3.fromRGB(200, 100, 20), Color3.fromRGB(255, 140, 175)
+local WHITE, BLACK = Color3.new(1, 1, 1), Color3.fromRGB(25, 25, 25)
+cb(0.74, 0.62, 0.22, 0.12, CO, 0.5, -35, 1)                -- rabo
+cb(0.34, 0.66, 0.32, 0.32, CO, 0.35, 0, 1)                 -- corpinho
+cb(0.40, 0.84, 0.08, 0.14, WHITE, 0.5, 0, 2)               -- patinhas
+cb(0.52, 0.84, 0.08, 0.14, WHITE, 0.5, 0, 2)
+cb(0.14, 0.04, 0.22, 0.22, CO, 0.2, 45, 1)                 -- orelhas
+cb(0.64, 0.04, 0.22, 0.22, CO, 0.2, 45, 1)
+cb(0.19, 0.09, 0.12, 0.12, CP, 0.2, 45, 2)
+cb(0.69, 0.09, 0.12, 0.12, CP, 0.2, 45, 2)
+cb(0.05, 0.14, 0.90, 0.62, CO, 0.5, 0, 3)                  -- cabeça grande
+cb(0.47, 0.18, 0.04, 0.10, CD, 0.5, 0, 4)                  -- listras
+cb(0.39, 0.19, 0.04, 0.08, CD, 0.5, -15, 4)
+cb(0.55, 0.19, 0.04, 0.08, CD, 0.5, 15, 4)
+cb(0.17, 0.34, 0.24, 0.28, WHITE, 0.5, 0, 4)               -- olhos
+cb(0.59, 0.34, 0.24, 0.28, WHITE, 0.5, 0, 4)
+cb(0.22, 0.40, 0.14, 0.18, BLACK, 0.5, 0, 5)
+cb(0.64, 0.40, 0.14, 0.18, BLACK, 0.5, 0, 5)
+cb(0.26, 0.42, 0.05, 0.06, WHITE, 0.5, 0, 6)
+cb(0.68, 0.42, 0.05, 0.06, WHITE, 0.5, 0, 6)
+cb(0.10, 0.58, 0.16, 0.09, CP, 0.5, 0, 4)                  -- blush
+cb(0.74, 0.58, 0.16, 0.09, CP, 0.5, 0, 4)
+cb(0.45, 0.58, 0.10, 0.06, CP, 0.5, 0, 5)                  -- nariz
+local mouthL = Instance.new("TextLabel")
+mouthL.Size = UDim2.new(0.3, 0, 0.14, 0)
+mouthL.Position = UDim2.new(0.35, 0, 0.62, 0)
+mouthL.BackgroundTransparency = 1
+mouthL.Text = "ω"
+mouthL.TextColor3 = BLACK
+mouthL.Font = Enum.Font.GothamBold
+mouthL.TextScaled = true
+mouthL.ZIndex = 6
+mouthL.Parent = catW
+
+local catBtn = Instance.new("TextButton")
+catBtn.Size = UDim2.new(1, 0, 1, 0)
+catBtn.BackgroundTransparency = 1
+catBtn.Text = ""
+catBtn.ZIndex = 20
+catBtn.Parent = catW
+
+local bubble = Instance.new("TextLabel")
+bubble.Size = UDim2.new(0, 200, 0, 0)
+bubble.AutomaticSize = Enum.AutomaticSize.Y
+bubble.AnchorPoint = Vector2.new(1, 1)
+bubble.Position = UDim2.new(1, -88, 1, -22)
+bubble.BackgroundColor3 = Color3.fromRGB(255, 250, 240)
+bubble.TextColor3 = Color3.fromRGB(40, 40, 40)
+bubble.Font = Enum.Font.GothamMedium
+bubble.TextSize = 13
+bubble.TextWrapped = true
+bubble.Visible = false
+bubble.ZIndex = 15
+bubble.Parent = gui
+corner(bubble, 10)
+local bpad = Instance.new("UIPadding")
+bpad.PaddingTop, bpad.PaddingBottom = UDim.new(0, 6), UDim.new(0, 6)
+bpad.PaddingLeft, bpad.PaddingRight = UDim.new(0, 8), UDim.new(0, 8)
+bpad.Parent = bubble
+
+local chat = Instance.new("Frame")
+chat.Size = UDim2.new(0, 270, 0, 230)
+chat.AnchorPoint = Vector2.new(1, 1)
+chat.Position = UDim2.new(1, -10, 1, -90)
+chat.BackgroundColor3 = Color3.fromRGB(28, 24, 30)
+chat.BorderSizePixel = 0
+chat.Visible = false
+chat.ZIndex = 14
+chat.Parent = gui
+corner(chat, 12)
+local cs = Instance.new("UIStroke")
+cs.Color = CO
+cs.Thickness = 2
+cs.Parent = chat
+
+local log = Instance.new("ScrollingFrame")
+log.Size = UDim2.new(1, -16, 1, -52)
+log.Position = UDim2.new(0, 8, 0, 8)
+log.BackgroundTransparency = 1
+log.BorderSizePixel = 0
+log.ScrollBarThickness = 3
+log.AutomaticCanvasSize = Enum.AutomaticSize.Y
+log.CanvasSize = UDim2.new()
+log.ZIndex = 15
+log.Parent = chat
+local ll = Instance.new("UIListLayout")
+ll.Padding = UDim.new(0, 4)
+ll.SortOrder = Enum.SortOrder.LayoutOrder
+ll.Parent = log
+
+local chatBox = Instance.new("TextBox")
+chatBox.Size = UDim2.new(1, -92, 0, 30)
+chatBox.Position = UDim2.new(0, 8, 1, -38)
+chatBox.BackgroundColor3 = Color3.fromRGB(45, 40, 48)
+chatBox.TextColor3 = WHITE
+chatBox.PlaceholderColor3 = Color3.fromRGB(150, 150, 150)
+chatBox.Font = Enum.Font.Gotham
+chatBox.TextSize = 13
+chatBox.Text = ""
+chatBox.ClearTextOnFocus = false
+chatBox.ZIndex = 15
+chatBox.Parent = chat
+corner(chatBox, 6)
+local sendBtn = Instance.new("TextButton")
+sendBtn.Size = UDim2.new(0, 72, 0, 30)
+sendBtn.Position = UDim2.new(1, -80, 1, -38)
+sendBtn.BackgroundColor3 = CO
+sendBtn.TextColor3 = Color3.fromRGB(40, 20, 0)
+sendBtn.Font = Enum.Font.GothamBold
+sendBtn.TextSize = 13
+sendBtn.ZIndex = 15
+sendBtn.Parent = chat
+corner(sendBtn, 6)
+table.insert(reg.refresh, function()
+	chatBox.PlaceholderText = T("c_ph")
+	sendBtn.Text = T("c_send")
+end)
+chatBox.PlaceholderText = T("c_ph")
+sendBtn.Text = T("c_send")
+
+local msgOrder = 0
+local function addMsg(who, text)
+	msgOrder += 1
+	local l = Instance.new("TextLabel")
+	l.Size = UDim2.new(1, -6, 0, 0)
+	l.AutomaticSize = Enum.AutomaticSize.Y
+	l.BackgroundTransparency = 1
+	l.TextWrapped = true
+	l.TextXAlignment = Enum.TextXAlignment.Left
+	l.Font = Enum.Font.Gotham
+	l.TextSize = 13
+	l.RichText = false
+	l.LayoutOrder = msgOrder
+	l.ZIndex = 15
+	if who == "mia" then
+		l.Text = "🐱 " .. text
+		l.TextColor3 = Color3.fromRGB(255, 200, 140)
+	else
+		l.Text = "› " .. text
+		l.TextColor3 = Color3.fromRGB(230, 230, 230)
+	end
+	l.Parent = log
+	task.defer(function() log.CanvasPosition = Vector2.new(0, 1e6) end)
+end
+
+local bubbleId = 0
+local function catSay(text, noLog)
+	bubbleId += 1
+	local id = bubbleId
+	if not noLog then addMsg("mia", text) end
+	if not chat.Visible then
+		bubble.Text = text
+		bubble.Visible = true
+		task.delay(6, function() if id == bubbleId then bubble.Visible = false end end)
+	end
+end
+catBtn.MouseButton1Click:Connect(function()
+	chat.Visible = not chat.Visible
+	bubble.Visible = false
+end)
+
+local function norm(s)
+	s = s:lower()
+	local map = {["á"]="a",["à"]="a",["â"]="a",["ã"]="a",["ä"]="a",["é"]="e",["è"]="e",["ê"]="e",["í"]="i",["ó"]="o",["ô"]="o",["õ"]="o",["ú"]="u",["ü"]="u",["ç"]="c",["ñ"]="n"}
+	for a, b in pairs(map) do s = s:gsub(a, b) end
+	return s
+end
+local function has(s, list)
+	for _, k in ipairs(list) do if s:find(k, 1, true) then return true end end
+	return false
+end
+local function flip(key)
+	local tg = toggles[key]
+	if tg then tg.set(not state[key]) end
+end
+local function miaReply(raw)
+	local s = norm(raw)
+	local num = tonumber(s:match("%d+"))
+	if has(s, {"voar", "voa", "fly", "vuela", "volar", "voler", "vole"}) then flip("fly") return T("c_fly") end
+	if has(s, {"noclip", "atravess"}) then flip("noclip") return T("c_noclip") end
+	if has(s, {"anti fling", "antifling", "antifl"}) then flip("antiFling") return T("c_af") end
+	if has(s, {"speed", "veloc", "vitesse", "rapido"}) and num then
+		state.speedVal = math.clamp(num, 1, 500)
+		state.speedOn = true
+		return string.format(T("c_speed"), state.speedVal)
+	end
+	if has(s, {"esp"}) then flip("espBox") flip("espName") return T("c_esp") end
+	if has(s, {"noite", "night", "noche", "nuit"}) then Lighting.ClockTime = 0 return T("c_night") end
+	if has(s, {"dia", "day", "jour"}) and not has(s, {"bom dia"}) then Lighting.ClockTime = 14 return T("c_day") end
+	if has(s, {"te amo", "love", "t'aime", "te quiero", "amo "}) then return T("c_love") end
+	if has(s, {"obrigad", "thank", "gracias", "merci", "valeu"}) then return T("c_thx") end
+	if has(s, {"tchau", "bye", "adios", "adeus", "au revoir", "ate logo"}) then return T("c_bye") end
+	if has(s, {"piada", "joke", "chiste", "blague"}) then return T("c_j" .. math.random(1, 3)) end
+	if has(s, {"dica", "tip", "consejo", "astuce"}) then return T("c_t" .. math.random(1, 3)) end
+	if has(s, {"ajuda", "help", "ayuda", "aide", "comandos", "commands"}) then return T("c_help") end
+	if has(s, {"tudo bem", "como vai", "how are you", "que tal", "ca va", "comment vas", "como estas"}) then return T("c_how") end
+	if has(s, {"seu nome", "your name", "quien eres", "qui es", "quem e voce", "who are you", "tu nombre", "ton nom"}) then return T("c_name") end
+	if has(s, {"oi", "ola", "hello", "hi", "hola", "salut", "bonjour", "eae", "hey"}) then return T("c_hi") end
+	return T("c_f" .. math.random(1, 3))
+end
+local function sendChat()
+	local txt = chatBox.Text:gsub("^%s+", ""):gsub("%s+$", "")
+	if txt == "" then return end
+	chatBox.Text = ""
+	addMsg("me", txt)
+	task.delay(0.4, function() catSay(miaReply(txt)) end)
+end
+sendBtn.MouseButton1Click:Connect(sendChat)
+chatBox.FocusLost:Connect(function(enter) if enter then sendChat() end end)
+local function catReact()
+	if math.random() < 0.3 then catSay(T("r" .. math.random(1, 3)), true) end
+end
+task.delay(2, function() catSay(T("c_hi")) end)
+task.spawn(function()
+	while true do
+		task.wait(math.random(45, 90))
+		if not chat.Visible then catSay(T("c_t" .. math.random(1, 3)), true) end
+	end
+end)
+
+-- ================= COMPONENTES =================
+local function bind(obj, key, kind)
+	table.insert(reg.i18n, {obj, key, kind or "t"})
+	obj.Text = (kind == "h") and ("- " .. T(key) .. " -") or T(key)
+end
+local order = 0
+local function nextOrder() order += 1 return order end
+local function showPage(name)
+	for n, p in pairs(pages) do p.Visible = (n == name) end
+	for n, b in pairs(tabBtns) do b.BackgroundColor3 = (n == name) and ON or OFF end
+end
+local firstPageShown = false
+local function newPage(tabKey)
+	local b = Instance.new("TextButton")
+	b.Size = UDim2.new(0, 0, 1, 0)
+	b.AutomaticSize = Enum.AutomaticSize.X
+	b.BackgroundColor3 = OFF
+	b.TextColor3 = Color3.fromRGB(235, 55, 70)
+	b.Font = Enum.Font.GothamBold
+	b.TextSize = 16
+	b.Parent = tabBar
+	bind(b, tabKey)
+	local pad = Instance.new("UIPadding")
+	pad.PaddingLeft, pad.PaddingRight = UDim.new(0, 10), UDim.new(0, 10)
+	pad.Parent = b
+	corner(b, 6)
+	local p = Instance.new("ScrollingFrame")
+	p.Size = UDim2.new(1, 0, 1, 0)
+	p.BackgroundTransparency = 1
+	p.BorderSizePixel = 0
+	p.ScrollBarThickness = 4
+	p.AutomaticCanvasSize = Enum.AutomaticSize.Y
+	p.CanvasSize = UDim2.new()
+	p.Visible = false
+	p.Parent = pageHolder
+	local l = Instance.new("UIListLayout")
+	l.Padding = UDim.new(0, 6)
+	l.SortOrder = Enum.SortOrder.LayoutOrder
+	l.Parent = p
+	local pd = Instance.new("UIPadding")
+	pd.PaddingRight = UDim.new(0, 6)
+	pd.Parent = p
+	pages[tabKey], tabBtns[tabKey], cur = p, b, p
+	b.MouseButton1Click:Connect(function() showPage(tabKey) end)
+	if not firstPageShown then firstPageShown = true showPage(tabKey) end
+end
+
+local function header(key)
+	local l = Instance.new("TextLabel")
+	l.Size = UDim2.new(1, -6, 0, 22)
+	l.BackgroundTransparency = 1
+	l.TextColor3 = tint(menuColor)
+	l.Font = Enum.Font.GothamBold
+	l.TextSize = 13
+	l.LayoutOrder = nextOrder()
+	l.Parent = cur
+	table.insert(reg.texts, l)
+	bind(l, key, "h")
+end
+local function note(key)
+	local l = Instance.new("TextLabel")
+	l.Size = UDim2.new(1, -6, 0, 0)
+	l.AutomaticSize = Enum.AutomaticSize.Y
+	l.BackgroundTransparency = 1
+	l.TextColor3 = Color3.fromRGB(200, 200, 200)
+	l.Font = Enum.Font.Gotham
+	l.TextSize = 12
+	l.TextWrapped = true
+	l.TextXAlignment = Enum.TextXAlignment.Left
+	l.TextYAlignment = Enum.TextYAlignment.Top
+	l.LayoutOrder = nextOrder()
+	l.Parent = cur
+	bind(l, key)
+end
+local function mkButton(cbk)
+	local b = Instance.new("TextButton")
+	b.Size = UDim2.new(1, -6, 0, 32)
+	b.BackgroundColor3 = OFF
+	b.TextColor3 = Color3.new(1, 1, 1)
+	b.Font = Enum.Font.GothamMedium
+	b.TextSize = 13
+	b.TextWrapped = true
+	b.LayoutOrder = nextOrder()
+	b.Parent = cur
+	corner(b, 6)
+	table.insert(reg.buttons, b)
+	if cbk then b.MouseButton1Click:Connect(cbk) end
+	return b
+end
+local function button(key, cbk) local b = mkButton(cbk) bind(b, key) return b end
+local function rawButton(text, cbk) local b = mkButton(cbk) b.Text = text return b end
+local function toggle(key, skey, cbk)
+	local b = mkButton(nil)
+	bind(b, key)
+	local dot = Instance.new("Frame")
+	dot.Size = UDim2.new(0, 10, 0, 10)
+	dot.Position = UDim2.new(1, -18, 0.5, -5)
+	dot.BorderSizePixel = 0
+	dot.Parent = b
+	corner(dot, 5)
+	local function paint()
+		local on = state[skey]
+		b.BackgroundColor3 = on and ON or OFF
+		dot.BackgroundColor3 = on and Color3.fromRGB(70, 230, 110) or Color3.fromRGB(120, 50, 50)
+	end
+	local function set(on, silent)
+		state[skey] = on
+		paint()
+		if cbk and not silent then cbk(on) end
+	end
+	toggles[skey] = {set = set, paint = paint}
+	b.MouseButton1Click:Connect(function()
+		set(not state[skey])
+		if state[skey] then catReact() end
+	end)
+	paint()
+	return b
+end
+local function slider(key, min, max, get, set)
+	local f = Instance.new("Frame")
+	f.Size = UDim2.new(1, -6, 0, 44)
+	f.BackgroundTransparency = 1
+	f.Active = true
+	f.LayoutOrder = nextOrder()
+	f.Parent = cur
+	local label = Instance.new("TextLabel")
+	label.Size = UDim2.new(1, 0, 0, 18)
+	label.BackgroundTransparency = 1
+	label.TextColor3 = Color3.new(1, 1, 1)
+	label.Font = Enum.Font.GothamMedium
+	label.TextSize = 12
+	label.TextXAlignment = Enum.TextXAlignment.Left
+	label.Parent = f
+	local track = Instance.new("Frame")
+	track.Size = UDim2.new(1, 0, 0, 10)
+	track.Position = UDim2.new(0, 0, 0, 26)
+	track.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+	track.BorderSizePixel = 0
+	track.Parent = f
+	corner(track, 5)
+	local fill = Instance.new("Frame")
+	fill.BorderSizePixel = 0
+	fill.Parent = track
+	corner(fill, 5)
+	local function render()
+		local v = get()
+		fill.BackgroundColor3 = tint(menuColor)
+		fill.Size = UDim2.new(math.clamp((v - min) / (max - min), 0, 1), 0, 1, 0)
+		label.Text = T(key) .. ": " .. tostring(math.floor(v + 0.5))
+	end
+	table.insert(reg.refresh, render)
+	local dragging = false
+	local function upd(x)
+		local a = math.clamp((x - track.AbsolutePosition.X) / math.max(track.AbsoluteSize.X, 1), 0, 1)
+		set(math.floor(min + (max - min) * a + 0.5))
+		render()
+	end
+	f.InputBegan:Connect(function(i)
+		if i.UserInputType == Enum.UserInputType.MouseButton1 or i.UserInputType == Enum.UserInputType.Touch then
+			dragging = true
+			upd(i.Position.X)
+		end
+	end)
+	UIS.InputChanged:Connect(function(i)
+		if dragging and (i.UserInputType == Enum.UserInputType.MouseMovement or i.UserInputType == Enum.UserInputType.Touch) then
+			upd(i.Position.X)
+		end
+	end)
+	UIS.InputEnded:Connect(function(i)
+		if i.UserInputType == Enum.UserInputType.MouseButton1 or i.UserInputType == Enum.UserInputType.Touch then
+			dragging = false
+		end
+	end)
+	render()
+end
+local function textbox(phKey)
+	local tb = Instance.new("TextBox")
+	tb.Size = UDim2.new(1, -6, 0, 30)
+	tb.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+	tb.TextColor3 = Color3.new(1, 1, 1)
+	tb.PlaceholderColor3 = Color3.fromRGB(140, 140, 140)
+	tb.Font = Enum.Font.Gotham
+	tb.TextSize = 13
+	tb.Text = ""
+	tb.ClearTextOnFocus = false
+	tb.LayoutOrder = nextOrder()
+	tb.Parent = cur
+	corner(tb, 6)
+	table.insert(reg.refresh, function() tb.PlaceholderText = T(phKey) end)
+	tb.PlaceholderText = T(phKey)
+	return tb
+end
+local function swatchRow(onPick)
+	local row = Instance.new("Frame")
+	row.Size = UDim2.new(1, -6, 0, 34)
+	row.BackgroundTransparency = 1
+	row.LayoutOrder = nextOrder()
+	row.Parent = cur
+	local l = Instance.new("UIListLayout")
+	l.FillDirection = Enum.FillDirection.Horizontal
+	l.Padding = UDim.new(0, 4)
+	l.Parent = row
+	for _, p in ipairs(palette) do
+		local s = Instance.new("TextButton")
+		s.Size = UDim2.new(0, 28, 0, 28)
+		s.BackgroundColor3 = p[1]
+		s.Text = ""
+		s.Parent = row
+		corner(s, 6)
+		s.MouseButton1Click:Connect(function() onPick(p[1]) end)
+	end
+end
+
+-- botões UP / DN (celular)
+vertFrame = Instance.new("Frame")
+vertFrame.Size = UDim2.new(0, 56, 0, 120)
+vertFrame.Position = UDim2.new(1, -70, 0.5, -60)
+vertFrame.BackgroundTransparency = 1
+vertFrame.Visible = false
+vertFrame.Parent = gui
+local function vbtn(text, y, setter)
+	local b = Instance.new("TextButton")
+	b.Size = UDim2.new(1, 0, 0, 56)
+	b.Position = UDim2.new(0, 0, 0, y)
+	b.BackgroundColor3 = Color3.fromRGB(35, 35, 35)
+	b.BackgroundTransparency = 0.2
+	b.Text = text
+	b.TextColor3 = Color3.new(1, 1, 1)
+	b.Font = Enum.Font.GothamBlack
+	b.TextSize = 16
+	b.Parent = vertFrame
+	corner(b, 10)
+	b.InputBegan:Connect(function(i)
+		if i.UserInputType == Enum.UserInputType.MouseButton1 or i.UserInputType == Enum.UserInputType.Touch then setter(true) end
+	end)
+	b.InputEnded:Connect(function(i)
+		if i.UserInputType == Enum.UserInputType.MouseButton1 or i.UserInputType == Enum.UserInputType.Touch then setter(false) end
+	end)
+end
+vbtn("UP", 0, function(v) vertUp = v end)
+vbtn("DN", 64, function(v) vertDown = v end)
+
+-- mira do shiftlock
+local cross = Instance.new("Frame")
+cross.Size = UDim2.new(0, 8, 0, 8)
+cross.AnchorPoint = Vector2.new(0.5, 0.5)
+cross.Position = UDim2.new(0.5, 0, 0.5, 0)
+cross.BackgroundColor3 = crossColor
+cross.BorderSizePixel = 0
+cross.Visible = false
+cross.Parent = gui
+corner(cross, 4)
+
+-- contador FPS / ping
+local statsLbl = Instance.new("TextLabel")
+statsLbl.Size = UDim2.new(0, 140, 0, 36)
+statsLbl.Position = UDim2.new(0, 70, 0, 6)
+statsLbl.BackgroundTransparency = 0.5
+statsLbl.BackgroundColor3 = Color3.new(0, 0, 0)
+statsLbl.TextColor3 = Color3.new(1, 1, 1)
+statsLbl.Font = Enum.Font.GothamBold
+statsLbl.TextSize = 12
+statsLbl.Visible = false
+statsLbl.Parent = gui
+corner(statsLbl, 6)
+
+-- ================= FUNCIONALIDADES =================
+local FLY_KEYS = {"fly", "cfly", "swim", "carpet"}
+local function anyFly()
+	for _, k in ipairs(FLY_KEYS) do if state[k] then return true end end
+	return false
+end
+local function vertInput()
+	local v = 0
+	if vertUp or keyDown(Enum.KeyCode.E) or keyDown(Enum.KeyCode.Space) then v += 1 end
+	if vertDown or keyDown(Enum.KeyCode.Q) or keyDown(Enum.KeyCode.LeftControl) then v -= 1 end
+	return v
+end
+local function moveVec(hum)
+	local md = hum.MoveDirection
+	if md.Magnitude < 0.05 then return Vector3.zero end
+	local look, right = camera.CFrame.LookVector, camera.CFrame.RightVector
+	local flat, fr = Vector3.new(look.X, 0, look.Z), Vector3.new(right.X, 0, right.Z)
+	if flat.Magnitude < 0.01 or fr.Magnitude < 0.01 then return md end
+	return look * md:Dot(flat.Unit) + right * md:Dot(fr.Unit)
+end
+local function stopBody()
+	if flyBV then flyBV:Destroy() flyBV = nil end
+	if flyBG then flyBG:Destroy() flyBG = nil end
+	local hum = getHum()
+	if hum then hum.PlatformStand = false end
+end
+local function startBody()
+	local root, hum = getRoot(), getHum()
+	if not root or not hum then return end
+	stopBody()
+	flyBV = Instance.new("BodyVelocity")
+	flyBV.MaxForce = Vector3.new(1e9, 1e9, 1e9)
+	flyBV.Parent = root
+	flyBG = Instance.new("BodyGyro")
+	flyBG.MaxTorque = Vector3.new(1e9, 1e9, 1e9)
+	flyBG.P = 1e4
+	flyBG.CFrame = root.CFrame
+	flyBG.Parent = root
+	hum.PlatformStand = true
+end
+local function cleanupFly()
+	stopBody()
+	if carpet then carpet:Destroy() carpet = nil end
+	workspace.Gravity = curGravity
+	local hum = getHum()
+	if hum then pcall(function() hum:ChangeState(Enum.HumanoidStateType.Running) end) end
+end
+local function flyCb(key)
+	return function(on)
+		if on then
+			for _, k in ipairs(FLY_KEYS) do
+				if k ~= key and state[k] then toggles[k].set(false) end
+			end
+		end
+		cleanupFly()
+	end
+end
+
+-- visuais locais (invisível / headless / korblox)
+local visOrig = {}
+local RIGHT_LEG = {RightUpperLeg = true, RightLowerLeg = true, RightFoot = true, ["Right Leg"] = true}
+local function applyVisual()
+	local c = player.Character
+	if not c then return end
+	for _, d in ipairs(c:GetDescendants()) do
+		local isPart = d:IsA("BasePart") and d.Name ~= "HumanoidRootPart"
+		if isPart or d:IsA("Decal") then
+			local inHead = d.Name == "Head" or (d.Parent and d.Parent.Name == "Head")
+			local hide = state.invis or (state.headless and inHead)
+			local kor = state.korblox and isPart and RIGHT_LEG[d.Name]
+			if hide or kor then
+				if not visOrig[d] then visOrig[d] = {d.Transparency, isPart and d.Color, isPart and d.Material} end
+				if hide then
+					d.Transparency = 1
+				else
+					d.Transparency = 0.35
+					d.Color = Color3.fromRGB(200, 230, 255)
+					d.Material = Enum.Material.Glass
+				end
+			elseif visOrig[d] then
+				local o = visOrig[d]
+				d.Transparency = o[1]
+				if o[2] then d.Color = o[2] end
+				if o[3] then d.Material = o[3] end
+				visOrig[d] = nil
+			end
+		end
+	end
+end
+
+-- cabeção / arco-íris
+local headOrig, rbOrig = {}, {}
+local function setBigHead(on)
+	local c = player.Character
+	local head = c and c:FindFirstChild("Head")
+	if not head then return end
+	if on then
+		if not headOrig[head] then headOrig[head] = head.Size end
+		head.Size = headOrig[head] * 2
+	elseif headOrig[head] then
+		head.Size = headOrig[head]
+		headOrig[head] = nil
+	end
+end
+local function restoreRainbow()
+	for p, col in pairs(rbOrig) do
+		if p.Parent then p.Color = col end
+		rbOrig[p] = nil
+	end
+end
+
+-- tools locais
+local toolSets = {}
+local function makeTool(name, onActivate)
+	local tool = Instance.new("Tool")
+	tool.Name = name
+	tool.RequiresHandle = false
+	tool.CanBeDropped = false
+	tool.Activated:Connect(onActivate)
+	return tool
+end
+local function clearTools(key)
+	local l = toolSets[key]
+	if l then for _, tl2 in ipairs(l) do tl2:Destroy() end end
+	toolSets[key] = nil
+end
+local function toolAlive(key)
+	local l = toolSets[key]
+	return l and l[1] and l[1].Parent ~= nil
+end
+local function validTarget(tg)
+	return tg and tg:IsA("BasePart") and tg ~= workspace.Terrain
+		and not (player.Character and tg:IsDescendantOf(player.Character))
+end
+local function ensureTools()
+	local bp = player:FindFirstChildOfClass("Backpack")
+	if not bp then return end
+	if state.tptool then
+		if not toolAlive("tptool") then
+			clearTools("tptool")
+			local tl2 = makeTool("TP Tool", function()
+				if mouse.Hit then myTeleport(CFrame.new(mouse.Hit.Position + Vector3.new(0, 3, 0))) end
+			end)
+			tl2.Parent = bp
+			toolSets.tptool = {tl2}
+		end
+	else
+		clearTools("tptool")
+	end
+	if state.btools then
+		if not toolAlive("btools") then
+			clearTools("btools")
+			local del = makeTool("Delete (local)", function()
+				local tg = mouse.Target
+				if validTarget(tg) then tg:Destroy() end
+			end)
+			local clone = makeTool("Clone (local)", function()
+				local tg = mouse.Target
+				if validTarget(tg) then
+					local ok, cp = pcall(function() return tg:Clone() end)
+					if ok and cp then
+						cp.Parent = tg.Parent
+						cp.CFrame = tg.CFrame + Vector3.new(0, tg.Size.Y + 0.1, 0)
+					end
+				end
+			end)
+			del.Parent = bp
+			clone.Parent = bp
+			toolSets.btools = {del, clone}
+		end
+	else
+		clearTools("btools")
+	end
+end
+
+-- auto click
+local acToken = 0
+local function startAutoClick()
+	acToken += 1
+	local my = acToken
+	task.spawn(function()
+		while state.autoclick and my == acToken do
+			local c = player.Character
+			local tool = c and c:FindFirstChildOfClass("Tool")
+			if tool then pcall(function() tool:Activate() end) end
+			task.wait(0.1)
+		end
+	end)
+end
+
+player.Idled:Connect(function()
+	if state.antiAfk then
+		VirtualUser:CaptureController()
+		VirtualUser:ClickButton2(Vector2.new())
+	end
+end)
+
+-- animações
+local currentTrack
+local function stopAnim()
+	if currentTrack then currentTrack:Stop() currentTrack = nil end
+end
+local function playAnim(id)
+	local hum = getHum()
+	if not hum then return end
+	local animator = hum:FindFirstChildOfClass("Animator") or hum:WaitForChild("Animator", 2)
+	if not animator then return end
+	stopAnim()
+	local a = Instance.new("Animation")
+	a.AnimationId = "rbxassetid://" .. tostring(id)
+	local ok, tr = pcall(function() return animator:LoadAnimation(a) end)
+	if ok and tr then
+		tr.Priority = Enum.AnimationPriority.Action
+		tr.Looped = true
+		tr:Play()
+		currentTrack = tr
+	end
+end
+
+-- iluminação
+local fbOrig, fogOrig
+local function setFullbright(on)
+	if on then
+		fbOrig = fbOrig or {Lighting.Brightness, Lighting.ClockTime, Lighting.GlobalShadows, Lighting.Ambient, Lighting.OutdoorAmbient}
+		Lighting.Brightness = 2
+		Lighting.ClockTime = 14
+		Lighting.GlobalShadows = false
+		Lighting.Ambient = Color3.fromRGB(178, 178, 178)
+		Lighting.OutdoorAmbient = Color3.fromRGB(178, 178, 178)
+	elseif fbOrig then
+		Lighting.Brightness, Lighting.ClockTime, Lighting.GlobalShadows = fbOrig[1], fbOrig[2], fbOrig[3]
+		Lighting.Ambient, Lighting.OutdoorAmbient = fbOrig[4], fbOrig[5]
+		fbOrig = nil
+	end
+end
+local function setNoFog(on)
+	local atm = Lighting:FindFirstChildOfClass("Atmosphere")
+	if on then
+		fogOrig = fogOrig or {Lighting.FogEnd, atm and atm.Density}
+		Lighting.FogEnd = 1e6
+		if atm then atm.Density = 0 end
+	elseif fogOrig then
+		Lighting.FogEnd = fogOrig[1]
+		if atm and fogOrig[2] then atm.Density = fogOrig[2] end
+		fogOrig = nil
+	end
+end
+local function setXray(on)
+	for _, p in ipairs(workspace:GetDescendants()) do
+		if p:IsA("BasePart") then
+			local m = p:FindFirstAncestorOfClass("Model")
+			if not (m and m:FindFirstChildOfClass("Humanoid")) then
+				p.LocalTransparencyModifier = on and 0.6 or 0
+			end
+		end
+	end
+end
+
+-- jogadores: busca / ESP / efeitos locais
+local function findPlayer(str)
+	str = norm(str or "")
+	if str == "" then return nil end
+	local partial
+	for _, pl in ipairs(Players:GetPlayers()) do
+		if pl ~= player then
+			local n, d = norm(pl.Name), norm(pl.DisplayName)
+			if n == str or d == str then return pl end
+			if not partial and (n:sub(1, #str) == str or d:sub(1, #str) == str) then partial = pl end
+		end
+	end
+	return partial
+end
+
+local espFolder = Instance.new("Folder")
+espFolder.Name = "NinjaESP"
+espFolder.Parent = workspace
+local espObjs = {}
+local function clearESP(pl)
+	local o = espObjs[pl]
+	if o then
+		if o.box then o.box:Destroy() end
+		if o.bb then o.bb:Destroy() end
+		espObjs[pl] = nil
+	end
+end
+local function updateESP()
+	local myRoot = getRoot()
+	for _, pl in ipairs(Players:GetPlayers()) do
+		if pl ~= player then
+			local c = pl.Character
+			local r = c and c:FindFirstChild("HumanoidRootPart")
+			local head = c and c:FindFirstChild("Head")
+			local o = espObjs[pl]
+			if r and head and (state.espBox or state.espName) then
+				if not o or o.root ~= r then
+					clearESP(pl)
+					local box = Instance.new("BoxHandleAdornment")
+					box.Adornee = r
+					box.Size = Vector3.new(4, 6, 2)
+					box.AlwaysOnTop = true
+					box.ZIndex = 5
+					box.Transparency = 0.65
+					box.Parent = espFolder
+					local bb = Instance.new("BillboardGui")
+					bb.Adornee = head
+					bb.Size = UDim2.new(0, 160, 0, 26)
+					bb.StudsOffset = Vector3.new(0, 2.6, 0)
+					bb.AlwaysOnTop = true
+					bb.Parent = espFolder
+					local lb = Instance.new("TextLabel")
+					lb.Size = UDim2.new(1, 0, 1, 0)
+					lb.BackgroundTransparency = 1
+					lb.Font = Enum.Font.GothamBold
+					lb.TextSize = 13
+					lb.TextStrokeTransparency = 0.3
+					lb.Parent = bb
+					o = {root = r, box = box, bb = bb, lb = lb}
+					espObjs[pl] = o
+				end
+				local col = tint(menuColor):Lerp(Color3.fromRGB(255, 80, 80), 0.5)
+				o.box.Visible = state.espBox
+				o.box.Color3 = col
+				o.bb.Enabled = state.espName
+				o.lb.TextColor3 = col
+				local dist = myRoot and math.floor((myRoot.Position - r.Position).Magnitude) or 0
+				o.lb.Text = pl.DisplayName .. " [" .. dist .. "m]"
+			else
+				clearESP(pl)
+			end
+		end
+	end
+end
+Players.PlayerRemoving:Connect(clearESP)
+
+local kicked = {}
+local function setLocalHidden(pl, hide)
+	local c = pl.Character
+	if not c then return end
+	for _, p in ipairs(c:GetDescendants()) do
+		if p:IsA("BasePart") or p:IsA("Decal") then p.LocalTransparencyModifier = hide and 1 or 0 end
+	end
+end
+local othersHidden = false
+local nickHidden = {}
+local function applyNick()
+	for _, pl in ipairs(Players:GetPlayers()) do
+		local c = pl.Character
+		local h = c and c:FindFirstChildOfClass("Humanoid")
+		local hideIt = state.antiNick or (state.hideMyName and pl == player)
+		if h then
+			h.DisplayDistanceType = hideIt and Enum.HumanoidDisplayDistanceType.None or Enum.HumanoidDisplayDistanceType.Viewer
+		end
+		if c and hideIt then
+			for _, g in ipairs(c:GetDescendants()) do
+				if g:IsA("BillboardGui") and g.Enabled then
+					g.Enabled = false
+					nickHidden[g] = true
+				end
+			end
+		end
+	end
+	if not state.antiNick and not state.hideMyName then
+		for g in pairs(nickHidden) do
+			if g.Parent then g.Enabled = true end
+			nickHidden[g] = nil
+		end
+	end
+end
+
+local mySkinDesc
+local function applySkinFrom(pl)
+	local hum = getHum()
+	if not hum then return false end
+	local ok, desc = pcall(function() return Players:GetHumanoidDescriptionFromUserId(pl.UserId) end)
+	if not ok or not desc then return false end
+	return pcall(function() hum:ApplyDescription(desc) end)
+end
+
+-- ================= LOOPS =================
+local lastSafe, prevPos
+local hugCheered = false
+
+RunService.Heartbeat:Connect(function(dt)
+	local hum, root = getHum(), getRoot()
+	if not hum or not root then return end
+
+	if state.speedOn then hum.WalkSpeed = state.speedVal end
+	if state.jumpOn then hum.UseJumpPower = true hum.JumpPower = state.jumpVal end
+	if state.spin then root.CFrame = root.CFrame * CFrame.Angles(0, math.rad(25), 0) end
+	if state.bunny and hum.MoveDirection.Magnitude > 0.1 and hum.FloorMaterial ~= Enum.Material.Air then
+		hum:ChangeState(Enum.HumanoidStateType.Jumping)
+	end
+	root.Anchored = state.freeze
+
+	if state.rainbow and player.Character then
+		local col = Color3.fromHSV((tick() * 0.3) % 1, 1, 1)
+		for _, p in ipairs(player.Character:GetDescendants()) do
+			if p:IsA("BasePart") and p.Name ~= "HumanoidRootPart" then
+				if not rbOrig[p] then rbOrig[p] = p.Color end
+				p.Color = col
+			end
+		end
+	end
+
+	-- voo
+	vertFrame.Visible = anyFly() and UIS.TouchEnabled
+	local v = vertInput()
+	if state.fly then
+		if not flyBV or flyBV.Parent ~= root then startBody() end
+		local dir = moveVec(hum) + Vector3.new(0, v, 0)
+		if dir.Magnitude > 1 then dir = dir.Unit end
+		flyBV.Velocity = dir * state.flySpeed
+		local look = camera.CFrame.LookVector
+		local flat = Vector3.new(look.X, 0, look.Z)
+		if flat.Magnitude > 0.01 then flyBG.CFrame = CFrame.lookAt(root.Position, root.Position + flat) end
+	elseif state.cfly then
+		local dir = moveVec(hum) + Vector3.new(0, v, 0)
+		if dir.Magnitude > 1 then dir = dir.Unit end
+		root.AssemblyLinearVelocity = Vector3.zero
+		root.CFrame = root.CFrame + dir * state.flySpeed * dt
+	elseif state.swim then
+		workspace.Gravity = 0
+		pcall(function()
+			hum:SetStateEnabled(Enum.HumanoidStateType.Swimming, true)
+			hum:ChangeState(Enum.HumanoidStateType.Swimming)
+		end)
+		local dir = moveVec(hum) + Vector3.new(0, v, 0)
+		if dir.Magnitude > 1 then dir = dir.Unit end
+		root.AssemblyLinearVelocity = dir * state.flySpeed
+	elseif state.carpet then
+		if not carpet or not carpet.Parent then
+			carpet = Instance.new("Part")
+			carpet.Size = Vector3.new(7, 0.5, 7)
+			carpet.Anchored = true
+			carpet.Material = Enum.Material.Neon
+			carpet.Transparency = 0.3
+			carpet.Color = tint(menuColor)
+			carpet.Parent = workspace
+			carpetY = root.Position.Y - (hum.HipHeight + root.Size.Y / 2) - 0.25
+		end
+		carpetY += v * state.flySpeed * 0.5 * dt
+		carpet.CFrame = CFrame.new(root.Position.X, carpetY, root.Position.Z)
+	end
+
+	-- anti void
+	if state.antiVoid then
+		local thr = workspace.FallenPartsDestroyHeight
+		if thr < -1e5 then thr = -500 end
+		if hum.FloorMaterial ~= Enum.Material.Air and root.Position.Y > thr + 100 then lastSafe = root.CFrame end
+		if root.Position.Y < thr + 60 and lastSafe then
+			root.CFrame = lastSafe + Vector3.new(0, 5, 0)
+			root.AssemblyLinearVelocity = Vector3.zero
+		end
+	end
+
+	-- anti fling FORTE: volta se for lançado longe sem eu ter me teleportado
+	if state.antiFling then
+		local flying = anyFly()
+		if prevPos and not flying and tick() > tpGrace and (root.Position - prevPos).Magnitude > 120 then
+			root.CFrame = CFrame.new(prevPos)
+			root.AssemblyLinearVelocity = Vector3.zero
+			root.AssemblyAngularVelocity = Vector3.zero
+		end
+		if not flying then
+			if root.AssemblyAngularVelocity.Magnitude > 40 then root.AssemblyAngularVelocity = Vector3.zero end
+			if root.AssemblyLinearVelocity.Magnitude > 250 then root.AssemblyLinearVelocity = Vector3.zero end
+		end
+	end
+	prevPos = root.Position
+
+	-- efeitos visuais em outros jogadores (locais)
+	if state.tpAll then
+		local n = 0
+		local others = {}
+		for _, pl in ipairs(Players:GetPlayers()) do
+			if pl ~= player and pl.Character and pl.Character:FindFirstChild("HumanoidRootPart") then
+				table.insert(others, pl.Character.HumanoidRootPart)
+			end
+		end
+		for i, r in ipairs(others) do
+			local a = (i / #others) * math.pi * 2
+			r.CFrame = root.CFrame * CFrame.new(math.cos(a) * 5, 0, math.sin(a) * 5) * CFrame.Angles(0, -a + math.pi / 2, 0)
+		end
+	end
+	if state.hug and state.hugTarget then
+		local tr = state.hugTarget.Character and state.hugTarget.Character:FindFirstChild("HumanoidRootPart")
+		if tr then
+			tr.CFrame = root.CFrame * CFrame.new(0, 0, -2.2) * CFrame.Angles(0, math.pi, 0)
+		end
+	end
+	for pl in pairs(kicked) do setLocalHidden(pl, true) end
+	if state.hideOthers then
+		for _, pl in ipairs(Players:GetPlayers()) do
+			if pl ~= player then setLocalHidden(pl, true) end
+		end
+		othersHidden = true
+	elseif othersHidden then
+		for _, pl in ipairs(Players:GetPlayers()) do
+			if pl ~= player and not kicked[pl] then setLocalHidden(pl, false) end
+		end
+		othersHidden = false
+	end
+end)
+
+RunService.Stepped:Connect(function()
+	local c = player.Character
+	if state.noclip and c then
+		for _, p in ipairs(c:GetDescendants()) do
+			if p:IsA("BasePart") then p.CanCollide = false end
+		end
+	end
+	if state.antiFling then
+		for _, pl in ipairs(Players:GetPlayers()) do
+			if pl ~= player and pl.Character then
+				for _, p in ipairs(pl.Character:GetDescendants()) do
+					if p:IsA("BasePart") and p.CanCollide then p.CanCollide = false end
+				end
+			end
+		end
+	end
+end)
+
+local fpsAcc, fpsFrames, fpsVal = 0, 0, 60
+RunService.RenderStepped:Connect(function(dt)
+	camera = workspace.CurrentCamera
+	if state.fov ~= 70 then camera.FieldOfView = state.fov end
+	fpsAcc += dt
+	fpsFrames += 1
+	if fpsAcc >= 0.5 then
+		fpsVal = math.floor(fpsFrames / fpsAcc)
+		fpsAcc, fpsFrames = 0, 0
+		if state.fpsShow or state.pingShow then
+			local txt = ""
+			if state.fpsShow then txt = "FPS: " .. fpsVal end
+			if state.pingShow then
+				local ok, ping = pcall(function() return math.floor(Stats.Network.ServerStatsItem["Data Ping"]:GetValue()) end)
+				txt = txt .. (txt ~= "" and "\n" or "") .. "Ping: " .. (ok and (ping .. " ms") or "?")
+			end
+			statsLbl.Text = txt
+		end
+		statsLbl.Visible = state.fpsShow or state.pingShow
+	end
+	if state.shiftlock then
+		local hum, root = getHum(), getRoot()
+		UIS.MouseBehavior = Enum.MouseBehavior.LockCenter
+		if hum and root and not state.fly then
+			hum.AutoRotate = false
+			local look = camera.CFrame.LookVector
+			local flat = Vector3.new(look.X, 0, look.Z)
+			if flat.Magnitude > 0.01 then root.CFrame = CFrame.lookAt(root.Position, root.Position + flat) end
+		end
+	end
+	cross.Visible = state.shiftlock
+	cross.BackgroundColor3 = crossColor
+end)
+
+UIS.JumpRequest:Connect(function()
+	if state.infJump then
+		local hum = getHum()
+		if hum then hum:ChangeState(Enum.HumanoidStateType.Jumping) end
+	end
+end)
+UIS.InputBegan:Connect(function(i, gp)
+	if gp then return end
+	if state.clickTp and i.UserInputType == Enum.UserInputType.MouseButton1 and UIS:IsKeyDown(Enum.KeyCode.LeftControl) then
+		if mouse.Hit then myTeleport(CFrame.new(mouse.Hit.Position + Vector3.new(0, 3, 0))) end
+	end
+end)
+
+task.spawn(function()
+	while true do
+		task.wait(0.5)
+		pcall(updateESP)
+	end
+end)
+task.spawn(function()
+	while true do
+		task.wait(1)
+		if state.invis or state.headless or state.korblox then applyVisual() end
+		ensureTools()
+		if state.antiNick or state.hideMyName then applyNick() end
+		if state.fullbright then setFullbright(true) end
+	end
+end)
+
+-- ================= TEMA / IDIOMA / TAMANHO =================
+local SIZES = {0.7, 0.85, 1, 1.2}
+local sizeIdx = 3
+local menuWidth = 300
+local function applyTheme(c)
+	menuColor = c
+	OFF, ON = shade(c, 0.55), shade(c, 0.05)
+	main.BackgroundColor3 = shade(c, 0.9)
+	for _, s in ipairs(reg.strokes) do s.Color = c end
+	for _, x in ipairs(reg.texts) do x.TextColor3 = tint(c) end
+	for _, b in ipairs(reg.buttons) do b.BackgroundColor3 = OFF end
+	for _, tg in pairs(toggles) do tg.paint() end
+	for n, p in pairs(pages) do if p.Visible then showPage(n) end end
+	for _, f in ipairs(reg.refresh) do f() end
+end
+local function applyToggleColor(c)
+	toggleColor = c
+	toggleBtn.BackgroundColor3 = shade(c, 0.6)
+	ts.Color = c
+end
+local function applyLang(l)
+	if not langIdx[l] then return end
+	LANG = l
+	for _, e in ipairs(reg.i18n) do
+		e[1].Text = (e[3] == "h") and ("- " .. T(e[2]) .. " -") or T(e[2])
+	end
+	for _, f in ipairs(reg.refresh) do f() end
+end
+local function applySize(i) sizeIdx = i uiScale.Scale = SIZES[i] end
+local function applyWidth(w)
+	menuWidth = math.clamp(math.floor(w), 200, 600)
+	main.Size = UDim2.new(0, menuWidth, 0, main.Size.Y.Offset)
+end
+
+local FILE = "NinjaHub_Config.json"
+local function hasFs() return type(writefile) == "function" and type(readfile) == "function" end
+local function toColor(tb)
+	if type(tb) == "table" and #tb == 3 then return Color3.new(tb[1], tb[2], tb[3]) end
+end
+local function saveConfig()
+	if not hasFs() then notify(T("nosave")) return end
+	local cfg = {
+		lang = LANG, name = scriptName, size = sizeIdx, width = menuWidth, img = imageId,
+		color = {menuColor.R, menuColor.G, menuColor.B},
+		tcolor = {toggleColor.R, toggleColor.G, toggleColor.B},
+		cross = {crossColor.R, crossColor.G, crossColor.B},
+		flySpeed = state.flySpeed,
+	}
+	local ok, json = pcall(function() return HttpService:JSONEncode(cfg) end)
+	if ok and pcall(writefile, FILE, json) then notify(T("saved") .. FILE) else notify(T("nosave")) end
+end
+local function loadConfig()
+	if not hasFs() then notify(T("nosave")) return end
+	local okf, json = pcall(readfile, FILE)
+	if not okf or type(json) ~= "string" then notify(T("noload")) return end
+	local ok, c = pcall(function() return HttpService:JSONDecode(json) end)
+	if not ok or type(c) ~= "table" then notify(T("noload")) return end
+	applyLang(c.lang)
+	if type(c.name) == "string" then scriptName = c.name title.Text = c.name end
+	local mc, tc, xc = toColor(c.color), toColor(c.tcolor), toColor(c.cross)
+	if mc then applyTheme(mc) end
+	if tc then applyToggleColor(tc) end
+	if xc then crossColor = xc end
+	if SIZES[c.size or 0] then applySize(c.size) end
+	if type(c.width) == "number" then applyWidth(c.width) end
+	if type(c.flySpeed) == "number" then state.flySpeed = c.flySpeed end
+	if c.img then task.spawn(loadToggleImage, c.img) end
+	for _, f in ipairs(reg.refresh) do f() end
+	notify(T("loaded"))
+end
+
+-- ================= PÁGINAS =================
+-- MOVER
+newPage("t_move")
+header("h_move")
+for _, sp in ipairs({25, 50, 70, 100, 150}) do
+	rawButton("Speed " .. sp, function()
+		state.speedVal = sp
+		state.speedOn = true
+		notify("Speed " .. sp)
+	end)
+end
+button("speed_off", function()
+	state.speedOn = false
+	local h = getHum()
+	if h then h.WalkSpeed = 16 end
+end)
+toggle("jumpOn", "jumpOn", function(on)
+	if not on then local h = getHum() if h then h.UseJumpPower = true h.JumpPower = 50 end end
+end)
+toggle("noclip", "noclip")
+toggle("infJump", "infJump")
+toggle("spin", "spin")
+toggle("antiFling", "antiFling")
+button("reset", function() local h = getHum() if h then h.Health = 0 end end)
+
+-- VOAR
+newPage("t_fly")
+header("h_fly")
+toggle("fly", "fly", flyCb("fly"))
+toggle("cfly", "cfly", flyCb("cfly"))
+toggle("swim", "swim", flyCb("swim"))
+toggle("carpet", "carpet", flyCb("carpet"))
+slider("l_flyspd", 0, 500, function() return state.flySpeed end, function(v) state.flySpeed = v end)
+button("sit", function() local h = getHum() if h then h.Sit = true end end)
+toggle("shiftlock", "shiftlock", function(on)
+	if not on then
+		UIS.MouseBehavior = Enum.MouseBehavior.Default
+		local h = getHum()
+		if h then h.AutoRotate = true end
+	end
+end)
+header("h_slcolor")
+swatchRow(function(c) crossColor = c end)
+note("n_fly")
+
+-- VISUAL
+newPage("t_vis")
+header("h_vis")
+toggle("espBox", "espBox")
+toggle("espName", "espName")
+toggle("invis", "invis", applyVisual)
+toggle("headless", "headless", applyVisual)
+toggle("korblox", "korblox", applyVisual)
+toggle("hideOthers", "hideOthers")
+note("n_vis")
+
+-- JOGADORES
+newPage("t_ply")
+header("h_ply")
+local targetBox = textbox("l_target")
+local function withTarget(fn)
+	local pl = findPlayer(targetBox.Text)
+	if pl then fn(pl) else notify(T("noPlayer")) end
+end
+button("tpTo", function()
+	withTarget(function(pl)
+		local r = pl.Character and pl.Character:FindFirstChild("HumanoidRootPart")
+		if r then myTeleport(r.CFrame * CFrame.new(0, 0, 3)) end
+	end)
+end)
+button("copySkin", function()
+	withTarget(function(pl)
+		if not mySkinDesc then
+			pcall(function() mySkinDesc = Players:GetHumanoidDescriptionFromUserId(player.UserId) end)
+		end
+		notify(applySkinFrom(pl) and T("skinOk") or T("skinFail"))
+	end)
+end)
+button("restoreSkin", function()
+	local hum = getHum()
+	if hum and mySkinDesc then pcall(function() hum:ApplyDescription(mySkinDesc) end) end
+end)
+toggle("hug", "hug", function(on)
+	if on then
+		local pl = findPlayer(targetBox.Text)
+		if not pl then toggles.hug.set(false, true) notify(T("noPlayer")) return end
+		state.hugTarget = pl
+		playAnim(507770677)
+	else
+		state.hugTarget = nil
+		stopAnim()
+	end
+end)
+button("kickVis", function()
+	withTarget(function(pl)
+		kicked[pl] = true
+		notify(pl.DisplayName .. T("kicked"))
+	end)
+end)
+button("unkick", function()
+	for pl in pairs(kicked) do setLocalHidden(pl, false) kicked[pl] = nil end
+end)
+toggle("tpAll", "tpAll")
+
+-- TOOLS
+newPage("t_tools")
+header("h_tools")
+toggle("tptool", "tptool", ensureTools)
+toggle("btools", "btools", ensureTools)
+toggle("clickTp", "clickTp")
+toggle("autoclick", "autoclick", function(on)
+	if on then startAutoClick() else acToken += 1 end
+end)
+
+-- EXTRAS
+newPage("t_extra")
+header("h_extra")
+slider("l_gravity", 0, 400, function() return curGravity end, function(v)
+	curGravity = v
+	if not state.swim then workspace.Gravity = v end
+end)
+slider("l_jump", 50, 300, function() return state.jumpVal end, function(v)
+	state.jumpVal = v
+	state.jumpOn = true
+	if toggles.jumpOn then toggles.jumpOn.paint() end
+end)
+toggle("bunny", "bunny")
+toggle("freeze", "freeze")
+toggle("rainbow", "rainbow", function(on) if not on then restoreRainbow() end end)
+toggle("bigHead", "bigHead", setBigHead)
+toggle("antiAfk", "antiAfk")
+toggle("antiVoid", "antiVoid")
+toggle("fullbright", "fullbright", setFullbright)
+toggle("noFog", "noFog", setNoFog)
+toggle("xray", "xray", setXray)
+toggle("zoom", "zoom", function(on) player.CameraMaxZoomDistance = on and 1e5 or 128 end)
+toggle("firstPerson", "firstPerson", function(on)
+	player.CameraMode = on and Enum.CameraMode.LockFirstPerson or Enum.CameraMode.Classic
+end)
+toggle("fpsShow", "fpsShow")
+toggle("pingShow", "pingShow")
+toggle("hideMyName", "hideMyName", applyNick)
+toggle("antiNick", "antiNick", applyNick)
+button("day", function() Lighting.ClockTime = 14 end)
+button("sunset", function() Lighting.ClockTime = 18 end)
+button("night", function() Lighting.ClockTime = 0 end)
+slider("l_time", 0, 24, function() return Lighting.ClockTime end, function(v) Lighting.ClockTime = v end)
+slider("l_fov", 30, 120, function() return state.fov end, function(v) state.fov = v end)
+button("fpsBoost", function()
+	Lighting.GlobalShadows = false
+	pcall(function() settings().Rendering.QualityLevel = Enum.QualityLevel.Level01 end)
+	for _, d in ipairs(workspace:GetDescendants()) do
+		if d:IsA("ParticleEmitter") or d:IsA("Trail") or d:IsA("Smoke") or d:IsA("Fire") or d:IsA("Sparkles") then
+			d.Enabled = false
+		end
+	end
+end)
+button("em_wave", function() playAnim(507770239) end)
+button("em_cheer", function() playAnim(507770677) end)
+button("em_dance", function() playAnim(507771019) end)
+button("em_laugh", function() playAnim(507770818) end)
+button("em_stop", stopAnim)
+button("rejoin", function()
+	local ok = pcall(function() TeleportService:Teleport(game.PlaceId, player) end)
+	if not ok then notify(T("rejoinfail")) end
+end)
+
+-- GATINHA
+newPage("t_cat")
+header("h_cat")
+note("n_cat")
+button("catshow", function() chat.Visible = not chat.Visible end)
+
+-- CONFIG
+newPage("t_cfg")
+header("h_lang")
+rawButton("Português", function() applyLang("pt") end)
+rawButton("English", function() applyLang("en") end)
+rawButton("Español", function() applyLang("es") end)
+rawButton("Français", function() applyLang("fr") end)
+header("h_name")
+local nameBox = textbox("l_name")
+button("applyname", function()
+	local n = nameBox.Text:gsub("^%s+", ""):gsub("%s+$", "")
+	if n ~= "" then scriptName = n title.Text = n end
+end)
+header("h_color")
+swatchRow(applyTheme)
+header("h_tcolor")
+swatchRow(applyToggleColor)
+header("h_img")
+local imgBox = textbox("l_imgid")
+button("applyimg", function()
+	notify(loadToggleImage(imgBox.Text) and T("imgok") or T("imgfail"))
+end)
+button("hatreset", showHat)
+header("h_size")
+button("sz_xs", function() applySize(1) end)
+button("sz_s", function() applySize(2) end)
+button("sz_m", function() applySize(3) end)
+button("sz_l", function() applySize(4) end)
+slider("l_width", 200, 600, function() return menuWidth end, applyWidth)
+header("h_save")
+button("saveCfg", saveConfig)
+button("loadCfg", loadConfig)
+
+-- ================= RESPAWN =================
+player.CharacterAdded:Connect(function()
+	for _, k in ipairs(FLY_KEYS) do
+		if state[k] then toggles[k].set(false) end
+	end
+	headOrig, rbOrig, visOrig = {}, {}, {}
+	if state.bigHead then toggles.bigHead.set(false, true) end
+	vertUp, vertDown = false, false
+	prevPos, lastSafe = nil, nil
+	task.wait(1)
+	applyVisual()
+	ensureTools()
+end)
+
+main.Visible = true
+
+]======]
+TOBI_EMBEDDED_SOURCES.Aura = [======[
+--[[
+  TOBI HUB - Aura (LocalScript)
+  Coloque em: StarterPlayer > StarterPlayerScripts
+  Salve em UTF-8. Substitui o script antigo por completo.
+  Imagem do botão: ID de uma IMAGE aprovada (o script testa ID, ID-1, ID+1).
+]]
+local TOGGLE_IMAGE = "" -- vazio = gatinho. Troque pelo menu Config > Imagem do botão
+
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local UIS = game:GetService("UserInputService")
+local ContentProvider = game:GetService("ContentProvider")
+local Lighting = game:GetService("Lighting")
+local HttpService = game:GetService("HttpService")
+local TeleportService = game:GetService("TeleportService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+if not game:IsLoaded() then game.Loaded:Wait() end
+local player = Players.LocalPlayer
+while not player do
+	task.wait()
+	player = Players.LocalPlayer
+end
+local playerGui = player:WaitForChild("PlayerGui", 30)
+if not playerGui then
+	warn("[TOBI HUB] PlayerGui nao encontrado")
+	return
+end
+-- se executar de novo, remove a copia anterior (evita menus duplicados)
+for _, old in ipairs(playerGui:GetChildren()) do
+	if old.Name == "AURA_HUB" then old:Destroy() end
+end
+for _, n in ipairs({"AuraCarpet", "AuraFx"}) do
+	local o = workspace:FindFirstChild(n)
+	if o then o:Destroy() end
+end
+local camera = workspace.CurrentCamera or workspace:WaitForChild("Camera", 10)
+workspace:GetPropertyChangedSignal("CurrentCamera"):Connect(function()
+	camera = workspace.CurrentCamera or camera
+end)
+local mouse = player:GetMouse()
+local baseGravity = workspace.Gravity
+
+-- KEY
+local KEY = "aurahub"
+local KEY_LINK = "https://link-center.net/6412323/Kr04bBaKFkYu"
+local unlocked = false
+local unlockMenu
+
+local state = {
+	speedOn = false, speed = 50, jumpOn = false, jump = 80,
+	noclip = false, infJump = false, spin = false,
+	fly = false, cfly = false, metro = false, swim = false, carpet = false,
+	flySpeed = 60, cflySpeed = 60, metroSpeed = 80,
+	shiftlock = false, fov = 70, fullbright = false,
+	invis = false, headless = false, korblox = false, btools = false,
+	tptool = false, autoclick = false, cps = 10,
+	antiAfk = false, antiVoid = false, antiFling = false, antiNick = false,
+	dog = false, aura = false, auraMode = 1, shield = false,
+}
+
+local function getHum() local c = player.Character return c and c:FindFirstChildOfClass("Humanoid") end
+local function getRoot() local c = player.Character return c and c:FindFirstChild("HumanoidRootPart") end
+local function corner(o, r, scale)
+	local c = Instance.new("UICorner")
+	c.CornerRadius = scale and UDim.new(r, 0) or UDim.new(0, r)
+	c.Parent = o
+	return c
+end
+local function keyDown(k) return (not UIS:GetFocusedTextBox()) and UIS:IsKeyDown(k) end
+
+-- ================= IDIOMAS =================
+local langIdx = {pt = 1, en = 2, es = 3}
+local LANG = "pt"
+local STR = {}
+local function S(k, pt, en, es) STR[k] = {pt, en, es or en} end
+local function T(k) local e = STR[k] return e and (e[langIdx[LANG]] or e[1]) or k end
+
+S("t_news", "Novidades", "News", "Novedades")
+S("t_move", "Mover", "Move", "Mover")
+S("t_fly", "Voar", "Fly", "Volar")
+S("t_vis", "Visual", "Visual", "Visual")
+S("t_tools", "Tools", "Tools", "Herram.")
+S("t_world", "Mundo", "World", "Mundo")
+S("t_anim", "Anim", "Anim", "Anim")
+S("t_cfg", "Config", "Settings", "Ajustes")
+S("h_news", "NOVIDADES", "WHAT'S NEW", "NOVEDADES")
+S("n_news", "- Menu de config (velocidades, idioma, nome, tamanho)\n- Visuais: invisivel, Korblox, headless, btools\n- Anim: dog mod, emotes, aura, escudo\n- Mundo: dia/noite, anti-void, anti-fling, anti-nick, anti-afk\n- Tools: TP Tool, auto click\n- Voo: fly, cfly, metroman, swim, carpet, shiftlock", "- Settings menu (speeds, language, name, size)\n- Visuals: invisible, Korblox, headless, btools\n- Anim: dog mod, emotes, aura, shield\n- World: day/night, anti-void, anti-fling, anti-nick, anti-afk\n- Tools: TP Tool, auto click\n- Flight: fly, cfly, metroman, swim, carpet, shiftlock", "- Menu de ajustes (velocidades, idioma, nombre, tamano)\n- Visuales: invisible, Korblox, headless, btools\n- Anim: dog mod, emotes, aura, escudo\n- Mundo: dia/noche, anti-void, anti-fling, anti-nick, anti-afk\n- Tools: TP Tool, auto click\n- Vuelo: fly, cfly, metroman, swim, carpet, shiftlock")
+S("h_move", "MOVIMENTO", "MOVEMENT", "MOVIMIENTO")
+S("speedOn", "Speed ligado", "Speed on", "Speed activa")
+S("jumpOn", "Pulo alto", "High jump", "Salto alto")
+S("noclip", "Noclip", "Noclip", "Noclip")
+S("infJump", "Pulo infinito", "Infinite jump", "Salto infinito")
+S("spin", "Girar (spin)", "Spin", "Girar")
+S("reset", "Resetar personagem", "Reset character", "Reiniciar personaje")
+S("h_fly", "VOAR", "FLY", "VOLAR")
+S("fly", "Fly", "Fly", "Fly")
+S("cfly", "CFly", "CFly", "CFly")
+S("metro", "Fly Metroman", "Fly Metroman", "Fly Metroman")
+S("swim", "Swim (nadar no ar)", "Swim (in air)", "Swim (en el aire)")
+S("carpet", "Carpet (tapete)", "Carpet", "Alfombra")
+S("sit", "Sentar", "Sit", "Sentarse")
+S("n_fly", "Subir/descer: E / Q (ou Espaço / Ctrl) no PC, botões UP / DN no celular.", "Up/down: E / Q (or Space / Ctrl) on PC, UP / DN buttons on mobile.", "Subir/bajar: E / Q (o Espacio / Ctrl) en PC, botones UP / DN en móvil.")
+S("h_vis", "VISUAL (só você vê)", "VISUAL (only you see)", "VISUAL (solo tú ves)")
+S("invis", "Invisibilidade", "Invisibility", "Invisibilidad")
+S("headless", "Headless", "Headless", "Headless")
+S("korblox", "Korblox", "Korblox", "Korblox")
+S("btools", "Btools (visual)", "Btools (visual)", "Btools (visual)")
+S("n_vis", "Tudo aqui é local: só aparece na sua tela, nada acontece com os outros jogadores.", "Everything here is local: only on your screen, nothing happens to other players.", "Todo aquí es local: solo en tu pantalla, nada pasa con los demás jugadores.")
+S("h_tools", "FERRAMENTAS", "TOOLS", "HERRAMIENTAS")
+S("tptool", "TP Tool", "TP Tool", "TP Tool")
+S("autoclick", "Auto click (tool equipada)", "Auto click (equipped tool)", "Auto click (tool equipada)")
+S("l_cps", "Cliques/seg (1-30)", "Clicks/sec (1-30)", "Clics/seg (1-30)")
+S("h_world", "MUNDO", "WORLD", "MUNDO")
+S("day", "DAY (dia)", "DAY", "DAY (día)")
+S("night", "NIGHT (noite)", "NIGHT", "NIGHT (noche)")
+S("fullbright", "Fullbright", "Fullbright", "Fullbright")
+S("antiAfk", "Anti-AFK", "Anti-AFK", "Anti-AFK")
+S("antiVoid", "Anti Void", "Anti Void", "Anti Void")
+S("antiFling", "Anti Fling", "Anti Fling", "Anti Fling")
+S("antiNick", "Anti Nick (esconder nomes)", "Anti Nick (hide names)", "Anti Nick (ocultar nombres)")
+S("shiftlock", "Shiftlock", "Shiftlock", "Shiftlock")
+S("l_fov", "FOV (30-120)", "FOV (30-120)", "FOV (30-120)")
+S("h_anim", "ANIMAÇÕES", "ANIMATIONS", "ANIMACIONES")
+S("dog", "Dog mod (4 patas, R15)", "Dog mod (4 legs, R15)", "Dog mod (4 patas, R15)")
+S("em_hello", "Emote: Hello", "Emote: Hello", "Emote: Hola")
+S("em_soft", "Emote: Dança soft", "Emote: Soft dance", "Emote: Baile suave")
+S("em_dance", "Emote: Dança", "Emote: Dance", "Emote: Baile")
+S("em_stop", "Parar animação", "Stop animation", "Parar animación")
+S("l_animid", "ID anim (ex: Jamal)", "Anim ID (e.g. Jamal)", "ID anim (ej: Jamal)")
+S("playanim", "Tocar animação do ID", "Play animation ID", "Tocar animación")
+S("aura", "Aura", "Aura", "Aura")
+S("m_ring", "Aura: Anel", "Aura: Ring", "Aura: Anillo")
+S("m_spiral", "Aura: Espiral", "Aura: Spiral", "Aura: Espiral")
+S("m_pulse", "Aura: Pulso", "Aura: Pulse", "Aura: Pulso")
+S("shield", "Escudo (visual)", "Shield (visual)", "Escudo (visual)")
+S("h_cfg", "VELOCIDADES", "SPEEDS", "VELOCIDADES")
+S("l_fly", "Vel. Fly", "Fly speed", "Vel. Fly")
+S("l_cfly", "Vel. CFly", "CFly speed", "Vel. CFly")
+S("l_speed", "Vel. Speed", "Speed", "Vel. Speed")
+S("l_metro", "Vel. Metroman", "Metroman speed", "Vel. Metroman")
+S("h_lang", "IDIOMA", "LANGUAGE", "IDIOMA")
+S("h_name", "NOME DO SCRIPT", "SCRIPT NAME", "NOMBRE DEL SCRIPT")
+S("h_color", "COR DO MENU", "MENU COLOR", "COLOR DEL MENÚ")
+S("h_tcolor", "COR DO BOTÃO", "BUTTON COLOR", "COLOR DEL BOTÓN")
+S("h_img", "IMAGEM DO BOTÃO", "BUTTON IMAGE", "IMAGEN DEL BOTÓN")
+S("l_imgid", "ID da imagem", "Image ID", "ID de imagen")
+S("applyimg", "Aplicar imagem", "Apply image", "Aplicar imagen")
+S("catreset", "Voltar pro gatinho", "Back to the kitty", "Volver al gatito")
+S("h_size", "TAMANHO DO MENU", "MENU SIZE", "TAMANO DEL MENU")
+S("sz_xs", "Muito pequeno", "Very small", "Muy pequeno")
+S("sz_s", "Pequeno", "Small", "Pequeno")
+S("sz_m", "Medio", "Medium", "Mediano")
+S("sz_l", "Grande", "Large", "Grande")
+S("h_width", "LARGURA DO MENU", "MENU WIDTH", "ANCHO DEL MENU")
+S("l_width", "Largura (200-600)", "Width (200-600)", "Ancho (200-600)")
+S("w_xs", "Estreito", "Narrow", "Estrecho")
+S("w_s", "Normal", "Normal", "Normal")
+S("w_m", "Largo", "Wide", "Ancho")
+S("w_l", "Muito largo", "Very wide", "Muy ancho")
+S("k_title", "KEY DO TOBI HUB", "TOBI HUB KEY", "KEY DE TOBI HUB")
+S("k_ph", "Cole a key aqui", "Paste the key here", "Pega la key aqui")
+S("k_check", "Verificar key", "Check key", "Verificar key")
+S("k_get", "Get Key (copiar link)", "Get Key (copy link)", "Get Key (copiar link)")
+S("k_ok", "Key correta! Bem-vindo", "Correct key! Welcome", "Key correcta! Bienvenido")
+S("k_bad", "Key incorreta", "Wrong key", "Key incorrecta")
+S("k_copied", "Link copiado! Cole no navegador", "Link copied! Paste it in your browser", "Link copiado! Pegalo en el navegador")
+S("k_manual", "Segure no link abaixo para copiar", "Hold the link below to copy it", "Manten pulsado el link para copiarlo")
+S("rejoin", "Rejoin (reentrar no jogo)", "Rejoin (reconnect)", "Rejoin (reentrar)")
+S("rejoining", "Reentrando...", "Rejoining...", "Reentrando...")
+S("rejoinfail", "Rejoin falhou (nao funciona no Studio)", "Rejoin failed (does not work in Studio)", "Rejoin fallo (no funciona en Studio)")
+S("h_safe", "ZONA SEGURA", "SAFE ZONE", "ZONA SEGURA")
+S("savezone", "Salvar zona segura aqui", "Save safe zone here", "Guardar zona segura aqui")
+S("gozone", "Ir pra zona segura", "Go to safe zone", "Ir a la zona segura")
+S("autoFlee", "Auto-fuga (jogador perto)", "Auto-flee (player nearby)", "Auto-huida (jugador cerca)")
+S("l_flee", "Distancia (5-100)", "Distance (5-100)", "Distancia (5-100)")
+S("zone_saved", "Zona segura salva", "Safe zone saved", "Zona segura guardada")
+S("zone_none", "Nenhuma zona salva neste jogo", "No safe zone saved in this game", "Ninguna zona guardada en este juego")
+S("zone_go", "Teleportado pra zona segura", "Teleported to safe zone", "Teletransportado a la zona segura")
+S("fled", "Fugiu de: ", "Fled from: ", "Huiste de: ")
+S("h_protect", "PROTECAO", "PROTECTION", "PROTECCION")
+S("hidePlayers", "Esconder jogadores (so na sua tela)", "Hide players (your screen only)", "Ocultar jugadores (solo tu pantalla)")
+S("spec_next", "Spectate: proximo jogador", "Spectate: next player", "Spectate: siguiente jugador")
+S("spec_stop", "Parar spectate", "Stop spectate", "Parar spectate")
+S("spec_now", "Assistindo: ", "Watching: ", "Viendo: ")
+S("spec_none", "Nenhum jogador", "No players", "Ningun jugador")
+S("h_save", "SALVAR / CARREGAR", "SAVE / LOAD", "GUARDAR / CARGAR")
+S("saveCfg", "Salvar configurações", "Save settings", "Guardar ajustes")
+S("loadCfg", "Carregar configurações", "Load settings", "Cargar ajustes")
+S("delCfg", "Apagar salvas", "Delete saved", "Borrar guardado")
+S("saved", "Salvo em: ", "Saved to: ", "Guardado en: ")
+S("nosave", "Não foi possível salvar (veja a nota)", "Could not save (see note)", "No se pudo guardar (ver nota)")
+S("loaded", "Configurações carregadas", "Settings loaded", "Ajustes cargados")
+S("noload", "Nada salvo", "Nothing saved", "Nada guardado")
+S("deleted", "Salvos apagados", "Saved data deleted", "Guardado borrado")
+S("imgok", "Imagem aplicada", "Image applied", "Imagen aplicada")
+S("imgfail", "Imagem não carregou (use uma Image aprovada do dono do jogo)", "Image failed (use an approved Image owned by the game owner)", "La imagen no cargó (usa una Image aprobada del dueño)")
+S("n_save", "Salva velocidades, idioma, nome, cores e imagem. Funciona com writefile (executor) ou com o AuraHub_Server.lua no ServerScriptService.", "Saves speeds, language, name, colors and image. Works with writefile (executor) or with AuraHub_Server.lua in ServerScriptService.", "Guarda velocidades, idioma, nombre, colores e imagen. Funciona con writefile (executor) o con AuraHub_Server.lua en ServerScriptService.")
+
+local reg = {strokes = {}, texts = {}, buttons = {}, i18n = {}}
+
+-- ================= TEMA =================
+local palette = {
+	{"Preto", Color3.fromRGB(75, 75, 75)},
+	{"Roxo", Color3.fromRGB(150, 90, 255)},
+	{"Vermelho", Color3.fromRGB(255, 70, 70)},
+	{"Verde", Color3.fromRGB(60, 220, 120)},
+	{"Azul", Color3.fromRGB(60, 150, 255)},
+	{"Rosa", Color3.fromRGB(255, 100, 190)},
+	{"Laranja", Color3.fromRGB(255, 150, 50)},
+	{"Ciano", Color3.fromRGB(60, 230, 230)},
+}
+local function shade(c, a) return c:Lerp(Color3.new(0, 0, 0), a) end
+local function tint(c) return c:Lerp(Color3.new(1, 1, 1), 0.45) end
+local menuColor = palette[1][2]
+local OFF, ON = shade(menuColor, 0.55), shade(menuColor, 0.05)
+
+local scriptNames = {"TOBI HUB", "CATNAP HUB", "DARKAURA"}
+local scriptName = scriptNames[1]
+
+local carpet, carpetY, flyBV, flyBG
+local vertUp, vertDown = false, false
+local vertFrame
+
+-- ================= GUI BASE =================
+local gui = Instance.new("ScreenGui")
+gui.Name = "AURA_HUB"
+gui.ResetOnSpawn = false
+gui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+gui.Parent = playerGui
+
+local function makeDraggable(frame, handle)
+	handle = handle or frame
+	local dragging, dragStart, startPos, moved = false, nil, nil, false
+	handle.InputBegan:Connect(function(i)
+		if i.UserInputType == Enum.UserInputType.MouseButton1 or i.UserInputType == Enum.UserInputType.Touch then
+			dragging, moved = true, false
+			dragStart, startPos = i.Position, frame.Position
+			i.Changed:Connect(function()
+				if i.UserInputState == Enum.UserInputState.End then dragging = false end
+			end)
+		end
+	end)
+	UIS.InputChanged:Connect(function(i)
+		if dragging and (i.UserInputType == Enum.UserInputType.MouseMovement or i.UserInputType == Enum.UserInputType.Touch) then
+			local d = i.Position - dragStart
+			if d.Magnitude > 5 then moved = true end
+			frame.Position = UDim2.new(startPos.X.Scale, startPos.X.Offset + d.X, startPos.Y.Scale, startPos.Y.Offset + d.Y)
+		end
+	end)
+	return function() return moved end
+end
+
+local main = Instance.new("Frame")
+main.Size = UDim2.new(0, 300, 0, 450)
+main.Position = UDim2.new(0.5, -150, 0.5, -225)
+main.BackgroundColor3 = shade(menuColor, 0.9)
+main.BorderSizePixel = 0
+main.Active = true
+main.Parent = gui
+corner(main, 12)
+local stroke = Instance.new("UIStroke")
+stroke.Color = menuColor
+stroke.Thickness = 2
+stroke.Parent = main
+table.insert(reg.strokes, stroke)
+
+local topbar = Instance.new("Frame")
+topbar.Size = UDim2.new(1, 0, 0, 38)
+topbar.BackgroundTransparency = 1
+topbar.Parent = main
+makeDraggable(main, topbar)
+
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(1, -50, 1, 0)
+title.Position = UDim2.new(0, 12, 0, 0)
+title.BackgroundTransparency = 1
+title.Text = scriptName
+title.TextColor3 = tint(menuColor)
+title.Font = Enum.Font.GothamBlack
+title.TextSize = 18
+title.TextXAlignment = Enum.TextXAlignment.Left
+title.Parent = topbar
+table.insert(reg.texts, title)
+
+local closeBtn = Instance.new("TextButton")
+closeBtn.Size = UDim2.new(0, 28, 0, 28)
+closeBtn.Position = UDim2.new(1, -34, 0, 5)
+closeBtn.BackgroundColor3 = Color3.fromRGB(45, 45, 45)
+closeBtn.Text = "X"
+closeBtn.TextColor3 = Color3.new(1, 1, 1)
+closeBtn.Font = Enum.Font.GothamBold
+closeBtn.TextSize = 14
+closeBtn.Parent = topbar
+corner(closeBtn, 6)
+
+local tabBar = Instance.new("ScrollingFrame")
+tabBar.Size = UDim2.new(1, -16, 0, 28)
+tabBar.Position = UDim2.new(0, 8, 0, 40)
+tabBar.BackgroundTransparency = 1
+tabBar.BorderSizePixel = 0
+tabBar.ScrollBarThickness = 0
+tabBar.ScrollingDirection = Enum.ScrollingDirection.X
+tabBar.AutomaticCanvasSize = Enum.AutomaticSize.X
+tabBar.CanvasSize = UDim2.new()
+tabBar.Parent = main
+local tl = Instance.new("UIListLayout")
+tl.FillDirection = Enum.FillDirection.Horizontal
+tl.Padding = UDim.new(0, 4)
+tl.SortOrder = Enum.SortOrder.LayoutOrder
+tl.Parent = tabBar
+
+local pageHolder = Instance.new("Frame")
+pageHolder.Size = UDim2.new(1, -16, 1, -78)
+pageHolder.Position = UDim2.new(0, 8, 0, 72)
+pageHolder.BackgroundTransparency = 1
+pageHolder.ClipsDescendants = true
+pageHolder.Parent = main
+
+-- botão flutuante "AURA"
+local toggleBtn = Instance.new("ImageButton")
+toggleBtn.Size = UDim2.new(0, 52, 0, 52)
+toggleBtn.Position = UDim2.new(0, 10, 0.5, -26)
+toggleBtn.BackgroundColor3 = shade(menuColor, 0.6)
+toggleBtn.ScaleType = Enum.ScaleType.Crop
+toggleBtn.Image = TOBI_V22_LOGO_ASSET or ""
+toggleBtn.Parent = gui
+corner(toggleBtn, 1, true)
+local ts = Instance.new("UIStroke")
+ts.Color = menuColor
+ts.Thickness = 2
+ts.Parent = toggleBtn
+local t = Instance.new("TextLabel")
+t.Size = UDim2.new(1, 0, 1, 0)
+t.BackgroundTransparency = 1
+t.Text = "AURA"
+t.TextColor3 = tint(menuColor)
+t.Font = Enum.Font.GothamBlack
+t.TextSize = 14
+t.Visible = false
+t.Parent = toggleBtn
+
+-- gatinho desenhado com Frames (aparece quando não há imagem)
+local catFrame = Instance.new("Frame")
+catFrame.Size = UDim2.new(1, 0, 1, 0)
+catFrame.BackgroundTransparency = 1
+catFrame.Parent = toggleBtn
+local ORANGE = Color3.fromRGB(255, 150, 40)
+local DARKO = Color3.fromRGB(190, 85, 10)
+local PINK = Color3.fromRGB(255, 140, 170)
+local function cbox(w, h, x, y, color, r, rot, z)
+	local f = Instance.new("Frame")
+	f.Size = UDim2.new(0, w, 0, h)
+	f.Position = UDim2.new(0, x, 0, y)
+	f.BackgroundColor3 = color
+	f.BorderSizePixel = 0
+	f.Rotation = rot or 0
+	f.ZIndex = z or 1
+	f.Parent = catFrame
+	if r then corner(f, r) end
+	return f
+end
+cbox(13, 13, 9, 9, ORANGE, 3, 45, 1)      -- orelhas
+cbox(13, 13, 30, 9, ORANGE, 3, 45, 1)
+cbox(6, 6, 12, 12, PINK, 1, 45, 2)
+cbox(6, 6, 33, 12, PINK, 1, 45, 2)
+cbox(40, 31, 6, 15, ORANGE, 15, 0, 3)     -- cabeça
+cbox(2, 6, 25, 17, DARKO, 1, 0, 4)        -- listras
+cbox(2, 5, 20, 18, DARKO, 1, -15, 4)
+cbox(2, 5, 30, 18, DARKO, 1, 15, 4)
+cbox(11, 10, 12, 24, Color3.new(1, 1, 1), 5, 0, 4) -- olhos
+cbox(11, 10, 29, 24, Color3.new(1, 1, 1), 5, 0, 4)
+cbox(4, 4, 17, 29, Color3.new(0, 0, 0), 2, 0, 5)   -- pupilas
+cbox(4, 4, 34, 29, Color3.new(0, 0, 0), 2, 0, 5)
+cbox(11, 5, 12, 24, ORANGE, 0, 0, 6)      -- pálpebras (olhar sonolento)
+cbox(11, 5, 29, 24, ORANGE, 0, 0, 6)
+cbox(11, 1, 12, 29, DARKO, 0, 0, 7)
+cbox(11, 1, 29, 29, DARKO, 0, 0, 7)
+cbox(6, 4, 23, 34, PINK, 2, 0, 5)         -- focinho
+cbox(8, 1, 3, 36, Color3.fromRGB(240, 240, 240), 0, 8, 4)  -- bigodes
+cbox(8, 1, 41, 36, Color3.fromRGB(240, 240, 240), 0, -8, 4)
+
+local wasDragged = makeDraggable(toggleBtn)
+local function toggleMain()
+	if not unlocked then return end
+	main.Visible = not main.Visible
+end
+toggleBtn.MouseButton1Click:Connect(function()
+	if wasDragged() then return end
+	toggleMain()
+end)
+closeBtn.MouseButton1Click:Connect(toggleMain)
+UIS.InputBegan:Connect(function(i, gp)
+	if not gp and i.KeyCode == Enum.KeyCode.RightShift then toggleMain() end
+end)
+
+local toast = Instance.new("TextLabel")
+toast.Size = UDim2.new(0, 320, 0, 34)
+toast.Position = UDim2.new(0.5, -160, 0, 20)
+toast.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
+toast.TextColor3 = Color3.new(1, 1, 1)
+toast.Font = Enum.Font.GothamMedium
+toast.TextSize = 14
+toast.Visible = false
+toast.ZIndex = 10
+toast.Parent = gui
+corner(toast, 8)
+local toastId = 0
+local function notify(msg)
+	toastId += 1
+	local id = toastId
+	toast.Text = msg
+	toast.Visible = true
+	task.delay(3, function() if id == toastId then toast.Visible = false end end)
+end
+
+local imageId, imgToken = nil, 0
+local function showCat()
+	toggleBtn.Image = TOBI_V22_LOGO_ASSET or ""
+	catFrame.Visible = true
+	imageId = nil
+end
+local function loadToggleImage(idStr)
+	local id = tonumber(tostring(idStr or ""):match("%d+"))
+	if not id then return false end
+	imgToken += 1
+	local my = imgToken
+	for _, cand in ipairs({id, id - 1, id + 1}) do
+		toggleBtn.Image = "rbxassetid://" .. cand
+		pcall(function() ContentProvider:PreloadAsync({toggleBtn}) end)
+		if my ~= imgToken then return false end
+		if toggleBtn.IsLoaded then
+			catFrame.Visible = false
+			imageId = tostring(cand)
+			return true
+		end
+	end
+	toggleBtn.Image = TOBI_V22_LOGO_ASSET or ""
+	catFrame.Visible = true
+	imageId = nil
+	return false
+end
+if TOGGLE_IMAGE ~= "" then task.spawn(loadToggleImage, TOGGLE_IMAGE) end
+
+-- ================= COMPONENTES =================
+local toggles, pages, tabBtns = {}, {}, {}
+local cur, firstPageShown = nil, false
+
+local function showPage(name)
+	for n, p in pairs(pages) do p.Visible = (n == name) end
+	for n, b in pairs(tabBtns) do b.BackgroundColor3 = (n == name) and ON or OFF end
+end
+
+local function bind(obj, key, kind) table.insert(reg.i18n, {obj, key, kind or "t"}) obj.Text = (kind == "h") and ("- " .. T(key) .. " -") or T(key) end
+
+local function newPage(tabKey)
+	local b = Instance.new("TextButton")
+	b.Size = UDim2.new(0, 0, 1, 0)
+	b.AutomaticSize = Enum.AutomaticSize.X
+	b.BackgroundColor3 = OFF
+	b.TextColor3 = Color3.fromRGB(235, 55, 70)
+	b.Font = Enum.Font.GothamBold
+	b.TextSize = 16
+	b.Parent = tabBar
+	bind(b, tabKey)
+	local pad = Instance.new("UIPadding")
+	pad.PaddingLeft, pad.PaddingRight = UDim.new(0, 10), UDim.new(0, 10)
+	pad.Parent = b
+	corner(b, 6)
+
+	local p = Instance.new("ScrollingFrame")
+	p.Size = UDim2.new(1, 0, 1, 0)
+	p.BackgroundTransparency = 1
+	p.BorderSizePixel = 0
+	p.ScrollBarThickness = 4
+	p.AutomaticCanvasSize = Enum.AutomaticSize.Y
+	p.CanvasSize = UDim2.new()
+	p.Visible = false
+	p.Parent = pageHolder
+	local l = Instance.new("UIListLayout")
+	l.Padding = UDim.new(0, 6)
+	l.SortOrder = Enum.SortOrder.LayoutOrder
+	l.Parent = p
+	local pd = Instance.new("UIPadding")
+	pd.PaddingRight = UDim.new(0, 6)
+	pd.Parent = p
+
+	pages[tabKey], tabBtns[tabKey], cur = p, b, p
+	b.MouseButton1Click:Connect(function() showPage(tabKey) end)
+	if not firstPageShown then firstPageShown = true showPage(tabKey) end
+end
+
+local function header(key)
+	local l = Instance.new("TextLabel")
+	l.Size = UDim2.new(1, 0, 0, 22)
+	l.BackgroundTransparency = 1
+	l.TextColor3 = tint(menuColor)
+	l.Font = Enum.Font.GothamBold
+	l.TextSize = 12
+	l.Parent = cur
+	bind(l, key, "h")
+	table.insert(reg.texts, l)
+end
+
+local function note(key)
+	local l = Instance.new("TextLabel")
+	l.Size = UDim2.new(1, 0, 0, 0)
+	l.AutomaticSize = Enum.AutomaticSize.Y
+	l.BackgroundTransparency = 1
+	l.TextWrapped = true
+	l.TextColor3 = Color3.fromRGB(200, 200, 200)
+	l.Font = Enum.Font.Gotham
+	l.TextSize = 13
+	l.TextXAlignment = Enum.TextXAlignment.Left
+	l.TextYAlignment = Enum.TextYAlignment.Top
+	l.Parent = cur
+	bind(l, key)
+end
+
+local function paintToggle(sk)
+	local tg = toggles[sk]
+	if not tg then return end
+	tg.btn.Text = T(tg.key) .. (state[sk] and "  [ON]" or "")
+	tg.btn.BackgroundColor3 = state[sk] and ON or OFF
+end
+
+local function applyToggle(sk, on)
+	local tg = toggles[sk]
+	if not tg then return end
+	state[sk] = on
+	paintToggle(sk)
+	if tg.cb then
+		local ok, err = pcall(tg.cb, on)
+		if not ok then warn("[TOBI HUB] " .. sk .. ": " .. tostring(err)) end
+	end
+end
+
+local function toggle(sk, cb)
+	local b = Instance.new("TextButton")
+	b.Size = UDim2.new(1, 0, 0, 32)
+	b.BackgroundColor3 = OFF
+	b.TextColor3 = Color3.new(1, 1, 1)
+	b.Font = Enum.Font.Gotham
+	b.TextSize = 14
+	b.Parent = cur
+	corner(b, 6)
+	toggles[sk] = {btn = b, key = sk, cb = cb}
+	paintToggle(sk)
+	b.MouseButton1Click:Connect(function() applyToggle(sk, not state[sk]) end)
+end
+
+local function button(key, cb)
+	local b = Instance.new("TextButton")
+	b.Size = UDim2.new(1, 0, 0, 32)
+	b.BackgroundColor3 = shade(menuColor, 0.45)
+	b.TextColor3 = Color3.new(1, 1, 1)
+	b.Font = Enum.Font.GothamBold
+	b.TextSize = 14
+	b.TextWrapped = true
+	b.Parent = cur
+	bind(b, key)
+	corner(b, 6)
+	b.MouseButton1Click:Connect(cb)
+	table.insert(reg.buttons, b)
+	return b
+end
+
+local function input(labelKey, default, cb, isText)
+	local row = Instance.new("Frame")
+	row.Size = UDim2.new(1, 0, 0, 30)
+	row.BackgroundTransparency = 1
+	row.Parent = cur
+	local l = Instance.new("TextLabel")
+	l.Size = UDim2.new(0.5, 0, 1, 0)
+	l.BackgroundTransparency = 1
+	l.TextColor3 = Color3.fromRGB(200, 200, 200)
+	l.Font = Enum.Font.Gotham
+	l.TextSize = 13
+	l.TextXAlignment = Enum.TextXAlignment.Left
+	l.TextWrapped = true
+	l.Parent = row
+	bind(l, labelKey)
+	local box = Instance.new("TextBox")
+	box.Size = UDim2.new(0.5, 0, 1, 0)
+	box.Position = UDim2.new(0.5, 0, 0, 0)
+	box.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+	box.TextColor3 = Color3.new(1, 1, 1)
+	box.Font = Enum.Font.Gotham
+	box.TextSize = 14
+	box.Text = tostring(default)
+	box.ClearTextOnFocus = isText == true
+	box.Parent = row
+	corner(box, 6)
+	box.FocusLost:Connect(function() cb(box) end)
+	return box
+end
+
+local numBoxes = {}
+local function numInput(labelKey, key, lo, hi, onChange)
+	local bx = input(labelKey, state[key], function(box)
+		local n = tonumber(box.Text)
+		if n then state[key] = math.clamp(n, lo, hi) end
+		box.Text = tostring(state[key])
+		if onChange then onChange(state[key]) end
+	end)
+	table.insert(numBoxes, {bx, key})
+end
+
+local function swatchRow(cb)
+	local row = Instance.new("Frame")
+	row.Size = UDim2.new(1, 0, 0, 26)
+	row.BackgroundTransparency = 1
+	row.Parent = cur
+	local g = Instance.new("UIListLayout")
+	g.FillDirection = Enum.FillDirection.Horizontal
+	g.Padding = UDim.new(0, 4)
+	g.SortOrder = Enum.SortOrder.LayoutOrder
+	g.Parent = row
+	for _, p in ipairs(palette) do
+		local b = Instance.new("TextButton")
+		b.Size = UDim2.new(1 / #palette, -4, 1, 0)
+		b.BackgroundColor3 = p[2]
+		b.Text = ""
+		b.Parent = row
+		corner(b, 6)
+		b.MouseButton1Click:Connect(function() cb(p[2], p[1]) end)
+	end
+end
+
+local function refreshLang()
+	for _, e in ipairs(reg.i18n) do
+		if e[3] == "h" then e[1].Text = "- " .. T(e[2]) .. " -" else e[1].Text = T(e[2]) end
+	end
+	for sk in pairs(toggles) do paintToggle(sk) end
+end
+
+local function setMenuColor(c)
+	menuColor = c
+	OFF, ON = shade(c, 0.55), shade(c, 0.05)
+	main.BackgroundColor3 = shade(c, 0.9)
+	for _, s2 in ipairs(reg.strokes) do s2.Color = c end
+	for _, tx in ipairs(reg.texts) do tx.TextColor3 = tint(c) end
+	for _, b in ipairs(reg.buttons) do b.BackgroundColor3 = shade(c, 0.45) end
+	for sk in pairs(toggles) do paintToggle(sk) end
+	for n, b in pairs(tabBtns) do b.BackgroundColor3 = pages[n].Visible and ON or OFF end
+	if carpet then carpet.Color = c end
+end
+
+local toggleColor = palette[1][2]
+local function setToggleColor(c)
+	toggleColor = c
+	toggleBtn.BackgroundColor3 = shade(c, 0.6)
+	ts.Color = c
+	t.TextColor3 = tint(c)
+end
+
+state.menuScale = 1
+state.menuWidth = 300
+local menuScale = Instance.new("UIScale")
+menuScale.Parent = main
+local function setMenuScale(v)
+	local center = main.AbsolutePosition + main.AbsoluteSize / 2
+	menuScale.Scale = v
+	state.menuScale = v
+	local topLeft = center - Vector2.new(state.menuWidth, 450) * v / 2 - gui.AbsolutePosition
+	main.Position = UDim2.new(0, topLeft.X, 0, topLeft.Y)
+end
+
+local function setMenuWidth(w)
+	w = math.clamp(tonumber(w) or 300, 200, 600)
+	local center = main.AbsolutePosition + main.AbsoluteSize / 2
+	state.menuWidth = w
+	main.Size = UDim2.new(0, w, 0, 450)
+	local topLeft = center - Vector2.new(w, 450) * menuScale.Scale / 2 - gui.AbsolutePosition
+	main.Position = UDim2.new(0, topLeft.X, 0, topLeft.Y)
+	for _, e in ipairs(numBoxes) do
+		if e[2] == "menuWidth" then e[1].Text = tostring(w) end
+	end
+end
+
+-- ================= FUNÇÕES: VOO =================
+local function stopFly()
+	if flyBV then flyBV:Destroy() flyBV = nil end
+	if flyBG then flyBG:Destroy() flyBG = nil end
+	local h = getHum()
+	if h then h.PlatformStand = false end
+end
+local function startFly(useBodies)
+	stopFly()
+	local root, hum = getRoot(), getHum()
+	if not (root and hum) then return end
+	hum.PlatformStand = true
+	if useBodies then
+		flyBV = Instance.new("BodyVelocity")
+		flyBV.MaxForce = Vector3.new(1e6, 1e6, 1e6)
+		flyBV.Velocity = Vector3.zero
+		flyBV.Parent = root
+		flyBG = Instance.new("BodyGyro")
+		flyBG.MaxTorque = Vector3.new(1e6, 1e6, 1e6)
+		flyBG.P = 1e4
+		flyBG.CFrame = root.CFrame
+		flyBG.Parent = root
+	end
+end
+local function exclusiveFly(others, useBodies)
+	return function(on)
+		if on then
+			for _, k in ipairs(others) do
+				if state[k] then applyToggle(k, false) end
+			end
+			startFly(useBodies)
+		else
+			stopFly()
+		end
+	end
+end
+
+local controls
+task.spawn(function()
+	local ok, mod = pcall(function()
+		return require(player:WaitForChild("PlayerScripts"):WaitForChild("PlayerModule", 10))
+	end)
+	if ok and mod then controls = mod:GetControls() end
+end)
+
+local function flyDir(hum)
+	local md = hum.MoveDirection
+	local cf = camera.CFrame
+	local look, right = cf.LookVector, cf.RightVector
+	local dir = Vector3.zero
+	local mv
+	if controls then pcall(function() mv = controls:GetMoveVector() end) end
+	if mv and mv.Magnitude > 0.01 then
+		dir = look * -mv.Z + right * mv.X
+	elseif md.Magnitude > 0.01 then
+		local fl = Vector3.new(look.X, 0, look.Z)
+		local fr = Vector3.new(right.X, 0, right.Z)
+		fl = fl.Magnitude > 0.01 and fl.Unit or Vector3.zAxis
+		fr = fr.Magnitude > 0.01 and fr.Unit or Vector3.xAxis
+		dir = look * md:Dot(fl) + right * md:Dot(fr)
+	end
+	if vertUp or keyDown(Enum.KeyCode.E) or keyDown(Enum.KeyCode.Space) then dir += Vector3.yAxis end
+	if vertDown or keyDown(Enum.KeyCode.Q) or keyDown(Enum.KeyCode.LeftControl) then dir -= Vector3.yAxis end
+	return dir
+end
+
+-- ================= FUNÇÕES: VISUAIS =================
+local saved = setmetatable({}, {__mode = "k"})
+local function setHidden(inst, hide)
+	if hide then
+		if saved[inst] == nil then saved[inst] = inst.Transparency end
+		inst.Transparency = 1
+	elseif saved[inst] ~= nil then
+		inst.Transparency = saved[inst]
+		saved[inst] = nil
+	end
+end
+local function setInvisible(on)
+	local c = player.Character
+	if not c then return end
+	for _, d in ipairs(c:GetDescendants()) do
+		if (d:IsA("BasePart") and d.Name ~= "HumanoidRootPart") or d:IsA("Decal") then setHidden(d, on) end
+	end
+end
+local function setHeadless(on)
+	local c = player.Character
+	local head = c and c:FindFirstChild("Head")
+	if not head then return end
+	setHidden(head, on)
+	for _, d in ipairs(head:GetChildren()) do
+		if d:IsA("Decal") then setHidden(d, on) end
+	end
+end
+local function setKorblox(on)
+	local c = player.Character
+	if not c then return end
+	for _, n in ipairs({"RightUpperLeg", "RightLowerLeg", "RightFoot", "Right Leg"}) do
+		local p = c:FindFirstChild(n)
+		if p then setHidden(p, on) end
+	end
+end
+
+local btoolsList = {}
+local function clearTools(list)
+	for i, tl in ipairs(list) do if tl then tl:Destroy() end list[i] = nil end
+end
+local function giveTool(list, name, onActivate)
+	local bp = player:FindFirstChildOfClass("Backpack")
+	if not bp then return end
+	local tl = Instance.new("Tool")
+	tl.Name = name
+	tl.RequiresHandle = false
+	tl.CanBeDropped = false
+	tl.Activated:Connect(onActivate)
+	tl.Parent = bp
+	table.insert(list, tl)
+end
+local function validTarget()
+	local tg = mouse.Target
+	if not tg or tg:IsA("Terrain") then return nil end
+	if tg.Parent and tg.Parent:FindFirstChildOfClass("Humanoid") then return nil end
+	return tg
+end
+local function setBtools(on)
+	clearTools(btoolsList)
+	if not on then return end
+	giveTool(btoolsList, "Hammer (local)", function()
+		local tg = validTarget()
+		if tg then tg:Destroy() end
+	end)
+	giveTool(btoolsList, "Clone (local)", function()
+		local tg = validTarget()
+		if tg then
+			local c = tg:Clone()
+			c.Parent = tg.Parent
+			c.CFrame = tg.CFrame + Vector3.new(0, tg.Size.Y, 0)
+		end
+	end)
+end
+local tpList = {}
+local function setTpTool(on)
+	clearTools(tpList)
+	if not on then return end
+	giveTool(tpList, "TP Tool", function()
+		local root = getRoot()
+		if root and mouse.Hit then root.CFrame = CFrame.new(mouse.Hit.Position + Vector3.new(0, 3, 0)) end
+	end)
+end
+
+-- ================= FUNÇÕES: ANIMAÇÃO / AURA =================
+local dogOrig = setmetatable({}, {__mode = "k"})
+local function setDog(on)
+	local c = player.Character
+	if not c then return end
+	if on and not c:FindFirstChild("LowerTorso") then
+		notify("Dog mod: R15 only")
+		task.defer(function() applyToggle("dog", false) end)
+		return
+	end
+	local function adj(name, deg)
+		for _, m in ipairs(c:GetDescendants()) do
+			if m:IsA("Motor6D") and m.Name == name then
+				if on then
+					if not dogOrig[m] then dogOrig[m] = m.C0 end
+					m.C0 = dogOrig[m] * CFrame.Angles(math.rad(deg), 0, 0)
+				elseif dogOrig[m] then
+					m.C0 = dogOrig[m]
+					dogOrig[m] = nil
+				end
+			end
+		end
+	end
+	adj("Root", -90)
+	adj("RightHip", 90) adj("LeftHip", 90)
+	adj("RightShoulder", 90) adj("LeftShoulder", 90)
+	adj("Neck", 90)
+end
+
+local currentTrack
+local function stopAnim()
+	if currentTrack then currentTrack:Stop() currentTrack = nil end
+end
+local function playAnimId(id)
+	local hum = getHum()
+	local n = tonumber(id)
+	if not (hum and n) then return end
+	stopAnim()
+	local animator = hum:FindFirstChildOfClass("Animator") or hum
+	local a = Instance.new("Animation")
+	a.AnimationId = "rbxassetid://" .. n
+	local ok, track = pcall(function() return animator:LoadAnimation(a) end)
+	if ok and track then
+		track.Looped = true
+		track:Play()
+		currentTrack = track
+	end
+end
+local function emote(name)
+	local hum = getHum()
+	if not hum then return end
+	stopAnim()
+	local ok = pcall(function() hum:PlayEmote(name) end)
+	if not ok then notify("Emote indisponível neste jogo") end
+end
+
+local auraFolder, auraParts = nil, {}
+local function setAura(on)
+	if auraFolder then auraFolder:Destroy() auraFolder = nil auraParts = {} end
+	if not on then return end
+	auraFolder = Instance.new("Folder")
+	auraFolder.Name = "AuraFx"
+	auraFolder.Parent = workspace
+	for i = 1, 8 do
+		local p = Instance.new("Part")
+		p.Shape = Enum.PartType.Ball
+		p.Size = Vector3.new(0.7, 0.7, 0.7)
+		p.Material = Enum.Material.Neon
+		p.Anchored, p.CanCollide, p.CanQuery, p.CanTouch = true, false, false, false
+		p.Parent = auraFolder
+		auraParts[i] = p
+	end
+end
+local shieldPart
+local function setShield(on)
+	if shieldPart then shieldPart:Destroy() shieldPart = nil end
+	if not on then return end
+	shieldPart = Instance.new("Part")
+	shieldPart.Shape = Enum.PartType.Ball
+	shieldPart.Size = Vector3.new(10, 10, 10)
+	shieldPart.Material = Enum.Material.ForceField
+	shieldPart.Color = tint(menuColor)
+	shieldPart.Transparency = 0.5
+	shieldPart.Anchored, shieldPart.CanCollide, shieldPart.CanQuery, shieldPart.CanTouch = true, false, false, false
+	shieldPart.Parent = workspace
+end
+
+-- ================= FUNÇÕES: MUNDO =================
+local lightOrig
+local function setFullbright(on)
+	if on then
+		lightOrig = lightOrig or {Lighting.Brightness, Lighting.ClockTime, Lighting.GlobalShadows, Lighting.Ambient}
+		Lighting.Brightness, Lighting.ClockTime, Lighting.GlobalShadows = 2, 14, false
+		Lighting.Ambient = Color3.new(1, 1, 1)
+	elseif lightOrig then
+		Lighting.Brightness, Lighting.ClockTime, Lighting.GlobalShadows, Lighting.Ambient = table.unpack(lightOrig)
+		lightOrig = nil
+	end
+end
+
+local crosshair = Instance.new("Frame")
+crosshair.Size = UDim2.new(0, 6, 0, 6)
+crosshair.AnchorPoint = Vector2.new(0.5, 0.5)
+crosshair.Position = UDim2.new(0.5, 0, 0.5, 0)
+crosshair.BackgroundColor3 = Color3.new(1, 1, 1)
+crosshair.Visible = false
+crosshair.Parent = gui
+corner(crosshair, 1, true)
+
+-- ================= PROTECAO =================
+state.hidePlayers, state.autoFlee, state.fleeDist = false, false, 15
+local safeZone = nil -- {x, y, z, place}
+
+local function saveSafeZone()
+	local root = getRoot()
+	if not root then return end
+	local pos = root.Position
+	safeZone = {x = pos.X, y = pos.Y, z = pos.Z, place = game.PlaceId}
+	notify(T("zone_saved"))
+end
+local function goSafeZone(silent)
+	if safeZone and safeZone.place == game.PlaceId then
+		local root = getRoot()
+		if root then
+			root.AssemblyLinearVelocity = Vector3.zero
+			root.CFrame = CFrame.new(safeZone.x, safeZone.y + 3, safeZone.z)
+			if not silent then notify(T("zone_go")) end
+		end
+	else
+		notify(T("zone_none"))
+	end
+end
+
+local function applyHide(on)
+	for _, p in ipairs(Players:GetPlayers()) do
+		if p ~= player and p.Character then
+			for _, d in ipairs(p.Character:GetDescendants()) do
+				if d:IsA("BasePart") then d.LocalTransparencyModifier = on and 1 or 0 end
+			end
+		end
+	end
+end
+task.spawn(function()
+	while true do
+		task.wait(1)
+		if state.hidePlayers then pcall(applyHide, true) end
+	end
+end)
+
+local lastFlee = 0
+task.spawn(function()
+	while true do
+		task.wait(0.25)
+		if state.autoFlee and safeZone and safeZone.place == game.PlaceId then
+			local root = getRoot()
+			if root and os.clock() - lastFlee > 3 then
+				for _, p in ipairs(Players:GetPlayers()) do
+					local r = p ~= player and p.Character and p.Character:FindFirstChild("HumanoidRootPart")
+					if r and (r.Position - root.Position).Magnitude <= state.fleeDist then
+						lastFlee = os.clock()
+						goSafeZone(true)
+						notify(T("fled") .. p.DisplayName)
+						break
+					end
+				end
+			end
+		end
+	end
+end)
+
+local specIdx = 0
+local function stopSpectate()
+	local h = getHum()
+	if camera and h then camera.CameraSubject = h end
+end
+local function nextSpectate()
+	if not camera then return end
+	local list = {}
+	for _, p in ipairs(Players:GetPlayers()) do
+		if p ~= player and p.Character and p.Character:FindFirstChildOfClass("Humanoid") then
+			table.insert(list, p)
+		end
+	end
+	if #list == 0 then notify(T("spec_none")) return end
+	specIdx = specIdx % #list + 1
+	local target = list[specIdx]
+	camera.CameraSubject = target.Character:FindFirstChildOfClass("Humanoid")
+	notify(T("spec_now") .. target.DisplayName)
+end
+
+-- ================= SALVAR / CARREGAR =================
+local FILE = "AuraHub_V5.json"
+local cfgKeys = {"speed", "jump", "flySpeed", "cflySpeed", "metroSpeed", "fov", "cps", "auraMode", "menuWidth", "fleeDist"}
+local function c2t(c) return {math.floor(c.R * 255 + 0.5), math.floor(c.G * 255 + 0.5), math.floor(c.B * 255 + 0.5)} end
+local function t2c(a) return Color3.fromRGB(a[1], a[2], a[3]) end
+
+local function collectConfig()
+	local d = {lang = LANG, name = scriptName, image = imageId, menu = c2t(menuColor), button = c2t(toggleColor), size = state.menuScale, key = unlocked and KEY or nil, zone = safeZone, nums = {}}
+	for _, k in ipairs(cfgKeys) do d.nums[k] = state[k] end
+	return HttpService:JSONEncode(d)
+end
+
+local function applyConfig(json)
+	local ok, d = pcall(function() return HttpService:JSONDecode(json) end)
+	if not (ok and type(d) == "table") then return false end
+	if type(d.nums) == "table" then
+		for _, k in ipairs(cfgKeys) do
+			if type(d.nums[k]) == "number" then state[k] = d.nums[k] end
+		end
+	end
+	for _, e in ipairs(numBoxes) do e[1].Text = tostring(state[e[2]]) end
+	setMenuWidth(state.menuWidth)
+	if camera then camera.FieldOfView = state.fov end
+	if langIdx[d.lang] then LANG = d.lang end
+	if type(d.name) == "string" then
+		scriptName = d.name
+		title.Text = scriptName
+	end
+	if type(d.menu) == "table" then setMenuColor(t2c(d.menu)) end
+	if type(d.button) == "table" then setToggleColor(t2c(d.button)) end
+	if type(d.size) == "number" then setMenuScale(math.clamp(d.size, 0.5, 1.5)) end
+	refreshLang()
+	if d.image then task.spawn(loadToggleImage, d.image) else showCat() end
+	if type(d.zone) == "table" and type(d.zone.x) == "number" and type(d.zone.y) == "number" and type(d.zone.z) == "number" then
+		safeZone = {x = d.zone.x, y = d.zone.y, z = d.zone.z, place = d.zone.place}
+	end
+	if type(d.key) == "string" and d.key:lower() == KEY then unlockMenu() end
+	return true
+end
+
+local function storeWrite(json)
+	if writefile and pcall(writefile, FILE, json) then return "arquivo" end
+	local rf = ReplicatedStorage:FindFirstChild("AuraHubSave")
+	if rf then
+		local ok, res = pcall(function() return rf:InvokeServer("save", json) end)
+		if ok and res then return "servidor" end
+	end
+	return nil
+end
+local function storeRead()
+	if readfile and isfile then
+		local ok, d = pcall(function() if isfile(FILE) then return readfile(FILE) end end)
+		if ok and d then return d end
+	end
+	local rf = ReplicatedStorage:WaitForChild("AuraHubSave", 3)
+	if rf then
+		local ok, res = pcall(function() return rf:InvokeServer("load") end)
+		if ok and type(res) == "string" then return res end
+	end
+	return nil
+end
+local function storeDelete()
+	if delfile and isfile then pcall(function() if isfile(FILE) then delfile(FILE) end end) end
+	local rf = ReplicatedStorage:FindFirstChild("AuraHubSave")
+	if rf then pcall(function() rf:InvokeServer("delete") end) end
+end
+
+-- ================= ABA: NOVIDADES =================
+newPage("t_news")
+header("h_news")
+note("n_news")
+
+-- ================= ABA: MOVER =================
+newPage("t_move")
+header("h_move")
+toggle("speedOn", function(on)
+	if not on then local h = getHum() if h then h.WalkSpeed = 16 end end
+end)
+toggle("jumpOn", function(on)
+	if not on then local h = getHum() if h then h.JumpPower = 50 end end
+end)
+toggle("noclip")
+toggle("infJump")
+toggle("spin")
+button("reset", function()
+	local c = player.Character
+	if c then c:BreakJoints() end
+end)
+button("rejoin", function()
+	notify(T("rejoining"))
+	local ok = pcall(function()
+		if #Players:GetPlayers() <= 1 then
+			TeleportService:Teleport(game.PlaceId, player)
+		else
+			TeleportService:TeleportToPlaceInstance(game.PlaceId, game.JobId, player)
+		end
+	end)
+	if not ok then notify(T("rejoinfail")) end
+end)
+
+-- ================= ABA: VOAR =================
+newPage("t_fly")
+header("h_fly")
+toggle("fly", exclusiveFly({"cfly", "metro", "swim"}, true))
+toggle("cfly", exclusiveFly({"fly", "metro", "swim"}, false))
+toggle("metro", exclusiveFly({"fly", "cfly", "swim"}, true))
+toggle("swim", function(on)
+	local h = getHum()
+	if on then
+		for _, k in ipairs({"fly", "cfly", "metro"}) do
+			if state[k] then applyToggle(k, false) end
+		end
+		workspace.Gravity = 0
+		if h then
+			h:SetStateEnabled(Enum.HumanoidStateType.Swimming, true)
+			h:ChangeState(Enum.HumanoidStateType.Swimming)
+		end
+	else
+		workspace.Gravity = baseGravity
+		if h then h:ChangeState(Enum.HumanoidStateType.GettingUp) end
+	end
+end)
+toggle("carpet", function(on)
+	if carpet then carpet:Destroy() carpet = nil end
+	if on then
+		local root = getRoot()
+		if not root then return end
+		carpet = Instance.new("Part")
+		carpet.Name = "AuraCarpet"
+		carpet.Size = Vector3.new(7, 0.5, 7)
+		carpet.Anchored = true
+		carpet.Material = Enum.Material.Neon
+		carpet.Color = menuColor
+		carpet.Transparency = 0.3
+		carpetY = root.Position.Y - 3.2
+		carpet.CFrame = CFrame.new(root.Position.X, carpetY, root.Position.Z)
+		carpet.Parent = workspace
+	end
+end)
+button("sit", function() local h = getHum() if h then h.Sit = true end end)
+note("n_fly")
+
+vertFrame = Instance.new("Frame")
+vertFrame.Size = UDim2.new(0, 52, 0, 108)
+vertFrame.Position = UDim2.new(1, -66, 0.5, -54)
+vertFrame.BackgroundTransparency = 1
+vertFrame.Visible = false
+vertFrame.Parent = gui
+local function vertBtn(txt, y, setter)
+	local b = Instance.new("TextButton")
+	b.Size = UDim2.new(1, 0, 0, 50)
+	b.Position = UDim2.new(0, 0, 0, y)
+	b.BackgroundColor3 = shade(menuColor, 0.45)
+	b.TextColor3 = Color3.new(1, 1, 1)
+	b.Font = Enum.Font.GothamBlack
+	b.TextSize = 16
+	b.Text = txt
+	b.Parent = vertFrame
+	corner(b, 10)
+	table.insert(reg.buttons, b)
+	local function isPress(i)
+		return i.UserInputType == Enum.UserInputType.MouseButton1 or i.UserInputType == Enum.UserInputType.Touch
+	end
+	b.InputBegan:Connect(function(i) if isPress(i) then setter(true) end end)
+	b.InputEnded:Connect(function(i) if isPress(i) then setter(false) end end)
+end
+vertBtn("UP", 0, function(v) vertUp = v end)
+vertBtn("DN", 58, function(v) vertDown = v end)
+
+-- ================= ABA: VISUAL =================
+newPage("t_vis")
+header("h_vis")
+toggle("invis", setInvisible)
+toggle("headless", setHeadless)
+toggle("korblox", setKorblox)
+toggle("btools", setBtools)
+note("n_vis")
+
+-- ================= ABA: TOOLS =================
+newPage("t_tools")
+header("h_tools")
+toggle("tptool", setTpTool)
+toggle("autoclick")
+numInput("l_cps", "cps", 1, 30)
+
+-- ================= ABA: MUNDO =================
+newPage("t_world")
+header("h_world")
+button("day", function() Lighting.ClockTime = 14 end)
+button("night", function() Lighting.ClockTime = 0 end)
+toggle("fullbright", setFullbright)
+toggle("antiAfk")
+toggle("antiVoid")
+toggle("antiFling")
+toggle("antiNick", function(on)
+	if not on then
+		for _, p in ipairs(Players:GetPlayers()) do
+			local c = p.Character
+			local h = c and c:FindFirstChildOfClass("Humanoid")
+			if h then h.DisplayDistanceType = Enum.HumanoidDisplayDistanceType.Viewer end
+		end
+	end
+end)
+toggle("shiftlock", function(on)
+	crosshair.Visible = on
+	if not on then
+		UIS.MouseBehavior = Enum.MouseBehavior.Default
+		local h = getHum()
+		if h then h.AutoRotate = true h.CameraOffset = Vector3.zero end
+	end
+end)
+numInput("l_fov", "fov", 30, 120, function(v) if camera then camera.FieldOfView = v end end)
+header("h_safe")
+button("savezone", saveSafeZone)
+button("gozone", function() goSafeZone(false) end)
+toggle("autoFlee")
+numInput("l_flee", "fleeDist", 5, 100)
+header("h_protect")
+toggle("hidePlayers", applyHide)
+button("spec_next", nextSpectate)
+button("spec_stop", stopSpectate)
+
+-- ================= ABA: ANIM =================
+newPage("t_anim")
+header("h_anim")
+toggle("dog", setDog)
+button("em_hello", function() emote("wave") end)
+button("em_soft", function() emote("dance2") end)
+button("em_dance", function() emote("dance") end)
+local animBox = input("l_animid", "", function() end, true)
+button("playanim", function() playAnimId(animBox.Text) end)
+button("em_stop", stopAnim)
+toggle("aura", setAura)
+button("m_ring", function() state.auraMode = 1 end)
+button("m_spiral", function() state.auraMode = 2 end)
+button("m_pulse", function() state.auraMode = 3 end)
+toggle("shield", setShield)
+
+-- ================= ABA: CONFIG =================
+newPage("t_cfg")
+header("h_cfg")
+numInput("l_fly", "flySpeed", 0, 500)
+numInput("l_cfly", "cflySpeed", 0, 500)
+numInput("l_speed", "speed", 0, 500)
+numInput("l_metro", "metroSpeed", 0, 500)
+header("h_size")
+do
+	local sizes = {{"sz_xs", 0.65}, {"sz_s", 0.82}, {"sz_m", 1}, {"sz_l", 1.25}}
+	for _, sz in ipairs(sizes) do
+		button(sz[1], function() setMenuScale(sz[2]) end)
+	end
+end
+header("h_width")
+do
+	local widths = {{"w_xs", 230}, {"w_s", 300}, {"w_m", 380}, {"w_l", 460}}
+	for _, wd in ipairs(widths) do
+		button(wd[1], function() setMenuWidth(wd[2]) end)
+	end
+end
+numInput("l_width", "menuWidth", 200, 600, setMenuWidth)
+header("h_lang")
+do
+	local langs = {{"pt", "Português (Brasil)"}, {"en", "English (US)"}, {"es", "Español"}}
+	for _, lg in ipairs(langs) do
+		local b = Instance.new("TextButton")
+		b.Size = UDim2.new(1, 0, 0, 32)
+		b.BackgroundColor3 = shade(menuColor, 0.45)
+		b.TextColor3 = Color3.new(1, 1, 1)
+		b.Font = Enum.Font.GothamBold
+		b.TextSize = 14
+		b.Text = lg[2]
+		b.Parent = cur
+		corner(b, 6)
+		table.insert(reg.buttons, b)
+		b.MouseButton1Click:Connect(function() LANG = lg[1] refreshLang() end)
+	end
+end
+header("h_name")
+for _, nm in ipairs(scriptNames) do
+	local b = Instance.new("TextButton")
+	b.Size = UDim2.new(1, 0, 0, 32)
+	b.BackgroundColor3 = shade(menuColor, 0.45)
+	b.TextColor3 = Color3.new(1, 1, 1)
+	b.Font = Enum.Font.GothamBold
+	b.TextSize = 14
+	b.Text = nm
+	b.Parent = cur
+	corner(b, 6)
+	table.insert(reg.buttons, b)
+	b.MouseButton1Click:Connect(function()
+		scriptName = nm
+		title.Text = nm
+	end)
+end
+header("h_color")
+swatchRow(function(c) setMenuColor(c) end)
+header("h_tcolor")
+swatchRow(function(c) setToggleColor(c) end)
+header("h_img")
+local imgBox = input("l_imgid", "", function() end, true)
+button("applyimg", function()
+	task.spawn(function()
+		notify(loadToggleImage(imgBox.Text) and T("imgok") or T("imgfail"))
+	end)
+end)
+button("catreset", function() imgToken += 1 showCat() end)
+header("h_save")
+button("saveCfg", function()
+	local where = storeWrite(collectConfig())
+	notify(where and (T("saved") .. where) or T("nosave"))
+end)
+button("loadCfg", function()
+	task.spawn(function()
+		local d = storeRead()
+		notify((d and applyConfig(d)) and T("loaded") or T("noload"))
+	end)
+end)
+button("delCfg", function() storeDelete() notify(T("deleted")) end)
+note("n_save")
+
+showPage("t_news")
+
+-- ================= TELA DA KEY =================
+main.Visible = false
+toggleBtn.Visible = false
+
+local keyFrame = Instance.new("Frame")
+keyFrame.Size = UDim2.new(0, 290, 0, 215)
+keyFrame.Position = UDim2.new(0.5, -145, 0.5, -107)
+keyFrame.BackgroundColor3 = shade(menuColor, 0.9)
+keyFrame.BorderSizePixel = 0
+keyFrame.Active = true
+keyFrame.Parent = gui
+corner(keyFrame, 12)
+local ksk = Instance.new("UIStroke")
+ksk.Color = menuColor
+ksk.Thickness = 2
+ksk.Parent = keyFrame
+makeDraggable(keyFrame)
+
+local kTitle = Instance.new("TextLabel")
+kTitle.Size = UDim2.new(1, 0, 0, 30)
+kTitle.Position = UDim2.new(0, 0, 0, 10)
+kTitle.BackgroundTransparency = 1
+kTitle.TextColor3 = tint(menuColor)
+kTitle.Font = Enum.Font.GothamBlack
+kTitle.TextSize = 18
+kTitle.Text = T("k_title")
+kTitle.Parent = keyFrame
+
+local kBox = Instance.new("TextBox")
+kBox.Size = UDim2.new(1, -30, 0, 34)
+kBox.Position = UDim2.new(0, 15, 0, 52)
+kBox.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+kBox.TextColor3 = Color3.new(1, 1, 1)
+kBox.PlaceholderText = T("k_ph")
+kBox.PlaceholderColor3 = Color3.fromRGB(140, 140, 140)
+kBox.Font = Enum.Font.Gotham
+kBox.TextSize = 14
+kBox.Text = ""
+kBox.ClearTextOnFocus = false
+kBox.Parent = keyFrame
+corner(kBox, 6)
+
+local function keyButton(textKey, y)
+	local b = Instance.new("TextButton")
+	b.Size = UDim2.new(1, -30, 0, 34)
+	b.Position = UDim2.new(0, 15, 0, y)
+	b.BackgroundColor3 = shade(menuColor, 0.3)
+	b.TextColor3 = Color3.new(1, 1, 1)
+	b.Font = Enum.Font.GothamBold
+	b.TextSize = 14
+	b.Text = T(textKey)
+	b.Parent = keyFrame
+	corner(b, 6)
+	return b
+end
+local kVerify = keyButton("k_check", 96)
+local kGet = keyButton("k_get", 138)
+
+local kLink = Instance.new("TextBox")
+kLink.Size = UDim2.new(1, -30, 0, 28)
+kLink.Position = UDim2.new(0, 15, 0, 180)
+kLink.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+kLink.TextColor3 = Color3.fromRGB(200, 200, 200)
+kLink.Font = Enum.Font.Gotham
+kLink.TextSize = 11
+kLink.Text = KEY_LINK
+kLink.TextEditable = false
+kLink.ClearTextOnFocus = false
+kLink.Visible = false
+kLink.Parent = keyFrame
+corner(kLink, 6)
+
+unlockMenu = function()
+	if unlocked then return end
+	unlocked = true
+	keyFrame.Visible = false
+	main.Visible = true
+	toggleBtn.Visible = true
+	notify(T("k_ok"))
+end
+
+kVerify.MouseButton1Click:Connect(function()
+	local typed = (kBox.Text:gsub("%s+", "")):lower()
+	if typed == KEY then unlockMenu() else notify(T("k_bad")) end
+end)
+kGet.MouseButton1Click:Connect(function()
+	local copied = false
+	if setclipboard then
+		copied = pcall(setclipboard, KEY_LINK)
+	elseif toclipboard then
+		copied = pcall(toclipboard, KEY_LINK)
+	end
+	if copied then
+		notify(T("k_copied"))
+	else
+		kLink.Visible = true
+		notify(T("k_manual"))
+	end
+end)
+
+-- ================= LOOPS =================
+local lastSafe, clickAcc = nil, 0
+
+RunService.Heartbeat:Connect(function(dt)
+	local hum, root = getHum(), getRoot()
+	if not (hum and root and camera) then return end
+
+	if state.speedOn then hum.WalkSpeed = state.speed end
+	if state.jumpOn then hum.UseJumpPower = true hum.JumpPower = state.jump end
+	if state.spin and not (state.fly or state.cfly or state.metro) then
+		root.CFrame = root.CFrame * CFrame.Angles(0, math.rad(25), 0)
+	end
+
+	if state.fly and flyBV then
+		flyBV.Velocity = flyDir(hum) * state.flySpeed
+		flyBG.CFrame = camera.CFrame
+	elseif state.metro and flyBV then
+		flyBV.Velocity = flyDir(hum) * state.metroSpeed
+		flyBG.CFrame = CFrame.lookAt(root.Position, root.Position + camera.CFrame.LookVector) * CFrame.Angles(math.rad(-90), 0, 0)
+	elseif state.cfly then
+		root.AssemblyLinearVelocity = Vector3.zero
+		root.CFrame = root.CFrame + flyDir(hum) * state.cflySpeed * dt
+	end
+
+	if carpet then
+		if vertUp or keyDown(Enum.KeyCode.E) then carpetY += 25 * dt end
+		if vertDown or keyDown(Enum.KeyCode.Q) then carpetY -= 25 * dt end
+		carpet.CFrame = CFrame.new(root.Position.X, carpetY, root.Position.Z)
+	end
+	vertFrame.Visible = UIS.TouchEnabled and (state.fly or state.cfly or state.metro or carpet ~= nil)
+
+	-- anti void
+	if state.antiVoid then
+		if hum.FloorMaterial ~= Enum.Material.Air then lastSafe = root.Position end
+		if lastSafe and root.Position.Y < workspace.FallenPartsDestroyHeight + 60 then
+			root.AssemblyLinearVelocity = Vector3.zero
+			root.CFrame = CFrame.new(lastSafe + Vector3.new(0, 5, 0))
+		end
+	end
+
+	-- anti fling (defensivo)
+	if state.antiFling then
+		if root.AssemblyLinearVelocity.Magnitude > 150 and not (state.fly or state.metro or state.cfly or state.speedOn) then
+			root.AssemblyLinearVelocity = Vector3.zero
+			root.AssemblyAngularVelocity = Vector3.zero
+		end
+		for _, p in ipairs(Players:GetPlayers()) do
+			if p ~= player and p.Character then
+				for _, d in ipairs(p.Character:GetChildren()) do
+					if d:IsA("BasePart") then d.CanCollide = false end
+				end
+			end
+		end
+	end
+
+	-- anti nick
+	if state.antiNick then
+		for _, p in ipairs(Players:GetPlayers()) do
+			local h = p.Character and p.Character:FindFirstChildOfClass("Humanoid")
+			if h then h.DisplayDistanceType = Enum.HumanoidDisplayDistanceType.None end
+		end
+	end
+
+	-- auto click
+	if state.autoclick then
+		clickAcc += dt
+		local interval = 1 / state.cps
+		if clickAcc >= interval then
+			clickAcc = 0
+			local tool = player.Character and player.Character:FindFirstChildOfClass("Tool")
+			if tool then pcall(function() tool:Activate() end) end
+		end
+	end
+end)
+
+RunService.Stepped:Connect(function()
+	if state.noclip and player.Character then
+		for _, d in ipairs(player.Character:GetDescendants()) do
+			if d:IsA("BasePart") then d.CanCollide = false end
+		end
+	end
+end)
+
+RunService.RenderStepped:Connect(function()
+	local root = getRoot()
+	local tm = os.clock()
+
+	if state.shiftlock and root and camera then
+		local hum = getHum()
+		UIS.MouseBehavior = Enum.MouseBehavior.LockCenter
+		if hum then hum.CameraOffset = Vector3.new(1.7, 0, 0) end
+		if hum and not (state.fly or state.metro or state.cfly or state.dog) then
+			hum.AutoRotate = false
+			local look = camera.CFrame.LookVector
+			root.CFrame = CFrame.new(root.Position, root.Position + Vector3.new(look.X, 0, look.Z))
+		end
+	end
+
+	if auraFolder and root then
+		local n = #auraParts
+		for i, p in ipairs(auraParts) do
+			local a = tm * 2 + (i / n) * math.pi * 2
+			local off
+			if state.auraMode == 1 then
+				off = Vector3.new(math.cos(a) * 4, 0, math.sin(a) * 4)
+			elseif state.auraMode == 2 then
+				off = Vector3.new(math.cos(a) * 3, ((tm * 2 + i) % 6) - 3, math.sin(a) * 3)
+			else
+				local r = 3 + math.sin(tm * 3) * 1.5
+				off = Vector3.new(math.cos(a) * r, math.sin(a * 2) * 1.5, math.sin(a) * r)
+			end
+			p.Position = root.Position + off
+			p.Color = Color3.fromHSV((tm * 0.3 + i / n) % 1, 1, 1)
+		end
+	end
+	if shieldPart and root then shieldPart.Position = root.Position end
+end)
+
+UIS.JumpRequest:Connect(function()
+	if state.infJump then
+		local h = getHum()
+		if h then h:ChangeState(Enum.HumanoidStateType.Jumping) end
+	end
+end)
+
+player.Idled:Connect(function()
+	if not state.antiAfk then return end
+	local vu = game:GetService("VirtualUser")
+	vu:CaptureController()
+	vu:ClickButton2(Vector2.new())
+end)
+
+-- respawn: desliga o que depende do corpo e reaplica os visuais
+player.CharacterAdded:Connect(function(char)
+	char:WaitForChild("HumanoidRootPart", 10)
+	for _, k in ipairs({"fly", "cfly", "metro", "swim", "dog", "carpet"}) do
+		if state[k] then applyToggle(k, false) end
+	end
+	task.wait(1)
+	for _, k in ipairs({"invis", "headless", "korblox", "aura", "shield", "btools", "tptool"}) do
+		if state[k] and toggles[k] then pcall(toggles[k].cb, true) end
+	end
+end)
+
+task.spawn(function()
+	local ok, err = pcall(function()
+		local d = storeRead()
+		if d then applyConfig(d) end
+	end)
+	if not ok then warn("[TOBI HUB] erro ao carregar config: " .. tostring(err)) end
+end)
+
+print("[TOBI HUB] carregado")
+notify(scriptName .. " carregado (RightShift)")
+
+]======]
+TOBI_EMBEDDED_SOURCES.R6 = [=====[
+-- Tobi Hub | R6: converte o seu personagem para R6 (visual, só no seu cliente)
+function oof()
+game:GetObjects("rbxassetid://1561389244")[1].Parent=game.Workspace.Terrain
+local c = game.Workspace.Terrain:FindFirstChildOfClass("Model"):Clone()
+c.Parent = game.Workspace
+c:MoveTo(game.Players.LocalPlayer.Character.HumanoidRootPart.Position)
+game.Workspace.Terrain:FindFirstChildOfClass("Model"):remove()
+c.Name = game.Players.LocalPlayer.Name
+game.Players.LocalPlayer.Character = c
+game.Workspace.CurrentCamera.CameraSubject = c:FindFirstChildOfClass("Humanoid")
+
+local Figure = game.Players.LocalPlayer.Character
+local Torso = Figure:WaitForChild("Torso")
+local RightShoulder = Torso:WaitForChild("Right Shoulder")
+local LeftShoulder = Torso:WaitForChild("Left Shoulder")
+local RightHip = Torso:WaitForChild("Right Hip")
+local LeftHip = Torso:WaitForChild("Left Hip")
+local Neck = Torso:WaitForChild("Neck")
+local Humanoid = Figure:WaitForChild("Humanoid")
+local pose = "Standing"
+
+local currentAnim = ""
+local currentAnimInstance = nil
+local currentAnimTrack = nil
+local currentAnimKeyframeHandler = nil
+local currentAnimSpeed = 1.0
+local animTable = {}
+local animNames = {
+idle = {
+{ id = "http://www.roblox.com/asset/?id=180435571", weight = 9 },
+{ id = "http://www.roblox.com/asset/?id=180435792", weight = 1 }
+},
+walk = {
+{ id = "http://www.roblox.com/asset/?id=180426354", weight = 10 }
+},
+run = {
+{ id = "run.xml", weight = 10 }
+},
+jump = {
+{ id = "http://www.roblox.com/asset/?id=125750702", weight = 10 }
+},
+fall = {
+{ id = "http://www.roblox.com/asset/?id=180436148", weight = 10 }
+},
+climb = {
+{ id = "http://www.roblox.com/asset/?id=180436334", weight = 10 }
+},
+sit = {
+{ id = "http://www.roblox.com/asset/?id=178130996", weight = 10 }
+},
+toolnone = {
+{ id = "http://www.roblox.com/asset/?id=182393478", weight = 10 }
+},
+toolslash = {
+{ id = "http://www.roblox.com/asset/?id=129967390", weight = 10 }
+-- { id = "slash.xml", weight = 10 }
+},
+toollunge = {
+{ id = "http://www.roblox.com/asset/?id=129967478", weight = 10 }
+},
+wave = {
+{ id = "http://www.roblox.com/asset/?id=128777973", weight = 10 }
+},
+point = {
+{ id = "http://www.roblox.com/asset/?id=128853357", weight = 10 }
+},
+dance1 = {
+{ id = "http://www.roblox.com/asset/?id=182435998", weight = 10 },
+{ id = "http://www.roblox.com/asset/?id=182491037", weight = 10 },
+{ id = "http://www.roblox.com/asset/?id=182491065", weight = 10 }
+},
+dance2 = {
+{ id = "http://www.roblox.com/asset/?id=182436842", weight = 10 },
+{ id = "http://www.roblox.com/asset/?id=182491248", weight = 10 },
+{ id = "http://www.roblox.com/asset/?id=182491277", weight = 10 }
+},
+dance3 = {
+{ id = "http://www.roblox.com/asset/?id=182436935", weight = 10 },
+{ id = "http://www.roblox.com/asset/?id=182491368", weight = 10 },
+{ id = "http://www.roblox.com/asset/?id=182491423", weight = 10 }
+},
+laugh = {
+{ id = "http://www.roblox.com/asset/?id=129423131", weight = 10 }
+},
+cheer = {
+{ id = "http://www.roblox.com/asset/?id=129423030", weight = 10 }
+},
+}
+local dances = {"dance1", "dance2", "dance3"}
+
+-- Existance in this list signifies that it is an emote, the value indicates if it is a looping emote
+local emoteNames = { wave = false, point = false, dance1 = true, dance2 = true, dance3 =
+true, laugh = false, cheer = false}
+
+function configureAnimationSet(name, fileList)
+if (animTable[name] ~= nil) then
+for _, connection in pairs(animTable[name].connections) do
+connection:disconnect()
+end
+end
+animTable[name] = {}
+animTable[name].count = 0
+animTable[name].totalWeight = 0
+animTable[name].connections = {}
+
+-- check for config values
+local config = game.Players.LocalPlayer.Character.Animate:FindFirstChild(name)
+if (config ~= nil) then
+-- print("Loading anims " .. name)
+table.insert(animTable[name].connections, config.ChildAdded:connect(function(child)
+configureAnimationSet(name, fileList) end))
+table.insert(animTable[name].connections, config.ChildRemoved:connect(function(child)
+configureAnimationSet(name, fileList) end))
+local idx = 1
+for _, childPart in pairs(config:GetChildren()) do
+if (childPart:IsA("Animation")) then
+table.insert(animTable[name].connections, childPart.Changed:connect(function(property)
+configureAnimationSet(name, fileList) end))
+animTable[name][idx] = {}
+animTable[name][idx].anim = childPart
+local weightObject = childPart:FindFirstChild("Weight")
+if (weightObject == nil) then
+animTable[name][idx].weight = 1
+else
+animTable[name][idx].weight = weightObject.Value
+end
+animTable[name].count = animTable[name].count + 1
+animTable[name].totalWeight = animTable[name].totalWeight + animTable[name][idx].weight
+-- print(name .. " [" .. idx .. "] " .. animTable[name][idx].anim.AnimationId .. " (" .. animTable[name][idx].weight .. ")")
+idx = idx + 1
+end
+end
+end
+
+-- fallback to defaults
+if (animTable[name].count <= 0) then
+for idx, anim in pairs(fileList) do
+animTable[name][idx] = {}
+animTable[name][idx].anim = Instance.new("Animation")
+animTable[name][idx].anim.Name = name
+animTable[name][idx].anim.AnimationId = anim.id
+animTable[name][idx].weight = anim.weight
+animTable[name].count = animTable[name].count + 1
+animTable[name].totalWeight = animTable[name].totalWeight + anim.weight
+-- print(name .. " [" .. idx .. "] " .. anim.id .. " (" .. anim.weight .. ")")
+end
+end
+end
+
+-- Setup animation objects
+function scriptChildModified(child)
+local fileList = animNames[child.Name]
+if (fileList ~= nil) then
+configureAnimationSet(child.Name, fileList)
+end
+end
+
+game.Players.LocalPlayer.Character.Animate.ChildAdded:connect(scriptChildModified)
+game.Players.LocalPlayer.Character.Animate.ChildRemoved:connect(scriptChildModified)
+
+
+for name, fileList in pairs(animNames) do
+configureAnimationSet(name, fileList)
+end
+
+-- ANIMATION
+
+-- declarations
+local toolAnim = "None"
+local toolAnimTime = 0
+
+local jumpAnimTime = 0
+local jumpAnimDuration = 0.3
+
+local toolTransitionTime = 0.1
+local fallTransitionTime = 0.3
+local jumpMaxLimbVelocity = 0.75
+
+-- functions
+
+function stopAllAnimations()
+local oldAnim = currentAnim
+
+-- return to idle if finishing an emote
+if (emoteNames[oldAnim] ~= nil and emoteNames[oldAnim] == false) then
+oldAnim = "idle"
+end
+
+currentAnim = ""
+currentAnimInstance = nil
+if (currentAnimKeyframeHandler ~= nil) then
+currentAnimKeyframeHandler:disconnect()
+end
+
+if (currentAnimTrack ~= nil) then
+currentAnimTrack:Stop()
+currentAnimTrack:Destroy()
+currentAnimTrack = nil
+end
+return oldAnim
+end
+
+function setAnimationSpeed(speed)
+if speed ~= currentAnimSpeed then
+currentAnimSpeed = speed
+currentAnimTrack:AdjustSpeed(currentAnimSpeed)
+end
+end
+
+function keyFrameReachedFunc(frameName)
+if (frameName == "End") then
+
+local repeatAnim = currentAnim
+-- return to idle if finishing an emote
+if (emoteNames[repeatAnim] ~= nil and emoteNames[repeatAnim] == false) then
+repeatAnim = "idle"
+end
+
+local animSpeed = currentAnimSpeed
+playAnimation(repeatAnim, 0.0, Humanoid)
+setAnimationSpeed(animSpeed)
+end
+end
+
+-- Preload animations
+function playAnimation(animName, transitionTime, humanoid)
+
+local roll = math.random(1, animTable[animName].totalWeight)
+local origRoll = roll
+local idx = 1
+while (roll > animTable[animName][idx].weight) do
+roll = roll - animTable[animName][idx].weight
+idx = idx + 1
+end
+-- print(animName .. " " .. idx .. " [" .. origRoll .. "]")
+local anim = animTable[animName][idx].anim
+
+-- switch animation
+if (anim ~= currentAnimInstance) then
+
+if (currentAnimTrack ~= nil) then
+currentAnimTrack:Stop(transitionTime)
+currentAnimTrack:Destroy()
+end
+
+currentAnimSpeed = 1.0
+
+-- load it to the humanoid; get AnimationTrack
+currentAnimTrack = humanoid:LoadAnimation(anim)
+currentAnimTrack.Priority = Enum.AnimationPriority.Core
+
+-- play the animation
+currentAnimTrack:Play(transitionTime)
+currentAnim = animName
+currentAnimInstance = anim
+
+-- set up keyframe name triggers
+if (currentAnimKeyframeHandler ~= nil) then
+currentAnimKeyframeHandler:disconnect()
+end
+currentAnimKeyframeHandler = currentAnimTrack.KeyframeReached:connect(keyFrameReachedFunc)
+
+end
+
+end
+
+------------------------------------------------------------------------------------------
+------------------------------------------------------------------------------------------
+
+local toolAnimName = ""
+local toolAnimTrack = nil
+local toolAnimInstance = nil
+local currentToolAnimKeyframeHandler = nil
+
+function toolKeyFrameReachedFunc(frameName)
+if (frameName == "End") then
+-- print("Keyframe : ".. frameName)
+playToolAnimation(toolAnimName, 0.0, Humanoid)
+end
+end
+
+
+function playToolAnimation(animName, transitionTime, humanoid, priority)
+
+local roll = math.random(1, animTable[animName].totalWeight)
+local origRoll = roll
+local idx = 1
+while (roll > animTable[animName][idx].weight) do
+roll = roll - animTable[animName][idx].weight
+idx = idx + 1
+end
+-- print(animName .. " * " .. idx .. " [" .. origRoll .. "]")
+local anim = animTable[animName][idx].anim
+
+if (toolAnimInstance ~= anim) then
+
+if (toolAnimTrack ~= nil) then
+toolAnimTrack:Stop()
+toolAnimTrack:Destroy()
+transitionTime = 0
+end
+
+-- load it to the humanoid; get AnimationTrack
+toolAnimTrack = humanoid:LoadAnimation(anim)
+if priority then
+toolAnimTrack.Priority = priority
+end
+
+-- play the animation
+toolAnimTrack:Play(transitionTime)
+toolAnimName = animName
+toolAnimInstance = anim
+
+currentToolAnimKeyframeHandler =
+toolAnimTrack.KeyframeReached:connect(toolKeyFrameReachedFunc)
+end
+end
+
+function stopToolAnimations()
+local oldAnim = toolAnimName
+
+if (currentToolAnimKeyframeHandler ~= nil) then
+currentToolAnimKeyframeHandler:disconnect()
+end
+
+toolAnimName = ""
+toolAnimInstance = nil
+if (toolAnimTrack ~= nil) then
+toolAnimTrack:Stop()
+toolAnimTrack:Destroy()
+toolAnimTrack = nil
+end
+
+
+return oldAnim
+end
+
+------------------------------------------------------------------------------------------
+------------------------------------------------------------------------------------------
+function onRunning(speed)
+if speed > 0.01 then
+playAnimation("walk", 0.1, Humanoid)
+if currentAnimInstance and currentAnimInstance.AnimationId ==
+"http://www.roblox.com/asset/?id=180426354" then
+setAnimationSpeed(speed / 14.5)
+end
+pose = "Running"
+else
+if emoteNames[currentAnim] == nil then
+playAnimation("idle", 0.1, Humanoid)
+pose = "Standing"
+end
+end
+end
+
+function onDied()
+pose = "Dead"
+end
+
+function onJumping()
+playAnimation("jump", 0.1, Humanoid)
+jumpAnimTime = jumpAnimDuration
+pose = "Jumping"
+end
+
+function onClimbing(speed)
+playAnimation("climb", 0.1, Humanoid)
+setAnimationSpeed(speed / 12.0)
+pose = "Climbing"
+end
+
+function onGettingUp()
+pose = "GettingUp"
+end
+
+function onFreeFall()
+if (jumpAnimTime <= 0) then
+playAnimation("fall", fallTransitionTime, Humanoid)
+end
+pose = "FreeFall"
+end
+
+function onFallingDown()
+pose = "FallingDown"
+end
+
+function onSeated()
+pose = "Seated"
+end
+
+function onPlatformStanding()
+pose = "PlatformStanding"
+end
+
+function onSwimming(speed)
+if speed > 0 then
+pose = "Running"
+else
+pose = "Standing"
+end
+end
+
+function getTool()
+for _, kid in ipairs(Figure:GetChildren()) do
+if kid.className == "Tool" then return kid end
+end
+return nil
+end
+
+function getToolAnim(tool)
+for _, c in ipairs(tool:GetChildren()) do
+if c.Name == "toolanim" and c.className == "StringValue" then
+return c
+end
+end
+return nil
+end
+
+function animateTool()
+
+if (toolAnim == "None") then
+playToolAnimation("toolnone", toolTransitionTime, Humanoid, Enum.AnimationPriority.Idle)
+return
+end
+
+if (toolAnim == "Slash") then
+playToolAnimation("toolslash", 0, Humanoid, Enum.AnimationPriority.Action)
+return
+end
+
+if (toolAnim == "Lunge") then
+playToolAnimation("toollunge", 0, Humanoid, Enum.AnimationPriority.Action)
+return
+end
+end
+
+function moveSit()
+RightShoulder.MaxVelocity = 0.15
+LeftShoulder.MaxVelocity = 0.15
+RightShoulder:SetDesiredAngle(3.14 /2)
+LeftShoulder:SetDesiredAngle(-3.14 /2)
+RightHip:SetDesiredAngle(3.14 /2)
+LeftHip:SetDesiredAngle(-3.14 /2)
+end
+
+local lastTick = 0
+
+function move(time)
+local amplitude = 1
+local frequency = 1
+  local deltaTime = time - lastTick
+  lastTick = time
+
+local climbFudge = 0
+local setAngles = false
+
+  if (jumpAnimTime > 0) then
+  jumpAnimTime = jumpAnimTime - deltaTime
+  end
+
+if (pose == "FreeFall" and jumpAnimTime <= 0) then
+playAnimation("fall", fallTransitionTime, Humanoid)
+elseif (pose == "Seated") then
+playAnimation("sit", 0.5, Humanoid)
+return
+elseif (pose == "Running") then
+playAnimation("walk", 0.1, Humanoid)
+elseif (pose == "Dead" or pose == "GettingUp" or pose == "FallingDown" or pose == "Seated"
+or pose == "PlatformStanding") then
+-- print("Wha " .. pose)
+stopAllAnimations()
+amplitude = 0.1
+frequency = 1
+setAngles = true
+end
+if (setAngles) then
+local desiredAngle = amplitude * math.sin(time * frequency)
+
+RightShoulder:SetDesiredAngle(desiredAngle + climbFudge)
+LeftShoulder:SetDesiredAngle(desiredAngle - climbFudge)
+RightHip:SetDesiredAngle(-desiredAngle)
+LeftHip:SetDesiredAngle(-desiredAngle)
+end
+
+-- Tool Animation handling
+local tool = getTool()
+if tool and tool:FindFirstChild("Handle") then
+
+local animStringValueObject = getToolAnim(tool)
+
+if animStringValueObject then
+toolAnim = animStringValueObject.Value
+-- message recieved, delete StringValue
+animStringValueObject.Parent = nil
+toolAnimTime = time + .3
+end
+
+if time > toolAnimTime then
+toolAnimTime = 0
+toolAnim = "None"
+end
+
+animateTool()
+else
+stopToolAnimations()
+toolAnim = "None"
+toolAnimInstance = nil
+toolAnimTime = 0
+end
+end
+
+-- connect events
+Humanoid.Died:connect(onDied)
+Humanoid.Running:connect(onRunning)
+Humanoid.Jumping:connect(onJumping)
+Humanoid.Climbing:connect(onClimbing)
+Humanoid.GettingUp:connect(onGettingUp)
+Humanoid.FreeFalling:connect(onFreeFall)
+Humanoid.FallingDown:connect(onFallingDown)
+Humanoid.Seated:connect(onSeated)
+Humanoid.PlatformStanding:connect(onPlatformStanding)
+Humanoid.Swimming:connect(onSwimming)
+
+-- setup emote chat hook
+game:GetService("Players").LocalPlayer.Chatted:connect(function(msg)
+local emote = ""
+if msg == "/e dance" then
+emote = dances[math.random(1, #dances)]
+elseif (string.sub(msg, 1, 3) == "/e ") then
+emote = string.sub(msg, 4)
+elseif (string.sub(msg, 1, 7) == "/emote ") then
+emote = string.sub(msg, 8)
+end
+
+if (pose == "Standing" and emoteNames[emote] ~= nil) then
+playAnimation(emote, 0.1, Humanoid)
+end
+
+end)
+
+
+-- main program
+-- initialize to idle
+playAnimation("idle", 0.1, Humanoid)
+pose = "Standing"
+
+while Figure.Parent ~= nil do
+local _, time = wait(0.1)
+move(time)
+end
+
+if Humanoid.Health == 0
+then
+print("death occured, waiting for respawn")
+Figure:WaitForChild("Humanoid")
+print("making r6 again")
+oof()
+end
+end
+oof()
+]=====]
+
+-- Skin individual para cada script iniciado em "Meus Scripts".
+-- Cada interface nova recebe o fundo Akatsuki e um botão flutuante do Tobi
+-- independente, colocado fora da ScreenGui para continuar acessível ao ocultá-la.
+local TOBI_V22_SKIN_SEQ = 0
+local function TobiWatchNewGuis(scriptLabel)
+    local Players = game:GetService("Players")
+    local CoreGui = game:GetService("CoreGui")
+    local playerGui = Players.LocalPlayer:WaitForChild("PlayerGui")
+    local before = {}
+    for _, obj in ipairs(playerGui:GetChildren()) do
+        if obj:IsA("ScreenGui") then before[obj] = true end
+    end
+    task.spawn(function()
+        local decorated = {}
+        local started = os.clock()
+        while os.clock() - started < 18 do
+            for _, gui in ipairs(playerGui:GetChildren()) do
+                if gui:IsA("ScreenGui") and not before[gui] and not decorated[gui] then
+                    decorated[gui] = true
+                    pcall(function()
+                        TOBI_V22_SKIN_SEQ += 1
+                        local n = TOBI_V22_SKIN_SEQ
+                        local wallpaper = Instance.new("ImageLabel")
+                        wallpaper.Name = "TobiAkatsukiBackground"
+                        wallpaper.BackgroundTransparency = 1
+                        wallpaper.BorderSizePixel = 0
+                        wallpaper.Size = UDim2.fromScale(1, 1)
+                        wallpaper.Position = UDim2.fromScale(0, 0)
+                        wallpaper.Image = TOBI_V22_BG_ASSET or ""
+                        wallpaper.ScaleType = Enum.ScaleType.Crop
+                        wallpaper.ImageTransparency = 0.12
+                        wallpaper.Active = false
+                        wallpaper.ZIndex = 0
+                        wallpaper.Parent = gui
+
+                        local toggleGui = Instance.new("ScreenGui")
+                        toggleGui.Name = "TobiV22Toggle_" .. tostring(n)
+                        toggleGui.ResetOnSpawn = false
+                        toggleGui.IgnoreGuiInset = true
+                        toggleGui.DisplayOrder = 100000 + n
+                        toggleGui.Parent = CoreGui
+
+                        local toggle = Instance.new("ImageButton")
+                        toggle.Name = "TobiToggle"
+                        toggle.Size = UDim2.fromOffset(54, 54)
+                        toggle.Position = UDim2.new(0, 18, 0.5, -27)
+                        toggle.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
+                        toggle.BackgroundTransparency = 0.12
+                        toggle.BorderSizePixel = 0
+                        toggle.Image = TOBI_V22_LOGO_ASSET or ""
+                        toggle.ScaleType = Enum.ScaleType.Crop
+                        toggle.ZIndex = 10
+                        toggle.Parent = toggleGui
+                        local corner = Instance.new("UICorner")
+                        corner.CornerRadius = UDim.new(1, 0)
+                        corner.Parent = toggle
+                        local stroke = Instance.new("UIStroke")
+                        stroke.Color = Color3.fromRGB(190, 25, 35)
+                        stroke.Thickness = 2
+                        stroke.Parent = toggle
+                        toggle.Activated:Connect(function()
+                            if gui and gui.Parent then
+                                gui.Enabled = not gui.Enabled
+                            else
+                                toggleGui:Destroy()
+                            end
+                        end)
+                        gui.AncestryChanged:Connect(function(_, parent)
+                            if not parent and toggleGui.Parent then
+                                toggleGui:Destroy()
+                            end
+                        end)
+                    end)
+                end
+            end
+            task.wait(0.2)
+        end
+    end)
+end
+
+local function RunTobiEmbedded(source, label)
+    if type(loadstring) ~= "function" then
+        warn("[TOBI HUB] loadstring não está disponível neste executor.")
+        return
+    end
+    task.spawn(function()
+        local compiled, chunk = pcall(loadstring, source)
+        if not compiled or type(chunk) ~= "function" then
+            warn("[TOBI HUB] Falha ao compilar " .. label .. ": " .. tostring(chunk))
+            return
+        end
+        local ran, err = pcall(chunk)
+        if not ran then
+            warn("[TOBI HUB] Erro em " .. label .. ": " .. tostring(err))
+        end
+    end)
+end
+T13:CreateButton({Name="Tobi Hub V22 | Admin • Universal",Callback=function()
+    TobiWatchNewGuis("Tobi Hub V22 | Admin • Universal")
+    RunTobiEmbedded(TOBI_EMBEDDED_SOURCES.Fates, "Tobi Hub V22 Admin")
+end})
+T13:CreateButton({Name="Tobi Hub V22 | Nameless • Universal",Callback=function()
+    TobiWatchNewGuis("Tobi Hub V22 | Nameless • Universal")
+    RunTobiEmbedded(TOBI_EMBEDDED_SOURCES.Nameless, "Tobi Hub V22 Nameless")
+end})
+T13:CreateButton({Name="Tobi Hub V22 | CMD • Universal",Callback=function()
+    TobiWatchNewGuis("Tobi Hub V22 | CMD • Universal")
+    RunTobiEmbedded(TOBI_EMBEDDED_SOURCES.CMDX, "Tobi Hub V22 CMD")
+end})
+local function RunTobiRemote(url, label)
+    local http = (game and game.HttpGet)
+    local compiler = loadstring
+    if type(compiler) ~= "function" then
+        warn("[Tobi Hub V22] loadstring não está disponível neste executor.")
+        return
+    end
+    local ok, source = pcall(function()
+        return game:HttpGet(url)
+    end)
+    if not ok or type(source) ~= "string" then
+        warn("[Tobi Hub V22] Não foi possível obter " .. label .. ": " .. tostring(source))
+        return
+    end
+    local compiled, chunk = pcall(compiler, source)
+    if not compiled or type(chunk) ~= "function" then
+        warn("[Tobi Hub V22] Falha ao compilar " .. label .. ": " .. tostring(chunk))
+        return
+    end
+    task.spawn(function()
+        local ran, err = pcall(chunk)
+        if not ran then warn("[Tobi Hub V22] Erro em " .. label .. ": " .. tostring(err)) end
+    end)
+end
+T13:CreateButton({Name="Tobi Hub V22 | AutoBlock • Universal (não confirmado)",Callback=function()
+    TobiWatchNewGuis("Tobi Hub V22 | AutoBlock • Universal (não confirmado)")
+    RunTobiRemote("https://raw.githubusercontent.com/LolnotaKid/project/refs/heads/main/AutoBLOCKKKWAHV1", "Tobi Hub V22 AutoBlock")
+end})
+T13:CreateButton({Name="Tobi Hub V22 | 99 Nights in the Forest • 99 Nights",Callback=function()
+    TobiWatchNewGuis("Tobi Hub V22 | 99 Nights in the Forest • 99 Nights")
+    RunTobiRemote("https://scriptblox.com/raw/99-Nights-in-the-Forest-SNOW-BIOME-KEYLESS-BEST-99-NIGHTS-IN-THE-FOREST-SCRIPT-VOIDWARE-47274", "99 Nights in the Forest")
+end})
+T13:CreateButton({Name="Tobi Hub V22 | Egg Steal • Steal a Brainrot (provável)",Callback=function()
+    TobiWatchNewGuis("Tobi Hub V22 | Egg Steal • Steal a Brainrot (provável)")
+    RunTobiRemote("https://moondiety.com/loader", "Tobi Hub V22 Egg Steal")
+end})
+T13:CreateButton({Name="Tobi Hub V22 | OP RGB • Universal",Callback=function()
+    TobiWatchNewGuis("Tobi Hub V22 | OP RGB • Universal")
+    RunTobiRemote("https://scriptblox.com/raw/Universal-Script-YARHM-12403", "Tobi Hub V22 OP RGB")
+end})
+T13:CreateButton({Name="Tobi Hub V22 | Vertex • Universal (não confirmado)",Callback=function()
+    TobiWatchNewGuis("Tobi Hub V22 | Vertex • Universal (não confirmado)")
+    RunTobiRemote("https://raw.smokingscripts.org/vertex.lua", "Tobi Hub V22 Vertex")
+end})
+T13:CreateButton({Name="Tobi Hub V22 | Teleport Steal • Universal (não confirmado)",Callback=function()
+    TobiWatchNewGuis("Tobi Hub V22 | Teleport Steal • Universal (não confirmado)")
+    RunTobiRemote("https://moondiety.com/loader", "Tobi Hub V22 Teleport Steal")
+end})
+T13:CreateButton({Name="Tobi Hub V22 | AFEM MAX Emotes • Universal",Callback=function()
+    TobiWatchNewGuis("Tobi Hub V22 | AFEM MAX Emotes • Universal")
+    RunTobiRemote("https://raw.githubusercontent.com/Joystickplays/psychic-octo-invention/refs/heads/main/afemmaxloader.lua", "Tobi Hub V22 AFEM MAX")
+end})
+T13:CreateButton({Name="Tobi Hub V22 | Auto Game Scripts • Vários jogos",Callback=function()
+    TobiWatchNewGuis("Tobi Hub V22 | Auto Game Scripts • Vários jogos")
+    local source = [==[
+local SAE = "https://raw.githubusercontent.com/tienkhanh1/Chilli-Hub-Script/main/StealAnEggg"
+local RAP = "https://api.luarmor.net/files/v4/loaders/0dbcaa9e992477523d38a8284d7dbdef.lua"
+local JFA = "https://raw.githubusercontent.com/tienkhanh1/Chilli-Hub-Script/refs/heads/main/JumpForAnimals"
+local SAB = "https://raw.githubusercontent.com/tienkhanh1/spicy/refs/heads/main/Steal-a-Brainrot"
+
+local byGameId = {
+    [10563114921] = SAE,
+    [10035204815] = RAP,
+    [10690360998] = JFA,
+    [7709344486] = SAB,
+}
+
+local byPlaceId = {
+    [107778070777162] = SAE,
+    [124216119978534] = RAP,
+    [126870639873289] = JFA,
+    [109983668079237] = SAB,
+}
+
+local gameId = game.GameId
+while gameId == 0 and game.PlaceId == 0 do
+    task.wait()
+    gameId = game.GameId
+end
+
+local url = byGameId[gameId] or byPlaceId[game.PlaceId]
+if not url then return end
+
+for _ = 1, 3 do
+    local ok, sourceCode = pcall(game.HttpGet, game, url)
+    if ok and type(sourceCode) == "string" and sourceCode ~= "" then
+        local chunk = loadstring(sourceCode)
+        if chunk then chunk() end
+        return
+    end
+    task.wait(0.5)
+end
+]==]
+    local fn, err = loadstring(source)
+    if not fn then warn("[Tobi Hub V22] Auto Game Scripts: " .. tostring(err)) return end
+    task.spawn(function()
+        local ok, runErr = pcall(fn)
+        if not ok then warn("[Tobi Hub V22] Auto Game Scripts: " .. tostring(runErr)) end
+    end)
+end})
+T13:CreateButton({Name="Tobi Hub V22 | Universal • Universal",Callback=function()
+    TobiWatchNewGuis("Tobi Hub V22 | Universal • Universal")
+    RunTobiRemote("https://raw.githubusercontent.com/tienkhanh1/spicy/main/Chilli.lua", "Tobi Hub V22 Universal")
+end})
+T13:CreateButton({Name="Tobi Hub V22 | Pastebin • Universal (não confirmado)",Callback=function()
+    TobiWatchNewGuis("Tobi Hub V22 | Pastebin • Universal (não confirmado)")
+    RunTobiRemote("https://pastebin.com/raw/Bd9aaVmT", "Tobi Hub V22 Pastebin")
+end})
+local TOBI_YARHM_2026_SOURCE = [==[
+-- Yet Another Random Hub Menu 1.22 by Aetherion
+-- Build Number: 42
+-- Build Date: 2026-10-15T07:08:04Z
+
+-- By running this script, you agree to ToS and Privacy Policies.
+-- https://mhi.im/tos
+
+
+if not game:IsLoaded() then
+	game:GetService("StarterGui"):SetCore("SendNotification", {
+		Title = "Script loading",
+		Text = "Waiting for the game to finish loading!",
+		Duration = 5
+	})
+	game.Loaded:Wait()
+end
+-- Instances:
+
+local Converted = {
+	["_YARHM"] = Instance.new("ScreenGui");
+	["_FUNCTIONS"] = Instance.new("ModuleScript");
+	["_Universal"] = Instance.new("LocalScript");
+	["_DraggableObject"] = Instance.new("ModuleScript");
+	["_ClickAndHold"] = Instance.new("ModuleScript");
+	["_Spring"] = Instance.new("ModuleScript");
+	["_Init"] = Instance.new("LocalScript");
+	["_Forsaken"] = Instance.new("LocalScript");
+	["_Murder Mystery 2"] = Instance.new("LocalScript");
+	["_ESPIndicator"] = Instance.new("ModuleScript");
+	["_Bezier"] = Instance.new("ModuleScript");
+	["_PointSave"] = Instance.new("ModuleScript");
+	["_Theme"] = Instance.new("ModuleScript");
+	["_FlyUtility"] = Instance.new("ModuleScript");
+	["_Flee the Facility"] = Instance.new("LocalScript");
+	["_AdLoader"] = Instance.new("LocalScript");
+	["_Brookhaven"] = Instance.new("LocalScript");
+	["_MenuButton"] = Instance.new("TextButton");
+	["_UIPadding"] = Instance.new("UIPadding");
+	["_UICorner"] = Instance.new("UICorner");
+	["_UITextSizeConstraint"] = Instance.new("UITextSizeConstraint");
+	["_ClickInd"] = Instance.new("Frame");
+	["_UICorner1"] = Instance.new("UICorner");
+	["_Frame"] = Instance.new("Frame");
+	["_UICorner2"] = Instance.new("UICorner");
+	["_Open"] = Instance.new("TextButton");
+	["_InitOpen"] = Instance.new("LocalScript");
+	["_OnClick"] = Instance.new("LocalScript");
+	["_Resizer"] = Instance.new("LocalScript");
+	["_UICorner3"] = Instance.new("UICorner");
+	["_UIPadding1"] = Instance.new("UIPadding");
+	["_DropdownFrameSample"] = Instance.new("Frame");
+	["_UICorner4"] = Instance.new("UICorner");
+	["_UIGradient"] = Instance.new("UIGradient");
+	["_UIStroke"] = Instance.new("UIStroke");
+	["_UIGradient1"] = Instance.new("UIGradient");
+	["_ScrollingFrame"] = Instance.new("ScrollingFrame");
+	["_UIListLayout"] = Instance.new("UIListLayout");
+	["_Sample"] = Instance.new("TextButton");
+	["_UIPadding2"] = Instance.new("UIPadding");
+	["_UICorner5"] = Instance.new("UICorner");
+	["_UIPadding3"] = Instance.new("UIPadding");
+	["_themedColor"] = Instance.new("StringValue");
+	["_ListButton"] = Instance.new("TextButton");
+	["_UICorner6"] = Instance.new("UICorner");
+	["_Notifications"] = Instance.new("Frame");
+	["_UIListLayout1"] = Instance.new("UIListLayout");
+	["_UIPadding4"] = Instance.new("UIPadding");
+	["_Placeholder"] = Instance.new("Frame");
+	["_UICorner7"] = Instance.new("UICorner");
+	["_TextLabel"] = Instance.new("TextLabel");
+	["_Range"] = Instance.new("Frame");
+	["_TextLabel1"] = Instance.new("TextLabel");
+	["_UIListLayout2"] = Instance.new("UIListLayout");
+	["_UIPadding5"] = Instance.new("UIPadding");
+	["_Frame1"] = Instance.new("Frame");
+	["_UIPadding6"] = Instance.new("UIPadding");
+	["_Track"] = Instance.new("Frame");
+	["_UICorner8"] = Instance.new("UICorner");
+	["_Ball"] = Instance.new("TextButton");
+	["_BallProgress"] = Instance.new("TextLabel");
+	["_UIPadding7"] = Instance.new("UIPadding");
+	["_themedColor1"] = Instance.new("StringValue");
+	["_UICorner9"] = Instance.new("UICorner");
+	["_UIPadding8"] = Instance.new("UIPadding");
+	["_TrackProgress"] = Instance.new("TextLabel");
+	["_themedColor2"] = Instance.new("StringValue");
+	["_UISizeConstraint"] = Instance.new("UISizeConstraint");
+	["_UICorner10"] = Instance.new("UICorner");
+	["_themedColor3"] = Instance.new("StringValue");
+	["_FloatingButton"] = Instance.new("TextButton");
+	["_Keybinding"] = Instance.new("LocalScript");
+	["_Invisible"] = Instance.new("LocalScript");
+	["_UIPadding9"] = Instance.new("UIPadding");
+	["_UICorner11"] = Instance.new("UICorner");
+	["_UIStroke1"] = Instance.new("UIStroke");
+	["_Lock"] = Instance.new("TextLabel");
+	["_UIScale"] = Instance.new("UIScale");
+	["_Ripple"] = Instance.new("Frame");
+	["_UICorner12"] = Instance.new("UICorner");
+	["_UIScale1"] = Instance.new("UIScale");
+	["_Dropdown"] = Instance.new("Frame");
+	["_TextLabel2"] = Instance.new("TextLabel");
+	["_UIListLayout3"] = Instance.new("UIListLayout");
+	["_UIPadding10"] = Instance.new("UIPadding");
+	["_Frame2"] = Instance.new("TextButton");
+	["_UIPadding11"] = Instance.new("UIPadding");
+	["_UICorner13"] = Instance.new("UICorner");
+	["_AddCustomModule"] = Instance.new("Frame");
+	["_UICorner14"] = Instance.new("UICorner");
+	["_UIStroke2"] = Instance.new("UIStroke");
+	["_UIGradient2"] = Instance.new("UIGradient");
+	["_UIGradient3"] = Instance.new("UIGradient");
+	["_UIScale2"] = Instance.new("UIScale");
+	["_TextLabel3"] = Instance.new("TextLabel");
+	["_TextBox"] = Instance.new("TextBox");
+	["_UICorner15"] = Instance.new("UICorner");
+	["_UIPadding12"] = Instance.new("UIPadding");
+	["_TextLabel4"] = Instance.new("TextLabel");
+	["_Add"] = Instance.new("TextButton");
+	["_LocalScript"] = Instance.new("LocalScript");
+	["_UICorner16"] = Instance.new("UICorner");
+	["_UIPadding13"] = Instance.new("UIPadding");
+	["_UIStroke3"] = Instance.new("UIStroke");
+	["_Cancel"] = Instance.new("TextButton");
+	["_LocalScript1"] = Instance.new("LocalScript");
+	["_UICorner17"] = Instance.new("UICorner");
+	["_UIPadding14"] = Instance.new("UIPadding");
+	["_UIStroke4"] = Instance.new("UIStroke");
+	["_themedColor4"] = Instance.new("StringValue");
+	["_Menu"] = Instance.new("Frame");
+	["_UICorner18"] = Instance.new("UICorner");
+	["_UIStroke5"] = Instance.new("UIStroke");
+	["_UIGradient4"] = Instance.new("UIGradient");
+	["_Animator"] = Instance.new("LocalScript");
+	["_HubCredits"] = Instance.new("TextLabel");
+	["_HubDesc"] = Instance.new("TextLabel");
+	["_HubName"] = Instance.new("TextLabel");
+	["_CanvasGroup"] = Instance.new("CanvasGroup");
+	["_UICorner19"] = Instance.new("UICorner");
+	["_ImageLabel"] = Instance.new("ImageLabel");
+	["_Opener"] = Instance.new("TextButton");
+	["_TextLabel5"] = Instance.new("TextLabel");
+	["_CloseArea"] = Instance.new("TextButton");
+	["_CloseOpen"] = Instance.new("LocalScript");
+	["_Frame3"] = Instance.new("Frame");
+	["_UICorner20"] = Instance.new("UICorner");
+	["_themedColor5"] = Instance.new("StringValue");
+	["_TextLabel6"] = Instance.new("TextLabel");
+	["_UICorner21"] = Instance.new("UICorner");
+	["_AllowForSpring"] = Instance.new("BindableEvent");
+	["_themedColor6"] = Instance.new("StringValue");
+	["_UIGradient5"] = Instance.new("UIGradient");
+	["_Area"] = Instance.new("CanvasGroup");
+	["_Area1"] = Instance.new("ScrollingFrame");
+	["_TextLabel7"] = Instance.new("TextLabel");
+	["_TextLabel8"] = Instance.new("TextLabel");
+	["_UICorner22"] = Instance.new("UICorner");
+	["_List"] = Instance.new("CanvasGroup");
+	["_AutoSetup"] = Instance.new("LocalScript");
+	["_UICorner23"] = Instance.new("UICorner");
+	["_ScrollingFrame1"] = Instance.new("ScrollingFrame");
+	["_UIListLayout4"] = Instance.new("UIListLayout");
+	["_UIPadding15"] = Instance.new("UIPadding");
+	["_UIPadding16"] = Instance.new("UIPadding");
+	["_UIStroke6"] = Instance.new("UIStroke");
+	["_UIGradient6"] = Instance.new("UIGradient");
+	["_AddCustomModule1"] = Instance.new("TextButton");
+	["_LocalScript2"] = Instance.new("LocalScript");
+	["_UICorner24"] = Instance.new("UICorner");
+	["_UIPadding17"] = Instance.new("UIPadding");
+	["_UIStroke7"] = Instance.new("UIStroke");
+	["_themedColor7"] = Instance.new("StringValue");
+	["_themedColor8"] = Instance.new("StringValue");
+	["_themedColor9"] = Instance.new("StringValue");
+	["_UIScale3"] = Instance.new("UIScale");
+	["_Stub"] = Instance.new("Frame");
+	["_themedColor10"] = Instance.new("StringValue");
+	["_Stub1"] = Instance.new("Frame");
+	["_themedColor11"] = Instance.new("StringValue");
+	["_PHContainer"] = Instance.new("Frame");
+	["_PHContainerInner"] = Instance.new("CanvasGroup");
+	["_Rotator"] = Instance.new("Frame");
+	["_PHIdle"] = Instance.new("LocalScript");
+	["_PH"] = Instance.new("ImageLabel");
+	["_Tap"] = Instance.new("TextButton");
+	["_TextLabel9"] = Instance.new("TextLabel");
+	["_UICorner25"] = Instance.new("UICorner");
+	["_Ad"] = Instance.new("CanvasGroup");
+	["_UICorner26"] = Instance.new("UICorner");
+	["_Image"] = Instance.new("ImageLabel");
+	["_Metadata"] = Instance.new("Frame");
+	["_UIGradient7"] = Instance.new("UIGradient");
+	["_TextLabel10"] = Instance.new("TextLabel");
+	["_UIPadding18"] = Instance.new("UIPadding");
+	["_CTA"] = Instance.new("TextButton");
+	["_UICorner27"] = Instance.new("UICorner");
+	["_UIPadding19"] = Instance.new("UIPadding");
+	["_Sponsoered"] = Instance.new("TextLabel");
+	["_Toggle"] = Instance.new("Frame");
+	["_TextLabel11"] = Instance.new("TextLabel");
+	["_UIListLayout5"] = Instance.new("UIListLayout");
+	["_Frame4"] = Instance.new("Frame");
+	["_Frame5"] = Instance.new("Frame");
+	["_UICorner28"] = Instance.new("UICorner");
+	["_Toggler"] = Instance.new("TextButton");
+	["_UICorner29"] = Instance.new("UICorner");
+	["_ImageLabel1"] = Instance.new("ImageLabel");
+	["_UIPadding20"] = Instance.new("UIPadding");
+	["_UICorner30"] = Instance.new("UICorner");
+	["_themedColor12"] = Instance.new("StringValue");
+	["_UIPadding21"] = Instance.new("UIPadding");
+	["_Modules"] = Instance.new("Folder");
+	["_NotificationSample"] = Instance.new("Frame");
+	["_UICorner31"] = Instance.new("UICorner");
+	["_UIStroke8"] = Instance.new("UIStroke");
+	["_UIGradient8"] = Instance.new("UIGradient");
+	["_ImageLabel2"] = Instance.new("ImageLabel");
+	["_TextLabel12"] = Instance.new("TextLabel");
+	["_UITextSizeConstraint1"] = Instance.new("UITextSizeConstraint");
+	["_Close"] = Instance.new("ImageButton");
+	["_UICorner32"] = Instance.new("UICorner");
+	["_UIStroke9"] = Instance.new("UIStroke");
+	["_UIScale4"] = Instance.new("UIScale");
+	["_themedColor13"] = Instance.new("StringValue");
+	["_Dialog"] = Instance.new("Frame");
+	["_UICorner33"] = Instance.new("UICorner");
+	["_UIGradient9"] = Instance.new("UIGradient");
+	["_UIPadding22"] = Instance.new("UIPadding");
+	["_UIStroke10"] = Instance.new("UIStroke");
+	["_UIGradient10"] = Instance.new("UIGradient");
+	["_DialogTitle"] = Instance.new("TextLabel");
+	["_UIListLayout6"] = Instance.new("UIListLayout");
+	["_DialogDesc"] = Instance.new("TextLabel");
+	["_UITextSizeConstraint2"] = Instance.new("UITextSizeConstraint");
+	["_Options"] = Instance.new("Frame");
+	["_UIListLayout7"] = Instance.new("UIListLayout");
+	["_OptionPlaceholder"] = Instance.new("TextButton");
+	["_UIPadding23"] = Instance.new("UIPadding");
+	["_UICorner34"] = Instance.new("UICorner");
+	["_UIStroke11"] = Instance.new("UIStroke");
+	["_UIGradient11"] = Instance.new("UIGradient");
+	["_themedColor14"] = Instance.new("StringValue");
+	["_OnSelect"] = Instance.new("BindableEvent");
+	["_UIScale5"] = Instance.new("UIScale");
+	["_themedColor15"] = Instance.new("StringValue");
+	["_FloatingButtonSetting"] = Instance.new("Frame");
+	["_ControlBarContainer"] = Instance.new("Frame");
+	["_ControlBar"] = Instance.new("Frame");
+	["_UIListLayout8"] = Instance.new("UIListLayout");
+	["_Visibility"] = Instance.new("TextButton");
+	["_LocalScript3"] = Instance.new("LocalScript");
+	["_UICorner35"] = Instance.new("UICorner");
+	["_UIPadding24"] = Instance.new("UIPadding");
+	["_Event"] = Instance.new("BindableEvent");
+	["_themedColor16"] = Instance.new("StringValue");
+	["_Lock1"] = Instance.new("TextButton");
+	["_LocalScript4"] = Instance.new("LocalScript");
+	["_UICorner36"] = Instance.new("UICorner");
+	["_UIPadding25"] = Instance.new("UIPadding");
+	["_Event1"] = Instance.new("BindableEvent");
+	["_themedColor17"] = Instance.new("StringValue");
+	["_Exit"] = Instance.new("TextButton");
+	["_LocalScript5"] = Instance.new("LocalScript");
+	["_UICorner37"] = Instance.new("UICorner");
+	["_UIPadding26"] = Instance.new("UIPadding");
+	["_UIAspectRatioConstraint"] = Instance.new("UIAspectRatioConstraint");
+	["_themedColor18"] = Instance.new("StringValue");
+	["_UIListLayout9"] = Instance.new("UIListLayout");
+	["_Tip"] = Instance.new("TextLabel");
+	["_UIStroke12"] = Instance.new("UIStroke");
+	["_UIScale6"] = Instance.new("UIScale");
+	["_FloatingButtons"] = Instance.new("Frame");
+	["_FloatingButtons1"] = Instance.new("Frame");
+	["_TextBoxPlaceholder"] = Instance.new("Frame");
+	["_UIListLayout10"] = Instance.new("UIListLayout");
+	["_TextButton"] = Instance.new("TextButton");
+	["_UICorner38"] = Instance.new("UICorner");
+	["_UIPadding27"] = Instance.new("UIPadding");
+	["_UITextSizeConstraint3"] = Instance.new("UITextSizeConstraint");
+	["_TextBox1"] = Instance.new("TextBox");
+	["_UICorner39"] = Instance.new("UICorner");
+}
+
+-- Properties:
+
+Converted["_YARHM"].DisplayOrder = 3
+Converted["_YARHM"].IgnoreGuiInset = true
+Converted["_YARHM"].ScreenInsets = Enum.ScreenInsets.DeviceSafeInsets
+Converted["_YARHM"].ResetOnSpawn = false
+Converted["_YARHM"].ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+Converted["_YARHM"].Name = "Tobi Hub V22"
+Converted["_YARHM"].Parent = game:GetService("CoreGui")
+
+Converted["_MenuButton"].Font = Enum.Font.GothamBold
+Converted["_MenuButton"].Text = "a"
+Converted["_MenuButton"].TextColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_MenuButton"].TextScaled = true
+Converted["_MenuButton"].TextWrapped = true
+Converted["_MenuButton"].TextXAlignment = Enum.TextXAlignment.Left
+Converted["_MenuButton"].BackgroundColor3 = Color3.fromRGB(22.000000588595867, 22.000000588595867, 22.000000588595867)
+Converted["_MenuButton"].Size = UDim2.new(1, 0, 0, 35)
+Converted["_MenuButton"].Visible = false
+Converted["_MenuButton"].Name = "MenuButton"
+Converted["_MenuButton"].Parent = Converted["_YARHM"]
+
+Converted["_UIPadding"].PaddingBottom = UDim.new(0, 5)
+Converted["_UIPadding"].PaddingLeft = UDim.new(0, 16)
+Converted["_UIPadding"].PaddingRight = UDim.new(0, 16)
+Converted["_UIPadding"].PaddingTop = UDim.new(0, 5)
+Converted["_UIPadding"].Parent = Converted["_MenuButton"]
+
+Converted["_UICorner"].BottomLeftRadius = UDim.new(1, 0)
+Converted["_UICorner"].BottomRightRadius = UDim.new(1, 0)
+Converted["_UICorner"].CornerRadius = UDim.new(1, 0)
+Converted["_UICorner"].TopLeftRadius = UDim.new(1, 0)
+Converted["_UICorner"].TopRightRadius = UDim.new(1, 0)
+Converted["_UICorner"].Parent = Converted["_MenuButton"]
+
+Converted["_UITextSizeConstraint"].MaxTextSize = 16
+Converted["_UITextSizeConstraint"].Parent = Converted["_MenuButton"]
+
+Converted["_ClickInd"].AnchorPoint = Vector2.new(1, 0.5)
+Converted["_ClickInd"].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_ClickInd"].BackgroundTransparency = 0.5
+Converted["_ClickInd"].BorderColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_ClickInd"].BorderSizePixel = 0
+Converted["_ClickInd"].Position = UDim2.new(1, 0, 0.5, 0)
+Converted["_ClickInd"].Size = UDim2.new(0, 21, 0, 21)
+Converted["_ClickInd"].Name = "ClickInd"
+Converted["_ClickInd"].Parent = Converted["_MenuButton"]
+
+Converted["_UICorner1"].BottomLeftRadius = UDim.new(1, 0)
+Converted["_UICorner1"].BottomRightRadius = UDim.new(1, 0)
+Converted["_UICorner1"].CornerRadius = UDim.new(1, 0)
+Converted["_UICorner1"].TopLeftRadius = UDim.new(1, 0)
+Converted["_UICorner1"].TopRightRadius = UDim.new(1, 0)
+Converted["_UICorner1"].Parent = Converted["_ClickInd"]
+
+Converted["_Frame"].AnchorPoint = Vector2.new(0.5, 0.5)
+Converted["_Frame"].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_Frame"].BorderColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_Frame"].BorderSizePixel = 0
+Converted["_Frame"].Position = UDim2.new(0.5, 0, 0.5, 0)
+Converted["_Frame"].Size = UDim2.new(0.600000024, 0, 0.600000024, 0)
+Converted["_Frame"].Parent = Converted["_ClickInd"]
+
+Converted["_UICorner2"].BottomLeftRadius = UDim.new(1, 0)
+Converted["_UICorner2"].BottomRightRadius = UDim.new(1, 0)
+Converted["_UICorner2"].CornerRadius = UDim.new(1, 0)
+Converted["_UICorner2"].TopLeftRadius = UDim.new(1, 0)
+Converted["_UICorner2"].TopRightRadius = UDim.new(1, 0)
+Converted["_UICorner2"].Parent = Converted["_Frame"]
+
+Converted["_Open"].Font = Enum.Font.Gotham
+Converted["_Open"].Text = "Triple-click this region to open YARHM."
+Converted["_Open"].TextColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_Open"].TextScaled = true
+Converted["_Open"].TextSize = 14
+Converted["_Open"].TextTransparency = 1
+Converted["_Open"].TextWrapped = true
+Converted["_Open"].AnchorPoint = Vector2.new(0.5, 0.5)
+Converted["_Open"].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_Open"].BackgroundTransparency = 1
+Converted["_Open"].BorderColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_Open"].BorderSizePixel = 0
+Converted["_Open"].Position = UDim2.new(0.499372631, 0, 0.06341701, 0)
+Converted["_Open"].Selectable = false
+Converted["_Open"].Size = UDim2.new(0, 493, 0, 50)
+Converted["_Open"].Visible = false
+Converted["_Open"].Name = "Open"
+Converted["_Open"].Parent = Converted["_YARHM"]
+
+Converted["_UICorner3"].Parent = Converted["_Open"]
+
+Converted["_UIPadding1"].PaddingBottom = UDim.new(0, 10)
+Converted["_UIPadding1"].PaddingLeft = UDim.new(0, 20)
+Converted["_UIPadding1"].PaddingRight = UDim.new(0, 20)
+Converted["_UIPadding1"].PaddingTop = UDim.new(0, 10)
+Converted["_UIPadding1"].Parent = Converted["_Open"]
+
+Converted["_DropdownFrameSample"].AnchorPoint = Vector2.new(0.5, 0)
+Converted["_DropdownFrameSample"].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_DropdownFrameSample"].BorderColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_DropdownFrameSample"].BorderSizePixel = 0
+Converted["_DropdownFrameSample"].Size = UDim2.new(0, 108, 0, 239)
+Converted["_DropdownFrameSample"].Visible = false
+Converted["_DropdownFrameSample"].Name = "DropdownFrameSample"
+Converted["_DropdownFrameSample"].Parent = Converted["_YARHM"]
+
+Converted["_UICorner4"].Parent = Converted["_DropdownFrameSample"]
+
+Converted["_UIGradient"].Color = ColorSequence.new{
+	ColorSequenceKeypoint.new(0, Color3.fromRGB(36.00000165402889, 36.00000165402889, 36.00000165402889)),
+	ColorSequenceKeypoint.new(1, Color3.fromRGB(68.00000354647636, 68.00000354647636, 68.00000354647636))
+}
+Converted["_UIGradient"].Rotation = 68
+Converted["_UIGradient"].Parent = Converted["_DropdownFrameSample"]
+
+Converted["_UIStroke"].Color = Color3.fromRGB(255, 255, 255)
+Converted["_UIStroke"].Thickness = 2
+Converted["_UIStroke"].Parent = Converted["_DropdownFrameSample"]
+
+Converted["_UIGradient1"].Color = ColorSequence.new{
+	ColorSequenceKeypoint.new(0, Color3.fromRGB(111.00000098347664, 111.00000098347664, 111.00000098347664)),
+	ColorSequenceKeypoint.new(0.6401384472846985, Color3.fromRGB(114.23875719308853, 114.23875719308853, 114.23875719308853)),
+	ColorSequenceKeypoint.new(1, Color3.fromRGB(255, 255, 255))
+}
+Converted["_UIGradient1"].Rotation = -107
+Converted["_UIGradient1"].Parent = Converted["_UIStroke"]
+
+Converted["_ScrollingFrame"].AutomaticCanvasSize = Enum.AutomaticSize.XY
+Converted["_ScrollingFrame"].CanvasSize = UDim2.new(0, 0, 0, 0)
+Converted["_ScrollingFrame"].ScrollBarImageColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_ScrollingFrame"].ScrollBarThickness = 0
+Converted["_ScrollingFrame"].Active = true
+Converted["_ScrollingFrame"].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_ScrollingFrame"].BackgroundTransparency = 1
+Converted["_ScrollingFrame"].BorderColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_ScrollingFrame"].BorderSizePixel = 0
+Converted["_ScrollingFrame"].Size = UDim2.new(1, 0, 1, 0)
+Converted["_ScrollingFrame"].Parent = Converted["_DropdownFrameSample"]
+
+Converted["_UIListLayout"].Padding = UDim.new(0, 5)
+Converted["_UIListLayout"].SortOrder = Enum.SortOrder.LayoutOrder
+Converted["_UIListLayout"].Parent = Converted["_ScrollingFrame"]
+
+Converted["_Sample"].Font = Enum.Font.Unknown
+Converted["_Sample"].Text = "This can fit a lot of text, probably."
+Converted["_Sample"].TextColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_Sample"].TextScaled = true
+Converted["_Sample"].TextSize = 14
+Converted["_Sample"].TextWrapped = true
+Converted["_Sample"].BackgroundColor3 = Color3.fromRGB(22.000000588595867, 22.000000588595867, 22.000000588595867)
+Converted["_Sample"].BorderColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_Sample"].BorderSizePixel = 0
+Converted["_Sample"].Size = UDim2.new(1, 0, 0, 35)
+Converted["_Sample"].Visible = false
+Converted["_Sample"].Name = "Sample"
+Converted["_Sample"].Parent = Converted["_ScrollingFrame"]
+
+Converted["_UIPadding2"].PaddingBottom = UDim.new(0, 7)
+Converted["_UIPadding2"].PaddingLeft = UDim.new(0, 7)
+Converted["_UIPadding2"].PaddingRight = UDim.new(0, 7)
+Converted["_UIPadding2"].PaddingTop = UDim.new(0, 7)
+Converted["_UIPadding2"].Parent = Converted["_Sample"]
+
+Converted["_UICorner5"].Parent = Converted["_Sample"]
+
+Converted["_UIPadding3"].PaddingBottom = UDim.new(0, 7)
+Converted["_UIPadding3"].PaddingLeft = UDim.new(0, 7)
+Converted["_UIPadding3"].PaddingRight = UDim.new(0, 7)
+Converted["_UIPadding3"].PaddingTop = UDim.new(0, 7)
+Converted["_UIPadding3"].Parent = Converted["_DropdownFrameSample"]
+
+Converted["_themedColor"].Value = "backgroundColorCSQ"
+Converted["_themedColor"].Name = "themedColor"
+Converted["_themedColor"].Parent = Converted["_DropdownFrameSample"]
+
+Converted["_ListButton"].Font = Enum.Font.Gotham
+Converted["_ListButton"].Text = "Placeholder"
+Converted["_ListButton"].TextColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_ListButton"].TextSize = 14
+Converted["_ListButton"].TextWrapped = true
+Converted["_ListButton"].AnchorPoint = Vector2.new(0.5, 0.5)
+Converted["_ListButton"].BackgroundColor3 = Color3.fromRGB(49.00000087916851, 49.00000087916851, 49.00000087916851)
+Converted["_ListButton"].BorderColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_ListButton"].BorderSizePixel = 0
+Converted["_ListButton"].Position = UDim2.new(0.0450000018, 0, 0.112000003, 0)
+Converted["_ListButton"].Size = UDim2.new(1, 0, 0, 50)
+Converted["_ListButton"].Visible = false
+Converted["_ListButton"].Name = "ListButton"
+Converted["_ListButton"].Parent = Converted["_YARHM"]
+
+Converted["_UICorner6"].Parent = Converted["_ListButton"]
+
+Converted["_Notifications"].AnchorPoint = Vector2.new(1, 0.5)
+Converted["_Notifications"].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_Notifications"].BackgroundTransparency = 1
+Converted["_Notifications"].BorderColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_Notifications"].BorderSizePixel = 0
+Converted["_Notifications"].Position = UDim2.new(0.99000001, 0, 0.5, 0)
+Converted["_Notifications"].Size = UDim2.new(0, 242, 1, 0)
+Converted["_Notifications"].Name = "Notifications"
+Converted["_Notifications"].Parent = Converted["_YARHM"]
+
+Converted["_UIListLayout1"].Padding = UDim.new(0, 10)
+Converted["_UIListLayout1"].HorizontalAlignment = Enum.HorizontalAlignment.Center
+Converted["_UIListLayout1"].SortOrder = Enum.SortOrder.LayoutOrder
+Converted["_UIListLayout1"].VerticalAlignment = Enum.VerticalAlignment.Bottom
+Converted["_UIListLayout1"].Parent = Converted["_Notifications"]
+
+Converted["_UIPadding4"].PaddingBottom = UDim.new(0, 10)
+Converted["_UIPadding4"].PaddingLeft = UDim.new(0, 10)
+Converted["_UIPadding4"].Parent = Converted["_Notifications"]
+
+Converted["_Placeholder"].AnchorPoint = Vector2.new(0.5, 0)
+Converted["_Placeholder"].BackgroundColor3 = Color3.fromRGB(31.000001952052116, 31.000001952052116, 31.000001952052116)
+Converted["_Placeholder"].BorderColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_Placeholder"].BorderSizePixel = 0
+Converted["_Placeholder"].Position = UDim2.new(0.0450000018, 0, 0.112000003, 0)
+Converted["_Placeholder"].Visible = false
+Converted["_Placeholder"].Name = "Placeholder"
+Converted["_Placeholder"].Parent = Converted["_Notifications"]
+
+Converted["_UICorner7"].Parent = Converted["_Placeholder"]
+
+Converted["_TextLabel"].Font = Enum.Font.Gotham
+Converted["_TextLabel"].TextColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_TextLabel"].TextScaled = true
+Converted["_TextLabel"].TextSize = 14
+Converted["_TextLabel"].TextWrapped = true
+Converted["_TextLabel"].TextXAlignment = Enum.TextXAlignment.Left
+Converted["_TextLabel"].AnchorPoint = Vector2.new(0.5, 0.5)
+Converted["_TextLabel"].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_TextLabel"].BackgroundTransparency = 1
+Converted["_TextLabel"].BorderColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_TextLabel"].BorderSizePixel = 0
+Converted["_TextLabel"].Position = UDim2.new(0.5, 0, 0.5, 0)
+Converted["_TextLabel"].Size = UDim2.new(0.899999976, 0, 0.800000012, 0)
+Converted["_TextLabel"].Parent = Converted["_Placeholder"]
+
+Converted["_Range"].BackgroundColor3 = Color3.fromRGB(22.000000588595867, 22.000000588595867, 22.000000588595867)
+Converted["_Range"].BorderColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_Range"].BorderSizePixel = 0
+Converted["_Range"].Size = UDim2.new(1, 0, 0, 45)
+Converted["_Range"].Visible = false
+Converted["_Range"].Name = "Range"
+Converted["_Range"].Parent = Converted["_YARHM"]
+
+Converted["_TextLabel1"].Font = Enum.Font.Unknown
+Converted["_TextLabel1"].Text = "something something idk lol"
+Converted["_TextLabel1"].TextColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_TextLabel1"].TextScaled = true
+Converted["_TextLabel1"].TextSize = 58
+Converted["_TextLabel1"].TextWrapped = true
+Converted["_TextLabel1"].TextXAlignment = Enum.TextXAlignment.Left
+Converted["_TextLabel1"].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_TextLabel1"].BackgroundTransparency = 1
+Converted["_TextLabel1"].BorderColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_TextLabel1"].BorderSizePixel = 0
+Converted["_TextLabel1"].Position = UDim2.new(-0.0633024424, 0, 0.685714304, 0)
+Converted["_TextLabel1"].Size = UDim2.new(0, 125, 0, 25)
+Converted["_TextLabel1"].Parent = Converted["_Range"]
+
+Converted["_UIListLayout2"].HorizontalFlex = Enum.UIFlexAlignment.Fill
+Converted["_UIListLayout2"].Padding = UDim.new(0, 15)
+Converted["_UIListLayout2"].VerticalFlex = Enum.UIFlexAlignment.SpaceAround
+Converted["_UIListLayout2"].FillDirection = Enum.FillDirection.Horizontal
+Converted["_UIListLayout2"].HorizontalAlignment = Enum.HorizontalAlignment.Center
+Converted["_UIListLayout2"].SortOrder = Enum.SortOrder.LayoutOrder
+Converted["_UIListLayout2"].VerticalAlignment = Enum.VerticalAlignment.Center
+Converted["_UIListLayout2"].Parent = Converted["_Range"]
+
+Converted["_UIPadding5"].PaddingBottom = UDim.new(0, 6)
+Converted["_UIPadding5"].PaddingLeft = UDim.new(0, 16)
+Converted["_UIPadding5"].PaddingRight = UDim.new(0, 8)
+Converted["_UIPadding5"].PaddingTop = UDim.new(0, 6)
+Converted["_UIPadding5"].Parent = Converted["_Range"]
+
+Converted["_Frame1"].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_Frame1"].BackgroundTransparency = 1
+Converted["_Frame1"].BorderColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_Frame1"].BorderSizePixel = 0
+Converted["_Frame1"].Size = UDim2.new(0.400000006, 0, 1, 0)
+Converted["_Frame1"].Parent = Converted["_Range"]
+
+Converted["_UIPadding6"].PaddingBottom = UDim.new(0, 7)
+Converted["_UIPadding6"].PaddingLeft = UDim.new(0, 7)
+Converted["_UIPadding6"].PaddingRight = UDim.new(0, 7)
+Converted["_UIPadding6"].PaddingTop = UDim.new(0, 7)
+Converted["_UIPadding6"].Parent = Converted["_Frame1"]
+
+Converted["_Track"].AnchorPoint = Vector2.new(0.5, 0.5)
+Converted["_Track"].BackgroundColor3 = Color3.fromRGB(12.000000234693289, 12.000000234693289, 12.000000234693289)
+Converted["_Track"].BorderColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_Track"].BorderSizePixel = 0
+Converted["_Track"].Position = UDim2.new(0.5, 0, 0.5, 0)
+Converted["_Track"].Size = UDim2.new(1, 0, 1.20000005, 0)
+Converted["_Track"].Name = "Track"
+Converted["_Track"].Parent = Converted["_Frame1"]
+
+Converted["_UICorner8"].BottomLeftRadius = UDim.new(1, 0)
+Converted["_UICorner8"].BottomRightRadius = UDim.new(1, 0)
+Converted["_UICorner8"].CornerRadius = UDim.new(1, 0)
+Converted["_UICorner8"].TopLeftRadius = UDim.new(1, 0)
+Converted["_UICorner8"].TopRightRadius = UDim.new(1, 0)
+Converted["_UICorner8"].Parent = Converted["_Track"]
+
+Converted["_Ball"].Font = Enum.Font.SourceSans
+Converted["_Ball"].Text = ""
+Converted["_Ball"].TextColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_Ball"].TextSize = 14
+Converted["_Ball"].AnchorPoint = Vector2.new(0, 0.5)
+Converted["_Ball"].BackgroundColor3 = Color3.fromRGB(197.0000034570694, 0, 0)
+Converted["_Ball"].BorderColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_Ball"].BorderSizePixel = 0
+Converted["_Ball"].Interactable = false
+Converted["_Ball"].Position = UDim2.new(1.32920917e-07, 0, 0.5, 0)
+Converted["_Ball"].Size = UDim2.new(0.0599999987, 0, 1, 0)
+Converted["_Ball"].Name = "Ball"
+Converted["_Ball"].Parent = Converted["_Track"]
+
+Converted["_BallProgress"].Font = Enum.Font.GothamBold
+Converted["_BallProgress"].Text = "0"
+Converted["_BallProgress"].TextColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_BallProgress"].TextScaled = true
+Converted["_BallProgress"].TextSize = 14
+Converted["_BallProgress"].TextTransparency = 1
+Converted["_BallProgress"].TextWrapped = true
+Converted["_BallProgress"].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_BallProgress"].BackgroundTransparency = 1
+Converted["_BallProgress"].BorderColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_BallProgress"].BorderSizePixel = 0
+Converted["_BallProgress"].Size = UDim2.new(1, 0, 1, 0)
+Converted["_BallProgress"].Name = "BallProgress"
+Converted["_BallProgress"].Parent = Converted["_Ball"]
+
+Converted["_UIPadding7"].PaddingBottom = UDim.new(0, 2)
+Converted["_UIPadding7"].PaddingTop = UDim.new(0, 1)
+Converted["_UIPadding7"].Parent = Converted["_Ball"]
+
+Converted["_themedColor1"].Value = "accentColor"
+Converted["_themedColor1"].Name = "themedColor"
+Converted["_themedColor1"].Parent = Converted["_Ball"]
+
+Converted["_UICorner9"].BottomLeftRadius = UDim.new(1, 0)
+Converted["_UICorner9"].BottomRightRadius = UDim.new(1, 0)
+Converted["_UICorner9"].CornerRadius = UDim.new(1, 0)
+Converted["_UICorner9"].TopLeftRadius = UDim.new(1, 0)
+Converted["_UICorner9"].TopRightRadius = UDim.new(1, 0)
+Converted["_UICorner9"].Parent = Converted["_Ball"]
+
+Converted["_UIPadding8"].PaddingBottom = UDim.new(0, 6)
+Converted["_UIPadding8"].PaddingLeft = UDim.new(0, 6)
+Converted["_UIPadding8"].PaddingRight = UDim.new(0, 6)
+Converted["_UIPadding8"].PaddingTop = UDim.new(0, 6)
+Converted["_UIPadding8"].Parent = Converted["_Track"]
+
+Converted["_TrackProgress"].Font = Enum.Font.GothamBold
+Converted["_TrackProgress"].Text = "0"
+Converted["_TrackProgress"].TextColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_TrackProgress"].TextScaled = true
+Converted["_TrackProgress"].TextSize = 14
+Converted["_TrackProgress"].TextTransparency = 1
+Converted["_TrackProgress"].TextWrapped = true
+Converted["_TrackProgress"].TextXAlignment = Enum.TextXAlignment.Right
+Converted["_TrackProgress"].AnchorPoint = Vector2.new(1, 0.5)
+Converted["_TrackProgress"].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_TrackProgress"].BackgroundTransparency = 1
+Converted["_TrackProgress"].BorderColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_TrackProgress"].BorderSizePixel = 0
+Converted["_TrackProgress"].Position = UDim2.new(1, 0, 0.5, 0)
+Converted["_TrackProgress"].Size = UDim2.new(0, 35, 1, 0)
+Converted["_TrackProgress"].Name = "TrackProgress"
+Converted["_TrackProgress"].Parent = Converted["_Track"]
+
+Converted["_themedColor2"].Value = "secondaryColor"
+Converted["_themedColor2"].Name = "themedColor"
+Converted["_themedColor2"].Parent = Converted["_Track"]
+
+Converted["_UISizeConstraint"].Parent = Converted["_Frame1"]
+
+Converted["_UICorner10"].BottomLeftRadius = UDim.new(1, 0)
+Converted["_UICorner10"].BottomRightRadius = UDim.new(1, 0)
+Converted["_UICorner10"].CornerRadius = UDim.new(1, 0)
+Converted["_UICorner10"].TopLeftRadius = UDim.new(1, 0)
+Converted["_UICorner10"].TopRightRadius = UDim.new(1, 0)
+Converted["_UICorner10"].Parent = Converted["_Range"]
+
+Converted["_themedColor3"].Value = "primaryColor"
+Converted["_themedColor3"].Name = "themedColor"
+Converted["_themedColor3"].Parent = Converted["_Range"]
+
+Converted["_FloatingButton"].Font = Enum.Font.Unknown
+Converted["_FloatingButton"].Text = "Shoot into murderer"
+Converted["_FloatingButton"].TextColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_FloatingButton"].TextScaled = true
+Converted["_FloatingButton"].TextSize = 14
+Converted["_FloatingButton"].TextWrapped = true
+Converted["_FloatingButton"].AutoButtonColor = false
+Converted["_FloatingButton"].AnchorPoint = Vector2.new(0.5, 0.5)
+Converted["_FloatingButton"].BackgroundColor3 = Color3.fromRGB(31.000000052154064, 31.000000052154064, 31.000000052154064)
+Converted["_FloatingButton"].BorderColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_FloatingButton"].BorderSizePixel = 0
+Converted["_FloatingButton"].ClipsDescendants = true
+Converted["_FloatingButton"].Position = UDim2.new(0, 125, 0, 40)
+Converted["_FloatingButton"].Size = UDim2.new(0, 50, 0, 100)
+Converted["_FloatingButton"].Visible = false
+Converted["_FloatingButton"].Name = "FloatingButton"
+Converted["_FloatingButton"].Parent = Converted["_YARHM"]
+
+Converted["_UIPadding9"].PaddingBottom = UDim.new(0, 5)
+Converted["_UIPadding9"].PaddingLeft = UDim.new(0, 5)
+Converted["_UIPadding9"].PaddingRight = UDim.new(0, 5)
+Converted["_UIPadding9"].PaddingTop = UDim.new(0, 5)
+Converted["_UIPadding9"].Parent = Converted["_FloatingButton"]
+
+Converted["_UICorner11"].Parent = Converted["_FloatingButton"]
+
+Converted["_UIStroke1"].ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+Converted["_UIStroke1"].Color = Color3.fromRGB(255, 255, 255)
+Converted["_UIStroke1"].Parent = Converted["_FloatingButton"]
+
+Converted["_Lock"].Font = Enum.Font.Gotham
+Converted["_Lock"].Text = "🔒"
+Converted["_Lock"].TextColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_Lock"].TextScaled = true
+Converted["_Lock"].TextSize = 14
+Converted["_Lock"].TextWrapped = true
+Converted["_Lock"].AnchorPoint = Vector2.new(0.5, 0.5)
+Converted["_Lock"].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_Lock"].BackgroundTransparency = 1
+Converted["_Lock"].BorderColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_Lock"].BorderSizePixel = 0
+Converted["_Lock"].Position = UDim2.new(1, -10, 1, -10)
+Converted["_Lock"].Size = UDim2.new(0, 20, 0, 20)
+Converted["_Lock"].ZIndex = 999999999
+Converted["_Lock"].Name = "Lock"
+Converted["_Lock"].Parent = Converted["_FloatingButton"]
+
+Converted["_UIScale"].Scale = 1.0000000116860974e-07
+Converted["_UIScale"].Parent = Converted["_Lock"]
+
+Converted["_Ripple"].AnchorPoint = Vector2.new(0.5, 0.5)
+Converted["_Ripple"].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_Ripple"].BackgroundTransparency = 1
+Converted["_Ripple"].BorderColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_Ripple"].BorderSizePixel = 0
+Converted["_Ripple"].Size = UDim2.new(0, 100, 0, 100)
+Converted["_Ripple"].Name = "Ripple"
+Converted["_Ripple"].Parent = Converted["_FloatingButton"]
+
+Converted["_UICorner12"].BottomLeftRadius = UDim.new(1, 0)
+Converted["_UICorner12"].BottomRightRadius = UDim.new(1, 0)
+Converted["_UICorner12"].CornerRadius = UDim.new(1, 0)
+Converted["_UICorner12"].TopLeftRadius = UDim.new(1, 0)
+Converted["_UICorner12"].TopRightRadius = UDim.new(1, 0)
+Converted["_UICorner12"].Parent = Converted["_Ripple"]
+
+Converted["_UIScale1"].Parent = Converted["_FloatingButton"]
+
+Converted["_Dropdown"].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_Dropdown"].BackgroundTransparency = 1
+Converted["_Dropdown"].BorderColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_Dropdown"].BorderSizePixel = 0
+Converted["_Dropdown"].Size = UDim2.new(1, 0, 0, 35)
+Converted["_Dropdown"].Visible = false
+Converted["_Dropdown"].Name = "Dropdown"
+Converted["_Dropdown"].Parent = Converted["_YARHM"]
+
+Converted["_TextLabel2"].Font = Enum.Font.Unknown
+Converted["_TextLabel2"].Text = "Loop walkspeed and FOV"
+Converted["_TextLabel2"].TextColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_TextLabel2"].TextScaled = true
+Converted["_TextLabel2"].TextSize = 14
+Converted["_TextLabel2"].TextWrapped = true
+Converted["_TextLabel2"].TextXAlignment = Enum.TextXAlignment.Left
+Converted["_TextLabel2"].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_TextLabel2"].BackgroundTransparency = 1
+Converted["_TextLabel2"].BorderColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_TextLabel2"].BorderSizePixel = 0
+Converted["_TextLabel2"].Size = UDim2.new(0.699999988, 0, 1, 0)
+Converted["_TextLabel2"].Parent = Converted["_Dropdown"]
+
+Converted["_UIListLayout3"].Padding = UDim.new(0, 15)
+Converted["_UIListLayout3"].FillDirection = Enum.FillDirection.Horizontal
+Converted["_UIListLayout3"].HorizontalAlignment = Enum.HorizontalAlignment.Center
+Converted["_UIListLayout3"].SortOrder = Enum.SortOrder.LayoutOrder
+Converted["_UIListLayout3"].Parent = Converted["_Dropdown"]
+
+Converted["_UIPadding10"].PaddingLeft = UDim.new(0.0700000003, 0)
+Converted["_UIPadding10"].PaddingRight = UDim.new(0.0700000003, 0)
+Converted["_UIPadding10"].Parent = Converted["_Dropdown"]
+
+Converted["_Frame2"].Font = Enum.Font.Gotham
+Converted["_Frame2"].Text = "Select..."
+Converted["_Frame2"].TextColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_Frame2"].TextScaled = true
+Converted["_Frame2"].TextWrapped = true
+Converted["_Frame2"].Active = false
+Converted["_Frame2"].BackgroundColor3 = Color3.fromRGB(31.000001952052116, 31.000001952052116, 31.000001952052116)
+Converted["_Frame2"].BackgroundTransparency = -0.03999999910593033
+Converted["_Frame2"].BorderColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_Frame2"].BorderSizePixel = 0
+Converted["_Frame2"].Selectable = false
+Converted["_Frame2"].Size = UDim2.new(0.400000006, 0, 1, 0)
+Converted["_Frame2"].Name = "Frame"
+Converted["_Frame2"].Parent = Converted["_Dropdown"]
+
+Converted["_UIPadding11"].PaddingBottom = UDim.new(0, 7)
+Converted["_UIPadding11"].PaddingLeft = UDim.new(0, 7)
+Converted["_UIPadding11"].PaddingRight = UDim.new(0, 7)
+Converted["_UIPadding11"].PaddingTop = UDim.new(0, 7)
+Converted["_UIPadding11"].Parent = Converted["_Frame2"]
+
+Converted["_UICorner13"].Parent = Converted["_Frame2"]
+
+Converted["_AddCustomModule"].AnchorPoint = Vector2.new(0.5, 0.5)
+Converted["_AddCustomModule"].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_AddCustomModule"].BorderColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_AddCustomModule"].BorderSizePixel = 0
+Converted["_AddCustomModule"].ClipsDescendants = true
+Converted["_AddCustomModule"].Position = UDim2.new(0.5, 0, -0.5, 0)
+Converted["_AddCustomModule"].Size = UDim2.new(0, 440, 0, 268)
+Converted["_AddCustomModule"].ZIndex = 3
+Converted["_AddCustomModule"].Name = "AddCustomModule"
+Converted["_AddCustomModule"].Parent = Converted["_YARHM"]
+
+Converted["_UICorner14"].Parent = Converted["_AddCustomModule"]
+
+Converted["_UIStroke2"].Color = Color3.fromRGB(255, 255, 255)
+Converted["_UIStroke2"].Thickness = 2
+Converted["_UIStroke2"].Parent = Converted["_AddCustomModule"]
+
+Converted["_UIGradient2"].Color = ColorSequence.new{
+	ColorSequenceKeypoint.new(0, Color3.fromRGB(53.00000064074993, 53.00000064074993, 53.00000064074993)),
+	ColorSequenceKeypoint.new(0.15224914252758026, Color3.fromRGB(50.69031357765198, 50.69031357765198, 50.69031357765198)),
+	ColorSequenceKeypoint.new(0.4723183512687683, Color3.fromRGB(255, 255, 255)),
+	ColorSequenceKeypoint.new(0.7577854990959167, Color3.fromRGB(50.13314567506313, 50.13314567506313, 50.13314567506313)),
+	ColorSequenceKeypoint.new(1, Color3.fromRGB(48.000000938773155, 48.000000938773155, 48.000000938773155))
+}
+Converted["_UIGradient2"].Rotation = 62
+Converted["_UIGradient2"].Parent = Converted["_UIStroke2"]
+
+Converted["_UIGradient3"].Color = ColorSequence.new{
+	ColorSequenceKeypoint.new(0, Color3.fromRGB(36.00000165402889, 36.00000165402889, 36.00000165402889)),
+	ColorSequenceKeypoint.new(1, Color3.fromRGB(68.00000354647636, 68.00000354647636, 68.00000354647636))
+}
+Converted["_UIGradient3"].Rotation = 68
+Converted["_UIGradient3"].Parent = Converted["_AddCustomModule"]
+
+Converted["_UIScale2"].Parent = Converted["_AddCustomModule"]
+
+Converted["_TextLabel3"].Font = Enum.Font.Gotham
+Converted["_TextLabel3"].Text = "Add a module"
+Converted["_TextLabel3"].TextColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_TextLabel3"].TextScaled = true
+Converted["_TextLabel3"].TextSize = 14
+Converted["_TextLabel3"].TextWrapped = true
+Converted["_TextLabel3"].AnchorPoint = Vector2.new(0.5, 0.5)
+Converted["_TextLabel3"].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_TextLabel3"].BackgroundTransparency = 1
+Converted["_TextLabel3"].BorderColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_TextLabel3"].BorderSizePixel = 0
+Converted["_TextLabel3"].Position = UDim2.new(0.352256238, 0, 0.133915231, 0)
+Converted["_TextLabel3"].Size = UDim2.new(0.619047642, 0, 0.125920027, 0)
+Converted["_TextLabel3"].Parent = Converted["_AddCustomModule"]
+
+Converted["_TextBox"].ClearTextOnFocus = false
+Converted["_TextBox"].Font = Enum.Font.Gotham
+Converted["_TextBox"].PlaceholderColor3 = Color3.fromRGB(178.49999696016312, 178.49999696016312, 178.49999696016312)
+Converted["_TextBox"].PlaceholderText = "Custom module link"
+Converted["_TextBox"].Text = ""
+Converted["_TextBox"].TextColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_TextBox"].TextScaled = true
+Converted["_TextBox"].TextSize = 14
+Converted["_TextBox"].TextWrapped = true
+Converted["_TextBox"].AnchorPoint = Vector2.new(0.5, 0.5)
+Converted["_TextBox"].BackgroundColor3 = Color3.fromRGB(22.000000588595867, 22.000000588595867, 22.000000588595867)
+Converted["_TextBox"].BorderColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_TextBox"].BorderSizePixel = 0
+Converted["_TextBox"].Position = UDim2.new(0.499648541, 0, 0.500059664, 0)
+Converted["_TextBox"].Size = UDim2.new(0.804988742, 0, 0.544776142, 0)
+Converted["_TextBox"].Parent = Converted["_AddCustomModule"]
+
+Converted["_UICorner15"].Parent = Converted["_TextBox"]
+
+Converted["_UIPadding12"].PaddingBottom = UDim.new(0, 10)
+Converted["_UIPadding12"].PaddingLeft = UDim.new(0, 10)
+Converted["_UIPadding12"].PaddingRight = UDim.new(0, 10)
+Converted["_UIPadding12"].PaddingTop = UDim.new(0, 10)
+Converted["_UIPadding12"].Parent = Converted["_TextBox"]
+
+Converted["_TextLabel4"].Font = Enum.Font.GothamBold
+Converted["_TextLabel4"].Text = "ONLY ADD MODULES YOU TRUST!"
+Converted["_TextLabel4"].TextColor3 = Color3.fromRGB(255, 0, 0)
+Converted["_TextLabel4"].TextScaled = true
+Converted["_TextLabel4"].TextSize = 14
+Converted["_TextLabel4"].TextWrapped = true
+Converted["_TextLabel4"].AnchorPoint = Vector2.new(0.5, 0.5)
+Converted["_TextLabel4"].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_TextLabel4"].BackgroundTransparency = 1
+Converted["_TextLabel4"].BorderColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_TextLabel4"].BorderSizePixel = 0
+Converted["_TextLabel4"].Position = UDim2.new(0.499648541, 0, 0.833542168, 0)
+Converted["_TextLabel4"].Size = UDim2.new(0.619047642, 0, 0.0550245307, 0)
+Converted["_TextLabel4"].Parent = Converted["_AddCustomModule"]
+
+Converted["_Add"].Font = Enum.Font.Gotham
+Converted["_Add"].Text = "Add"
+Converted["_Add"].TextColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_Add"].TextScaled = true
+Converted["_Add"].TextSize = 14
+Converted["_Add"].TextWrapped = true
+Converted["_Add"].AnchorPoint = Vector2.new(0.5, 0.5)
+Converted["_Add"].BackgroundColor3 = Color3.fromRGB(50.00000461935997, 50.00000461935997, 50.00000461935997)
+Converted["_Add"].BorderColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_Add"].BorderSizePixel = 0
+Converted["_Add"].Position = UDim2.new(0.108492024, 0, 0.927298486, 0)
+Converted["_Add"].Size = UDim2.new(0.163265288, 0, 0.0858208984, 0)
+Converted["_Add"].Name = "Add"
+Converted["_Add"].Parent = Converted["_AddCustomModule"]
+
+Converted["_UICorner16"].Parent = Converted["_Add"]
+
+Converted["_UIPadding13"].PaddingBottom = UDim.new(0, 5)
+Converted["_UIPadding13"].PaddingLeft = UDim.new(0, 5)
+Converted["_UIPadding13"].PaddingRight = UDim.new(0, 5)
+Converted["_UIPadding13"].PaddingTop = UDim.new(0, 5)
+Converted["_UIPadding13"].Parent = Converted["_Add"]
+
+Converted["_UIStroke3"].ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+Converted["_UIStroke3"].Color = Color3.fromRGB(255, 255, 255)
+Converted["_UIStroke3"].Parent = Converted["_Add"]
+
+Converted["_Cancel"].Font = Enum.Font.Gotham
+Converted["_Cancel"].Text = "Cancel"
+Converted["_Cancel"].TextColor3 = Color3.fromRGB(255, 0, 0)
+Converted["_Cancel"].TextScaled = true
+Converted["_Cancel"].TextSize = 14
+Converted["_Cancel"].TextWrapped = true
+Converted["_Cancel"].AnchorPoint = Vector2.new(0.5, 0.5)
+Converted["_Cancel"].BackgroundColor3 = Color3.fromRGB(50.00000461935997, 50.00000461935997, 50.00000461935997)
+Converted["_Cancel"].BorderColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_Cancel"].BorderSizePixel = 0
+Converted["_Cancel"].Position = UDim2.new(0.899875283, 0, 0.931029797, 0)
+Converted["_Cancel"].Size = UDim2.new(0.163265288, 0, 0.0858208984, 0)
+Converted["_Cancel"].Name = "Cancel"
+Converted["_Cancel"].Parent = Converted["_AddCustomModule"]
+
+Converted["_UICorner17"].Parent = Converted["_Cancel"]
+
+Converted["_UIPadding14"].PaddingBottom = UDim.new(0, 5)
+Converted["_UIPadding14"].PaddingLeft = UDim.new(0, 5)
+Converted["_UIPadding14"].PaddingRight = UDim.new(0, 5)
+Converted["_UIPadding14"].PaddingTop = UDim.new(0, 5)
+Converted["_UIPadding14"].Parent = Converted["_Cancel"]
+
+Converted["_UIStroke4"].ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+Converted["_UIStroke4"].Color = Color3.fromRGB(255, 0, 0)
+Converted["_UIStroke4"].Parent = Converted["_Cancel"]
+
+Converted["_themedColor4"].Value = "backgroundColorCSQ"
+Converted["_themedColor4"].Name = "themedColor"
+Converted["_themedColor4"].Parent = Converted["_AddCustomModule"]
+
+Converted["_Menu"].AnchorPoint = Vector2.new(0.5, 0)
+Converted["_Menu"].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_Menu"].BorderColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_Menu"].BorderSizePixel = 0
+Converted["_Menu"].Position = UDim2.new(0.5, 0, 0.0500000007, 0)
+Converted["_Menu"].Size = UDim2.new(0, 441, 0, 268)
+Converted["_Menu"].Name = "Menu"
+Converted["_Menu"].Parent = Converted["_YARHM"]
+
+Converted["_UICorner18"].BottomLeftRadius = UDim.new(0, 16)
+Converted["_UICorner18"].BottomRightRadius = UDim.new(0, 16)
+Converted["_UICorner18"].CornerRadius = UDim.new(0, 16)
+Converted["_UICorner18"].TopLeftRadius = UDim.new(0, 16)
+Converted["_UICorner18"].TopRightRadius = UDim.new(0, 16)
+Converted["_UICorner18"].Parent = Converted["_Menu"]
+
+Converted["_UIStroke5"].Color = Color3.fromRGB(255, 255, 255)
+Converted["_UIStroke5"].Thickness = 2
+Converted["_UIStroke5"].Parent = Converted["_Menu"]
+
+Converted["_UIGradient4"].Color = ColorSequence.new{
+	ColorSequenceKeypoint.new(0, Color3.fromRGB(53.00000064074993, 53.00000064074993, 53.00000064074993)),
+	ColorSequenceKeypoint.new(0.15224914252758026, Color3.fromRGB(50.69031357765198, 50.69031357765198, 50.69031357765198)),
+	ColorSequenceKeypoint.new(0.4723183512687683, Color3.fromRGB(255, 0, 4.000000236555934)),
+	ColorSequenceKeypoint.new(0.7577854990959167, Color3.fromRGB(50.13314567506313, 50.13314567506313, 50.13314567506313)),
+	ColorSequenceKeypoint.new(1, Color3.fromRGB(48.000000938773155, 48.000000938773155, 48.000000938773155))
+}
+Converted["_UIGradient4"].Rotation = 180
+Converted["_UIGradient4"].Parent = Converted["_UIStroke5"]
+
+Converted["_HubCredits"].Font = Enum.Font.GothamBold
+Converted["_HubCredits"].Text = "made and open sourced by imperial"
+Converted["_HubCredits"].TextColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_HubCredits"].TextScaled = true
+Converted["_HubCredits"].TextSize = 14
+Converted["_HubCredits"].TextTransparency = 0.699999988079071
+Converted["_HubCredits"].TextWrapped = true
+Converted["_HubCredits"].TextXAlignment = Enum.TextXAlignment.Right
+Converted["_HubCredits"].AnchorPoint = Vector2.new(0.5, 0.5)
+Converted["_HubCredits"].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_HubCredits"].BackgroundTransparency = 1
+Converted["_HubCredits"].BorderColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_HubCredits"].BorderSizePixel = 0
+Converted["_HubCredits"].Position = UDim2.new(0.785926819, 0, 0.160157606, 0)
+Converted["_HubCredits"].Size = UDim2.new(0.316320807, 0, 0.0585099049, 0)
+Converted["_HubCredits"].Visible = false
+Converted["_HubCredits"].Name = "HubCredits"
+Converted["_HubCredits"].Parent = Converted["_Menu"]
+
+Converted["_HubDesc"].Font = Enum.Font.GothamBold
+Converted["_HubDesc"].Text = "Tobi Hub V22"
+Converted["_HubDesc"].TextColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_HubDesc"].TextSize = 14
+Converted["_HubDesc"].TextWrapped = true
+Converted["_HubDesc"].TextXAlignment = Enum.TextXAlignment.Right
+Converted["_HubDesc"].AnchorPoint = Vector2.new(0.5, 0.5)
+Converted["_HubDesc"].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_HubDesc"].BackgroundTransparency = 1
+Converted["_HubDesc"].BorderColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_HubDesc"].BorderSizePixel = 0
+Converted["_HubDesc"].Position = UDim2.new(0.708829343, 0, 0.116141364, 0)
+Converted["_HubDesc"].Size = UDim2.new(0.470515788, 0, 0.082417585, 0)
+Converted["_HubDesc"].Visible = false
+Converted["_HubDesc"].Name = "HubDesc"
+Converted["_HubDesc"].Parent = Converted["_Menu"]
+
+Converted["_HubName"].Font = Enum.Font.GothamBold
+Converted["_HubName"].RichText = true
+Converted["_HubName"].Text = "Tobi Hub V22 "
+Converted["_HubName"].TextColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_HubName"].TextScaled = true
+Converted["_HubName"].TextSize = 14
+Converted["_HubName"].TextWrapped = true
+Converted["_HubName"].TextXAlignment = Enum.TextXAlignment.Left
+Converted["_HubName"].AnchorPoint = Vector2.new(0.5, 0.5)
+Converted["_HubName"].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_HubName"].BackgroundTransparency = 1
+Converted["_HubName"].BorderColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_HubName"].BorderSizePixel = 0
+Converted["_HubName"].Position = UDim2.new(0.186153606, 0, 0.112410031, 0)
+Converted["_HubName"].Size = UDim2.new(0.259631485, 0, 0.0824175924, 0)
+Converted["_HubName"].Name = "HubName"
+Converted["_HubName"].Parent = Converted["_Menu"]
+
+Converted["_CanvasGroup"].GroupTransparency = 1
+Converted["_CanvasGroup"].AnchorPoint = Vector2.new(0.5, 0.5)
+Converted["_CanvasGroup"].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_CanvasGroup"].BorderColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_CanvasGroup"].BorderSizePixel = 0
+Converted["_CanvasGroup"].Interactable = false
+Converted["_CanvasGroup"].Position = UDim2.new(0.5, 0, 0.5, 0)
+Converted["_CanvasGroup"].Size = UDim2.new(1, 0, 1, 0)
+Converted["_CanvasGroup"].Visible = false
+Converted["_CanvasGroup"].ZIndex = 999999998
+Converted["_CanvasGroup"].Parent = Converted["_Menu"]
+
+Converted["_UICorner19"].BottomLeftRadius = UDim.new(0, 16)
+Converted["_UICorner19"].BottomRightRadius = UDim.new(0, 16)
+Converted["_UICorner19"].CornerRadius = UDim.new(0, 16)
+Converted["_UICorner19"].TopLeftRadius = UDim.new(0, 16)
+Converted["_UICorner19"].TopRightRadius = UDim.new(0, 16)
+Converted["_UICorner19"].Parent = Converted["_CanvasGroup"]
+
+Converted["_ImageLabel"].Image = "rbxassetid://17864987433"
+-- Converted["_ImageLabel"].ImageContent = Content{SourceType=Uri, Uri=rbxassetid://17864987433}
+Converted["_ImageLabel"].AnchorPoint = Vector2.new(0.5, 0.5)
+Converted["_ImageLabel"].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_ImageLabel"].BorderColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_ImageLabel"].BorderSizePixel = 0
+Converted["_ImageLabel"].Position = UDim2.new(0.5, 0, 0.5, 0)
+Converted["_ImageLabel"].Size = UDim2.new(0, 50, 0, 50)
+Converted["_ImageLabel"].Visible = false
+Converted["_ImageLabel"].ZIndex = 3
+Converted["_ImageLabel"].Parent = Converted["_CanvasGroup"]
+
+Converted["_Opener"].Font = Enum.Font.SourceSans
+Converted["_Opener"].Text = ""
+Converted["_Opener"].TextColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_Opener"].TextSize = 14
+Converted["_Opener"].AutoButtonColor = false
+Converted["_Opener"].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_Opener"].BorderColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_Opener"].BorderSizePixel = 0
+Converted["_Opener"].Size = UDim2.new(1, 0, 1, 0)
+Converted["_Opener"].Name = "Opener"
+Converted["_Opener"].Parent = Converted["_CanvasGroup"]
+
+Converted["_TextLabel5"].Font = Enum.Font.GothamBold
+Converted["_TextLabel5"].Text = "Yet Another Random Hub Menu"
+Converted["_TextLabel5"].TextColor3 = Color3.fromRGB(255, 69.00000348687172, 67.00000360608101)
+Converted["_TextLabel5"].TextScaled = true
+Converted["_TextLabel5"].TextSize = 14
+Converted["_TextLabel5"].TextWrapped = true
+Converted["_TextLabel5"].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_TextLabel5"].BackgroundTransparency = 1
+Converted["_TextLabel5"].BorderColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_TextLabel5"].BorderSizePixel = 0
+Converted["_TextLabel5"].Position = UDim2.new(0.204081595, 0, 0.447761208, 0)
+Converted["_TextLabel5"].Size = UDim2.new(0, 260, 0, 27)
+Converted["_TextLabel5"].ZIndex = 3
+Converted["_TextLabel5"].Parent = Converted["_CanvasGroup"]
+
+Converted["_CloseArea"].Text = ""
+Converted["_CloseArea"].AnchorPoint = Vector2.new(0.5, 0.5)
+Converted["_CloseArea"].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_CloseArea"].BackgroundTransparency = 1
+Converted["_CloseArea"].BorderColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_CloseArea"].BorderSizePixel = 0
+Converted["_CloseArea"].Position = UDim2.new(0.5, 0, 0, 0)
+Converted["_CloseArea"].Size = UDim2.new(0.326999992, 0, 0.184, 0)
+Converted["_CloseArea"].ZIndex = 100
+Converted["_CloseArea"].Name = "CloseArea"
+Converted["_CloseArea"].Parent = Converted["_Menu"]
+
+Converted["_Frame3"].AnchorPoint = Vector2.new(0.5, 0.5)
+Converted["_Frame3"].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_Frame3"].BackgroundTransparency = 0.6499999761581421
+Converted["_Frame3"].BorderColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_Frame3"].BorderSizePixel = 0
+Converted["_Frame3"].Position = UDim2.new(0.5, 0, 0.699999988, 0)
+Converted["_Frame3"].Size = UDim2.new(0.699999988, 0, 0.100000001, 0)
+Converted["_Frame3"].Parent = Converted["_CloseArea"]
+
+Converted["_UICorner20"].BottomLeftRadius = UDim.new(0, 9999)
+Converted["_UICorner20"].BottomRightRadius = UDim.new(0, 9999)
+Converted["_UICorner20"].CornerRadius = UDim.new(0, 9999)
+Converted["_UICorner20"].TopLeftRadius = UDim.new(0, 9999)
+Converted["_UICorner20"].TopRightRadius = UDim.new(0, 9999)
+Converted["_UICorner20"].Parent = Converted["_Frame3"]
+
+Converted["_themedColor5"].Value = "accentColor"
+Converted["_themedColor5"].Name = "themedColor"
+Converted["_themedColor5"].Parent = Converted["_Frame3"]
+
+Converted["_TextLabel6"].Font = Enum.Font.Gotham
+Converted["_TextLabel6"].Text = "Tap here to minimize."
+Converted["_TextLabel6"].TextColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_TextLabel6"].TextSize = 15
+Converted["_TextLabel6"].TextWrapped = true
+Converted["_TextLabel6"].AnchorPoint = Vector2.new(0.5, 0.5)
+Converted["_TextLabel6"].BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_TextLabel6"].BackgroundTransparency = 0.4000000059604645
+Converted["_TextLabel6"].BorderColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_TextLabel6"].BorderSizePixel = 0
+Converted["_TextLabel6"].Position = UDim2.new(0.5, 0, 0.680000007, 0)
+Converted["_TextLabel6"].Size = UDim2.new(1.39999998, 0, 0.740999997, 0)
+Converted["_TextLabel6"].ZIndex = 100
+Converted["_TextLabel6"].Parent = Converted["_CloseArea"]
+
+Converted["_UICorner21"].Parent = Converted["_TextLabel6"]
+
+Converted["_AllowForSpring"].Name = "AllowForSpring"
+Converted["_AllowForSpring"].Parent = Converted["_CloseArea"]
+
+Converted["_themedColor6"].Value = "backgroundColorCSQ"
+Converted["_themedColor6"].Name = "themedColor"
+Converted["_themedColor6"].Parent = Converted["_Menu"]
+
+Converted["_UIGradient5"].Color = ColorSequence.new{
+	ColorSequenceKeypoint.new(0, Color3.fromRGB(36.00000165402889, 36.00000165402889, 36.00000165402889)),
+	ColorSequenceKeypoint.new(1, Color3.fromRGB(68.00000354647636, 68.00000354647636, 68.00000354647636))
+}
+Converted["_UIGradient5"].Offset = Vector2.new(0, 0.800000011920929)
+Converted["_UIGradient5"].Rotation = 68
+Converted["_UIGradient5"].Parent = Converted["_Menu"]
+
+Converted["_Area"].AnchorPoint = Vector2.new(0.5, 0.5)
+Converted["_Area"].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_Area"].BackgroundTransparency = 1
+Converted["_Area"].BorderColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_Area"].BorderSizePixel = 0
+Converted["_Area"].Position = UDim2.new(0.659600496, 0, 0.60637325, 0)
+Converted["_Area"].Size = UDim2.new(0.643815279, 0, 0.783582091, 0)
+Converted["_Area"].Name = "Area"
+Converted["_Area"].Parent = Converted["_Menu"]
+
+Converted["_Area1"].AutomaticCanvasSize = Enum.AutomaticSize.Y
+Converted["_Area1"].CanvasSize = UDim2.new(0, 0, 0, 0)
+Converted["_Area1"].ScrollBarThickness = 0
+Converted["_Area1"].AnchorPoint = Vector2.new(0.5, 0.5)
+Converted["_Area1"].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_Area1"].BackgroundTransparency = 1
+Converted["_Area1"].BorderColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_Area1"].BorderSizePixel = 0
+Converted["_Area1"].Position = UDim2.new(0.5, 0, 0.5, 0)
+Converted["_Area1"].Selectable = false
+Converted["_Area1"].Size = UDim2.new(1, 0, 1, 0)
+Converted["_Area1"].Name = "Area"
+Converted["_Area1"].Parent = Converted["_Area"]
+
+Converted["_TextLabel7"].Font = Enum.Font.GothamBold
+Converted["_TextLabel7"].Text = "use afem max so i can make money"
+Converted["_TextLabel7"].TextColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_TextLabel7"].TextSize = 14
+Converted["_TextLabel7"].AnchorPoint = Vector2.new(0.5, 0.5)
+Converted["_TextLabel7"].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_TextLabel7"].BackgroundTransparency = 1
+Converted["_TextLabel7"].BorderColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_TextLabel7"].BorderSizePixel = 0
+Converted["_TextLabel7"].Position = UDim2.new(0.4923051, 0, 0.46438089, 0)
+Converted["_TextLabel7"].Size = UDim2.new(0, 200, 0, 50)
+Converted["_TextLabel7"].Parent = Converted["_Area1"]
+
+Converted["_TextLabel8"].Font = Enum.Font.GothamBold
+Converted["_TextLabel8"].Text = "Tobi Hub V22"
+Converted["_TextLabel8"].TextColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_TextLabel8"].TextScaled = true
+Converted["_TextLabel8"].TextSize = 14
+Converted["_TextLabel8"].TextWrapped = true
+Converted["_TextLabel8"].AnchorPoint = Vector2.new(0.5, 0.5)
+Converted["_TextLabel8"].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_TextLabel8"].BackgroundTransparency = 1
+Converted["_TextLabel8"].BorderColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_TextLabel8"].BorderSizePixel = 0
+Converted["_TextLabel8"].Position = UDim2.new(0.491272807, 0, 0.363785654, 0)
+Converted["_TextLabel8"].Size = UDim2.new(0, 135, 0, 33)
+Converted["_TextLabel8"].Parent = Converted["_Area1"]
+
+Converted["_UICorner22"].Parent = Converted["_Area"]
+
+Converted["_List"].AnchorPoint = Vector2.new(0, 0.5)
+Converted["_List"].BackgroundColor3 = Color3.fromRGB(22.000000588595867, 22.000000588595867, 22.000000588595867)
+Converted["_List"].BorderColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_List"].BorderSizePixel = 0
+Converted["_List"].Position = UDim2.new(0, 0, 0.606999993, 0)
+Converted["_List"].Size = UDim2.new(0.315405339, 0, 0.785387993, 0)
+Converted["_List"].Name = "List"
+Converted["_List"].Parent = Converted["_Menu"]
+
+Converted["_UICorner23"].BottomLeftRadius = UDim.new(0, 16)
+Converted["_UICorner23"].BottomRightRadius = UDim.new(0, 16)
+Converted["_UICorner23"].CornerRadius = UDim.new(0, 16)
+Converted["_UICorner23"].TopLeftRadius = UDim.new(0, 16)
+Converted["_UICorner23"].TopRightRadius = UDim.new(0, 16)
+Converted["_UICorner23"].Parent = Converted["_List"]
+
+Converted["_ScrollingFrame1"].AutomaticCanvasSize = Enum.AutomaticSize.Y
+Converted["_ScrollingFrame1"].CanvasSize = UDim2.new(0, 0, 0, 0)
+Converted["_ScrollingFrame1"].ScrollBarThickness = 2
+Converted["_ScrollingFrame1"].VerticalScrollBarPosition = Enum.VerticalScrollBarPosition.Left
+Converted["_ScrollingFrame1"].Active = true
+Converted["_ScrollingFrame1"].AnchorPoint = Vector2.new(0.5, 0.5)
+Converted["_ScrollingFrame1"].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_ScrollingFrame1"].BackgroundTransparency = 1
+Converted["_ScrollingFrame1"].BorderColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_ScrollingFrame1"].BorderSizePixel = 0
+Converted["_ScrollingFrame1"].Position = UDim2.new(0.478333294, 0, 0.408619136, 0)
+Converted["_ScrollingFrame1"].Size = UDim2.new(1, 0, 0.795258284, 0)
+Converted["_ScrollingFrame1"].Parent = Converted["_List"]
+
+Converted["_UIListLayout4"].Padding = UDim.new(0, 3)
+Converted["_UIListLayout4"].HorizontalAlignment = Enum.HorizontalAlignment.Center
+Converted["_UIListLayout4"].SortOrder = Enum.SortOrder.LayoutOrder
+Converted["_UIListLayout4"].Parent = Converted["_ScrollingFrame1"]
+
+Converted["_UIPadding15"].PaddingLeft = UDim.new(0, 4)
+Converted["_UIPadding15"].Parent = Converted["_ScrollingFrame1"]
+
+Converted["_UIPadding16"].PaddingBottom = UDim.new(0, 10)
+Converted["_UIPadding16"].PaddingLeft = UDim.new(0, 10)
+Converted["_UIPadding16"].PaddingRight = UDim.new(0, 10)
+Converted["_UIPadding16"].PaddingTop = UDim.new(0, 10)
+Converted["_UIPadding16"].Parent = Converted["_List"]
+
+Converted["_UIStroke6"].Color = Color3.fromRGB(255, 255, 255)
+Converted["_UIStroke6"].Thickness = 0
+Converted["_UIStroke6"].Parent = Converted["_List"]
+
+Converted["_UIGradient6"].Color = ColorSequence.new{
+	ColorSequenceKeypoint.new(0, Color3.fromRGB(111.00000098347664, 111.00000098347664, 111.00000098347664)),
+	ColorSequenceKeypoint.new(0.6401384472846985, Color3.fromRGB(114.23875719308853, 114.23875719308853, 114.23875719308853)),
+	ColorSequenceKeypoint.new(1, Color3.fromRGB(255, 255, 255))
+}
+Converted["_UIGradient6"].Rotation = -44
+Converted["_UIGradient6"].Parent = Converted["_UIStroke6"]
+
+Converted["_AddCustomModule1"].Font = Enum.Font.Gotham
+Converted["_AddCustomModule1"].Text = "+"
+Converted["_AddCustomModule1"].TextColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_AddCustomModule1"].TextScaled = true
+Converted["_AddCustomModule1"].TextSize = 14
+Converted["_AddCustomModule1"].TextWrapped = true
+Converted["_AddCustomModule1"].AnchorPoint = Vector2.new(1, 1)
+Converted["_AddCustomModule1"].BackgroundColor3 = Color3.fromRGB(50.00000461935997, 50.00000461935997, 50.00000461935997)
+Converted["_AddCustomModule1"].BorderColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_AddCustomModule1"].BorderSizePixel = 0
+Converted["_AddCustomModule1"].Position = UDim2.new(1, 0, 1, 0)
+Converted["_AddCustomModule1"].Size = UDim2.new(0.215681866, 0, 0.142528668, 0)
+Converted["_AddCustomModule1"].Visible = false
+Converted["_AddCustomModule1"].Name = "AddCustomModule"
+Converted["_AddCustomModule1"].Parent = Converted["_List"]
+
+Converted["_UICorner24"].Parent = Converted["_AddCustomModule1"]
+
+Converted["_UIPadding17"].PaddingLeft = UDim.new(0, 1)
+Converted["_UIPadding17"].Parent = Converted["_AddCustomModule1"]
+
+Converted["_UIStroke7"].ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+Converted["_UIStroke7"].Color = Color3.fromRGB(255, 255, 255)
+Converted["_UIStroke7"].Parent = Converted["_AddCustomModule1"]
+
+Converted["_themedColor7"].Value = "secondaryColor"
+Converted["_themedColor7"].Name = "themedColor"
+Converted["_themedColor7"].Parent = Converted["_UIStroke7"]
+
+Converted["_themedColor8"].Value = "primaryColor"
+Converted["_themedColor8"].Name = "themedColor"
+Converted["_themedColor8"].Parent = Converted["_AddCustomModule1"]
+
+Converted["_themedColor9"].Value = "primaryColor"
+Converted["_themedColor9"].Name = "themedColor"
+Converted["_themedColor9"].Parent = Converted["_List"]
+
+Converted["_UIScale3"].Parent = Converted["_Menu"]
+
+Converted["_Stub"].BackgroundColor3 = Color3.fromRGB(22.000000588595867, 22.000000588595867, 22.000000588595867)
+Converted["_Stub"].BorderColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_Stub"].BorderSizePixel = 0
+Converted["_Stub"].Position = UDim2.new(0, 0, 0.214000002, 0)
+Converted["_Stub"].Size = UDim2.new(0.0340136066, 0, 0.055970151, 0)
+Converted["_Stub"].ZIndex = -9999
+Converted["_Stub"].Name = "Stub"
+Converted["_Stub"].Parent = Converted["_Menu"]
+
+Converted["_themedColor10"].Value = "primaryColor"
+Converted["_themedColor10"].Name = "themedColor"
+Converted["_themedColor10"].Parent = Converted["_Stub"]
+
+Converted["_Stub1"].AnchorPoint = Vector2.new(1, 1)
+Converted["_Stub1"].BackgroundColor3 = Color3.fromRGB(22.000000588595867, 22.000000588595867, 22.000000588595867)
+Converted["_Stub1"].BorderColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_Stub1"].BorderSizePixel = 0
+Converted["_Stub1"].Position = UDim2.new(0.315192729, 0, 1, 0)
+Converted["_Stub1"].Size = UDim2.new(0.0453514755, 0, 0.074626863, 0)
+Converted["_Stub1"].ZIndex = -9999
+Converted["_Stub1"].Name = "Stub"
+Converted["_Stub1"].Parent = Converted["_Menu"]
+
+Converted["_themedColor11"].Value = "primaryColor"
+Converted["_themedColor11"].Name = "themedColor"
+Converted["_themedColor11"].Parent = Converted["_Stub1"]
+
+Converted["_PHContainer"].AnchorPoint = Vector2.new(1, 1)
+Converted["_PHContainer"].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_PHContainer"].BackgroundTransparency = 1
+Converted["_PHContainer"].BorderColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_PHContainer"].BorderSizePixel = 0
+Converted["_PHContainer"].Position = UDim2.new(1, -30, 0, -1)
+Converted["_PHContainer"].Size = UDim2.new(0, 100, 0, 100)
+Converted["_PHContainer"].Visible = false
+Converted["_PHContainer"].Name = "PHContainer"
+Converted["_PHContainer"].Parent = Converted["_Menu"]
+
+Converted["_PHContainerInner"].AnchorPoint = Vector2.new(0.5, 0.5)
+Converted["_PHContainerInner"].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_PHContainerInner"].BackgroundTransparency = 1
+Converted["_PHContainerInner"].BorderColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_PHContainerInner"].BorderSizePixel = 0
+Converted["_PHContainerInner"].Position = UDim2.new(0.5, 0, 0.5, 0)
+Converted["_PHContainerInner"].Size = UDim2.new(0, 100, 0, 100)
+Converted["_PHContainerInner"].Name = "PHContainerInner"
+Converted["_PHContainerInner"].Parent = Converted["_PHContainer"]
+
+Converted["_Rotator"].AnchorPoint = Vector2.new(0.5, 1)
+Converted["_Rotator"].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_Rotator"].BorderColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_Rotator"].BorderSizePixel = 0
+Converted["_Rotator"].Position = UDim2.new(0.5, 0, 2, 0)
+Converted["_Rotator"].Name = "Rotator"
+Converted["_Rotator"].Parent = Converted["_PHContainerInner"]
+
+Converted["_PH"].Image = "rbxassetid://97410315599586"
+-- Converted["_PH"].ImageContent = Content{SourceType=Uri, Uri=rbxassetid://97410315599586}
+Converted["_PH"].AnchorPoint = Vector2.new(0.5, 1)
+Converted["_PH"].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_PH"].BackgroundTransparency = 1
+Converted["_PH"].BorderColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_PH"].BorderSizePixel = 0
+Converted["_PH"].Position = UDim2.new(0.5, 0, 1.20000005, 0)
+Converted["_PH"].Size = UDim2.new(0, 100, 0, 100)
+Converted["_PH"].ZIndex = 0
+Converted["_PH"].Name = "PH"
+Converted["_PH"].Parent = Converted["_Rotator"]
+
+Converted["_Tap"].Font = Enum.Font.SourceSans
+Converted["_Tap"].Text = ""
+Converted["_Tap"].TextColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_Tap"].TextSize = 14
+Converted["_Tap"].AutoButtonColor = false
+Converted["_Tap"].Active = false
+Converted["_Tap"].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_Tap"].BackgroundTransparency = 1
+Converted["_Tap"].BorderColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_Tap"].BorderSizePixel = 0
+Converted["_Tap"].Size = UDim2.new(1, 0, 1, 0)
+Converted["_Tap"].Name = "Tap"
+Converted["_Tap"].Parent = Converted["_PHContainerInner"]
+
+Converted["_TextLabel9"].Font = Enum.Font.Gotham
+Converted["_TextLabel9"].Text = "Mabuhay ang Pilipinas! "
+Converted["_TextLabel9"].TextColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_TextLabel9"].TextSize = 15
+Converted["_TextLabel9"].TextTransparency = 1
+Converted["_TextLabel9"].TextWrapped = true
+Converted["_TextLabel9"].AnchorPoint = Vector2.new(0.5, 1)
+Converted["_TextLabel9"].BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_TextLabel9"].BackgroundTransparency = 1
+Converted["_TextLabel9"].BorderColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_TextLabel9"].BorderSizePixel = 0
+Converted["_TextLabel9"].Position = UDim2.new(0.5, 0, 0.300000012, 0)
+Converted["_TextLabel9"].Size = UDim2.new(0, 200, 0, 40)
+Converted["_TextLabel9"].Parent = Converted["_PHContainer"]
+
+Converted["_UICorner25"].Parent = Converted["_TextLabel9"]
+
+Converted["_Ad"].GroupTransparency = 1
+Converted["_Ad"].AnchorPoint = Vector2.new(0.5, 1)
+Converted["_Ad"].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_Ad"].BorderColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_Ad"].BorderSizePixel = 0
+Converted["_Ad"].Interactable = false
+Converted["_Ad"].Position = UDim2.new(0.657790542, 0, 0.99626863, 0)
+Converted["_Ad"].Size = UDim2.new(0.680272102, 0, 0.779850721, 0)
+Converted["_Ad"].Name = "Ad"
+Converted["_Ad"].Parent = Converted["_Menu"]
+
+Converted["_UICorner26"].BottomLeftRadius = UDim.new(0, 0)
+Converted["_UICorner26"].BottomRightRadius = UDim.new(0, 16)
+Converted["_UICorner26"].CornerRadius = UDim.new(0, 16)
+Converted["_UICorner26"].TopLeftRadius = UDim.new(0, 16)
+Converted["_UICorner26"].TopRightRadius = UDim.new(0, 16)
+Converted["_UICorner26"].Parent = Converted["_Ad"]
+
+Converted["_Image"].Image = "rbxassetid://111878968263561"
+-- Converted["_Image"].ImageContent = Content{SourceType=Uri, Uri=rbxassetid://111878968263561}
+Converted["_Image"].ScaleType = Enum.ScaleType.Crop
+Converted["_Image"].TileSize = UDim2.new(0, 100, 0, 100)
+Converted["_Image"].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_Image"].BackgroundTransparency = 1
+Converted["_Image"].BorderColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_Image"].BorderSizePixel = 0
+Converted["_Image"].Size = UDim2.new(1, 0, 1, 0)
+Converted["_Image"].Name = "Image"
+Converted["_Image"].Parent = Converted["_Ad"]
+
+Converted["_Metadata"].AnchorPoint = Vector2.new(0.5, 1)
+Converted["_Metadata"].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_Metadata"].BorderColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_Metadata"].BorderSizePixel = 0
+Converted["_Metadata"].Position = UDim2.new(0.5, 0, 1, 0)
+Converted["_Metadata"].Size = UDim2.new(1, 0, 0, 45)
+Converted["_Metadata"].Name = "Metadata"
+Converted["_Metadata"].Parent = Converted["_Ad"]
+
+Converted["_UIGradient7"].Color = ColorSequence.new{
+	ColorSequenceKeypoint.new(0, Color3.fromRGB(0, 0, 0)),
+	ColorSequenceKeypoint.new(1, Color3.fromRGB(0, 0, 0))
+}
+Converted["_UIGradient7"].Rotation = -90
+Converted["_UIGradient7"].Transparency = NumberSequence.new{
+	NumberSequenceKeypoint.new(0, 0.38124996423721313),
+	NumberSequenceKeypoint.new(1, 1)
+}
+Converted["_UIGradient7"].Parent = Converted["_Metadata"]
+
+Converted["_TextLabel10"].Font = Enum.Font.Unknown
+Converted["_TextLabel10"].RichText = true
+Converted["_TextLabel10"].TextColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_TextLabel10"].TextScaled = true
+Converted["_TextLabel10"].TextSize = 14
+Converted["_TextLabel10"].TextWrapped = true
+Converted["_TextLabel10"].TextXAlignment = Enum.TextXAlignment.Left
+Converted["_TextLabel10"].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_TextLabel10"].BackgroundTransparency = 1
+Converted["_TextLabel10"].BorderColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_TextLabel10"].BorderSizePixel = 0
+Converted["_TextLabel10"].Size = UDim2.new(0.550000012, 0, 1, 0)
+Converted["_TextLabel10"].Parent = Converted["_Metadata"]
+
+Converted["_UIPadding18"].PaddingBottom = UDim.new(0, 8)
+Converted["_UIPadding18"].PaddingLeft = UDim.new(0, 8)
+Converted["_UIPadding18"].PaddingRight = UDim.new(0, 8)
+Converted["_UIPadding18"].PaddingTop = UDim.new(0, 8)
+Converted["_UIPadding18"].Parent = Converted["_Metadata"]
+
+Converted["_CTA"].Font = Enum.Font.Unknown
+Converted["_CTA"].TextColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_CTA"].TextScaled = true
+Converted["_CTA"].TextSize = 14
+Converted["_CTA"].TextWrapped = true
+Converted["_CTA"].AnchorPoint = Vector2.new(1, 0.5)
+Converted["_CTA"].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_CTA"].BorderColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_CTA"].BorderSizePixel = 0
+Converted["_CTA"].Position = UDim2.new(1, 0, 0.5, 0)
+Converted["_CTA"].Size = UDim2.new(0.333000004, 0, 1, 0)
+Converted["_CTA"].Name = "CTA"
+Converted["_CTA"].Parent = Converted["_Metadata"]
+
+Converted["_UICorner27"].Parent = Converted["_CTA"]
+
+Converted["_UIPadding19"].PaddingBottom = UDim.new(0, 8)
+Converted["_UIPadding19"].PaddingLeft = UDim.new(0, 8)
+Converted["_UIPadding19"].PaddingRight = UDim.new(0, 8)
+Converted["_UIPadding19"].PaddingTop = UDim.new(0, 8)
+Converted["_UIPadding19"].Parent = Converted["_CTA"]
+
+Converted["_Sponsoered"].Font = Enum.Font.GothamBold
+Converted["_Sponsoered"].Text = "SPONSORED"
+Converted["_Sponsoered"].TextColor3 = Color3.fromRGB(50.00000461935997, 199.00001853704453, 31.000001952052116)
+Converted["_Sponsoered"].TextSize = 14
+Converted["_Sponsoered"].TextTransparency = 0.5
+Converted["_Sponsoered"].AnchorPoint = Vector2.new(1, 0)
+Converted["_Sponsoered"].AutomaticSize = Enum.AutomaticSize.XY
+Converted["_Sponsoered"].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_Sponsoered"].BackgroundTransparency = 1
+Converted["_Sponsoered"].BorderSizePixel = 0
+Converted["_Sponsoered"].Position = UDim2.new(1, -10, 0, 10)
+Converted["_Sponsoered"].Visible = false
+Converted["_Sponsoered"].Name = "Sponsoered"
+Converted["_Sponsoered"].Parent = Converted["_Ad"]
+
+Converted["_Toggle"].BackgroundColor3 = Color3.fromRGB(22.000000588595867, 22.000000588595867, 22.000000588595867)
+Converted["_Toggle"].BorderColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_Toggle"].BorderSizePixel = 0
+Converted["_Toggle"].Size = UDim2.new(1, 0, 0, 45)
+Converted["_Toggle"].Visible = false
+Converted["_Toggle"].Name = "Toggle"
+Converted["_Toggle"].Parent = Converted["_YARHM"]
+
+Converted["_TextLabel11"].Font = Enum.Font.Unknown
+Converted["_TextLabel11"].Text = "Loop walkspeed and FOV"
+Converted["_TextLabel11"].TextColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_TextLabel11"].TextScaled = true
+Converted["_TextLabel11"].TextSize = 14
+Converted["_TextLabel11"].TextWrapped = true
+Converted["_TextLabel11"].TextXAlignment = Enum.TextXAlignment.Left
+Converted["_TextLabel11"].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_TextLabel11"].BackgroundTransparency = 1
+Converted["_TextLabel11"].BorderColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_TextLabel11"].BorderSizePixel = 0
+Converted["_TextLabel11"].Size = UDim2.new(0, 125, 0, 25)
+Converted["_TextLabel11"].Parent = Converted["_Toggle"]
+
+Converted["_UIListLayout5"].HorizontalFlex = Enum.UIFlexAlignment.SpaceBetween
+Converted["_UIListLayout5"].Padding = UDim.new(0, 25)
+Converted["_UIListLayout5"].FillDirection = Enum.FillDirection.Horizontal
+Converted["_UIListLayout5"].SortOrder = Enum.SortOrder.LayoutOrder
+Converted["_UIListLayout5"].VerticalAlignment = Enum.VerticalAlignment.Center
+Converted["_UIListLayout5"].Parent = Converted["_Toggle"]
+
+Converted["_Frame4"].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_Frame4"].BackgroundTransparency = 1
+Converted["_Frame4"].BorderColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_Frame4"].BorderSizePixel = 0
+Converted["_Frame4"].Size = UDim2.new(0.400000006, 0, 1, 0)
+Converted["_Frame4"].Parent = Converted["_Toggle"]
+
+Converted["_Frame5"].AnchorPoint = Vector2.new(1, 0.5)
+Converted["_Frame5"].BackgroundColor3 = Color3.fromRGB(46.000001057982445, 46.000001057982445, 46.000001057982445)
+Converted["_Frame5"].BorderColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_Frame5"].BorderSizePixel = 0
+Converted["_Frame5"].Position = UDim2.new(1, 0, 0.5, 0)
+Converted["_Frame5"].Size = UDim2.new(0, 89, 1, 0)
+Converted["_Frame5"].Parent = Converted["_Frame4"]
+
+Converted["_UICorner28"].BottomLeftRadius = UDim.new(1, 0)
+Converted["_UICorner28"].BottomRightRadius = UDim.new(1, 0)
+Converted["_UICorner28"].CornerRadius = UDim.new(1, 0)
+Converted["_UICorner28"].TopLeftRadius = UDim.new(1, 0)
+Converted["_UICorner28"].TopRightRadius = UDim.new(1, 0)
+Converted["_UICorner28"].Parent = Converted["_Frame5"]
+
+Converted["_Toggler"].Font = Enum.Font.SourceSans
+Converted["_Toggler"].Text = ""
+Converted["_Toggler"].TextColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_Toggler"].TextSize = 14
+Converted["_Toggler"].AnchorPoint = Vector2.new(0, 0.5)
+Converted["_Toggler"].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_Toggler"].BorderColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_Toggler"].BorderSizePixel = 0
+Converted["_Toggler"].Position = UDim2.new(0, 0, 0.5, 0)
+Converted["_Toggler"].Size = UDim2.new(0.5, 0, 0.800000012, 0)
+Converted["_Toggler"].Name = "Toggler"
+Converted["_Toggler"].Parent = Converted["_Frame5"]
+
+Converted["_UICorner29"].BottomLeftRadius = UDim.new(1, 0)
+Converted["_UICorner29"].BottomRightRadius = UDim.new(1, 0)
+Converted["_UICorner29"].CornerRadius = UDim.new(1, 0)
+Converted["_UICorner29"].TopLeftRadius = UDim.new(1, 0)
+Converted["_UICorner29"].TopRightRadius = UDim.new(1, 0)
+Converted["_UICorner29"].Parent = Converted["_Toggler"]
+
+Converted["_ImageLabel1"].Image = "rbxassetid://10002373478"
+Converted["_ImageLabel1"].ImageColor3 = Color3.fromRGB(255, 0, 4.000000236555934)
+-- Converted["_ImageLabel1"].ImageContent = Content{SourceType=Uri, Uri=rbxassetid://10002373478}
+Converted["_ImageLabel1"].ImageTransparency = 1
+Converted["_ImageLabel1"].AnchorPoint = Vector2.new(0.5, 0.5)
+Converted["_ImageLabel1"].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_ImageLabel1"].BackgroundTransparency = 1
+Converted["_ImageLabel1"].BorderColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_ImageLabel1"].BorderSizePixel = 0
+Converted["_ImageLabel1"].Position = UDim2.new(0.5, 0, 0.5, 0)
+Converted["_ImageLabel1"].Size = UDim2.new(0, 20, 0, 20)
+Converted["_ImageLabel1"].Parent = Converted["_Toggler"]
+
+Converted["_UIPadding20"].PaddingLeft = UDim.new(0, 4)
+Converted["_UIPadding20"].PaddingRight = UDim.new(0, 4)
+Converted["_UIPadding20"].Parent = Converted["_Frame5"]
+
+Converted["_UICorner30"].BottomLeftRadius = UDim.new(1, 0)
+Converted["_UICorner30"].BottomRightRadius = UDim.new(1, 0)
+Converted["_UICorner30"].CornerRadius = UDim.new(1, 0)
+Converted["_UICorner30"].TopLeftRadius = UDim.new(1, 0)
+Converted["_UICorner30"].TopRightRadius = UDim.new(1, 0)
+Converted["_UICorner30"].Parent = Converted["_Toggle"]
+
+Converted["_themedColor12"].Value = "primaryColor"
+Converted["_themedColor12"].Name = "themedColor"
+Converted["_themedColor12"].Parent = Converted["_Toggle"]
+
+Converted["_UIPadding21"].PaddingBottom = UDim.new(0, 6)
+Converted["_UIPadding21"].PaddingLeft = UDim.new(0, 16)
+Converted["_UIPadding21"].PaddingRight = UDim.new(0, 8)
+Converted["_UIPadding21"].PaddingTop = UDim.new(0, 6)
+Converted["_UIPadding21"].Parent = Converted["_Toggle"]
+
+Converted["_Modules"].Name = "Modules"
+Converted["_Modules"].Parent = Converted["_YARHM"]
+
+Converted["_NotificationSample"].AnchorPoint = Vector2.new(0.5, 0)
+Converted["_NotificationSample"].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_NotificationSample"].BorderColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_NotificationSample"].BorderSizePixel = 0
+Converted["_NotificationSample"].ClipsDescendants = true
+Converted["_NotificationSample"].Position = UDim2.new(0.5, 0, 0, 10)
+Converted["_NotificationSample"].Size = UDim2.new(0, 400, 0, 50)
+Converted["_NotificationSample"].Visible = false
+Converted["_NotificationSample"].ZIndex = 5
+Converted["_NotificationSample"].Name = "NotificationSample"
+Converted["_NotificationSample"].Parent = Converted["_YARHM"]
+
+Converted["_UICorner31"].BottomLeftRadius = UDim.new(0, 10)
+Converted["_UICorner31"].BottomRightRadius = UDim.new(0, 10)
+Converted["_UICorner31"].CornerRadius = UDim.new(0, 10)
+Converted["_UICorner31"].TopLeftRadius = UDim.new(0, 10)
+Converted["_UICorner31"].TopRightRadius = UDim.new(0, 10)
+Converted["_UICorner31"].Parent = Converted["_NotificationSample"]
+
+Converted["_UIStroke8"].Color = Color3.fromRGB(255, 255, 255)
+Converted["_UIStroke8"].Thickness = 1.600000023841858
+Converted["_UIStroke8"].Parent = Converted["_NotificationSample"]
+
+Converted["_UIGradient8"].Color = ColorSequence.new{
+	ColorSequenceKeypoint.new(0, Color3.fromRGB(46.000001057982445, 46.000001057982445, 46.000001057982445)),
+	ColorSequenceKeypoint.new(1, Color3.fromRGB(12.000000234693289, 12.000000234693289, 12.000000234693289))
+}
+Converted["_UIGradient8"].Parent = Converted["_NotificationSample"]
+
+Converted["_ImageLabel2"].Image = "rbxassetid://11780939099"
+-- Converted["_ImageLabel2"].ImageContent = Content{SourceType=Uri, Uri=rbxassetid://11780939099}
+Converted["_ImageLabel2"].ScaleType = Enum.ScaleType.Fit
+Converted["_ImageLabel2"].AnchorPoint = Vector2.new(0.5, 0.5)
+Converted["_ImageLabel2"].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_ImageLabel2"].BackgroundTransparency = 1
+Converted["_ImageLabel2"].BorderColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_ImageLabel2"].BorderSizePixel = 0
+Converted["_ImageLabel2"].Position = UDim2.new(0.100000001, 0, 0.5, 0)
+Converted["_ImageLabel2"].Size = UDim2.new(0.0799999982, 0, 0.639999986, 0)
+Converted["_ImageLabel2"].Parent = Converted["_NotificationSample"]
+
+Converted["_TextLabel12"].Font = Enum.Font.Gotham
+Converted["_TextLabel12"].TextColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_TextLabel12"].TextScaled = true
+Converted["_TextLabel12"].TextSize = 14
+Converted["_TextLabel12"].TextWrapped = true
+Converted["_TextLabel12"].TextXAlignment = Enum.TextXAlignment.Left
+Converted["_TextLabel12"].AnchorPoint = Vector2.new(0.5, 0.5)
+Converted["_TextLabel12"].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_TextLabel12"].BackgroundTransparency = 1
+Converted["_TextLabel12"].BorderColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_TextLabel12"].BorderSizePixel = 0
+Converted["_TextLabel12"].Position = UDim2.new(0.5, 0, 0.5, 0)
+Converted["_TextLabel12"].Size = UDim2.new(0.600000024, 0, 0.600000024, 0)
+Converted["_TextLabel12"].Parent = Converted["_NotificationSample"]
+
+Converted["_UITextSizeConstraint1"].MaxTextSize = 30
+Converted["_UITextSizeConstraint1"].Parent = Converted["_TextLabel12"]
+
+Converted["_Close"].Image = "rbxassetid://10002373478"
+-- Converted["_Close"].ImageContent = Content{SourceType=Uri, Uri=rbxassetid://10002373478}
+Converted["_Close"].ScaleType = Enum.ScaleType.Fit
+Converted["_Close"].Active = false
+Converted["_Close"].AnchorPoint = Vector2.new(0.5, 0.5)
+Converted["_Close"].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_Close"].BackgroundTransparency = 1
+Converted["_Close"].BorderColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_Close"].BorderSizePixel = 0
+Converted["_Close"].Position = UDim2.new(0.899999976, 0, 0.5, 0)
+Converted["_Close"].Selectable = false
+Converted["_Close"].Size = UDim2.new(0.0799999982, 0, 0.639999986, 0)
+Converted["_Close"].Name = "Close"
+Converted["_Close"].Parent = Converted["_NotificationSample"]
+
+Converted["_UICorner32"].Parent = Converted["_Close"]
+
+Converted["_UIStroke9"].Color = Color3.fromRGB(255, 255, 255)
+Converted["_UIStroke9"].Parent = Converted["_Close"]
+
+Converted["_UIScale4"].Scale = 0.800000011920929
+Converted["_UIScale4"].Parent = Converted["_NotificationSample"]
+
+Converted["_themedColor13"].Value = "backgroundColorCSQ"
+Converted["_themedColor13"].Name = "themedColor"
+Converted["_themedColor13"].Parent = Converted["_NotificationSample"]
+
+Converted["_Dialog"].AnchorPoint = Vector2.new(0.5, 1)
+Converted["_Dialog"].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_Dialog"].BorderColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_Dialog"].BorderSizePixel = 0
+Converted["_Dialog"].Position = UDim2.new(0.499000013, 0, 0.984000027, 0)
+Converted["_Dialog"].Size = UDim2.new(0, 313, 0, 147)
+Converted["_Dialog"].Visible = false
+Converted["_Dialog"].ZIndex = 5
+Converted["_Dialog"].Name = "Dialog"
+Converted["_Dialog"].Parent = Converted["_YARHM"]
+
+Converted["_UICorner33"].Parent = Converted["_Dialog"]
+
+Converted["_UIGradient9"].Color = ColorSequence.new{
+	ColorSequenceKeypoint.new(0, Color3.fromRGB(36.00000165402889, 36.00000165402889, 36.00000165402889)),
+	ColorSequenceKeypoint.new(1, Color3.fromRGB(68.00000354647636, 68.00000354647636, 68.00000354647636))
+}
+Converted["_UIGradient9"].Rotation = -133
+Converted["_UIGradient9"].Parent = Converted["_Dialog"]
+
+Converted["_UIPadding22"].PaddingBottom = UDim.new(0, 15)
+Converted["_UIPadding22"].PaddingLeft = UDim.new(0, 15)
+Converted["_UIPadding22"].PaddingRight = UDim.new(0, 15)
+Converted["_UIPadding22"].PaddingTop = UDim.new(0, 15)
+Converted["_UIPadding22"].Parent = Converted["_Dialog"]
+
+Converted["_UIStroke10"].Color = Color3.fromRGB(255, 255, 255)
+Converted["_UIStroke10"].Thickness = 2
+Converted["_UIStroke10"].Parent = Converted["_Dialog"]
+
+Converted["_UIGradient10"].Color = ColorSequence.new{
+	ColorSequenceKeypoint.new(0, Color3.fromRGB(111.00000098347664, 111.00000098347664, 111.00000098347664)),
+	ColorSequenceKeypoint.new(0.6401384472846985, Color3.fromRGB(114.23875719308853, 114.23875719308853, 114.23875719308853)),
+	ColorSequenceKeypoint.new(1, Color3.fromRGB(255, 255, 255))
+}
+Converted["_UIGradient10"].Rotation = -107
+Converted["_UIGradient10"].Parent = Converted["_UIStroke10"]
+
+Converted["_DialogTitle"].Font = Enum.Font.Unknown
+Converted["_DialogTitle"].TextColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_DialogTitle"].TextScaled = true
+Converted["_DialogTitle"].TextSize = 14
+Converted["_DialogTitle"].TextWrapped = true
+Converted["_DialogTitle"].TextXAlignment = Enum.TextXAlignment.Right
+Converted["_DialogTitle"].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_DialogTitle"].BackgroundTransparency = 1
+Converted["_DialogTitle"].BorderColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_DialogTitle"].BorderSizePixel = 0
+Converted["_DialogTitle"].Size = UDim2.new(0.997416437, 0, 0.16459392, 0)
+Converted["_DialogTitle"].Name = "DialogTitle"
+Converted["_DialogTitle"].Parent = Converted["_Dialog"]
+
+Converted["_UIListLayout6"].Padding = UDim.new(0, 3)
+Converted["_UIListLayout6"].SortOrder = Enum.SortOrder.LayoutOrder
+Converted["_UIListLayout6"].Parent = Converted["_Dialog"]
+
+Converted["_DialogDesc"].Font = Enum.Font.Unknown
+Converted["_DialogDesc"].TextColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_DialogDesc"].TextScaled = true
+Converted["_DialogDesc"].TextSize = 14
+Converted["_DialogDesc"].TextWrapped = true
+Converted["_DialogDesc"].TextXAlignment = Enum.TextXAlignment.Left
+Converted["_DialogDesc"].TextYAlignment = Enum.TextYAlignment.Top
+Converted["_DialogDesc"].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_DialogDesc"].BackgroundTransparency = 1
+Converted["_DialogDesc"].BorderColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_DialogDesc"].BorderSizePixel = 0
+Converted["_DialogDesc"].Position = UDim2.new(0, 0, 0.187079012, 0)
+Converted["_DialogDesc"].Size = UDim2.new(0.997416437, 0, 0.604575336, 0)
+Converted["_DialogDesc"].Name = "DialogDesc"
+Converted["_DialogDesc"].Parent = Converted["_Dialog"]
+
+Converted["_UITextSizeConstraint2"].MaxTextSize = 20
+Converted["_UITextSizeConstraint2"].MinTextSize = 5
+Converted["_UITextSizeConstraint2"].Parent = Converted["_DialogDesc"]
+
+Converted["_Options"].BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_Options"].BackgroundTransparency = 1
+Converted["_Options"].BorderColor3 = Color3.fromRGB(0, 0, 0)
+Converted["_Options"].BorderSizePixel = 0
+Converted["_Options"].Position = UDim2.new(0, 0, 0.82045126, 0)
+Converted["_Options"].Size = UDim2.new(0.997436285, 0, 0.241758227, 0)
+Converted["_Options"].Name = "Options"
+Converted["_Options"].Parent = Converted["_Dialog"]
+
+Converted["_UIListLayout7"].Padding = UDim.new(0, 10)
+Converted["_UIListLayout7"].FillDirection = Enum.FillDirection.Horizontal
+Converted["_UIListLayout7"].HorizontalAlignment = Enum.HorizontalAlignment.Center
+Converted["_UIListLayout7"].SortOrder = Enum.SortOrder.LayoutOrder
+Converted["_UIListLayout7"].Parent = Converted["_Options"]
+
+Converted["_OptionPlaceholder"].Font = Enum.Font.GothamBold
+Converted["_OptionPlaceholder"].RichText = true
+Converted["_OptionPlaceholder"].Text = "aaaaaaaaaaa"
+Converted["_OptionPlaceholder"].TextColor3 = Color3.fromRGB(255, 255, 255)
+Converted["_OptionPlaceholder"].TextScaled = true
