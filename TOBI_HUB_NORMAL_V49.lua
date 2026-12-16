@@ -7867,6 +7867,17 @@ TobiOffs[#TobiOffs+1] = {"__tobi_music_cleanup", function() TobiStopMusic() end}
 s["__tobi_music_cleanup"] = true
 T14:CreateParagraph({Title="Controles da interface",Content="Atalhos e aparencia do proprio TOBI HUB."})
 T14:CreateToggle({Name="Mostrar/ocultar TOBI HUB",CurrentValue=true,Callback=function(v)pcall(function()F:SetOpen(v)end)end})
+T14:CreateParagraph({Title="GALERIA DE IMAGENS • 1 A 5",Content="Pré-visualizações das cinco imagens Roblox enviadas. Elas ficam visíveis diretamente nesta aba."})
+local TOBI_TOGGLE_IMAGES = {
+    "rbxassetid://93370240020425",
+    "rbxassetid://76467610923572",
+    "rbxassetid://96297079679174",
+    "rbxassetid://116416808674834",
+    "rbxassetid://87809021892899"
+}
+for imageIndex, imageId in ipairs(TOBI_TOGGLE_IMAGES) do
+    T14:CreateImage({Name="Imagem "..imageIndex,Image=imageId,Height=112})
+end
 T13:CreateParagraph({Title="Scripts disponíveis",Content="O TOBI HUB continua sendo o menu principal. Aqui ficam os scripts extras para executar."})
 local TOBI_EMBEDDED_SOURCES = {
     Fates = [====[
