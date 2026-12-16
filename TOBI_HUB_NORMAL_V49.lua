@@ -5674,6 +5674,8 @@ local function b64dec(str)
 	end
 	return table.concat(out)
 end
+-- Disponibiliza o decodificador para as skins embutidas declaradas mais abaixo.
+s.b64dec = b64dec
 task.spawn(function()
 	local okE,resE=pcall(function()
 		writefile("tobi_toggle_embed.png",b64dec(EMB_IMG))
@@ -7708,7 +7710,7 @@ s.embAsset=function(i)
 	if not e0 then return nil end
 	local ok0,res0=pcall(function()
 		local f0="tobi_skin_"..i..".jpg"
-		writefile(f0,b64dec(e0.d))
+		writefile(f0,s.b64dec(e0.d))
 		return (getcustomasset or getsynasset)(f0)
 	end)
 	if ok0 and res0 then s.skinCache[i]=res0 return res0 end
