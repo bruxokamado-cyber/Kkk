@@ -63509,8 +63509,8 @@ local function monster(nm)nf(tr"BuscandoMonstro"..nm)task.spawn(function()local 
 T7:CreateParagraph({Title=tr"MonstroT",Content=tr"MonstroDesc"})bt(T7,"🧸 Huggy Wuggy",function()monster"Huggy Wuggy"end)bt(T7,"😼 CatNap",function()monster"CatNap"end)bt(T7,"🐱 Cartoon Cat",function()monster"Cartoon Cat"end)bt(T7,tr"MonstroReset",function()pcall(function()p:LoadCharacter()end)end)
 ip(T6,tr"ImagemBotaoT",tr"ImagemBotaoPH",ti)
 T6:CreateParagraph({Title="Skins prontas",Content="Clica numa pra trocar o botao e o fundo do menu de uma vez"})
-local SKINS={"https://raw.githubusercontent.com/bruxokamado-cyber/Kkk/refs/heads/main/skin1.png","https://raw.githubusercontent.com/bruxokamado-cyber/Kkk/refs/heads/main/skin2.png","https://raw.githubusercontent.com/bruxokamado-cyber/Kkk/refs/heads/main/skin3.png","https://raw.githubusercontent.com/bruxokamado-cyber/Kkk/refs/heads/main/skin4.png","https://raw.githubusercontent.com/bruxokamado-cyber/Kkk/refs/heads/main/skin5.png"}
-for i0,u0 in ipairs(SKINS)do bt(T6,"Skin "..i0,function()ti(u0)pcall(function()F:SetBg(u0)end)nf("Skin "..i0.." aplicada")end)end
+local SKINS={"93370240020425","76467610923572","96297079679174","116416808674834","87809021892899"}
+for i0,u0 in ipairs(SKINS)do bt(T6,"Skin "..i0,function()ti(u0)pcall(function()F:SetBgAsset("rbxassetid://"..u0)end)nf("Skin "..i0.." aplicada")end)end
 local mm2E={}
 local function mm2Color(tm)if tm=="Murderer"then return Color3.fromRGB(255,60,60)elseif tm=="Sheriff"then return Color3.fromRGB(70,140,255)else return Color3.fromRGB(80,220,120)end end
 local function mm2Clear()for _,f in pairs(mm2E)do d(f[1])d(f[2])end mm2E={}end
@@ -65249,7 +65249,7 @@ T7:CreateParagraph({Title=tr"IdiomaT",Content=tr"IdiomaDesc"})bt(T7,tr"BtnPT",fu
 T7:CreateParagraph({Title=tr"CorT",Content=tr"CorDesc"})bt(T7,"🟪 "..tr"BtnRoxo",function()j.theme="roxo"sv()pcall(function()F:ChangeTheme(THEMES.roxo)end)nf(tr"CorSetMsg"..tr"BtnRoxo")end)bt(T7,"🟦 "..tr"BtnAzul",function()j.theme="azul"sv()pcall(function()F:ChangeTheme(THEMES.azul)end)nf(tr"CorSetMsg"..tr"BtnAzul")end)bt(T7,"🟩 "..tr"BtnVerde",function()j.theme="verde"sv()pcall(function()F:ChangeTheme(THEMES.verde)end)nf(tr"CorSetMsg"..tr"BtnVerde")end)bt(T7,"🟥 "..tr"BtnVermelho",function()j.theme="vermelho"sv()pcall(function()F:ChangeTheme(THEMES.vermelho)end)nf(tr"CorSetMsg"..tr"BtnVermelho")end)bt(T7,"☁️ "..tr"BtnAkatsuki",function()j.theme="akatsuki"sv()pcall(function()F:ChangeTheme(THEMES.akatsuki)end)nf(tr"CorSetMsg"..tr"BtnAkatsuki")end)
 ip(T6,tr"ImagemBotaoT",tr"ImagemBotaoPH",ti)
 T6:CreateParagraph({Title="Skins prontas",Content="Clica numa pra trocar o botao e o fundo do menu de uma vez"})
-local SKINS={"https://raw.githubusercontent.com/bruxokamado-cyber/Kkk/refs/heads/main/skin1.png","https://raw.githubusercontent.com/bruxokamado-cyber/Kkk/refs/heads/main/skin2.png","https://raw.githubusercontent.com/bruxokamado-cyber/Kkk/refs/heads/main/skin3.png","https://raw.githubusercontent.com/bruxokamado-cyber/Kkk/refs/heads/main/skin4.png","https://raw.githubusercontent.com/bruxokamado-cyber/Kkk/refs/heads/main/skin5.png"}
+local SKINS={"93370240020425","76467610923572","96297079679174","116416808674834","87809021892899"}
 for i0,u0 in ipairs(SKINS)do bt(T6,"Skin "..i0,function()ti(u0)pcall(function()F:SetBg(u0)end)nf("Skin "..i0.." aplicada")end)end
 local alApply=function()for _,x in ipairs(w:GetDescendants())do local cn=x.ClassName if s.alpart and(cn=="ParticleEmitter"or cn=="Trail"or cn=="Beam"or cn=="Fire"or cn=="Smoke"or cn=="Sparkles")then pcall(function()x.Enabled=false end)end if s.allight and(cn=="PointLight"or cn=="SpotLight"or cn=="SurfaceLight")then pcall(function()x.Enabled=false end)end if s.alsound and cn=="Sound"then pcall(function()x.Volume=0 end)end end end
 w.DescendantAdded:Connect(function()if s.alpart or s.allight or s.alsound then task.wait()pcall(alApply)end end)
@@ -68220,6 +68220,10 @@ local function applyInterfaceSkin(source,label)
         if embedded then
             local ok,res=pcall(function() return s.embAsset(tonumber(embedded)) end)
             if ok then asset=res else err=res end
+        elseif tonumber(source) then
+            asset="rbxassetid://"..source
+        elseif source:match("^rbxassetid://%d+$") then
+            asset=source
         else
             local ok,res,msg=pcall(function() return s.dl(source) end)
             if ok then asset,err=res,msg else err=res end
@@ -68250,11 +68254,7 @@ local function applyInterfaceSkin(source,label)
     return true
 end
 local SKINS={
- "https://raw.githubusercontent.com/bruxokamado-cyber/Kkk/main/skin1.png",
- "https://raw.githubusercontent.com/bruxokamado-cyber/Kkk/main/skin2.png",
- "https://raw.githubusercontent.com/bruxokamado-cyber/Kkk/main/skin3.png",
- "https://raw.githubusercontent.com/bruxokamado-cyber/Kkk/main/skin4.png",
- "https://raw.githubusercontent.com/bruxokamado-cyber/Kkk/main/skin5.png"
+ "93370240020425","76467610923572","96297079679174","116416808674834","87809021892899"
 }
 for i0,u0 in ipairs(SKINS)do
     bt(T14,"Skin "..i0,function() applyInterfaceSkin(u0,"Skin "..i0) end)
@@ -68270,6 +68270,10 @@ if type(j.skinBg)=="string" and j.skinBg~="" then
         local embedded=source:match("^emb:(%d+)$")
         if embedded then
             pcall(function() asset=s.embAsset(tonumber(embedded)) end)
+        elseif tonumber(source) then
+            asset="rbxassetid://"..source
+        elseif source:match("^rbxassetid://%d+$") then
+            asset=source
         else
             pcall(function() asset=s.dl(source) end)
         end
@@ -68832,18 +68836,13 @@ do
   end)
   TSkin:CreateParagraph({Title="Galeria de skins",Content="Prévia das imagens enviadas ao repositório. Para vestir cada personagem, adicione os IDs de camisa e calça correspondentes no catálogo Roblox."})
   local skinPreviewUrls = {
-    "https://raw.githubusercontent.com/bruxokamado-cyber/Kkk/main/skin1.png",
-    "https://raw.githubusercontent.com/bruxokamado-cyber/Kkk/main/skin2.png",
-    "https://raw.githubusercontent.com/bruxokamado-cyber/Kkk/main/skin3.png",
-    "https://raw.githubusercontent.com/bruxokamado-cyber/Kkk/main/skin4.png",
-    "https://raw.githubusercontent.com/bruxokamado-cyber/Kkk/main/skin5.png"
+    "93370240020425","76467610923572","96297079679174","116416808674834","87809021892899"
   }
   for index, url in ipairs(skinPreviewUrls) do
     local imageControl = TSkin:CreateImage({Name="Skin " .. index, Image="", Height=112})
     task.spawn(function()
-      local ok, imageAsset, imageErr = pcall(function()
-        return s.dl(url)
-      end)
+      local imageAsset = tonumber(url) and ("rbxassetid://" .. url) or nil
+      local ok, imageErr = true, nil
       if ok and imageAsset and imageAsset ~= "" then
         pcall(function() imageControl.Image = imageAsset end)
       else
