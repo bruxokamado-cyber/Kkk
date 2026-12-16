@@ -70436,7 +70436,7 @@ section(tabsPage,"BIBLIOTECA DE RECURSOS")
 tabsPage:CreateParagraph({Title="52 ações adicionais", Content="As ações foram integradas como botões e abas da interface principal TOBI HUB. Abas personalizadas e atalhos existem apenas nesta sessão."})
 if Env.TOBI_EDITION=="NORMAL" then
     tabsPage:CreateParagraph({Title="Avaliação PLUS", Content="O teste de 30 minutos limita a criação de abas personalizadas. Consulte o tempo restante pelo botão abaixo."})
-    bt(tabsPage,"VER TEMPO RESTANTE DO PLUS",function()
+    actionButton(tabsPage,"VER TEMPO RESTANTE DO PLUS",function()
         local remaining=math.max(0,1800-(os.clock()-(TOBI_PLUS_TRIAL_START or os.clock())))
         notify(remaining>0 and string.format("PLUS grátis: %02d:%02d restantes",math.floor(remaining/60),math.floor(remaining%60)) or "PLUS grátis encerrado • modo Normal ativo")
     end)
