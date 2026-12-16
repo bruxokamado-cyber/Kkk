@@ -5765,6 +5765,90 @@ local NEWS={
 for _,n in ipairs(NEWS)do TN:CreateParagraph({Title=n[1],Content=n[2]})end
 end
 do local TC=ct("Calculadora")TC:CreateCalculator()end
+
+-- TOBI_AI_API_INTEGRATION_V1
+do
+    local TAI=ct("TOBI AI")
+    local HttpService=game:GetService("HttpService")
+    local API_BASE="https://tobi-ai-k38o.onrender.com"
+    local history={}
+    local busy=false
+    local function addMessage(role,content)
+        TAI:CreateParagraph({Title=role=="user" and "VOCÊ" or "TOBI AI",Content=tostring(content):sub(1,3500)})
+    end
+    local function getRequest()
+        local env=(getgenv and getgenv()) or _G
+        return env.request or env.http_request or env.syn and env.syn.request or request or http_request
+    end
+    local function sendToAI(message)
+        if busy then return end
+        message=tostring(message or ""):gsub("^%s+",""):gsub("%s+$","")
+        if message=="" then return end
+        busy=true
+        addMessage("user",message)
+        history[#history+1]={role="user",content=message}
+        while #history>20 do table.remove(history,1) end
+        task.spawn(function()
+            local req=getRequest()
+            if type(req)~="function" then
+                addMessage("assistant","Seu executor não oferece request/http_request. Ative um executor com suporte HTTP.")
+                busy=false
+                return
+            end
+            local ok,resp=pcall(req,{
+                Url=API_BASE.."/api/chat",
+                Method="POST",
+                Headers={["Content-Type"]="application/json"},
+                Body=HttpService:JSONEncode({model="z-ai/glm-5.3:free",messages=history})
+            })
+            if not ok or type(resp)~="table" then
+                addMessage("assistant","Não consegui conectar à API. Verifique sua internet e tente novamente.")
+                busy=false
+                return
+            end
+            local status=tonumber(resp.StatusCode or resp.Status or 0)
+            local decoded
+            local parsed,body=pcall(function() return HttpService:JSONDecode(resp.Body or resp.body or "") end)
+            if parsed and type(body)=="table" then decoded=body end
+            if status<200 or status>=300 or not decoded or type(decoded.content)~="string" then
+                local detail=decoded and (decoded.detail or decoded.error) or ("HTTP "..tostring(status))
+                addMessage("assistant","A API retornou um erro: "..tostring(detail):sub(1,500))
+                busy=false
+                return
+            end
+            history[#history+1]={role="assistant",content=decoded.content}
+            while #history>20 do table.remove(history,1) end
+            addMessage("assistant",decoded.content)
+            busy=false
+        end)
+    end
+    TAI:CreateParagraph({Title="TOBI AI • CHAT",Content="Converse com a inteligência do TOBI HUB. As mensagens são enviadas à API oficial do projeto."})
+    local currentMessage=""
+    TAI:CreateInput({Name="Mensagem",PlaceholderText="Digite sua mensagem...",RemoveTextAfterFocusLost=false,Callback=function(v) currentMessage=v end})
+    TAI:CreateButton({Name="ENVIAR MENSAGEM",Callback=function()
+        local msg=currentMessage
+        currentMessage=""
+        sendToAI(msg)
+    end})
+    local filePath=""
+    TAI:CreateInput({Name="Anexar arquivo (caminho)",PlaceholderText="Ex.: /storage/emulated/0/Download/arquivo.txt",RemoveTextAfterFocusLost=false,Callback=function(v) filePath=v end})
+    TAI:CreateButton({Name="ENVIAR ARQUIVO DE TEXTO",Callback=function()
+        local path=tostring(filePath or ""):gsub("^%s+",""):gsub("%s+$","")
+        if path=="" then addMessage("assistant","Informe o caminho do arquivo primeiro.") return end
+        local rf=(getgenv and getgenv()) or _G
+        local reader=rf.readfile or readfile
+        if type(reader)~="function" then addMessage("assistant","Seu executor não oferece readfile; não é possível ler anexos neste executor.") return end
+        local ok,data=pcall(reader,path)
+        if not ok or type(data)~="string" then addMessage("assistant","Não consegui ler esse arquivo. Confira o caminho e as permissões.") return end
+        if #data>30000 then data=data:sub(1,30000).."
+[Arquivo cortado em 30.000 caracteres]" end
+        local ext=path:match("%.([%w]+)$") or "arquivo"
+        sendToAI("Analise o arquivo anexado ("..ext.."):
+"..data)
+    end})
+    TAI:CreateParagraph({Title="ANEXOS",Content="A API atual aceita anexos de texto como TXT, LUA, JSON e MD, enviados como conteúdo da mensagem. Imagens e PDFs ainda não são suportados pelo backend atual."})
+end
+
 local T1,T2,T3,T4,T5,T6,T7,T8,T12=ct(tr"Movimento"),ct(tr"Visual"),ct(tr"Protecao"),ct(tr"Automacao"),ct(tr"Animacoes"),ct(tr"Suporte"),ct(tr"Config"),ct("Anti-Lag"),ct("Blox Fruits")
 _G.TOBI_MAIN_TABS = {T1,T2,T3,T4,T5,T6,T7,T8,T12}
 
