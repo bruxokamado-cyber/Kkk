@@ -70437,10 +70437,17 @@ if Env.TOBI_EDITION=="NORMAL" then
         local remaining=math.max(0,1800-(os.clock()-(TOBI_PLUS_TRIAL_START or os.clock())))
         notify(remaining>0 and string.format("PLUS grátis: %02d:%02d restantes",math.floor(remaining/60),math.floor(remaining%60)) or "PLUS grátis encerrado • modo Normal ativo")
     end)
-    task.delay(1800,function()
+    local function finishPlusTrial()
         maxCustom=3
         pcall(function() notify("Seu período PLUS de 30 minutos terminou. O TOBI HUB continua no modo Normal.") end)
-    end)
+    end
+    if task and type(task.delay)=="function" then
+        task.delay(1800,finishPlusTrial)
+    elseif task and type(task.spawn)=="function" and type(task.wait)=="function" then
+        task.spawn(function() task.wait(1800); finishPlusTrial() end)
+    else
+        warn("[TOBI HUB] Executor sem suporte a task.delay/task.spawn; limite temporário PLUS não será agendado.")
+    end
 else
     tabsPage:CreateParagraph({Title="Edição ativa", Content="Recursos da edição "..tostring(Env.TOBI_EDITION).." ativos."})
 end
