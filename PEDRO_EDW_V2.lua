@@ -49,7 +49,80 @@ local function build()
   end)
  end
  local function adminTab() clear(); button("Fullbright ON / OFF",function() local L=game:GetService("Lighting"); A.Bright=not A.Bright; L.Brightness=A.Bright and 3 or 1; L.ClockTime=A.Bright and 14 or 12 end) end
- local function forsakenTab() clear(); button("Forsaken ESP (local toggle)",function() A.ForsakenESP=not A.ForsakenESP end) end
+ local function forsakenTab()
+  clear()
+  local selectedIndex=1
+  local targets={}
+  local targetLabel=Instance.new("TextLabel")
+  targetLabel.Size=UDim2.new(1,-10,0,34); targetLabel.BackgroundTransparency=1
+  targetLabel.TextColor3=white; targetLabel.TextSize=14; targetLabel.Font=Enum.Font.GothamBold; targetLabel.Parent=content
+  local function refreshTargets()
+   targets={}
+   for _,p in ipairs(Players:GetPlayers()) do
+    if p~=lp and p.Character and p.Character:FindFirstChild("HumanoidRootPart") then table.insert(targets,p) end
+   end
+   if #targets==0 then selectedIndex=1 else selectedIndex=math.clamp(selectedIndex,1,#targets) end
+   targetLabel.Text=targets[selectedIndex] and ("Target: "..targets[selectedIndex].Name) or "Target: nobody"
+  end
+  refreshTargets()
+  button("Refresh / Next target",function() refreshTargets(); if #targets>0 then selectedIndex=selectedIndex%#targets+1 end; refreshTargets() end)
+  button("TP to selected player",function()
+   refreshTargets()
+   local p=targets[selectedIndex]
+   local a=lp.Character and lp.Character:FindFirstChild("HumanoidRootPart")
+   local b=p and p.Character and p.Character:FindFirstChild("HumanoidRootPart")
+   if a and b then a.CFrame=b.CFrame*CFrame.new(0,0,3) end
+  end)
+  button("Player ESP ON / OFF",function()
+   A.PlayerESP=not A.PlayerESP
+   A.ESPHighlights=A.ESPHighlights or {}
+   local function apply(p)
+    if p==lp then return end
+    if A.PlayerESP and p.Character then
+     local h=A.ESPHighlights[p]
+     if not h or not h.Parent then
+      h=Instance.new("Highlight"); h.Name="PEDRO_PlayerESP"; h.FillColor=blue
+      h.OutlineColor=white; h.DepthMode=Enum.HighlightDepthMode.AlwaysOnTop
+      h.Adornee=p.Character; h.Parent=gui; A.ESPHighlights[p]=h
+     else h.Adornee=p.Character end
+    elseif A.ESPHighlights[p] then A.ESPHighlights[p]:Destroy(); A.ESPHighlights[p]=nil end
+   end
+   for _,p in ipairs(Players:GetPlayers()) do apply(p) end
+   if A.ESPConnection then A.ESPConnection:Disconnect(); A.ESPConnection=nil end
+   if A.PlayerESP then
+    A.ESPConnection=Players.PlayerAdded:Connect(function(p)
+     p.CharacterAdded:Connect(function() task.wait(1); if A.PlayerESP then apply(p) end end)
+    end)
+   end
+  end)
+  button("Infinite stamina ON / OFF (client attempt)",function()
+   A.InfiniteStamina=not A.InfiniteStamina
+   if A.StaminaConnection then A.StaminaConnection:Disconnect(); A.StaminaConnection=nil end
+   if A.InfiniteStamina then
+    A.StaminaConnection=RunService.Heartbeat:Connect(function()
+     for _,rootObj in ipairs({lp,lp.Character}) do
+      if rootObj then
+       for _,v in ipairs(rootObj:GetDescendants()) do
+        if v:IsA("NumberValue") or v:IsA("IntValue") then
+         local n=v.Name:lower()
+         if n:find("stamina") or n:find("energy") then
+          local m=v.Parent and (v.Parent:FindFirstChild("Max"..v.Name) or v.Parent:FindFirstChild("MaxStamina"))
+          local cap=m and m:IsA("ValueBase") and m.Value or 100
+          pcall(function() v.Value=cap end)
+         end
+        end
+       end
+      end
+     end
+    end)
+   end
+  end)
+  button("Clear ESP",function()
+   A.PlayerESP=false
+   if A.ESPConnection then A.ESPConnection:Disconnect(); A.ESPConnection=nil end
+   for p,h in pairs(A.ESPHighlights or {}) do if h then h:Destroy() end; A.ESPHighlights[p]=nil end
+  end)
+ end
  local function mm2Tab() clear(); button("MM2 ESP (local toggle)",function() A.MM2ESP=not A.MM2ESP end) end
  local pages={Fly=flyTab,Player=playerTab,Forsaken=forsakenTab,MM2=mm2Tab,Admin=adminTab}
  for name,fn in pairs(pages) do local b=Instance.new("TextButton"); b.Size=UDim2.fromOffset(62,36); b.BackgroundColor3=blue; b.Text=name; b.TextColor3=white; b.TextSize=11; b.Font=Enum.Font.GothamBold; b.Parent=tabs; Instance.new("UICorner",b).CornerRadius=UDim.new(0,7); b.MouseButton1Click:Connect(fn) end
