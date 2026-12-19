@@ -37,7 +37,7 @@ local function build()
  local function playerTab()
   clear()
   button("Speed ON / OFF",function() local h=lp.Character and lp.Character:FindFirstChildOfClass("Humanoid"); if h then h.WalkSpeed=h.WalkSpeed==16 and 32 or 16 end end)
-  button("Infinite Jump ON / OFF",function() A.InfiniteJump=not A.InfiniteJump end)
+  button("Infinite Jump ON / OFF",function() A.InfiniteJump=not A.InfiniteJump end,function() return A.InfiniteJump end)
   button("Respawn",function() local h=lp.Character and lp.Character:FindFirstChildOfClass("Humanoid"); if h then h.Health=0 end end)
  end
  local function flyTab()
