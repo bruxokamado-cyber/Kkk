@@ -7,7 +7,6 @@
 local Players = game:GetService("Players")
 local HttpService = game:GetService("HttpService")
 local UserInputService = game:GetService("UserInputService")
-local TweenService = game:GetService("TweenService")
 
 local API_BASE = "https://tobi-ai-k38o.onrender.com"
 local MODEL = "z-ai/glm-5.3:free"
@@ -109,8 +108,6 @@ local main = make("Frame", {
     BackgroundColor3 = Color3.fromRGB(18, 16, 25),
     BorderSizePixel = 0,
 }, gui)
-main.Size = UDim2.new(0, 520, 0, 590)
-main.SizeConstraint = Enum.SizeConstraint.RelativeYY
 main.ClipsDescendants = true
 corner(main, 16)
 stroke(main, Color3.fromRGB(116, 62, 190), 1.5, 0.12)
