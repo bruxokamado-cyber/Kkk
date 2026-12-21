@@ -70423,6 +70423,49 @@ do
         {"Mostrar seu nome e UserId",function() notify(LocalPlayer.Name.." • "..LocalPlayer.UserId) end},
         {"Limpar HUDs V53",function() local gui=getMainTobiGui(); if gui then for _,n in ipairs({"TobiV53Clock","TobiV53Info","TobiV53Status"}) do local o=gui:FindFirstChild(n); if o then o:Destroy() end end end; notify("HUDs extras removidos.") end}
     })
+
+    -- V54 • CHAT LOCAL: reexibir painel sem contornar restrições de privacidade/permissão.
+    local tobiChatForce = false
+    local tobiChatForceToken = 0
+    local function tobiSetChatVisible()
+        pcall(function()
+            game:GetService("StarterGui"):SetCoreGuiEnabled(Enum.CoreGuiType.Chat, true)
+        end)
+        pcall(function()
+            local tcs = game:GetService("TextChatService")
+            local window = tcs:FindFirstChild("ChatWindowConfiguration")
+            local input = tcs:FindFirstChild("ChatInputBarConfiguration")
+            if window then pcall(function() window.Enabled = true end) end
+            if input then pcall(function() input.Enabled = true end) end
+        end)
+    end
+    addFeature(systemPage,"Sistema","Mostrar Chat • FORÇAR (toggle)",function()
+        tobiChatForce = not tobiChatForce
+        tobiChatForceToken = tobiChatForceToken + 1
+        local token = tobiChatForceToken
+        if tobiChatForce then
+            tobiSetChatVisible()
+            task.spawn(function()
+                while tobiChatForce and tobiChatForceToken == token do
+                    task.wait(1.25)
+                    if tobiChatForce and tobiChatForceToken == token then
+                        tobiSetChatVisible()
+                    end
+                end
+            end)
+            notify("Mostrar Chat: tentativa contínua de reexibir o chat.")
+        else
+            notify("Mostrar Chat: força desativada.")
+        end
+    end)
+    addFeature(systemPage,"Sistema","Clear Chat • reiniciar painel local",function()
+        local starter = game:GetService("StarterGui")
+        pcall(function() starter:SetCoreGuiEnabled(Enum.CoreGuiType.Chat,false) end)
+        task.wait(0.2)
+        tobiSetChatVisible()
+        notify("Painel do chat reaberto. O Roblox pode manter o histórico; mensagens do servidor não são apagadas.")
+    end)
+
     section(worldPage,"V53 • 20 CONTROLES DE AMBIENTE")
     add100(worldPage,"Mundo V53",{
         {"Ambiente vermelho Akatsuki",function() Lighting.Ambient=Color3.fromRGB(100,15,25); Lighting.OutdoorAmbient=Color3.fromRGB(65,8,15) end},
