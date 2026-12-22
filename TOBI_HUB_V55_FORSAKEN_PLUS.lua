@@ -8414,9 +8414,9 @@ end)
 
 --[[
     TOBI HUB V55
-    Adaptacao visual e identificacao: Tobi Hub
+    Projeto: Tobi Hub
     Base original: Forsaken Plus v2.1
-    Creditos originais: Naiko Scripts
-    A copia preserva os creditos e permanece aberta para consulta.
-    Obrigado por usar!
+    Creditos originais obrigatorios: Naiko Scripts
+    Adaptacao da interface: Tobi Hub
+    Fim dos creditos.
 ]]
