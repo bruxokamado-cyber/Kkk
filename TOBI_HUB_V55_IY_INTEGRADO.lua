@@ -137,6 +137,105 @@ local ok, err = pcall(function()
         end
     })
 
+
+    -- 4) Dez utilidades locais extras, isoladas para não interromper o IY.
+    local Lighting = game:GetService("Lighting")
+    local RunService = game:GetService("RunService")
+    local TeleportService = game:GetService("TeleportService")
+    local antiAfkConnection
+    local savedLighting
+    local function addSafeButton(name, callback)
+        page:CreateButton({
+            Name = name,
+            Callback = function()
+                local success, message = pcall(callback)
+                if not success then
+                    warn("[TOBI HUB] " .. name .. ": " .. tostring(message))
+                    pcall(function()
+                        game:GetService("StarterGui"):SetCore("SendNotification", {
+                            Title = "TOBI HUB",
+                            Text = name .. " não disponível neste jogo/executor.",
+                            Duration = 3
+                        })
+                    end)
+                end
+            end
+        })
+    end
+    local function getCharacter()
+        return LocalPlayer.Character or LocalPlayer.CharacterAdded:Wait()
+    end
+
+    addSafeButton("EXTRA 01 • RESETAR PERSONAGEM", function()
+        local h = getCharacter():FindFirstChildOfClass("Humanoid")
+        assert(h, "Humanoid indisponível")
+        h.Health = 0
+    end)
+    addSafeButton("EXTRA 02 • REENTRAR NO SERVIDOR", function()
+        TeleportService:TeleportToPlaceInstance(game.PlaceId, game.JobId, LocalPlayer)
+    end)
+    addSafeButton("EXTRA 03 • ANTI-AFK (LIGAR/DESLIGAR)", function()
+        if antiAfkConnection then
+            antiAfkConnection:Disconnect()
+            antiAfkConnection = nil
+        else
+            local VirtualUser = game:GetService("VirtualUser")
+            antiAfkConnection = LocalPlayer.Idled:Connect(function()
+                pcall(function()
+                    VirtualUser:CaptureController()
+                    VirtualUser:ClickButton2(Vector2.new(0, 0))
+                end)
+            end)
+        end
+    end)
+    addSafeButton("EXTRA 04 • FULLBRIGHT (LIGAR)", function()
+        if not savedLighting then
+            savedLighting = {
+                Brightness = Lighting.Brightness,
+                ClockTime = Lighting.ClockTime,
+                FogEnd = Lighting.FogEnd,
+                GlobalShadows = Lighting.GlobalShadows,
+                Ambient = Lighting.Ambient,
+                OutdoorAmbient = Lighting.OutdoorAmbient
+            }
+        end
+        Lighting.Brightness = 3
+        Lighting.ClockTime = 14
+        Lighting.FogEnd = 100000
+        Lighting.GlobalShadows = false
+        Lighting.Ambient = Color3.new(1, 1, 1)
+        Lighting.OutdoorAmbient = Color3.new(1, 1, 1)
+    end)
+    addSafeButton("EXTRA 05 • RESTAURAR ILUMINAÇÃO", function()
+        assert(savedLighting, "Ative o Fullbright primeiro")
+        for key, value in pairs(savedLighting) do Lighting[key] = value end
+        savedLighting = nil
+    end)
+    addSafeButton("EXTRA 06 • GRÁFICOS LEVES", function()
+        settings().Rendering.QualityLevel = Enum.QualityLevel.Level01
+    end)
+    addSafeButton("EXTRA 07 • VELOCIDADE NORMAL", function()
+        local h = getCharacter():FindFirstChildOfClass("Humanoid")
+        assert(h, "Humanoid indisponível")
+        h.WalkSpeed = 16
+    end)
+    addSafeButton("EXTRA 08 • VELOCIDADE 32", function()
+        local h = getCharacter():FindFirstChildOfClass("Humanoid")
+        assert(h, "Humanoid indisponível")
+        h.WalkSpeed = 32
+    end)
+    addSafeButton("EXTRA 09 • PULO NORMAL", function()
+        local h = getCharacter():FindFirstChildOfClass("Humanoid")
+        assert(h, "Humanoid indisponível")
+        h.UseJumpPower = true
+        h.JumpPower = 50
+    end)
+    addSafeButton("EXTRA 10 • SENTAR", function()
+        local h = getCharacter():FindFirstChildOfClass("Humanoid")
+        assert(h, "Humanoid indisponível")
+        h.Sit = true
+    end)
+
     -- Mantém o motor do IY ativo, mas esconde sua janela separada por padrão.
     pcall(function()
         if PARENT and PARENT:IsA("ScreenGui") then PARENT.Enabled = false end
