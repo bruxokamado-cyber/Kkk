@@ -4578,7 +4578,24 @@ SettingsContainer.Position = UDim2.new(0.5, 0, 0.5, 0)
 SettingsContainer.BorderSizePixel = 0
 SettingsContainer.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
 SettingsContainer.Image = "rbxassetid://123911976725450"
-SettingsContainer.ImageColor3 = Color3.fromRGB(0, 170, 127)
+-- Fundo Akatsuki reaproveitado do Tobi Hub V54
+pcall(function()
+    local bgUrl = "https://raw.githubusercontent.com/bruxokamado-cyber/Kkk/main/fundo.png"
+    if writefile and getcustomasset then
+        local path = "TobiHub/ForsakenPlus/tobi_fundo.png"
+        if not isfile(path) then
+            if not isfolder("TobiHub") then makefolder("TobiHub") end
+            if not isfolder("TobiHub/ForsakenPlus") then makefolder("TobiHub/ForsakenPlus") end
+            writefile(path, game:HttpGet(bgUrl))
+        end
+        SettingsContainer.Image = getcustomasset(path)
+        SettingsContainer.ImageColor3 = Color3.fromRGB(255, 255, 255)
+        SettingsContainer.ImageTransparency = 0.18
+        SettingsContainer.ScaleType = Enum.ScaleType.Crop
+    end
+end)
+
+SettingsContainer.ImageColor3 = Color3.fromRGB(55, 12, 20)
 SettingsContainer.BackgroundTransparency = 1
 SettingsContainer.Parent = PlusMenu
 
@@ -5121,10 +5138,10 @@ function UpdateAnim(Humanoid)
 end
 
 function DefaultData(Path, Option)
-	if isfile("NaikoScript/ForsakenPlus/" .. Path) then
+	if isfile("TobiHub/ForsakenPlus/" .. Path) then
 		ColoredPrint("Option already exists", "info", Color3.fromRGB(252, 210, 150))
 	else
-		writefile("NaikoScript/ForsakenPlus/" .. Path, Option)
+		writefile("TobiHub/ForsakenPlus/" .. Path, Option)
 		ColoredPrint("Set default data", "success", Color3.fromRGB(125, 230, 75))
 	end
     return
@@ -5136,8 +5153,8 @@ function ChangeData(Path, Option, WithFolder)
 			writefile(Path,Option)
 		end
 	else
-		if isfile("NaikoScript/ForsakenPlus/" .. Path) then
-			writefile("NaikoScript/ForsakenPlus/" .. Path, Option)
+		if isfile("TobiHub/ForsakenPlus/" .. Path) then
+			writefile("TobiHub/ForsakenPlus/" .. Path, Option)
 		end
 	end
 end
@@ -5148,8 +5165,8 @@ function ReturnData(Path, WithFolder)
 			return readfile(Path)
 		end
 	else
-		if isfile("NaikoScript/ForsakenPlus/" .. Path) ~= false then
-			return readfile("NaikoScript/ForsakenPlus/" .. Path)
+		if isfile("TobiHub/ForsakenPlus/" .. Path) ~= false then
+			return readfile("TobiHub/ForsakenPlus/" .. Path)
 		end
 		return nil
 	end
@@ -5374,19 +5391,19 @@ local UserType = 1
 if not (readfile and writefile and isfolder and isfile) then
     FeatureLoadout["EnviromentFunctions"]["files"]["DefaultInstanceValue"] = false
 else
-    if not isfolder("NaikoScript") and not isfolder("NaikoScript/ForsakenPlus") then
-        makefolder("NaikoScript")
+    if not isfolder("TobiHub") and not isfolder("NaikoScript/ForsakenPlus") then
+        makefolder("TobiHub")
         makefolder("NaikoScript/ForsakenPlus")
         UserType = 1
-    elseif isfolder("NaikoScript") and not isfolder("NaikoScript/ForsakenPlus") then
+    elseif isfolder("TobiHub") and not isfolder("NaikoScript/ForsakenPlus") then
         UserType = 2
         makefolder("NaikoScript/ForsakenPlus")
-    elseif isfolder("NaikoScript") and isfolder("NaikoScript/ForsakenPlus") then
+    elseif isfolder("TobiHub") and isfolder("NaikoScript/ForsakenPlus") then
         UserType = 3
     end
     DefaultData("Data.txt", "{}")
     DefaultData("AccountType.txt","{}")
-    makefolder("NaikoScript/ForsakenPlus/Plugins")
+    makefolder("TobiHub/ForsakenPlus/Plugins")
 end
 
 if UserType < 3 then
@@ -7642,17 +7659,17 @@ function Initializer.Start()
 
         if TitleFrame then
             if TitleFrame:FindFirstChild("TitleLabel") then
-                TitleFrame.TitleLabel.Text = "Forsaken Plus"
-                TitleFrame.TitleLabel.TextColor3 = Color3.fromRGB(0, 255, 191)
-                TitleFrame.TitleLabel:FindFirstChildOfClass("UIStroke").Color = Color3.fromRGB(0, 255, 191)
+                TitleFrame.TitleLabel.Text = "TOBI HUB V55"
+                TitleFrame.TitleLabel.TextColor3 = Color3.fromRGB(255, 75, 85)
+                TitleFrame.TitleLabel:FindFirstChildOfClass("UIStroke").Color = Color3.fromRGB(125, 15, 28)
             end
             if TitleFrame:FindFirstChild("SubtextLabel") then
-                TitleFrame.SubtextLabel.Text = "V" .. tostring(Version) .. " | discord.gg/Fs47aNrdGF"
-                TitleFrame.SubtextLabel.TextColor3 = Color3.fromRGB(170, 170, 170)
+                TitleFrame.SubtextLabel.Text = "AKATSUKI EDITION  |  V55"
+                TitleFrame.SubtextLabel.TextColor3 = Color3.fromRGB(235, 190, 195)
             end
             if TitleFrame:FindFirstChild("TitleIcon") then
                 TitleFrame.TitleIcon.Image = "rbxassetid://118860705115878"
-                TitleFrame.TitleIcon.ImageColor3 = Color3.fromRGB(0, 255, 191)
+                TitleFrame.TitleIcon.ImageColor3 = Color3.fromRGB(255, 75, 85)
             end
         end
         if BackgroundUI then
@@ -7852,7 +7869,7 @@ function Initializer.Start()
         end)
     end
     Templates = ReplicatedStorage.Systems.Player.UI.Menus.Settings.Templates
-    local PluginsFolderDir = "NaikoScript/ForsakenPlus/Plugins"
+    local PluginsFolderDir = "TobiHub/ForsakenPlus/Plugins"
     local FilterDir = PluginsFolderDir:gsub("/","\\") .. "\\"
     local PluginDefaultSettings = {
         PluginVersion = "1.0",
