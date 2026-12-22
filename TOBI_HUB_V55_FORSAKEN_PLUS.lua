@@ -1,4 +1,4 @@
--- TOBI HUB V55 | Adaptacao visual da base Forsaken Plus --
+-- TOBI HUB V55 | FORSAKEN EDITION --
 -- Creditos originais de Naiko Scripts preservados no rodape. --
 -- Copies of this script must contain the original credits and be open source --
 
@@ -4590,12 +4590,12 @@ pcall(function()
         end
         SettingsContainer.Image = getcustomasset(path)
         SettingsContainer.ImageColor3 = Color3.fromRGB(255, 255, 255)
-        SettingsContainer.ImageTransparency = 0.18
+        SettingsContainer.ImageTransparency = 0.06
         SettingsContainer.ScaleType = Enum.ScaleType.Crop
     end
 end)
 
-SettingsContainer.ImageColor3 = Color3.fromRGB(55, 12, 20)
+SettingsContainer.ImageColor3 = Color3.fromRGB(255, 255, 255)
 SettingsContainer.BackgroundTransparency = 1
 SettingsContainer.Parent = PlusMenu
 
@@ -4621,7 +4621,7 @@ Contents.VerticalScrollBarInset = Enum.ScrollBarInset.Always
 Contents.TopImage = "rbxassetid://18912599863"
 Contents.BottomImage = "rbxassetid://18912598903"
 Contents.ScrollBarThickness = 23
-Contents.ScrollBarImageColor3 = Color3.fromRGB(0, 170, 127)
+Contents.ScrollBarImageColor3 = Color3.fromRGB(190, 24, 48)
 Contents.Parent = SettingsContainer
 
 UIPadding.Name = "UIPadding"
@@ -5391,7 +5391,7 @@ local UserType = 1
 if not (readfile and writefile and isfolder and isfile) then
     FeatureLoadout["EnviromentFunctions"]["files"]["DefaultInstanceValue"] = false
 else
-    if not isfolder("TobiHub") and not isfolder("NaikoScript/ForsakenPlus") then
+    if not isfolder("TobiHub") and not isfolder("TobiHub/ForsakenPlus") then
         makefolder("TobiHub")
         makefolder("NaikoScript/ForsakenPlus")
         UserType = 1
