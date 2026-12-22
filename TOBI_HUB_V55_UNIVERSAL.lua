@@ -5672,33 +5672,54 @@ local gu=function()for _,x in ipairs{gethui and gethui()or C,C,p:FindFirstChild"
 local TobiToggleConnections={}
 local dragInput=nil
 local toggleBusy=false
+local lastDragAt=0
+local dragStartPosition=nil
+local DRAG_THRESHOLD=10
+local function clampTogglePosition(x,y)
+	local camera=w.CurrentCamera
+	local viewport=camera and camera.ViewportSize or Vector2.new(800,600)
+	local size=o.AbsoluteSize
+	local maxX=math.max(0,viewport.X-size.X)
+	local maxY=math.max(0,viewport.Y-size.Y)
+	return UDim2.fromOffset(math.clamp(x,0,maxX),math.clamp(y,0,maxY))
+end
 TobiToggleConnections[#TobiToggleConnections+1]=o.InputBegan:Connect(function(i)
 	if i.UserInputType==UT.MouseButton1 or i.UserInputType==UT.Touch then
 		dragInput=i
-		dr,sp,so,mv=true,i.Position,o.Position,false
+		dragStartPosition=i.Position
+		sp=i.Position
+		so=o.AbsolutePosition
+		dr=true
+		mv=false
 	end
 end)
 TobiToggleConnections[#TobiToggleConnections+1]=U.InputChanged:Connect(function(i)
-	if not dr then return end
-	local isTouchDrag=dragInput and dragInput.UserInputType==UT.Touch and i==dragInput
-	local isMouseDrag=i.UserInputType==UT.MouseMovement and dragInput and dragInput.UserInputType==UT.MouseButton1
-	if isTouchDrag or isMouseDrag then
-		local dl=i.Position-sp
-		if dl.Magnitude>12 then mv=true end
-		if mv then o.Position=UDim2.new(so.X.Scale,so.X.Offset+dl.X,so.Y.Scale,so.Y.Offset+dl.Y) end
+	if not dr or not dragInput then return end
+	local isTouchDrag=dragInput.UserInputType==UT.Touch and i==dragInput
+	local isMouseDrag=dragInput.UserInputType==UT.MouseButton1 and i.UserInputType==UT.MouseMovement
+	if not (isTouchDrag or isMouseDrag) then return end
+	local delta=i.Position-dragStartPosition
+	if delta.Magnitude>DRAG_THRESHOLD then mv=true end
+	if mv then
+		o.Position=clampTogglePosition(so.X+delta.X,so.Y+delta.Y)
 	end
 end)
 TobiToggleConnections[#TobiToggleConnections+1]=U.InputEnded:Connect(function(i)
 	if dr and dragInput and (i==dragInput or (dragInput.UserInputType==UT.MouseButton1 and i.UserInputType==UT.MouseButton1)) then
+		if mv then lastDragAt=os.clock() end
 		dr=false
 		dragInput=nil
+		dragStartPosition=nil
 	end
 end)
 local function TobiToggleWindow()
-	if mv then mv=false return end
+	if mv or (os.clock()-lastDragAt)<0.25 then mv=false return end
 	if toggleBusy then return end
 	toggleBusy=true
-	local okToggle=pcall(function() F:SetOpen(not F:IsOpen()) end)
+	local okToggle=pcall(function()
+		local isOpen=F:IsOpen()
+		F:SetOpen(not isOpen)
+	end)
 	if not okToggle then
 		pcall(function()
 			local screen=gu()
