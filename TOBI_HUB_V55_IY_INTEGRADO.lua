@@ -174,38 +174,53 @@ local ok, err = pcall(function()
     addSafeButton("EXTRA 02 • REENTRAR NO SERVIDOR", function()
         TeleportService:TeleportToPlaceInstance(game.PlaceId, game.JobId, LocalPlayer)
     end)
-    addSafeButton("EXTRA 03 • ANTI-AFK (LIGAR/DESLIGAR)", function()
-        if antiAfkConnection then
-            antiAfkConnection:Disconnect()
-            antiAfkConnection = nil
-        else
-            local VirtualUser = game:GetService("VirtualUser")
-            antiAfkConnection = LocalPlayer.Idled:Connect(function()
-                pcall(function()
-                    VirtualUser:CaptureController()
-                    VirtualUser:ClickButton2(Vector2.new(0, 0))
-                end)
-            end)
+    page:CreateToggle({
+        Name = "EXTRA 03 • ANTI-AFK",
+        CurrentValue = false,
+        Callback = function(enabled)
+            if enabled then
+                if not antiAfkConnection then
+                    local VirtualUser = game:GetService("VirtualUser")
+                    antiAfkConnection = LocalPlayer.Idled:Connect(function()
+                        pcall(function()
+                            VirtualUser:CaptureController()
+                            VirtualUser:ClickButton2(Vector2.new(0, 0))
+                        end)
+                    end)
+                end
+            elseif antiAfkConnection then
+                antiAfkConnection:Disconnect()
+                antiAfkConnection = nil
+            end
         end
-    end)
-    addSafeButton("EXTRA 04 • FULLBRIGHT (LIGAR)", function()
-        if not savedLighting then
-            savedLighting = {
-                Brightness = Lighting.Brightness,
-                ClockTime = Lighting.ClockTime,
-                FogEnd = Lighting.FogEnd,
-                GlobalShadows = Lighting.GlobalShadows,
-                Ambient = Lighting.Ambient,
-                OutdoorAmbient = Lighting.OutdoorAmbient
-            }
+    })
+    page:CreateToggle({
+        Name = "EXTRA 04 • FULLBRIGHT",
+        CurrentValue = false,
+        Callback = function(enabled)
+            if enabled then
+                if not savedLighting then
+                    savedLighting = {
+                        Brightness = Lighting.Brightness,
+                        ClockTime = Lighting.ClockTime,
+                        FogEnd = Lighting.FogEnd,
+                        GlobalShadows = Lighting.GlobalShadows,
+                        Ambient = Lighting.Ambient,
+                        OutdoorAmbient = Lighting.OutdoorAmbient
+                    }
+                end
+                Lighting.Brightness = 3
+                Lighting.ClockTime = 14
+                Lighting.FogEnd = 100000
+                Lighting.GlobalShadows = false
+                Lighting.Ambient = Color3.new(1, 1, 1)
+                Lighting.OutdoorAmbient = Color3.new(1, 1, 1)
+            elseif savedLighting then
+                for key, value in pairs(savedLighting) do Lighting[key] = value end
+                savedLighting = nil
+            end
         end
-        Lighting.Brightness = 3
-        Lighting.ClockTime = 14
-        Lighting.FogEnd = 100000
-        Lighting.GlobalShadows = false
-        Lighting.Ambient = Color3.new(1, 1, 1)
-        Lighting.OutdoorAmbient = Color3.new(1, 1, 1)
-    end)
+    })
     addSafeButton("EXTRA 05 • RESTAURAR ILUMINAÇÃO", function()
         assert(savedLighting, "Ative o Fullbright primeiro")
         for key, value in pairs(savedLighting) do Lighting[key] = value end
