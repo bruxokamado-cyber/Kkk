@@ -5393,12 +5393,12 @@ if not (readfile and writefile and isfolder and isfile) then
 else
     if not isfolder("TobiHub") and not isfolder("TobiHub/ForsakenPlus") then
         makefolder("TobiHub")
-        makefolder("NaikoScript/ForsakenPlus")
+        makefolder("TobiHub/ForsakenPlus")
         UserType = 1
-    elseif isfolder("TobiHub") and not isfolder("NaikoScript/ForsakenPlus") then
+    elseif isfolder("TobiHub") and not isfolder("TobiHub/ForsakenPlus") then
         UserType = 2
-        makefolder("NaikoScript/ForsakenPlus")
-    elseif isfolder("TobiHub") and isfolder("NaikoScript/ForsakenPlus") then
+        makefolder("TobiHub/ForsakenPlus")
+    elseif isfolder("TobiHub") and isfolder("TobiHub/ForsakenPlus") then
         UserType = 3
     end
     DefaultData("Data.txt", "{}")
