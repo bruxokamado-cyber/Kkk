@@ -267,30 +267,54 @@ local ok, err = pcall(function()
     })
     local addedIYActions = 0
     if type(CMDs) == "table" then
-        for index = 1, math.min(100, #CMDs) do
-            local item = CMDs[index]
-            local label = tostring(item.NAME or ("Comando " .. index))
+        for index, item in ipairs(CMDs) do
+            if addedIYActions >= 100 then break end
+            local label = tostring(item.NAME or "")
             local commandName = label:match("^([^%s/]+)")
-            local description = tostring(item.DESC or "")
             if commandName and commandName ~= "" then
                 addedIYActions = addedIYActions + 1
+                local capturedName = commandName
+                local capturedLabel = label
                 actionPage:CreateButton({
-                    Name = string.format("%02d • %s", addedIYActions, label),
+                    Name = string.format("%02d • %s", addedIYActions, capturedLabel),
                     Callback = function()
-                        local fullCommand = commandName
+                        local fullCommand = capturedName
                         local args = tostring(actionArgs or ""):match("^%s*(.-)%s*$")
                         if args ~= "" then fullCommand = fullCommand .. " " .. args end
                         local success, commandError = pcall(function()
                             execCmd(fullCommand, LocalPlayer, true)
                         end)
-                        if not success then
-                            warn("[TOBI V56/IY] " .. tostring(commandError))
-                        end
+                        if not success then warn("[TOBI V56/IY] " .. tostring(commandError)) end
                     end
                 })
             end
         end
     end
+    actionPage:CreateParagraph({
+        Title = "TOGGLES DO INFINITE YIELD",
+        Content = "Estes comandos possuem ações explícitas para ligar e desligar. Os comandos de ação única permanecem como botões."
+    })
+    local function addIYToggle(label, onCommand, offCommand)
+        actionPage:CreateToggle({
+            Name = label,
+            CurrentValue = false,
+            Callback = function(enabled)
+                local command = enabled and onCommand or offCommand
+                local okToggle, errToggle = pcall(function()
+                    execCmd(command, LocalPlayer, true)
+                end)
+                if not okToggle then warn("[TOBI V56/IY TOGGLE] " .. tostring(errToggle)) end
+            end
+        })
+    end
+    addIYToggle("IY • NOCLIP", "noclip", "clip")
+    addIYToggle("IY • FLY", "fly", "unfly")
+    addIYToggle("IY • VEHICLE FLY", "vehiclefly", "unvehiclefly")
+    addIYToggle("IY • FLOAT", "float", "unfloat")
+    addIYToggle("IY • SWIM", "swim", "unswim")
+    addIYToggle("IY • ESP", "esp", "noesp")
+    addIYToggle("IY • INFINITE JUMP", "infinitejump", "uninfinitejump")
+    addIYToggle("IY • SPIN", "spin", "unspin")
     actionPage:CreateParagraph({
         Title = "CATÁLOGO COMPLETO",
         Content = tostring(type(CMDs) == "table" and #CMDs or 0) .. " entradas listadas pelo IY. Use a aba INFINITE YIELD para pesquisar qualquer nome/descrição ou digite /iy comando argumentos no chat."
