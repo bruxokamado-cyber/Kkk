@@ -5774,7 +5774,7 @@ local sl=function(T,a,y,lo,hi)
         end
     })
 end local bt=function(T,a,f)T:CreateButton({Name=a,Callback=f})end local ip=function(T,a,ph,f)T:CreateInput({Name=a,PlaceholderText=ph,RemoveTextAfterFocusLost=false,Callback=function(v)if v~=""then f(v)end end})end local ct=function(k)return W:CreateTab(k,4483362458)end
-local __tobiEnv=(getgenv and getgenv()) or _G; __tobiEnv.__TOBI_CREATE_TAB=ct; __tobiEnv.__TOBI_MAIN_WINDOW=W
+local __tobiEnv=(getgenv and getgenv()) or _G; __tobiEnv.__TOBI_CREATE_TAB=ct; __tobiEnv.__TOBI_MAIN_WINDOW=W; __tobiEnv.__TOBI_GROUP_TAB=function(k)return ct(k)end
 do local TN=ct("Novidades")
 TN:CreateParagraph({
     Title="🔥 TOBI HUB V55 • UNIVERSAL",
@@ -67017,7 +67017,25 @@ o.InputBegan:Connect(function(i)if i.UserInputType==UT.MouseButton1 or i.UserInp
 U.InputChanged:Connect(function(i)if dr and(i.UserInputType==UT.MouseMovement or i.UserInputType==UT.Touch)then local dl=i.Position-sp if dl.Magnitude>6 then mv=true end if mv then o.Position=UDim2.new(so.X.Scale,so.X.Offset+dl.X,so.Y.Scale,so.Y.Offset+dl.Y)end end end)
 U.InputEnded:Connect(function(i)if dr and(i.UserInputType==UT.MouseButton1 or i.UserInputType==UT.Touch)then dr=false if not mv then on=not on local y=gu()if y then y.Enabled=on end end end end)
 local okUI,errUI=pcall(function()
-local W=F:CreateWindow({Name="TOBI HUB • V49",LoadingTitle="TOBI HUB • V49",LoadingSubtitle="AKATSUKI • INTERFACE REMASTERIZADA",ConfigurationSaving={Enabled=false},Discord={Enabled=false},KeySystem=false,KeySettings={Title="TOBI HUB",Subtitle="Key",Note="Pegue sua key no Discord: "..D1,FileName="xv"..os.time(),SaveKey=false,GrabKeyFromSite=false,Key=KLIST},Theme=TH})local tg=function(T,a,y,f)local ini=j.t[y]==true if ini then s[y]=true end T:CreateToggle({Name=a,CurrentValue=ini,Callback=function(v)s[y]=v j.t[y]=v or nil sv()if f then f(v)end end})if ini and f then pcall(f,true)end end local sl=function(T,a,y,lo,hi)T:CreateSlider({Name=a,Range={lo,hi},Increment=1,CurrentValue=s[y],Callback=function(v)s[y]=v j.v[y]=v sv()end})end local bt=function(T,a,f)T:CreateButton({Name=a,Callback=f})end local ip=function(T,a,ph,f)T:CreateInput({Name=a,PlaceholderText=ph,RemoveTextAfterFocusLost=false,Callback=function(v)if v~=""then f(v)end end})end local ct=function(k)return W:CreateTab(k,4483362458)end
+local W=F:CreateWindow({Name="TOBI HUB • V49",LoadingTitle="TOBI HUB • V49",LoadingSubtitle="AKATSUKI • INTERFACE REMASTERIZADA",ConfigurationSaving={Enabled=false},Discord={Enabled=false},KeySystem=false,KeySettings={Title="TOBI HUB",Subtitle="Key",Note="Pegue sua key no Discord: "..D1,FileName="xv"..os.time(),SaveKey=false,GrabKeyFromSite=false,Key=KLIST},Theme=TH})local tg=function(T,a,y,f)local ini=j.t[y]==true if ini then s[y]=true end T:CreateToggle({Name=a,CurrentValue=ini,Callback=function(v)s[y]=v j.t[y]=v or nil sv()if f then f(v)end end})if ini and f then pcall(f,true)end end local sl=function(T,a,y,lo,hi)T:CreateSlider({Name=a,Range={lo,hi},Increment=1,CurrentValue=s[y],Callback=function(v)s[y]=v j.v[y]=v sv()end})end local bt=function(T,a,f)T:CreateButton({Name=a,Callback=f})end local ip=function(T,a,ph,f)T:CreateInput({Name=a,PlaceholderText=ph,RemoveTextAfterFocusLost=false,Callback=function(v)if v~=""then f(v)end end})end local __groupTabCache={}
+local __groupTabNames={
+ ["Movimento"]="Player",["Automacao"]="Player",["Animações"]="Player",["Animacoes"]="Player",
+ ["Visual"]="Visual",["Pintor"]="Visual",["Skins"]="Visual",
+ ["Protecao"]="Proteção",["Proteção"]="Proteção",
+ ["Anti-Lag"]="Desempenho",["Monitor"]="Desempenho",
+ ["Busca"]="Meus Scripts",["Favoritos"]="Meus Scripts",["Verificador"]="Meus Scripts",
+ ["Suporte"]="Configurações",["Config"]="Configurações",["Personalização"]="Configurações",
+ ["Créditos"]="Configurações",["Chat V8"]="Configurações",["Avisos"]="Configurações",
+ ["Perfis"]="Configurações",["Backup"]="Configurações",["Extras V7"]="Configurações",
+ ["Diagnóstico"]="Configurações",["MODELS"]="Models"
+}
+local ct=function(k)
+ local group=__groupTabNames[tostring(k)] or tostring(k)
+ if __groupTabCache[group] then return __groupTabCache[group] end
+ local tab=W:CreateTab(group,4483362458)
+ __groupTabCache[group]=tab
+ return tab
+end
 local __tobiEnv=(getgenv and getgenv()) or _G; __tobiEnv.__TOBI_CREATE_TAB=ct; __tobiEnv.__TOBI_MAIN_WINDOW=W local T1,T2,T3,T4,T5,T6,T7,T8,T9,T10,T11,T12=ct(tr"Movimento"),ct(tr"Visual"),ct(tr"Protecao"),ct(tr"Automacao"),ct(tr"Animacoes"),ct(tr"Suporte"),ct(tr"Config"),ct("Anti-Lag"),ct("MM2"),ct("Brookhaven"),ct("Forsaken"),ct("Blox Fruits")
 tg(T1,"WalkSpeed","sp",function(v)if not v then local u=h()if u then u.WalkSpeed=16 end end end)sl(T1,tr"Velocidade","spv",16,300)tg(T1,"JumpPower","jp",function(v)if not v then local u=h()if u then u.JumpPower=50 end end end)sl(T1,tr"Pulo","jpv",50,300)tg(T1,tr"Fly","fl")sl(T1,tr"VelocidadeVoo","fv",10,300)tg(T1,tr"Noclip","nc")tg(T1,tr"PuloInfinito","ij")
 tg(T2,tr"ESP","es",function(v)if not v then for _,x in pairs(s.e)do d(x[1])d(x[2])end s.e={}end end)tg(T2,tr"Aimbot","am")tg(T2,tr"Hitbox","hb",function(v)if not v then q(function(x)local y=x.Character:FindFirstChild(HR)if y then y.Size=z(2,2,1)y.Transparency=1 end end)end end)sl(T2,tr"TamanhoHitbox","hv",2,50)
@@ -69745,6 +69763,10 @@ do
     local function ct(name)
         local win = _G.TOBI_MAIN_WINDOW
         assert(win and type(win.CreateTab) == "function", "janela principal indisponível")
+        local env = (getgenv and getgenv()) or _G
+        if type(env.__TOBI_GROUP_TAB) == "function" then
+            return env.__TOBI_GROUP_TAB(name)
+        end
         return win:CreateTab(name, 4483362458)
     end
     local Players = game:GetService("Players")
