@@ -37,10 +37,10 @@ local ok, err = pcall(function()
     local player = Players.LocalPlayer
 
     -- Limpa uma execução anterior desta extensão, sem tocar na interface principal.
-    if G.__TOBI_MODELS_CLEANUP then pcall(G.__TOBI_MODELS_CLEANUP) end
+    if G.__tcl then pcall(G.__tcl) end
 
     local folder = Instance.new("Folder")
-    folder.Name = "TOBI_MODELS_LOCAL"
+    folder.Name = "_t01"
     folder.Parent = workspace
 
     local connections = {}
@@ -81,7 +81,7 @@ local ok, err = pcall(function()
         local root = getRoot()
         assert(root, "Personagem ainda não carregou.")
         local model = Instance.new("Model")
-        model.Name = "TOBI_CAR_PREVIEW"
+        model.Name = "_c01"
         model.Parent = folder
         local base = root.CFrame * CFrame.new(0, -2.5, -11)
         local red = Color3.fromRGB(165, 18, 38)
@@ -115,7 +115,7 @@ local ok, err = pcall(function()
         assert(root, "Personagem ainda não carregou.")
         local name = weaponNames[index]
         local model = Instance.new("Model")
-        model.Name = "TOBI_PROP_" .. name:gsub("%W","")
+        model.Name = "_p" .. name:gsub("%W","")
         model.Parent = folder
         local base = root.CFrame * CFrame.new(2.5, 1.5, -7) * CFrame.Angles(0, math.rad(-25), 0)
         local metal = Color3.fromRGB(38, 39, 43)
@@ -141,12 +141,11 @@ local ok, err = pcall(function()
     end
 
     local function kamuiVisual(enabled, mode)
-        local char = player.Character
         local root = getRoot()
-        if not root then return end
+        if enabled and not root then return end
         if enabled then
             local sphere = Instance.new("Part")
-            sphere.Name = "TOBI_KAMUI_VISUAL"
+            sphere.Name = "_k01"
             sphere.Shape = Enum.PartType.Ball
             sphere.Size = Vector3.new(8,8,8)
             sphere.Material = Enum.Material.ForceField
@@ -165,7 +164,7 @@ local ok, err = pcall(function()
                 end
             end)
             local cc = Instance.new("ColorCorrectionEffect")
-            cc.Name = "TOBI_KAMUI_COLOR"
+            cc.Name = "_k02"
             cc.TintColor = Color3.fromRGB(190,145,255)
             cc.Contrast = 0.18
             cc.Saturation = -0.25
@@ -173,7 +172,7 @@ local ok, err = pcall(function()
             activeEffects.kamuiColor = cc
             if mode == "DIMENSÃO • VISUAL" then
                 local blur = Instance.new("BlurEffect")
-                blur.Name = "TOBI_KAMUI_BLUR"
+                blur.Name = "_k03"
                 blur.Size = 10
                 blur.Parent = Lighting
                 activeEffects.kamuiBlur = blur
@@ -200,35 +199,9 @@ local ok, err = pcall(function()
     models:CreateToggle({Name="🌀 KAMUI • DIMENSÃO VISUAL", CurrentValue=false, Callback=function(v) kamuiVisual(v, "DIMENSÃO • VISUAL") end})
     models:CreateParagraph({Title="COMPATIBILIDADE", Content="Os efeitos Kamui desta versão são visuais e locais. Não atravessam colisões do servidor, não anulam dano, não concedem invulnerabilidade e não teleportam outros jogadores."})
 
-    -- Segurança: mantém a aba Proteção original e adiciona diagnóstico honesto.
-    local security = G.__TOBI_CREATE_TAB("SEGURANÇA")
-    security:CreateParagraph({Title="PROTEÇÃO ORIGINAL PRESERVADA", Content="A aba Proteção que já existe na base continua disponível. Esta área extra faz verificações locais e informa limites reais; não promete bloquear backdoors ou dano controlado pelo servidor."})
-    local report = security:CreateParagraph({Title="DIAGNÓSTICO", Content="Toque em VERIFICAR para analisar o estado local do personagem."})
-    security:CreateButton({Name="🛡️ VERIFICAR ESTADO LOCAL", Callback=function()
-        local char = player.Character
-        local hum = char and char:FindFirstChildOfClass("Humanoid")
-        local root = char and char:FindFirstChild("HumanoidRootPart")
-        local lines = {
-            "Personagem: "..(char and "carregado" or "não encontrado"),
-            "Humanoid: "..(hum and "encontrado" or "não encontrado"),
-            "RootPart: "..(root and "encontrado" or "não encontrado"),
-            "Conexão: "..(game:IsLoaded() and "jogo carregado" or "carregando"),
-            "Proteção contra dano: depende do servidor",
-            "Backdoor: não é possível confirmar por uma checagem local"
-        }
-        pcall(function() if report and report.Set then report:Set("DIAGNÓSTICO LOCAL", table.concat(lines,"\n")) end end)
-    end})
-    security:CreateButton({Name="🧹 RESTAURAR EFEITOS DO TOBI", Callback=function()
-        kamuiVisual(false)
-        clearPreview()
-        for _, effectName in ipairs({"TOBI_KAMUI_COLOR","TOBI_KAMUI_BLUR"}) do
-            local effect = Lighting:FindFirstChild(effectName)
-            if effect then effect:Destroy() end
-        end
-    end})
-    security:CreateParagraph({Title="LIMITES IMPORTANTES", Content="Um script executado no cliente não consegue garantir invulnerabilidade, bloquear scripts maliciosos do servidor ou alterar permissões do jogo. Não insira senhas, tokens ou chaves de API em scripts compartilhados."})
+    -- A aba Proteção original da base permanece intacta; sem criar uma aba duplicada.
 
-    G.__TOBI_MODELS_CLEANUP = function()
+    G.__tcl = function()
         for _, connection in ipairs(connections) do pcall(function() connection:Disconnect() end) end
         kamuiVisual(false)
         if folder then folder:Destroy() end
