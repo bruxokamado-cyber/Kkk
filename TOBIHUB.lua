@@ -3,7 +3,7 @@
 -- Modelos e efeitos criados localmente; não concedem autoridade no servidor.
 -- Base original V55 preservada. Não substitui nem remove a aba Proteção existente.
 
-local BASE_URL = "https://raw.githubusercontent.com/bruxokamado-cyber/Kkk/main/TOBI_HUB_V55_INTEGRADO.lua"
+local BASE_URL = "https://raw.githubusercontent.com/bruxokamado-cyber/Kkk/v59-image-fixes-20261224/TOBI_HUB_V55_INTEGRADO.lua"
 
 local function fetch(url)
     local ok, body = pcall(function() return game:HttpGet(url) end)
