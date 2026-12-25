@@ -1,3 +1,4 @@
+-- TOBI HUB V60 • AKATSUKI EDITION | Arquivo único integrado
 local TOBI_PLUS_TRIAL_START=0
 -- TOBI HUB V60 • AKATSUKI EDITION | Base integrada V55 + correções/módulo visual V60
 -- Base preservada: V49. A TOBI AI continua usando o backend configurado no projeto; teste de rede é necessário. (resposta do usuário; não coleta dados externos)
