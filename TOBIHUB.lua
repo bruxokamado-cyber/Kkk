@@ -1,5 +1,5 @@
 -- TOBI HUB • TOBIHUB.lua
--- Extensão MODELS + diagnóstico de SEGURANÇA.
+-- Extensão MODELS com identificadores internos reduzidos.
 -- Modelos e efeitos criados localmente; não concedem autoridade no servidor.
 -- Base original V55 preservada. Não substitui nem remove a aba Proteção existente.
 
@@ -208,7 +208,7 @@ local ok, err = pcall(function()
     end
 
     pcall(function()
-        game:GetService("StarterGui"):SetCore("SendNotification", {Title="TOBI HUB", Text="MODELS e SEGURANÇA carregados.", Duration=4})
+        game:GetService("StarterGui"):SetCore("SendNotification", {Title="TOBI HUB", Text="MODELS carregado.", Duration=4})
     end)
 end)
 
