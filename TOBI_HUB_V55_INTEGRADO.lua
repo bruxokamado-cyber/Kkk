@@ -325,6 +325,7 @@ pcall(function()
     for _,key in ipairs({"img","skinBg","name","lang","theme","textColor"}) do
         if type(cfg[key])=="string" and cfg[key]~="" then j[key]=cfg[key] end
     end
+    if type(cfg.filtroV55)=="table" then j.filtroV55=cfg.filtroV55 end
     if type(cfg.v)=="table" then
         for key,value in pairs(cfg.v) do
             if type(key)=="string" and key~="e" and type(value)=="number" and math.abs(value)<1e9 then
@@ -1267,10 +1268,11 @@ local function BuildTobiUI()
       return tostring(a.btn.Text):lower()<tostring(b.btn.Text):lower()
     end)
     for index,entry in ipairs(tabs) do
-      entry.btn.LayoutOrder=index
+      entry.btn.LayoutOrder=entry.btn.Text=="Gráficos" and 0 or index
     end
     if not selectedTab then selectTab(tabObj) end
     local T={}
+    if name=="Gráficos" then T.graphicsPage=page end
     function T:CreateCalculator()
       local frame=Instance.new("Frame")
       frame.Size=UDim2.new(1,0,0,252)
@@ -1833,6 +1835,7 @@ local function BuildTobiUI()
     tabScroll.CanvasPosition=Vector2.new(0,0)
   end
   function Lib:SelectTab(name)
+    if name=="Gráficos" and navSearch.Text~="" then navSearch.Text="" end
     for _,tabObj in ipairs(tabs) do
       if tabObj.btn.Text==name then
         selectTab(tabObj)
@@ -2413,6 +2416,7 @@ local TobiClosing
 local function TobiCloseAll()
 	if TobiClosing then return end
 	TobiClosing=true
+    if s.endPerformance then s.endPerformance() end
 	pcall(function() R:UnbindFromRenderStep("xvaim") end)
 	for _,r in ipairs(TobiOffs)do local y,f=r[1],r[2]if s[y]then s[y]=false pcall(f,false)end end
 	for k0,v in pairs(s)do if v==true then s[k0]=false end end
@@ -64938,7 +64942,7 @@ T13:CreateParagraph({
 end
 for n0,m in pairs(PK)do bt(T5,"Pacote "..n0,function()an(m)end)end bt(T5,tr"RestaurarAnim",function()for k,v in pairs(s.oa)do sa(k,v,true)end s.an={}ra()end)local cp=function(t)nf(pcall(setclipboard,t)and tr"Copiado"or t)end
 T6:CreateParagraph({Title=tr"Dono",Content="bruxokamado"})T6:CreateParagraph({Title=tr"Devs",Content="bruxokamado"})T6:CreateParagraph({Title=tr"SuporteT",Content="Catnap Hub\n"..D2.."\n"..DC.."\nID Roblox: 8710564279"})T6:CreateParagraph({Title=tr"DiscordDonoT",Content=D1})
-bt(T6,tr"CopiarIDBtn",function()cp("8710564279")end)bt(T6,tr"CopiarDiscordDonoBtn",function()cp(D1)end)bt(T6,tr"CopiarDiscordCatnapBtn",function()cp(D2)end)bt(T6,tr"CopiarUsuarioBtn",function()cp(DC)end)bt(T6,tr"ApagarConfigBtn",function()sv0=nil j.t,j.v,j.img,j.skinBg={},{},nil,nil j.name,j.lang,j.theme,j.textColor=nil,nil,nil,nil pcall(delfile,CF)nf"OK"end)
+bt(T6,tr"CopiarIDBtn",function()cp("8710564279")end)bt(T6,tr"CopiarDiscordDonoBtn",function()cp(D1)end)bt(T6,tr"CopiarDiscordCatnapBtn",function()cp(D2)end)bt(T6,tr"CopiarUsuarioBtn",function()cp(DC)end)bt(T6,tr"ApagarConfigBtn",function()sv0=nil j.filtroV55=nil j.t,j.v,j.img,j.skinBg={},{},nil,nil j.name,j.lang,j.theme,j.textColor=nil,nil,nil,nil pcall(delfile,CF)nf"OK"end)
 T7:CreateParagraph({Title="Nome do script",Content="Troque o nome que aparece no topo do menu e nos avisos."})
 bt(T7,"Fechar script",function()TobiCloseAll()end)
 T7:CreateInput({Name="Novo nome",PlaceholderText="ex: Tobi Hub",RemoveTextAfterFocusLost=false,AcceptOnBlur=true,Callback=function(v)v=v:gsub("^%s+",""):gsub("%s+$","")pcall(function()local n=utf8.offset(v,25)if n then v=v:sub(1,n-1)end end)if v==""then return end j.name=v sv()F:SetTitle(v)nf("Nome alterado para "..v)end})
@@ -65004,25 +65008,440 @@ end
 bt(T7,tr"TirarFoto",function()local ok=pcall(function()e"StarterGui":TakeScreenshot()end)nf(ok and tr"FotoOkMsg"or tr"FotoErroMsg")end)
 T7:CreateParagraph({Title=tr"IdiomaT",Content=tr"IdiomaDesc"})bt(T7,tr"BtnPT",function()j.lang="pt"sv()nf(tr"IdiomaSetMsg".."Portugues")end)bt(T7,tr"BtnEN",function()j.lang="en"sv()nf(tr"IdiomaSetMsg"..""..  "English")end)bt(T7,tr"BtnES",function()j.lang="es"sv()nf(tr"IdiomaSetMsg"..""..  "Espanol")end)
 T7:CreateParagraph({Title=tr"CorT",Content=tr"CorDesc"})bt(T7,"🟪 "..tr"BtnRoxo",function()j.theme="roxo"sv()pcall(function()F:ChangeTheme(THEMES.roxo)end)nf(tr"CorSetMsg"..tr"BtnRoxo")end)bt(T7,"🟦 "..tr"BtnAzul",function()j.theme="azul"sv()pcall(function()F:ChangeTheme(THEMES.azul)end)nf(tr"CorSetMsg"..tr"BtnAzul")end)bt(T7,"🟩 "..tr"BtnVerde",function()j.theme="verde"sv()pcall(function()F:ChangeTheme(THEMES.verde)end)nf(tr"CorSetMsg"..tr"BtnVerde")end)bt(T7,"🟥 "..tr"BtnVermelho",function()j.theme="vermelho"sv()pcall(function()F:ChangeTheme(THEMES.vermelho)end)nf(tr"CorSetMsg"..tr"BtnVermelho")end)bt(T7,"☁️ "..tr"BtnAkatsuki",function()j.theme="akatsuki"sv()pcall(function()F:ChangeTheme(THEMES.akatsuki)end)nf(tr"CorSetMsg"..tr"BtnAkatsuki")end)
-local alApply=function()for _,x in ipairs(w:GetDescendants())do local cn=x.ClassName if s.alpart and(cn=="ParticleEmitter"or cn=="Trail"or cn=="Beam"or cn=="Fire"or cn=="Smoke"or cn=="Sparkles")then pcall(function()x.Enabled=false end)end if s.allight and(cn=="PointLight"or cn=="SpotLight"or cn=="SurfaceLight")then pcall(function()x.Enabled=false end)end if s.alsound and cn=="Sound"then pcall(function()x.Volume=0 end)end end end
-w.DescendantAdded:Connect(function()if s.alpart or s.allight or s.alsound then task.wait()pcall(alApply)end end)
-task.spawn(function()while true do task.wait(3)if s.alpart or s.allight or s.alsound then pcall(alApply)end end end)
-local function alUndo(cn0)for _,x in ipairs(w:GetDescendants())do local cn=x.ClassName if cn==cn0 then pcall(function()if cn=="Sound"then x.Volume=.5 else x.Enabled=true end end)end end end
-tg(T8,"Qualidade grafica minima","alq",function(v)pcall(function()settings().Rendering.QualityLevel=v and Enum.QualityLevel.Level01 or Enum.QualityLevel.Automatic end)end)
-tg(T8,"Desligar sombras","alsh",function(v)pcall(function()L.GlobalShadows=not v end)end)
-tg(T8,"Desligar neblina/distancia de neblina","alfog",function(v)pcall(function()if v then s.alfogv=L.FogEnd L.FogEnd=1e9 else L.FogEnd=s.alfogv or 1e4 end end)end)
-tg(T8,"Desligar particulas/trilhas/fogo/fumaca","alpart",function(v)if v then pcall(alApply)else alUndo"ParticleEmitter"alUndo"Trail"alUndo"Beam"alUndo"Fire"alUndo"Smoke"alUndo"Sparkles"end end)
-tg(T8,"Desligar luzes extras (point/spot/surface)","allight",function(v)if v then pcall(alApply)else alUndo"PointLight"alUndo"SpotLight"alUndo"SurfaceLight"end end)
-tg(T8,"Desligar som ambiente/efeitos","alsound",function(v)if v then pcall(alApply)else alUndo"Sound"end end)
-tg(T8,"Desligar efeitos de pos-processamento (blur/bloom/etc)","alpost",function(v)for _,x in ipairs(L:GetChildren())do if x:IsA"PostEffect"then pcall(function()x.Enabled=not v end)end end end)
+-- V55 • Alterações visuais locais. Guarda apenas o que o painel realmente mudou.
+do
+    local entries={}
+    local rules={
+        ParticleEmitter="alpart",Trail="alpart",Beam="alpart",Fire="alpart",Smoke="alpart",Sparkles="alpart",
+        PointLight="allight",SpotLight="allight",SurfaceLight="allight",
+        Decal="aldecal",Texture="aldecal",Sound="alsound"
+    }
+    local active={}
+    local keys={"alsh","alpart","allight","aldecal","alpost","alsound","alfog","alq"}
+    local function remember(key,obj,property,value)
+        local bucket=entries[key]
+        if not bucket then bucket=setmetatable({},{__mode="k"}) entries[key]=bucket end
+        if bucket[obj] then return end
+        local original=obj[property]
+        if original==value then return end
+        obj[property]=value
+        bucket[obj]={property,original,value}
+    end
+    local function revert(key)
+        local bucket=entries[key]
+        if not bucket then return end
+        entries[key]=nil
+        for obj,previous in pairs(bucket) do
+            pcall(function()
+                -- Respeita alterações feitas pelo próprio jogo desde a ativação.
+                if obj[previous[1]]==previous[3] then obj[previous[1]]=previous[2] end
+            end)
+        end
+    end
+    local function checkWorld(obj)
+        local key=rules[obj.ClassName]
+        if key and active[key] then
+            if key=="alsound" then remember(key,obj,"Volume",0)
+            elseif key=="aldecal" then remember(key,obj,"Transparency",1)
+            else remember(key,obj,"Enabled",false) end
+        end
+    end
+    local function checkPost(obj)
+        if active.alpost and obj:IsA("PostEffect") and not obj:GetAttribute("TobiFiltro") then
+            remember("alpost",obj,"Enabled",false)
+        end
+    end
+    local worldConn,postConn,stopped
+    local batch=false
+    local function sync()
+        if stopped or batch then return end
+        local scan=false
+        for _,key in ipairs(keys) do
+            local on=s[key]==true
+            if active[key]~=on then
+                active[key]=on
+                if not on then revert(key)
+                elseif key=="alsh" then remember(key,L,"GlobalShadows",false)
+                elseif key=="alfog" then remember(key,L,"FogEnd",1e9)
+                elseif key=="alq" then
+                    local ok=pcall(function() remember(key,settings().Rendering,"QualityLevel",Enum.QualityLevel.Level01) end)
+                    if not ok then
+                        active[key]=false
+                        TobiToggles[key]:Set(false)
+                        nf("O jogo não permite alterar a qualidade gráfica.")
+                    end
+                elseif key=="alpost" then
+                    for _,obj in ipairs(L:GetChildren()) do pcall(checkPost,obj) end
+                else scan=true end
+            end
+        end
+        if active.alpost then
+            if not postConn then postConn=L.ChildAdded:Connect(checkPost) end
+        elseif postConn then postConn:Disconnect() postConn=nil end
+        if active.alpart or active.allight or active.aldecal or active.alsound then
+            if not worldConn then worldConn=w.DescendantAdded:Connect(checkWorld) end
+            if scan then
+                for _,obj in ipairs(w:GetDescendants()) do
+                    if rules[obj.ClassName] then pcall(checkWorld,obj) end
+                end
+            end
+        elseif worldConn then worldConn:Disconnect() worldConn=nil end
+        if s.refreshGraphics then s.refreshGraphics() end
+    end
+    s.performance=function(list,enabled)
+        batch=true
+        for _,key in ipairs(list) do
+            local control=TobiToggles[key]
+            if control then control:Set(enabled) end
+        end
+        batch=false
+        sync()
+    end
+    s.resetPerformance=function() s.performance(keys,false) end
+    local function cleanup()
+        if stopped then return end
+        stopped=true
+        if worldConn then worldConn:Disconnect() end
+        if postConn then postConn:Disconnect() end
+        for _,key in ipairs(keys) do revert(key) end
+    end
+    F.gui.Destroying:Connect(cleanup)
+    s.endPerformance=cleanup
+    for _,opt in ipairs({
+        {"Qualidade gráfica mínima","alq"},{"Desligar sombras","alsh"},
+        {"Reduzir neblina","alfog"},{"Ocultar partículas, trilhas, fogo e fumaça","alpart"},
+        {"Desligar luzes extras","allight"},{"Silenciar sons do ambiente","alsound"},
+        {"Pausar efeitos de pós-processamento","alpost"},{"Ocultar texturas e decalques","aldecal"}
+    }) do
+        tg(T8,opt[1],opt[2],sync)
+    end
+end
+
+-- V55 • Painel Gráficos. Nenhum filtro é aplicado antes da escolha do jogador.
+do
+    local function mount(page)
+        local function make(class,parent,x,y,width,height,bg,radius)
+            local v=Instance.new(class)
+            v.BorderSizePixel=0
+            v.Position=UDim2.fromOffset(x,y)
+            v.Size=UDim2.fromOffset(width,height)
+            if bg then v.BackgroundColor3=bg else v.BackgroundTransparency=1 end
+            if class=="TextButton" then v.Text="" v.AutoButtonColor=true end
+            if radius then Instance.new("UICorner",v).CornerRadius=UDim.new(0,radius) end
+            v.Parent=parent
+            return v
+        end
+        local function line(parent,shade,width)
+            local v=Instance.new("UIStroke")
+            v.Color=shade
+            v.Thickness=width or 1
+            v.ApplyStrokeMode=Enum.ApplyStrokeMode.Border
+            v.Parent=parent
+            return v
+        end
+        local function fade(parent,a,b,angle)
+            local v=Instance.new("UIGradient")
+            v.Color=ColorSequence.new(a,b)
+            v.Rotation=angle
+            v.Parent=parent
+        end
+        local white,muted,red=rg(255,249,247),rg(219,194,201),rg(235,48,80)
+        local dark,card,edge=rg(15,13,18),rg(39,31,40),rg(82,59,70)
+        local function text(parent,title,x,y,width,height,size,center,secondary)
+            local v=make("TextLabel",parent,x,y,width,height)
+            v:SetAttribute("TobiCorDoPainel",true)
+            v.TextColor3=secondary and muted or white
+            v.TextXAlignment=center and Enum.TextXAlignment.Center or Enum.TextXAlignment.Left
+            v.Font=secondary and Enum.Font.GothamMedium or Enum.Font.GothamBold
+            v.TextSize=size
+            v.Text=title
+            v.Active=false
+            return v
+        end
+        local function button(parent,id,x,y,width,height,color,fn)
+            local btn=make("TextButton",parent,x,y,width,height,color,12)
+            btn.Name=id
+            btn.Activated:Connect(function()
+                local ok,err=pcall(fn)
+                if not ok then warn("[Gráficos] "..tostring(err)) nf("Este ajuste não está disponível.") end
+            end)
+            return btn
+        end
+        local root=make("Frame",page,0,0,556,488,dark,16)
+        root.Name="Gráficos"
+        line(root,edge)
+        local banner=make("Frame",root,0,0,556,74,white,16)
+        fade(banner,rg(115,18,44),rg(28,20,33),7)
+        make("Frame",banner,16,16,5,42,red,3)
+        local title=text(banner,"Original",33,7,260,33,25)
+        local info=text(banner,"Imagem do jogo",34,39,269,25,16,false,true)
+        local stats=text(banner,"— FPS",425,9,117,30,22,true)
+        local ms=text(banner,"— ms",425,39,117,23,16,true,true)
+        local bars={}
+        for i=1,15 do
+            bars[i]=make("Frame",banner,305+(i-1)*8,49,5,5,rg(250,113,129),3)
+        end
+        local filters={
+            {"Natural","Cores suaves",4,6,12,3,9,rg(34,83,88),rg(135,210,172)},
+            {"Cinema","Tons quentes",-3,24,-10,18,18,rg(88,35,42),rg(246,123,68)},
+            {"Neon","Cores intensas",2,22,48,-20,42,rg(59,24,114),rg(237,60,157)},
+            {"Luar","Azul frio",-8,10,-15,-55,12,rg(20,35,98),rg(102,151,246)},
+            {"Dourado","Luz de fim de tarde",8,9,23,50,30,rg(139,58,21),rg(250,193,86)},
+            {"Monocromático","Preto e branco",0,20,-100,0,0,rg(46,43,55),rg(185,181,188)}
+        }
+        local ranges={{"Brilho",-50,50},{"Contraste",-50,70},{"Saturação",-100,100},{"Temperatura",-100,100},{"Bloom",0,100}}
+        local values={0,0,0,0,0}
+        local mode,chosen,name=1,0,"Original"
+        local compare,dirty=false,false
+        local color,bloom,renderConn
+        local function removeEffects()
+            if color then color:Destroy() color=nil end
+            if bloom then bloom:Destroy() bloom=nil end
+        end
+        local function apply()
+            if name=="Original" or compare or s.alpost then removeEffects() return end
+            if not color then
+                color=Instance.new("ColorCorrectionEffect")
+                color.Name="TobiV55_Cor"
+                color:SetAttribute("TobiFiltro",true)
+            end
+            local temp=values[4]
+            color.Brightness=values[1]/100
+            color.Contrast=values[2]/100
+            color.Saturation=values[3]/100
+            color.TintColor=rg(255+math.min(0,temp),255-math.floor(math.abs(temp)*.35),255-math.max(0,temp))
+            color.Parent=L
+            if values[5]>0 then
+                if not bloom then
+                    bloom=Instance.new("BloomEffect")
+                    bloom.Name="TobiV55_Bloom"
+                    bloom:SetAttribute("TobiFiltro",true)
+                    bloom.Size=25
+                    bloom.Threshold=1.05
+                end
+                bloom.Intensity=values[5]/100
+                bloom.Parent=L
+            elseif bloom then bloom:Destroy() bloom=nil end
+        end
+        local function valid(v)
+            if type(v)~="table" then return false end
+            for i,r in ipairs(ranges) do
+                local n=v[i]
+                if type(n)~="number" or n~=n or n<r[2] or n>r[3] then return false end
+            end
+            return true
+        end
+        local panes,selectors,tiles,readouts,switches={},{},{},{},{}
+        local refresh
+        local function showFilter()
+            compare=false
+            if s.alpost then TobiToggles.alpost:Set(false) end
+            refresh()
+        end
+        for i,label in ipairs({"Filtros","Ajustes","Desempenho"}) do
+            local btn=button(root,label,10+(i-1)*181,83,174,48,card,function() mode=i refresh() end)
+            text(btn,label,0,0,174,48,20,true)
+            selectors[i]=btn
+            panes[i]=make("Frame",root,10,141,536,277)
+        end
+        local function cell(i)
+            return (i-1)%2*272, math.floor((i-1)/2)*95
+        end
+        for i,preset in ipairs(filters) do
+            local x,y=cell(i)
+            local btn=button(panes[1],preset[1],x,y,264,86,card,function()
+                values={preset[3],preset[4],preset[5],preset[6],preset[7]}
+                name,chosen,dirty=preset[1],i,false
+                showFilter()
+            end)
+            local swatch=make("Frame",btn,10,10,66,66,white,11)
+            fade(swatch,preset[8],preset[9],75)
+            local sun=i==4 and rg(205,225,255) or i==6 and white or rg(255,240,213)
+            make("Frame",swatch,35,10,19,19,sun,10)
+            if i==4 then make("Frame",swatch,41,8,15,15,rg(50,71,151),9) end
+            for k,h0 in ipairs({17,28,22,12,19,13,24}) do
+                local tower=make("Frame",swatch,5+(k-1)*8,59-h0,8,h0,preset[8],1)
+                if k%2==0 or k==3 then
+                    make("Frame",tower,2,4,3,3,sun,1).BackgroundTransparency=.22
+                end
+            end
+            text(btn,preset[1],87,13,176,31,19)
+            local desc=text(btn,preset[2],87,45,175,25,16,false,true)
+            tiles[i]={line(btn,edge),desc}
+        end
+        for i,setting in ipairs(ranges) do
+            local row=make("Frame",panes[2],0,(i-1)*56,536,51,card,10)
+            text(row,setting[1],14,1,168,49,19)
+            local surface=make("TextButton",row,170,1,131,49)
+            surface.Name="Escala "..setting[1]
+            local track=make("Frame",surface,12,21,112,7,edge,4)
+            surface.InputBegan:Connect(function(input)
+                if input.UserInputType~=UT.Touch and input.UserInputType~=UT.MouseButton1 then return end
+                local width=track.AbsoluteSize.X
+                if width<=0 then return end
+                local t=math.clamp((input.Position.X-track.AbsolutePosition.X)/width,0,1)
+                values[i]=setting[2]+5*math.floor(t*(setting[3]-setting[2])/5+.5)
+                chosen,name,dirty=0,"Personalizado",true
+                showFilter()
+            end)
+            local fill=make("Frame",track,0,0,0,7,red,4)
+            readouts[i]={text(row,"0",361,0,108,51,20,true),fill}
+            for _,sign in ipairs({-1,1}) do
+                local btn=button(row,setting[1]..sign,sign<0 and 306 or 470,2,62,47,rg(76,46,60),function()
+                    values[i]=math.clamp(values[i]+sign*5,setting[2],setting[3])
+                    chosen,name,dirty=0,"Personalizado",true
+                    showFilter()
+                end)
+                text(btn,sign==1 and "+" or "−",0,0,62,47,28,true)
+            end
+        end
+        local lite={"alsh","alpart","allight"}
+        local function liteOn() return s.alsh and s.alpart and s.allight end
+        local options={{"Modo leve","lite"},{"Sombras","alsh"},{"Partículas","alpart"},{"Luzes extras","allight"},{"Texturas","aldecal"},{"Pós-efeitos","alpost"}}
+        for i,opt in ipairs(options) do
+            local x,y=cell(i)
+            local btn=button(panes[3],opt[1],x,y,264,86,card,function()
+                if i==1 then s.performance(lite,not liteOn())
+                else TobiToggles[opt[2]]:Set(not s[opt[2]]) end
+            end)
+            text(btn,opt[1],14,12,181,31,21)
+            local state=text(btn,"",14,44,221,25,16,false,true)
+            local track=make("Frame",btn,195,16,53,27,edge,15)
+            local knob=make("Frame",track,4,4,19,19,white,10)
+            switches[i]={state,track,knob}
+        end
+        local actions={
+            {"Comparar",function()
+                if name=="Original" then nf("Escolha um filtro ou ajuste uma cor primeiro.") return end
+                if s.alpost then nf("Ative os pós-efeitos para comparar.") return end
+                compare=not compare
+                refresh()
+            end},
+            {"Salvar",function()
+                if name=="Original" then nf("Escolha ou ajuste um filtro primeiro.") return end
+                j.filtroV55=table.clone(values)
+                sv()
+                local saved=false
+                if type(readfile)=="function" and type(writefile)=="function" then
+                    flushSettings()
+                    local ok,v=pcall(function() return H:JSONDecode(readfile(CF)).filtroV55 end)
+                    if ok and valid(v) then
+                        saved=true
+                        for k=1,5 do if values[k]~=v[k] then saved=false end end
+                    end
+                end
+                nf(saved and "Filtro salvo." or "Filtro salvo só nesta sessão.")
+            end},
+            {"Carregar",function()
+                if not valid(j.filtroV55) then nf("Salve um filtro primeiro.") return end
+                values=table.clone(j.filtroV55)
+                chosen,name,dirty=0,"Meu filtro",true
+                showFilter()
+            end},
+            {"Restaurar",function()
+                if mode==3 then
+                    s.performance({"alsh","alpart","allight","aldecal","alpost"},false)
+                else
+                    chosen,name,dirty,compare=0,"Original",false,false
+                    values={0,0,0,0,0}
+                end
+                refresh()
+            end}
+        }
+        local compareLabel
+        for i,item in ipairs(actions) do
+            local btn=button(root,item[1],10+(i-1)*136,428,128,50,i==1 and rg(166,28,56) or card,item[2])
+            local title0=text(btn,item[1],0,0,128,50,18,true)
+            if i==1 then compareLabel=title0 end
+        end
+        refresh=function()
+            local ok,err=pcall(apply)
+            if not ok then removeEffects() warn("[Gráficos] "..tostring(err)) end
+            title.Text=compare and "Original" or name
+            info.Text=not ok and "Efeito indisponível" or s.alpost and "Pós-efeitos pausados"
+                or compare and "Prévia sem o filtro" or name=="Original" and "Imagem do jogo"
+                or dirty and "Ajuste manual" or "Filtro ativo"
+            compareLabel.Text=compare and "Ver filtro" or "Comparar"
+            for i,pane in ipairs(panes) do
+                pane.Visible=mode==i
+                selectors[i].BackgroundColor3=mode==i and rg(175,28,57) or card
+            end
+            for i,tile in ipairs(tiles) do
+                tile[1].Color=i==chosen and red or edge
+                tile[1].Thickness=i==chosen and 2.5 or 1
+                tile[2].Text=i==chosen and ((compare or s.alpost) and "Pausado" or "Selecionado") or filters[i][2]
+            end
+            for i,control in ipairs(readouts) do
+                local a=ranges[i]
+                control[1].Text=tostring(values[i])
+                control[2].Size=UDim2.new((values[i]-a[2])/(a[3]-a[2]),0,1,0)
+            end
+            for i,control in ipairs(switches) do
+                local on=not s[options[i][2]]
+                if i==1 then on=liteOn() end
+                control[1].Text=i==1 and (on and "Ativado" or "Desativado") or (on and "Padrão do jogo" or "Em pausa")
+                control[2].BackgroundColor3=on and red or edge
+                control[3].Position=UDim2.fromOffset(on and 30 or 4,4)
+            end
+        end
+        local main=F.gui:FindFirstChild("Main")
+        local container=page.Parent
+        local connections={}
+        local function updateMonitor()
+            local visible=page.Visible and root.Visible and main.Visible and container.Visible and F.gui.Enabled
+            if not visible and renderConn then renderConn:Disconnect() renderConn=nil end
+            if not visible or renderConn then return end
+            local frames,seconds=0,0
+            renderConn=R.RenderStepped:Connect(function(dt)
+                frames+=1
+                seconds+=dt
+                if seconds<.5 then return end
+                local fps=math.floor(frames/seconds+.5)
+                stats.Text=tostring(fps).." FPS"
+                ms.Text=string.format("%.1f ms",1000*seconds/frames)
+                frames,seconds=0,0
+                local bar=table.remove(bars,1)
+                table.insert(bars,bar)
+                local height=math.clamp(math.floor(fps*.6),4,40)
+                bar.Size=UDim2.fromOffset(5,height)
+                for i,b in ipairs(bars) do b.Position=UDim2.fromOffset(305+(i-1)*8,56-b.Size.Y.Offset) end
+            end)
+        end
+        s.refreshGraphics=refresh
+        root.Destroying:Connect(function()
+            for _,conn in ipairs(connections) do conn:Disconnect() end
+            if renderConn then renderConn:Disconnect() renderConn=nil end
+            s.refreshGraphics=nil
+            removeEffects()
+        end)
+        for _,obj in ipairs({main,container,page,root,F.gui}) do
+            table.insert(connections,obj:GetPropertyChangedSignal(obj==F.gui and "Enabled" or "Visible"):Connect(updateMonitor))
+        end
+        refresh()
+        updateMonitor()
+    end
+    local Gfx=ct("Gráficos")
+    local ok,err=pcall(mount,Gfx.graphicsPage)
+    if not ok then
+        warn("[Gráficos] "..tostring(err))
+        Gfx:CreateParagraph({Title="Painel indisponível",Content="Os controles individuais estão em Anti-Lag."})
+    end
+    local function openGraphics() F:SelectTab("Gráficos") end
+    bt(T8,"Gráficos • Filtros e desempenho",openGraphics)
+    bt(T2,"Gráficos • Filtros e cores",openGraphics)
+end
+
 tg(T8,"Reduzir distancia de streaming (carrega menos mapa)","alstream",function(v)pcall(function()w.StreamingEnabled=true w.StreamingTargetRadius=v and 128 or 1024 w.StreamingMinRadius=v and 64 or 128 end)end)
-tg(T8,"Desligar texturas/decalques","aldecal",function(v)for _,x in ipairs(w:GetDescendants())do if x:IsA"Decal"or x:IsA"Texture"then pcall(function()x.Transparency=v and 1 or 0 end)end end end)
+
 tg(T8,"Congelar animacoes de outros jogadores","alanim",function(v)q(function(x)local u=x.Character and x.Character:FindFirstChildOfClass"Humanoid"if u then pcall(function()u.AnimatorThrottling=v and Enum.AnimatorThrottlingMode.Disabled or Enum.AnimatorThrottlingMode.Default end)end end)end)
 local function alHideOthers(v)q(function(x)local c=x.Character if c then for _,part in ipairs(c:GetDescendants())do if part:IsA"BasePart"then pcall(function()part.LocalTransparencyModifier=v and 1 or 0 end)elseif part:IsA"Decal"then pcall(function()part.Transparency=v and 1 or 0 end)end end end end)end
 tg(T8,"Esconder outros personagens (so o seu fica visivel)","alho",alHideOthers)
 task.spawn(function()while true do task.wait(2)if s.alho then pcall(alHideOthers,true)end end end)
-bt(T8,"Modo baixo consumo (liga tudo de uma vez)",function()pcall(function()settings().Rendering.QualityLevel=Enum.QualityLevel.Level01 end)pcall(function()L.GlobalShadows=false end)s.alpart,j.t.alpart=true,true s.allight,j.t.allight=true,true s.alsound,j.t.alsound=true,true pcall(alApply)for _,x in ipairs(L:GetChildren())do if x:IsA"PostEffect"then pcall(function()x.Enabled=false end)end end pcall(function()w.StreamingEnabled=true w.StreamingTargetRadius=128 w.StreamingMinRadius=64 end)sv()nf"Modo baixo consumo ativado"end)
-bt(T8,"Restaurar tudo (desliga anti-lag)",function()s.alpart,s.allight,s.alsound=false,false,false j.t.alpart,j.t.allight,j.t.alsound=nil,nil,nil pcall(function()settings().Rendering.QualityLevel=Enum.QualityLevel.Automatic end)pcall(function()L.GlobalShadows=true end)alUndo"ParticleEmitter"alUndo"Trail"alUndo"Beam"alUndo"Fire"alUndo"Smoke"alUndo"Sparkles"alUndo"PointLight"alUndo"SpotLight"alUndo"SurfaceLight"alUndo"Sound"for _,x in ipairs(L:GetChildren())do if x:IsA"PostEffect"then pcall(function()x.Enabled=true end)end end pcall(function()w.StreamingTargetRadius=1024 w.StreamingMinRadius=128 end)sv()nf"Restaurado"end)
+bt(T8,"Modo baixo consumo",function()
+    s.performance({"alsh","alpart","allight","alpost","alq","alsound"},true)
+    nf("Modo baixo consumo ativado")
+end)
+bt(T8,"Restaurar gráficos e sons do Anti-Lag",function() s.resetPerformance() nf("Ajustes restaurados") end)
 local function bfPrompts()local l={}for _,x in ipairs(w:GetDescendants())do if x:IsA"ProximityPrompt"then l[#l+1]=x end end return l end
 local bfE={}
 local function bfClear()for _,f in pairs(bfE)do d(f[1])d(f[2])end bfE={}end
@@ -65865,49 +66284,7 @@ do
         s.e = {}
     end
     local function v8FPS(enabled)
-        s.alpart, s.allight, s.alsound = enabled, enabled, enabled
-        s.alpost, s.aldecal, s.alsh = enabled, enabled, enabled
-        j.t.alpart, j.t.allight, j.t.alsound = enabled or nil, enabled or nil, enabled or nil
-        j.t.alpost, j.t.aldecal, j.t.alsh = enabled or nil, enabled or nil, enabled or nil
-        if enabled then
-            pcall(alApply)
-            pcall(function() L.GlobalShadows = false end)
-            pcall(function()
-                for _, obj in ipairs(L:GetChildren()) do
-                    if obj:IsA("PostEffect") then obj.Enabled = false end
-                end
-            end)
-            pcall(function()
-                for _, obj in ipairs(w:GetDescendants()) do
-                    if obj:IsA("Decal") or obj:IsA("Texture") then
-                        obj.Transparency = 1
-                    end
-                end
-            end)
-            pcall(function() settings().Rendering.QualityLevel = Enum.QualityLevel.Level01 end)
-        else
-            pcall(function()
-                alUndo("ParticleEmitter"); alUndo("Trail"); alUndo("Beam")
-                alUndo("Fire"); alUndo("Smoke"); alUndo("Sparkles")
-                alUndo("PointLight"); alUndo("SpotLight"); alUndo("SurfaceLight")
-                alUndo("Sound")
-            end)
-            pcall(function() L.GlobalShadows = true end)
-            pcall(function()
-                for _, obj in ipairs(L:GetChildren()) do
-                    if obj:IsA("PostEffect") then obj.Enabled = true end
-                end
-            end)
-            pcall(function()
-                for _, obj in ipairs(w:GetDescendants()) do
-                    if obj:IsA("Decal") or obj:IsA("Texture") then
-                        obj.Transparency = 0
-                    end
-                end
-            end)
-            pcall(function() settings().Rendering.QualityLevel = Enum.QualityLevel.Automatic end)
-        end
-        pcall(sv)
+        if s.performance then s.performance({"alsh","alpart","allight","alsound","aldecal","alpost","alq"},enabled) end
     end
     local v8Env = (getgenv and getgenv()) or _G
     pcall(function()
@@ -67459,6 +67836,7 @@ do
         end
         if not mainGui then return false end
         local function paintText(obj)
+            if obj and obj:GetAttribute("TobiCorDoPainel") then return end
             if obj and (obj:IsA("TextLabel") or obj:IsA("TextButton") or obj:IsA("TextBox")) then
                 pcall(function() obj.TextColor3 = Color3.fromRGB(255,255,255) end)
             end
