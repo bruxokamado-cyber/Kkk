@@ -1,9 +1,9 @@
 -- TOBI HUB V55 + INFINITE YIELD 6.5
--- Loader de integração: mantém o V55 original e adiciona o mecanismo oficial do IY.
+-- V55 com correções de interface. A referência fixa isola a base dos outros menus.
 -- Infinite Yield: EdgeIY/infiniteyield | MIT License | Copyright (c) 2026 EdgeIY
 -- Os comandos continuam sujeitos ao jogo, permissões e funções suportadas pelo executor.
 
-local BASE_URL = "https://raw.githubusercontent.com/bruxokamado-cyber/Kkk/main/TOBI_HUB_V55_INTEGRADO.lua"
+local BASE_URL = "https://raw.githubusercontent.com/bruxokamado-cyber/Kkk/015990bbefd41df810f05c66cf64c7715edfe78a/TOBI_HUB_V55_INTEGRADO.lua"
 local IY_URL = "https://raw.githubusercontent.com/EdgeIY/infiniteyield/master/source"
 
 local function fetch(url)
@@ -36,6 +36,11 @@ local ok, err = pcall(function()
         task.wait(0.25)
     end
     assert(ready, "A interface do Tobi Hub não ficou pronta.")
+    local window=G.__TOBI_MAIN_WINDOW
+    local function stillOpen()
+        return window and window.gui and window.gui.Parent and G.__TOBI_MAIN_WINDOW==window
+    end
+    if not stillOpen() then return end
 
     -- 2) Carrega o código-fonte oficial do Infinite Yield.
     if not G.__TOBI_IY_V55_LOADED then
@@ -45,6 +50,7 @@ local ok, err = pcall(function()
 
     -- Aguarda o registro das funções globais do IY.
     for _ = 1, 80 do
+        if not stillOpen() then return end
         if type(execCmd) == "function" and type(CMDs) == "table" then break end
         task.wait(0.25)
     end
@@ -62,7 +68,7 @@ local ok, err = pcall(function()
         Content = "Comandos do Infinite Yield disponíveis nesta aba. Digite o comando e seus argumentos. A disponibilidade depende do jogo e do executor. Comandos catalogados: " .. tostring(type(CMDs) == "table" and #CMDs or 0) .. "."
     })
 
-    page:CreateInput({
+    local commandField=page:CreateInput({
         Name = "Comando + argumentos",
         PlaceholderText = "Ex.: speed 32 | fly | esp",
         RemoveTextAfterFocusLost = false,
@@ -70,6 +76,10 @@ local ok, err = pcall(function()
             commandText = tostring(value or "")
         end
     })
+    -- Uma edição invalida o texto anterior, inclusive quando o campo é apagado.
+    commandField.Box:GetPropertyChangedSignal("Text"):Connect(function()
+        commandText=""
+    end)
 
     page:CreateButton({
         Name = "▶ EXECUTAR COMANDO IY",
@@ -93,30 +103,38 @@ local ok, err = pcall(function()
         Content = "Digite parte do nome ou da descrição no campo de busca."
     })
 
-    page:CreateInput({
+    local searchField=page:CreateInput({
         Name = "Buscar comando do IY",
         PlaceholderText = "Ex.: fly, speed, chat, player...",
         RemoveTextAfterFocusLost = false,
+        AcceptOnBlur = true,
         Callback = function(value)
-            local query = tostring(value or ""):lower()
+            local query = tostring(value or ""):lower():match("^%s*(.-)%s*$")
+            local more=false
             local matches = {}
             if type(CMDs) == "table" then
                 for _, item in ipairs(CMDs) do
+                    if type(item)~="table" then continue end
                     local name = tostring(item.NAME or "")
                     local desc = tostring(item.DESC or "")
                     if query == "" or name:lower():find(query, 1, true) or desc:lower():find(query, 1, true) then
+                        if #matches==18 then more=true break end
                         matches[#matches + 1] = name .. " — " .. desc
-                        if #matches >= 18 then break end
                     end
                 end
             end
             local body = #matches == 0 and "Nenhum comando encontrado." or table.concat(matches, "\n")
-            if #matches >= 18 then body = body .. "\n... refine a pesquisa para ver mais resultados." end
+            if more then body = body .. "\n... refine a pesquisa para ver mais resultados." end
             pcall(function()
                 if searchInfo and searchInfo.Set then searchInfo:Set("RESULTADOS DA PESQUISA", body) end
             end)
         end
     })
+    searchField.Box:GetPropertyChangedSignal("Text"):Connect(function()
+        if searchField.Box.Text=="" then
+            searchInfo:Set("PESQUISAR COMANDOS","Digite parte do nome ou da descrição no campo de busca.")
+        end
+    end)
 
     page:CreateButton({
         Name = "MOSTRAR INTERFACE ORIGINAL DO IY",
@@ -140,10 +158,34 @@ local ok, err = pcall(function()
 
     -- 4) Dez utilidades locais extras, isoladas para não interromper o IY.
     local Lighting = game:GetService("Lighting")
-    local RunService = game:GetService("RunService")
     local TeleportService = game:GetService("TeleportService")
     local antiAfkConnection
     local savedLighting
+    local savedQuality
+    local function restoreLighting()
+        if not savedLighting then return end
+        for key,value in pairs(savedLighting) do
+            local restored=pcall(function() Lighting[key]=value end)
+            if restored then savedLighting[key]=nil end
+        end
+        if next(savedLighting)==nil then savedLighting=nil end
+    end
+    local function restoreQuality()
+        if savedQuality==nil then return end
+        local rendering=settings().Rendering
+        if rendering.QualityLevel==Enum.QualityLevel.Level01 then
+            rendering.QualityLevel=savedQuality
+        end
+        savedQuality=nil
+    end
+    window.gui.Destroying:Connect(function()
+        if antiAfkConnection then
+            antiAfkConnection:Disconnect()
+            antiAfkConnection=nil
+        end
+        restoreLighting()
+        pcall(restoreQuality)
+    end)
     local function addSafeButton(name, callback)
         page:CreateButton({
             Name = name,
@@ -163,7 +205,7 @@ local ok, err = pcall(function()
         })
     end
     local function getCharacter()
-        return LocalPlayer.Character or LocalPlayer.CharacterAdded:Wait()
+        return assert(LocalPlayer.Character, "Aguarde o personagem reaparecer.")
     end
 
     addSafeButton("EXTRA 01 • RESETAR PERSONAGEM", function()
@@ -194,7 +236,7 @@ local ok, err = pcall(function()
             end
         end
     })
-    page:CreateToggle({
+    local fullbright=page:CreateToggle({
         Name = "EXTRA 04 • FULLBRIGHT",
         CurrentValue = false,
         Callback = function(enabled)
@@ -215,19 +257,23 @@ local ok, err = pcall(function()
                 Lighting.GlobalShadows = false
                 Lighting.Ambient = Color3.new(1, 1, 1)
                 Lighting.OutdoorAmbient = Color3.new(1, 1, 1)
-            elseif savedLighting then
-                for key, value in pairs(savedLighting) do Lighting[key] = value end
-                savedLighting = nil
+            else
+                restoreLighting()
             end
         end
     })
     addSafeButton("EXTRA 05 • RESTAURAR ILUMINAÇÃO", function()
-        assert(savedLighting, "Ative o Fullbright primeiro")
-        for key, value in pairs(savedLighting) do Lighting[key] = value end
-        savedLighting = nil
+        fullbright:Set(false)
+        restoreLighting()
+        assert(not savedLighting,"Não foi possível restaurar toda a iluminação")
     end)
     addSafeButton("EXTRA 06 • GRÁFICOS LEVES", function()
-        settings().Rendering.QualityLevel = Enum.QualityLevel.Level01
+        local rendering=settings().Rendering
+        if savedQuality==nil then savedQuality=rendering.QualityLevel end
+        rendering.QualityLevel=Enum.QualityLevel.Level01
+    end)
+    addSafeButton("RESTAURAR QUALIDADE GRÁFICA", function()
+        restoreQuality()
     end)
     addSafeButton("EXTRA 07 • VELOCIDADE NORMAL", function()
         local h = getCharacter():FindFirstChildOfClass("Humanoid")
