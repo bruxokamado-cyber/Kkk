@@ -1,0 +1,1986 @@
+--[[
+    CODENAME REDUX  •  V3 MOBILE
+    Painel Luau de cliente. Base de Pedro Bernardo com Claude e ChatGPT.
+    Habilidades, mira de câmera, ESP de jogadores e o ESP de moedas da V2.
+    Os modos dependem dos controles visíveis e das ferramentas equipadas.
+    Só agem na sessão atual. A troca de personagem desarma as automações.
+    Arraste a barra, minimize com −, toque em CR para voltar ou encerre em ×.
+]]
+local Players = game:GetService("Players")
+local Run = game:GetService("RunService")
+local Input = game:GetService("UserInputService")
+local Tags = game:GetService("CollectionService")
+local World = game:GetService("Workspace")
+local me = Players.LocalPlayer
+if not me then
+    warn("[Redux] Execute no cliente.")
+    return
+end
+local playerGui = me:WaitForChild("PlayerGui")
+local previousCoins = _G.CODENAME_REDUX_COINS
+if type(previousCoins)=="table" and type(previousCoins.destroy)=="function" and playerGui:FindFirstChild("CodenameReduxCoinsUI") then
+    pcall(previousCoins.destroy)
+end
+local old = _G.CODENAME_REDUX_V3
+if type(old) == "table" and type(old.destroy) == "function" then
+    pcall(old.destroy)
+end
+local oldGui = playerGui:FindFirstChild("CodenameReduxV3UI")
+if oldGui and oldGui:IsA("ScreenGui") then oldGui:Destroy() end
+
+local app = {alive = true, connections = {}}
+local defaults = {
+    players=false, killers=true, survivors=true, unknown=true, outlines=true, playerWalls=true,
+    onePlayer=false, health=true, names=true, playerRange=350, alerts=false, danger=35,
+    dock=false, timers=true, pause=false, lowHP=50, melee=10, aidRange=60, coinInterval=25,
+    aim=false, hold=false, left=true, dot=false, aimRange=140, fov=45, strength=45, lead=70, duration=13,
+    coins = false, nearest = false, through = true, coinRange = 400,
+    limit = 16, light = false, coinName = "", goldDiscs = true,
+}
+local opt = table.clone(defaults)
+local state = {
+    tipTime=0, tip="", picking=false,
+    learning = false, minimized = false,
+    feedback = "", expires = 0,
+}
+local paint = {}
+local function connect(signal, callback, bag)
+    local c = signal:Connect(callback)
+    table.insert(bag or app.connections, c)
+    return c
+end
+local function disconnect(bag)
+    for _, c in ipairs(bag) do c:Disconnect() end
+    table.clear(bag)
+end
+local function create(kind, parent, props)
+    local obj = Instance.new(kind)
+    for k, v in pairs(props) do obj[k] = v end
+    obj.Parent = parent
+    return obj
+end
+local function trim(s)
+    return (s:gsub("^%s+", ""):gsub("%s+$", ""))
+end
+local function norm(s)
+    if type(s) ~= "string" then return "" end
+    s = s:lower()
+    if s:find("[\128-\255]") then
+        s = s:gsub("á", "a"):gsub("ã", "a"):gsub("â", "a"):gsub("é", "e"):gsub("ó", "o"):gsub("ç", "c")
+    end
+    return (s:gsub("[^%w]", ""))
+end
+local function note(text)
+    state.feedback, state.expires = text, os.clock() + 3
+end
+local function refresh()
+    for _, update in ipairs(paint) do update() end
+end
+
+local roles = {
+    hunter = "K", hunters = "K", murderer = "K", slasher = "K",
+    killer = "K", killers = "K", assassino = "K", assassinos = "K",
+    runner = "S", runners = "S", survivorside = "S",
+    survivor = "S", survivors = "S", sobrevivente = "S", sobreviventes = "S",
+    lobby = "X", spectating = "X", spectators = "X", spectator = "X", espectador = "X",
+    dead = "X", eliminated = "X", morto = "X", waiting = "X",
+}
+local roleKeys = {"Role", "Team", "Status", "PlayerRole", "CharacterType"}
+local function field(obj, name)
+    local v = obj:GetAttribute(name)
+    if v ~= nil then return v end
+    local child = obj:FindFirstChild(name)
+    if child and (child:IsA("StringValue") or child:IsA("BoolValue")) then
+        return child.Value
+    end
+    return nil
+end
+local function role(p, character)
+    local found = nil
+    local function add(r)
+        if r == nil then return end
+        if found and found ~= r then found = "X" else found = r end
+    end
+    local function read(obj)
+        if not obj then return end
+        for _, key in ipairs(roleKeys) do add(roles[norm(field(obj, key))]) end
+        if field(obj, "IsKiller") == true then add("K") end
+        if field(obj, "IsSurvivor") == true then add("S") end
+        if obj:GetAttribute("Spectating") == true or obj:GetAttribute("Eliminated") == true then add("X") end
+    end
+    read(p)
+    read(character)
+    if p and p.Team and not p.Neutral then add(roles[norm(p.Team.Name)]) end
+    local parent = character and character.Parent
+    for _ = 1, 4 do
+        if not parent or parent == World then break end
+        if parent:IsA("Folder") or parent:IsA("Model") then add(roles[norm(parent.Name)]) end
+        parent = parent.Parent
+    end
+    return found or "?"
+end
+
+local function liveRoot(character)
+    if not character or not character:IsDescendantOf(World) then return nil end
+    local h = character:FindFirstChildOfClass("Humanoid")
+    local r = character:FindFirstChild("HumanoidRootPart") or character:FindFirstChild("Torso")
+        or character:FindFirstChild("UpperTorso")
+    if h and h.Health > 0 and r and r:IsA("BasePart") then return r end
+    return nil
+end
+
+local rayParams = RaycastParams.new()
+rayParams.FilterType = Enum.RaycastFilterType.Exclude
+rayParams.IgnoreWater = true
+local excluded = nil
+local function filterCharacter()
+    if excluded ~= me.Character then
+        excluded = me.Character
+        rayParams.FilterDescendantsInstances = excluded and {excluded} or {}
+    end
+end
+
+-- Moedas de habilidade. Os nomes automáticos são hipóteses configuráveis.
+-- Um exemplo aprendido substitui as regras gerais e não sai desta sessão.
+local coinNames = {
+    abilitycoin = true, skillcoin = true, abilitytoken = true, skilltoken = true,
+    coinpickup = true, pickupcoin = true, abilitycoinpickup = true,
+    moedadehabilidade = true, moedahabilidade = true, fichadehabilidade = true,
+    moeda = true, coin = true,
+}
+local coinFolders = {
+    abilitycoins = true, skillcoins = true, abilitytokens = true, skilltokens = true,
+    moedasdehabilidade = true, moedas = true, coins = true,
+}
+local coinTags = {"AbilityCoin", "SkillCoin", "AbilityToken", "SkillToken", "CoinPickup", "Coin", "Moeda"}
+local generic = {
+    part = true, meshpart = true, union = true, unionoperation = true, sphere = true,
+    model = true, mesh = true, handle = true, root = true, hitbox = true, cylinder = true,
+    item = true, base = true, pickup = true, object = true, main = true, block = true, ball = true,
+    wedge = true, terrain = true, map = true, spawn = true, group = true, folder = true,
+}
+local coins = {
+    queue = {}, cursor = 1, pending = {}, candidates = {}, labels = {}, connections = {},
+    learned = nil, visual = {}, active = false, count = 0, shown = 0, distance = nil, elapsed = 0,
+}
+local function itemName(s)
+    return (norm(s):gsub("%d+$", ""))
+end
+local function meshId(part)
+    local mesh = part:IsA("MeshPart") and part or part:FindFirstChildOfClass("SpecialMesh")
+    if not mesh then return nil end
+    local id = mesh.MeshId
+    if type(id) == "string" and id ~= "" then return id end
+    return nil
+end
+local function inScene(obj)
+    if not obj or not obj:IsDescendantOf(World) then return false end
+    local p = obj
+    while p and p ~= World do
+        if p:IsA("Tool") or p:IsA("Accessory") or p:IsA("Camera")
+            or (p:IsA("Model") and (p:FindFirstChildOfClass("Humanoid") or Players:GetPlayerFromCharacter(p))) then
+            return false
+        end
+        p = p.Parent
+    end
+    return true
+end
+-- O filtro visual combina cor, proporção e orientação de um disco em pé.
+local function looksGold(color)
+    return color.R >= 0.50 and color.G >= color.R * 0.49 and color.G <= color.R * 1.02
+        and color.B < color.G * 0.68
+end
+local function goldenDisc(part)
+    if not part:IsA("BasePart") or part:IsA("Terrain") then return false end
+    local size = part.Size
+    local small = math.min(size.X, size.Y, size.Z)
+    local big = math.max(size.X, size.Y, size.Z)
+    if big < 0.45 or big > 7 or small > big * 0.45 then return false end
+    if size.X + size.Y + size.Z - big - small < big * 0.76 then return false end
+    local isCylinder = part:IsA("Part") and part.Shape == Enum.PartType.Cylinder
+    if not (isCylinder or part:IsA("MeshPart") or part:IsA("UnionOperation")
+        or part:FindFirstChildOfClass("SpecialMesh") or part:FindFirstChildOfClass("CylinderMesh")) then
+        return false
+    end
+    local cf = part.CFrame
+    local normalAxis = small == size.X and cf.RightVector or (small == size.Y and cf.UpVector or cf.LookVector)
+    if math.abs(normalAxis.Y) > 0.65 then return false end
+    if looksGold(part.Color) then return true end
+    local light = part:FindFirstChildWhichIsA("Light")
+    return light and light.Enabled and looksGold(light.Color) or false
+end
+local function sampleCoin()
+    local camera = World.CurrentCamera
+    if not camera then return nil, "Aguardando câmera" end
+    filterCharacter()
+    local middle = camera.ViewportSize * 0.5
+    local ray = camera:ViewportPointToRay(middle.X, middle.Y)
+    local hit = World:Raycast(ray.Origin, ray.Direction * 160, rayParams)
+    local part = hit and hit.Instance
+    -- Certas moedas não participam do Raycast. Só considera objetos no
+    -- centro da câmera e à frente da primeira superfície interceptada.
+    local closest = hit and hit.Distance or 160
+    for candidate in pairs(coins.visual) do
+        if candidate.Parent and candidate.Transparency < 0.99 and candidate.LocalTransparencyModifier < 0.99 then
+            local delta = candidate.Position - ray.Origin
+            local depth = delta:Dot(ray.Direction)
+            if depth > 0 and depth < closest then
+                local radius = math.clamp(candidate.Size.Magnitude * 0.26, 0.12, 1.9)
+                if (delta - ray.Direction * depth).Magnitude <= radius then
+                    part, closest = candidate, depth
+                end
+            end
+        end
+    end
+    if not part or not part:IsA("BasePart") or part:IsA("Terrain") or not inScene(part) then
+        return nil, "Aponte o centro para a moeda"
+    end
+    if part.Size.Magnitude > 20 or part.Transparency >= 0.99 or part.LocalTransparencyModifier >= 0.99 then
+        return nil, "Aproxime-se da moeda visível"
+    end
+    local id = meshId(part)
+    if id then return {kind = "mesh", id = id, text = part.Name .. " · malha"} end
+    local key = itemName(part.Name)
+    if key ~= "" and not generic[key] then
+        return {kind = "name", key = key, text = part.Name .. " · nome"}
+    end
+    local parent = part.Parent
+    if parent and parent ~= World and parent:IsA("Model") then
+        key = itemName(parent.Name)
+        if key ~= "" and not generic[key] and not coinFolders[key] and #parent:GetChildren() <= 48
+            and parent:GetExtentsSize().Magnitude <= 20 then
+            return {kind = "name", key = key, text = parent.Name .. " · modelo"}
+        end
+    end
+    -- Nunca procura todas as peças chamadas "Part". Compara a aparência e o grupo.
+    return {
+        kind = "look", class = part.ClassName, size = part.Size, material = part.Material,
+        color = part.Color, shape = part:IsA("Part") and part.Shape or nil,
+        parent = itemName(parent.Name), text = part.Name .. " · aparência e grupo",
+    }
+end
+local function matchesSample(o, rule)
+    if rule.kind == "name" then return itemName(o.Name) == rule.key end
+    if not o:IsA("BasePart") then return false end
+    if rule.kind == "mesh" then return meshId(o) == rule.id end
+    return o.ClassName == rule.class and (o.Size - rule.size).Magnitude < 0.08
+        and o.Material == rule.material and o.Color == rule.color
+        and (not rule.shape or o.Shape == rule.shape) and itemName(o.Parent.Name) == rule.parent
+end
+local function isCoin(o)
+    if coins.learned then return matchesSample(o, coins.learned) end
+    if opt.coinName ~= "" then return o.Name:lower() == opt.coinName:lower() end
+    local name = itemName(o.Name)
+    if coinNames[name] then return true end
+    if coinFolders[name] then return false end
+    if o:GetAttribute("IsAbilityCoin") == true or o:GetAttribute("IsCoin") == true
+        or coinNames[norm(o:GetAttribute("PickupType"))] or coinNames[norm(o:GetAttribute("ItemType"))] then
+        return true
+    end
+    for _, tag in ipairs(coinTags) do
+        if Tags:HasTag(o, tag) then return true end
+    end
+    if o.Parent and coinFolders[norm(o.Parent.Name)] and not name:find("spawn", 1, true)
+        and name ~= "marker" and name ~= "hitbox" and name ~= "template" then
+        return true
+    end
+    local prompt = o:FindFirstChildOfClass("ProximityPrompt")
+    if prompt and coinNames[norm(prompt.ObjectText)] then return true end
+    if name:find("spawn", 1, true) or name == "marker" or name == "template" then return false end
+    return opt.goldDiscs and goldenDisc(o)
+end
+local function collected(o)
+    return o:GetAttribute("Collected") == true or o:GetAttribute("PickedUp") == true
+        or o:GetAttribute("IsCollected") == true or o:GetAttribute("Active") == false
+        or o:GetAttribute("Available") == false
+end
+local function usable(o)
+    return o and o:IsA("BasePart") and o.Transparency < 0.99 and o.LocalTransparencyModifier < 0.99
+        and not collected(o)
+end
+local function anchor(o, previous)
+    if collected(o) then return nil end
+    if o:IsA("BasePart") then return usable(o) and o or nil end
+    if o:IsA("Attachment") then
+        if usable(o.Parent) then return o end
+        return nil
+    end
+    if usable(o.PrimaryPart) then return o.PrimaryPart end
+    if previous and previous:IsDescendantOf(o) and usable(previous) then return previous end
+    local part = o:FindFirstChildWhichIsA("BasePart", true)
+    if usable(part) then return part end
+    if part then
+        for _, child in ipairs(o:GetDescendants()) do
+            if usable(child) then return child end
+        end
+    end
+    return nil
+end
+
+-- A fila é processada em lotes. Novos itens entram por evento.
+local function enqueue(o, expand)
+    if not coins.active or not o then return end
+    local waiting = coins.pending[o]
+    if waiting then
+        if expand then waiting.expand = true end
+        return
+    end
+    local entry = {obj = o, expand = expand}
+    coins.pending[o] = entry
+    table.insert(coins.queue, entry)
+end
+local function indexOne(o)
+    if o ~= World and not o:IsDescendantOf(World) then
+        coins.candidates[o] = nil
+        return
+    end
+    if state.learning then
+        if o:IsA("BasePart") and not o:IsA("Terrain") and o.CanQuery == false
+            and o.Size.Magnitude <= 12 and inScene(o) then coins.visual[o] = true end
+        return
+    end
+    if o:IsA("ProximityPrompt") or o:IsA("SpecialMesh") or o:IsA("CylinderMesh") or o:IsA("Light") then
+        enqueue(o.Parent, false)
+        return
+    end
+    if not (o:IsA("Model") or o:IsA("BasePart") or o:IsA("Attachment")) or o:IsA("Terrain") then return end
+    if isCoin(o) and inScene(o) then
+        coins.candidates[o] = coins.candidates[o] or {}
+    else
+        coins.candidates[o] = nil
+    end
+end
+local function processQueue()
+    local q = coins.queue
+    if coins.cursor > #q then return end
+    local last = math.min(#q, coins.cursor + (opt.light and 149 or 349))
+    local budget = os.clock() + (opt.light and 0.001 or 0.002)
+    while coins.cursor <= last do
+        local entry = q[coins.cursor]
+        q[coins.cursor] = false
+        coins.cursor += 1
+        local o = entry.obj
+        coins.pending[o] = nil
+        if o == World or o:IsDescendantOf(World) then
+            indexOne(o)
+            if entry.expand and not (o:IsA("Camera") or o:IsA("Tool") or o:IsA("Accessory")
+                or (o:IsA("Model") and o:FindFirstChildOfClass("Humanoid"))) then
+                for _, child in ipairs(o:GetChildren()) do enqueue(child, true) end
+            end
+        end
+        if os.clock() >= budget then break end
+    end
+    if coins.cursor > #q then
+        table.clear(q)
+        coins.cursor = 1
+    elseif coins.cursor > 4096 and coins.cursor > #q / 2 then
+        -- Também limita a fila em mapas onde sempre há novos objetos.
+        local left = #q - coins.cursor + 1
+        table.move(q, coins.cursor, #q, 1)
+        for i = #q, left + 1, -1 do q[i] = nil end
+        coins.cursor = 1
+    end
+end
+local function removeLabels()
+    for _, tag in pairs(coins.labels) do tag.gui:Destroy() end
+    table.clear(coins.labels)
+    coins.count, coins.shown, coins.distance = 0, 0, nil
+end
+local function setupCoins()
+    coins.active = false
+    disconnect(coins.connections)
+    removeLabels()
+    table.clear(coins.candidates)
+    table.clear(coins.visual)
+    table.clear(coins.pending)
+    table.clear(coins.queue)
+    coins.cursor, coins.elapsed = 1, 0
+    if not app.alive or not (opt.coins or state.learning) then return end
+    coins.active = true
+    connect(World.DescendantAdded, function(o) enqueue(o, false) end, coins.connections)
+    connect(World.DescendantRemoving, function(o)
+        coins.candidates[o], coins.visual[o] = nil, nil
+        if o:IsA("ProximityPrompt") or o:IsA("SpecialMesh") or o:IsA("CylinderMesh") or o:IsA("Light") then
+            enqueue(o.Parent, false)
+        end
+    end, coins.connections)
+    if not state.learning and not coins.learned and opt.coinName == "" then
+        local function changed(o)
+            if o:IsDescendantOf(World) then enqueue(o, false) end
+        end
+        for _, tag in ipairs(coinTags) do
+            connect(Tags:GetInstanceAddedSignal(tag), changed, coins.connections)
+            connect(Tags:GetInstanceRemovedSignal(tag), changed, coins.connections)
+        end
+    end
+    enqueue(World, true)
+end
+
+local rgb = Color3.fromRGB
+local C = {
+    bg = rgb(12, 20, 24), header = rgb(19, 33, 38), card = rgb(25, 41, 46),
+    stroke = rgb(48, 70, 77), muted = rgb(170, 191, 198), text = rgb(239, 248, 249),
+    mint = rgb(102, 238, 181), gold = rgb(255, 208, 97), ink = rgb(8, 28, 26),
+    blue = rgb(120, 201, 255), red = rgb(255, 124, 128), off = rgb(67, 88, 94),
+}
+local px, scale = UDim2.fromOffset, UDim2.fromScale
+local bold, normal = Enum.Font.GothamBold, Enum.Font.Gotham
+local function round(obj, n)
+    create("UICorner", obj, {CornerRadius = UDim.new(0, n)})
+    return obj
+end
+local function frame(parent, size, pos, color, radius)
+    local f = create("Frame", parent, {
+        Size = size, Position = pos, BackgroundColor3 = color or C.bg,
+        BackgroundTransparency = color and 0 or 1, BorderSizePixel = 0,
+    })
+    if radius then round(f, radius) end
+    return f
+end
+local function label(parent, str, size, pos, fontSize, color, font)
+    return create("TextLabel", parent, {
+        Size = size, Position = pos, BackgroundTransparency = 1, Font = font or normal,
+        Text = str, TextSize = fontSize, TextColor3 = color or C.text,
+        TextXAlignment = Enum.TextXAlignment.Left, TextTruncate = Enum.TextTruncate.AtEnd,
+    })
+end
+local function wrap(t)
+    t.TextTruncate = Enum.TextTruncate.None
+    t.TextWrapped = true
+    return t
+end
+local function button(parent, str, size, pos, bg, textColor, callback)
+    local b = round(create("TextButton", parent, {
+        Name = str, Text = str, TextSize = 14, Font = bold, Size = size, Position = pos,
+        BorderSizePixel = 0, BackgroundColor3 = bg, TextColor3 = textColor or C.text,
+        AutoButtonColor = true,
+    }), 10)
+    if callback then connect(b.Activated, callback) end
+    return b
+end
+local function marker(part)
+    local gui = create("BillboardGui", playerGui, {
+        Name = "ReduxCoinMarker", ResetOnSpawn = false, Adornee = part,
+        Size = px(128, 26), StudsOffsetWorldSpace = Vector3.new(0, 1.45, 0),
+        AlwaysOnTop = opt.through, LightInfluence = 0,
+    })
+    local info = label(gui, "", scale(1, 1), px(0, 0), 13, C.gold, bold)
+    info.TextXAlignment = Enum.TextXAlignment.Center
+    info.BackgroundColor3, info.BackgroundTransparency = C.bg, 0.14
+    round(info, 9)
+    return {gui = gui, text = info}
+end
+local function nested(o)
+    local p = o.Parent
+    while p and p ~= World do
+        if coins.candidates[p] or collected(p) then return true end
+        p = p.Parent
+    end
+    return false
+end
+local function distanceText(n)
+    return tostring(n) .. (n == 1 and " stud" or " studs")
+end
+local function updateLabels()
+    local mine = liveRoot(me.Character)
+    if not mine then removeLabels() return end
+    local items, used = {}, {}
+    local count = 0
+    for obj, record in pairs(coins.candidates) do
+        if not inScene(obj) or not isCoin(obj) then
+            coins.candidates[obj] = nil
+        elseif not nested(obj) then
+            local part = anchor(obj, record.part)
+            record.part = part
+            if part then
+                local pos = part:IsA("Attachment") and part.WorldPosition or part.Position
+                -- A borda e o centro podem ser duas peças no mesmo ponto.
+                local cell = string.format("%d/%d/%d", math.round(pos.X * 4), math.round(pos.Y * 4), math.round(pos.Z * 4))
+                if not used[cell] then
+                    used[cell] = true
+                    count += 1
+                    local d = (mine.Position - pos).Magnitude
+                    if d <= opt.coinRange then table.insert(items, {part = part, dist = d}) end
+                end
+            end
+        end
+    end
+    table.sort(items, function(a, b) return a.dist < b.dist end)
+    local limit = opt.nearest and 1 or (opt.light and math.min(8, opt.limit) or opt.limit)
+    local n = math.min(#items, limit)
+    coins.count, coins.shown = count, n
+    coins.distance = items[1] and math.floor(items[1].dist + 0.5) or nil
+    local keep = {}
+    for i = 1, n do
+        local part = items[i].part
+        keep[part] = true
+        local tag = coins.labels[part]
+        if not tag or tag.gui.Parent == nil then
+            tag = marker(part)
+            coins.labels[part] = tag
+        end
+        tag.gui.AlwaysOnTop = opt.through
+        tag.text.TextColor3 = i == 1 and C.ink or C.gold
+        tag.text.BackgroundColor3 = i == 1 and C.gold or C.bg
+        tag.text.Text = "Moeda · " .. distanceText(math.round(items[i].dist))
+    end
+    for part, tag in pairs(coins.labels) do
+        if not keep[part] then
+            tag.gui:Destroy()
+            coins.labels[part] = nil
+        end
+    end
+end
+
+-- Interface. A área segura do Roblox delimita o painel e os botões.
+local gui = create("ScreenGui", playerGui, {
+    Name = "CodenameReduxV3UI", DisplayOrder = 100, ResetOnSpawn = false,
+    ScreenInsets = Enum.ScreenInsets.CoreUISafeInsets, ZIndexBehavior = Enum.ZIndexBehavior.Sibling,
+})
+local safe = frame(gui, scale(1, 1), px(0, 0))
+local window = frame(safe, px(342, 440), px(12, 12), C.bg, 17)
+window.Name, window.Active, window.ClipsDescendants = "Painel", true, true
+create("UIStroke", window, {Color = C.stroke, Thickness = 1.5})
+local head = frame(window, UDim2.new(1, 0, 0, 50), px(0, 0), C.header, 17)
+frame(head, UDim2.new(1, 0, 0, 16), px(0, 34), C.header)
+local handle = frame(head, UDim2.new(1, -98, 1, 0), px(0, 0))
+handle.Active = true
+local badge = frame(handle, px(33, 33), px(10, 8), C.mint, 10)
+label(badge, "CR", scale(1, 1), px(0, 0), 14, C.ink, bold).TextXAlignment = Enum.TextXAlignment.Center
+label(handle, "Codename Redux", UDim2.new(1, -53, 0, 21), px(52, 6), 15, C.text, bold)
+label(handle, "V3   /   MOBILE", UDim2.new(1, -53, 0, 15), px(52, 27), 11, C.mint, bold)
+local mini = button(safe, "CR", px(52, 48), px(12, 60), C.mint, C.ink)
+mini.Visible = false
+local centerGui = create("ScreenGui", playerGui, {
+    Name = "ReduxV3Center", DisplayOrder = 99, ResetOnSpawn = false,
+    ScreenInsets = Enum.ScreenInsets.None, ClipToDeviceSafeArea = false,
+})
+local cross = frame(centerGui, px(10, 10), UDim2.new(0.5, -5, 0.5, -5), C.gold, 5)
+create("UIStroke", cross, {Thickness = 2, Color = C.bg})
+cross.Visible = false
+
+local pages, tabs = {}, {}
+local selected = 1
+local colors = {C.mint, C.mint, C.blue, C.gold}
+local nav = frame(window, UDim2.new(1, -16, 0, 40), px(8, 55))
+local statusBox = frame(window, UDim2.new(1, -20, 0, 46), px(10, 101), C.header, 10)
+local primary = label(statusBox, "", UDim2.new(1, -18, 0, 21), px(9, 3), 14, C.mint, bold)
+local secondary = label(statusBox, "", UDim2.new(1, -18, 0, 18), px(9, 24), 12, C.muted)
+local function selectTab(index)
+    selected = index
+    for i, tab in ipairs(tabs) do
+        local enabled = index == i
+        pages[i].Visible = enabled
+        tab.BackgroundColor3, tab.TextColor3 = enabled and colors[i] or C.card, enabled and C.ink or C.muted
+    end
+    primary.TextColor3 = colors[index]
+    state.expires = 0
+end
+for i, name in ipairs({"Habilidades", "Mira", "ESP", "Moedas"}) do
+    local start = ({0, 0.35, 0.55, 0.73})[i]
+    local width = ({0.35, 0.20, 0.18, 0.27})[i]
+    tabs[i] = button(nav, name, UDim2.new(width, -4, 1, 0), UDim2.new(start, 2, 0, 0), C.card, C.text,
+        function() selectTab(i) end)
+    tabs[i].TextSize = 13
+    local page = create("ScrollingFrame", window, {
+        Name = "Pagina" .. i, Size = UDim2.new(1, -16, 1, -160), Position = px(10, 153),
+        BackgroundTransparency = 1, BorderSizePixel = 0, ScrollBarThickness = 4,
+        ScrollBarImageColor3 = colors[i], ScrollingDirection = Enum.ScrollingDirection.Y,
+        CanvasSize = px(0, 0), AutomaticCanvasSize = Enum.AutomaticSize.Y, Active = true,
+        ElasticBehavior = Enum.ElasticBehavior.WhenScrollable,
+    })
+    create("UIListLayout", page, {Padding = UDim.new(0, 7), SortOrder = Enum.SortOrder.LayoutOrder})
+    pages[i] = page
+end
+local skillPage, aimPage, espPage, coinPage = pages[1], pages[2], pages[3], pages[4]
+local function pageColor(page)
+    return (page == skillPage or page == aimPage) and C.mint or (page == espPage and C.blue or C.gold)
+end
+selectTab(1)
+local dock = frame(safe, px(246, 52), px(75, 60), C.bg, 13)
+dock.Name, dock.Visible = "Atalhos", false
+create("UIStroke", dock, {Color = C.stroke, Thickness = 1})
+local grip = frame(dock, px(38, 52), px(0, 0))
+grip.Active = true
+for i = 0, 2 do frame(grip, px(15, 2), px(11, 19 + 6*i), C.muted, 1) end
+local strip = frame(safe, UDim2.new(1, -16, 0, 34), UDim2.new(0.5, 0, 0, 4), C.bg, 12)
+strip.Name, strip.Visible, strip.AnchorPoint = "Avisos", false, Vector2.new(0.5,0)
+create("UISizeConstraint", strip, {MaxSize = Vector2.new(330,34)})
+local alertText = label(strip, "", UDim2.new(1,-14,1,0), px(7,0), 14, C.text, bold)
+alertText.TextXAlignment = Enum.TextXAlignment.Center
+
+local tracker
+local function pointDown(io)
+    return io.UserInputType == Enum.UserInputType.Touch or io.UserInputType == Enum.UserInputType.MouseButton1
+end
+local function released(start, io)
+    return io == start or (start.UserInputType == Enum.UserInputType.MouseButton1
+        and io.UserInputType == Enum.UserInputType.MouseButton1)
+end
+local function stopDrag(cancel)
+    local prior = tracker
+    tracker = nil
+    if prior and prior.finish then prior.finish(cancel, prior.moved) end
+end
+local function drag(io, update, finish)
+    if tracker or not pointDown(io) then return false end
+    tracker = {start = io, origin = io.Position, update = update, finish = finish, moved = false}
+    return true
+end
+connect(Input.InputChanged, function(io)
+    local t = tracker
+    if not t or (t.start ~= io and not (t.start.UserInputType == Enum.UserInputType.MouseButton1
+        and io.UserInputType == Enum.UserInputType.MouseMovement)) then return end
+    if io.UserInputState == Enum.UserInputState.Cancel then stopDrag(true) return end
+    local d = io.Position - t.origin
+    if d.Magnitude > 5 then t.moved = true end
+    t.update(io.Position, d, t.moved)
+end)
+connect(Input.InputEnded, function(io)
+    if tracker and released(tracker.start, io) then stopDrag(io.UserInputState == Enum.UserInputState.Cancel) end
+end)
+local function setPosition(obj, x, y)
+    local s = safe.AbsoluteSize
+    x = math.clamp(x, 4, math.max(4, s.X - obj.Size.X.Offset - 4))
+    y = math.clamp(y, 4, math.max(4, s.Y - obj.Size.Y.Offset - 4))
+    obj.Position = px(math.floor(x), math.floor(y))
+end
+local function draggable(bar, obj, tap)
+    connect(bar.InputBegan, function(io)
+        local origin = obj.Position
+        drag(io, function(_, d, moved)
+            if moved then setPosition(obj, origin.X.Offset + d.X, origin.Y.Offset + d.Y) end
+        end, function(cancel, moved)
+            if tap and not cancel and not moved then tap() end
+        end)
+    end)
+end
+local function layout(center)
+    local s = safe.AbsoluteSize
+    if s.X < 40 or s.Y < 40 then return end
+    stopDrag(true)
+    local w, h = math.min(354, s.X - 12), math.min(500, s.Y - 12)
+    window.Size = px(w, h)
+    tabs[1].Text = w < 310 and "Skills" or "Habilidades"
+    dock.Size = px(math.min(246, s.X-10), 52)
+    setPosition(dock,dock.Position.X.Offset,dock.Position.Y.Offset)
+    if center then
+        if s.X<320 then setPosition(dock,12,116) else setPosition(dock,74,60) end
+    end
+    if center then
+        setPosition(window, (s.X - w) / 2, (s.Y - h) / 2)
+    else
+        setPosition(window, window.Position.X.Offset, window.Position.Y.Offset)
+    end
+    setPosition(mini, mini.Position.X.Offset, mini.Position.Y.Offset)
+end
+connect(safe:GetPropertyChangedSignal("AbsoluteSize"), function() layout(false) end)
+layout(true)
+local function minimize(value)
+    state.minimized = value
+    window.Visible, mini.Visible = not value, value
+    dock.Visible = value and opt.dock
+    strip.Visible = false
+end
+draggable(handle, window)
+draggable(grip, dock)
+draggable(mini, mini, function() minimize(false) end)
+button(head, "−", px(42, 40), UDim2.new(1, -94, 0, 5), C.card, C.text, function() minimize(true) end).TextSize = 22
+button(head, "×", px(42, 40), UDim2.new(1, -47, 0, 5), C.card, C.red, function() app.destroy() end).TextSize = 22
+connect(Input.WindowFocusReleased, function() stopDrag(true) end)
+
+-- Botões, campos e controles deslizantes compartilham a mesma configuração.
+local order = 0
+local function row(page, height, plain)
+    order += 1
+    local f = frame(page, UDim2.new(1, -6, 0, height), px(0, 0), C.card, 11)
+    if plain then f.BackgroundTransparency = 1 end
+    f.LayoutOrder = order
+    return f
+end
+local function hint(page, text, height)
+    local f = row(page, height or 44, true)
+    return wrap(label(f, text, UDim2.new(1, -12, 1, 0), px(6, 0), 13, C.muted))
+end
+local function action(page, text, color, cb)
+    return button(row(page, 45, true), text, scale(1, 1), px(0, 0), color, C.ink, cb)
+end
+local function toggle(page, text, key, after)
+    local f = row(page, 48)
+    f.Name = key
+    wrap(label(f, text, UDim2.new(1, -80, 1, 0), px(12, 0), 14, C.text, bold))
+    local rail = frame(f, px(46, 26), UDim2.new(1, -58, 0.5, -13), C.off, 13)
+    local pin = frame(rail, px(20, 20), px(3, 3), C.text, 10)
+    local color = pageColor(page)
+    local function update()
+        rail.BackgroundColor3 = opt[key] and color or C.off
+        pin.BackgroundColor3 = opt[key] and C.ink or C.text
+        pin.Position = px(opt[key] and 23 or 3, 3)
+    end
+    local target = button(f, "", scale(1, 1), px(0, 0), C.card, C.text, function()
+        opt[key] = not opt[key]
+        if after then after(opt[key]) end
+        update()
+    end)
+    target.Name, target.BackgroundTransparency = "Alternar", 1
+    table.insert(paint, update)
+end
+local function slider(page, text, key, low, high, step, unit)
+    local f = row(page, 68)
+    f.Name = key
+    local accent = pageColor(page)
+    label(f, text, UDim2.new(1, -104, 0, 22), px(12, 3), 14, C.text, bold)
+    local readout = label(f, "", px(94, 22), UDim2.new(1, -104, 0, 3), 14, accent, bold)
+    readout.TextXAlignment = Enum.TextXAlignment.Right
+    local area = frame(f, UDim2.new(1, -94, 0, 41), px(47, 25))
+    area.Active = true
+    local track = frame(area, UDim2.new(1, -14, 0, 6), px(7, 17), C.off, 3)
+    local fill = frame(track, scale(0, 1), px(0, 0), accent, 3)
+    local knob = frame(track, px(17, 17), px(0, -5), accent, 9)
+    local function update()
+        local ratio = (opt[key] - low) / (high - low)
+        readout.Text = unit == "ds" and string.format("%.1f s",opt[key]/10) or (tostring(opt[key]) .. unit)
+        fill.Size = scale(ratio, 1)
+        knob.Position = UDim2.new(ratio, -8, 0.5, -8)
+    end
+    local function change(value)
+        opt[key] = math.clamp(low + math.round((value - low) / step) * step, low, high)
+        update()
+    end
+    local function move(position)
+        if track.AbsoluteSize.X < 1 then return end
+        local ratio = math.clamp((position.X - track.AbsolutePosition.X) / track.AbsoluteSize.X, 0, 1)
+        change(low + ratio * (high - low))
+    end
+    connect(area.InputBegan, function(io)
+        if drag(io, move, function() page.ScrollingEnabled = true end) then
+            page.ScrollingEnabled = false
+            move(io.Position)
+        end
+    end)
+    button(f, "−", px(39, 38), px(5, 25), C.stroke, C.text, function() change(opt[key] - step) end).TextSize = 19
+    button(f, "+", px(39, 38), UDim2.new(1, -44, 0, 25), C.stroke, C.text, function() change(opt[key] + step) end).TextSize = 18
+    table.insert(paint, update)
+end
+local function fieldRow(page, text, key, placeholder, apply)
+    local f = row(page, 78)
+    f.Name = key
+    label(f, text, UDim2.new(1, -20, 0, 24), px(12, 3), 13, C.text, bold)
+    local box = round(create("TextBox", f, {
+        Name = "Entrada", Size = UDim2.new(1, -16, 0, 40), Position = px(8, 30),
+        BackgroundColor3 = C.bg, BorderSizePixel = 0, Text = opt[key], TextSize = 14,
+        TextColor3 = C.text, PlaceholderText = placeholder, PlaceholderColor3 = C.muted,
+        ClearTextOnFocus = false, Font = normal, MultiLine = false,
+    }), 8)
+    connect(box.FocusLost, function()
+        if not app.alive then return end
+        local s = trim(box.Text)
+        if #s > 96 then note("Esse nome é longo demais.") else apply(s) end
+        box.Text = opt[key]
+    end)
+    table.insert(paint, function() box.Text = opt[key] end)
+end
+
+-- Equipes e dados exibidos pelo cliente. Um papel desconhecido fica neutro.
+local roleTitles = {K = "Killer", S = "Sobrevivente", X = "Fora da rodada", ["?"] = "Sem equipe"}
+local roleColors = {K = C.red, S = C.mint, ["?"] = C.muted}
+local function actorName(p, ch)
+    if not ch then return nil end
+    for _, key in ipairs({"ActorName", "CharacterName", "SurvivorName", "KillerName", "CharacterId", "Actor", "Personagem"}) do
+        local val = field(ch, key) or field(p, key)
+        if type(val) == "string" and trim(val) ~= "" and #val <= 50 and val ~= p.Name then return val end
+    end
+    if ch.Name ~= p.Name and ch.Name ~= p.DisplayName and not generic[norm(ch.Name)] and norm(ch.Name) ~= "character" then
+        return ch.Name
+    end
+    return nil
+end
+local function hpPercent(h)
+    return math.clamp(math.round(h.Health * 100 / math.max(h.MaxHealth, 1)), 0, 100)
+end
+local function direction(offset)
+    local cam = World.CurrentCamera
+    if not cam then return "" end
+    local d = cam.CFrame:VectorToObjectSpace(offset)
+    if math.abs(d.X) + math.abs(d.Z) < 1 then return "aqui" end
+    if math.abs(d.X) > math.abs(d.Z) then return d.X < 0 and "esquerda" or "direita" end
+    return d.Z > 0 and "atrás" or "à frente"
+end
+local power = {pulse = 0, lamp = nil, beacon = nil, beaconGui = nil, focus = nil, focusTime = 0}
+local radar = {marks = {}, shown = 0, closest = nil, users = {}, mine = "?", overrides = {}, info = ""}
+local function clearMark(p)
+    local mark = radar.marks[p]
+    if not mark then return end
+    if mark.line then mark.line:Destroy() end
+    mark.gui:Destroy()
+    radar.marks[p] = nil
+end
+local function clearRadar()
+    for p in pairs(radar.marks) do clearMark(p) end
+    radar.shown, radar.closest, radar.info = 0, nil, ""
+    table.clear(radar.users)
+    strip.Visible = false
+end
+local function showMark(rec)
+    local p, ch, part = rec.p, rec.ch, rec.root
+    local color = roleColors[rec.role] or C.muted
+    local m = radar.marks[p]
+    if m and (m.ch ~= ch or not m.gui.Parent) then clearMark(p) m = nil end
+    if not m then
+        local tag = create("BillboardGui", playerGui, {
+            Name = "ReduxPlayerMarker", Adornee = part, ResetOnSpawn = false,
+            Size = px(166, 45), LightInfluence = 0, StudsOffsetWorldSpace = Vector3.new(0, 3.85, 0),
+        })
+        local box = frame(tag, scale(1, 1), px(0, 0), C.bg, 9)
+        box.BackgroundTransparency = 0.12
+        local title = label(box, "", UDim2.new(1,-10,0,19), px(5,1), 13, color, bold)
+        local caption = label(box, "", UDim2.new(1,-8,0,17), px(4,19), 12, C.text)
+        title.TextXAlignment, caption.TextXAlignment = Enum.TextXAlignment.Center, Enum.TextXAlignment.Center
+        local bar = frame(box, UDim2.new(1,-16,0,3), px(8,38), C.stroke, 2)
+        local fill = frame(bar, scale(1,1), px(0,0), color, 2)
+        m = {ch=ch, gui=tag, title=title, caption=caption, bar=bar, fill=fill}
+        radar.marks[p] = m
+    end
+    m.gui.Adornee, m.gui.AlwaysOnTop = part, opt.playerWalls
+    local who = rec.actor or p.DisplayName or p.Name
+    if opt.names and rec.actor then who = rec.actor .. " · " .. (p.DisplayName or p.Name) end
+    if not opt.names then who = rec.actor or roleTitles[rec.role] end
+    m.title.Text, m.title.TextColor3 = who, color
+    local title = roleTitles[rec.role]
+    if not opt.names and not rec.actor then title = "" else title ..= " · " end
+    m.caption.Text = title .. distanceText(rec.dist) .. (opt.health and (" · " .. rec.hp .. "%") or "")
+    m.bar.Visible = opt.health
+    m.fill.Size, m.fill.BackgroundColor3 = scale(rec.hp / 100,1), rec.hp <= 25 and C.red or color
+    if opt.outlines and not opt.light then
+        if not m.line or not m.line.Parent then
+            m.line = create("Highlight", ch, {
+                Name="ReduxOutline", Adornee=ch, FillTransparency=0.87, OutlineTransparency=0.04,
+            })
+        end
+        m.line.OutlineColor, m.line.FillColor = color, color
+        m.line.DepthMode = opt.playerWalls and Enum.HighlightDepthMode.AlwaysOnTop or Enum.HighlightDepthMode.Occluded
+    elseif m.line then
+        m.line:Destroy()
+        m.line = nil
+    end
+end
+local function resolveRole(p, ch)
+    local manual = radar.overrides[p]
+    if manual and manual.ch ~= ch then radar.overrides[p], manual = nil, nil end
+    local r = role(p, ch)
+    if r == "X" then return r end
+    return manual and manual.value or r
+end
+local function scanPlayers()
+    local mine = liveRoot(me.Character)
+    if not mine then radar.mine = "?" clearRadar() return end
+    radar.mine = resolveRole(me, me.Character)
+    local list = {}
+    local nearest
+    for _, p in ipairs(Players:GetPlayers()) do
+        local ch = p.Character
+        local root = p ~= me and liveRoot(ch)
+        if root then
+            local kind = resolveRole(p, ch)
+            if kind ~= "X" then
+                local delta = root.Position - mine.Position
+                local rec = {p=p, ch=ch, root=root, role=kind, dist=math.round(delta.Magnitude),
+                    hp=hpPercent(ch:FindFirstChildOfClass("Humanoid")), actor=actorName(p, ch)}
+                table.insert(list, rec)
+                local rival = (kind == "K" and (radar.mine == "S" or radar.mine == "?"))
+                    or (kind == "S" and radar.mine == "K")
+                if rival and (not nearest or rec.dist < nearest.dist) then nearest = rec end
+            end
+        end
+    end
+    table.sort(list, function(a,b) return a.dist < b.dist or (a.dist == b.dist and a.p.Name < b.p.Name) end)
+    local keep, shown = {}, 0
+    local pulsing = power.pulse > 0
+    for _, rec in ipairs(list) do
+        local filter = (rec.role == "K" and opt.killers) or (rec.role == "S" and opt.survivors)
+            or (rec.role == "?" and opt.unknown)
+        if (pulsing or (opt.players and filter)) and rec.dist <= opt.playerRange
+            and (pulsing or not opt.onePlayer or shown == 0) then
+            showMark(rec)
+            keep[rec.p], shown = true, shown + 1
+        end
+    end
+    for p in pairs(radar.marks) do if not keep[p] then clearMark(p) end end
+    radar.shown, radar.users, radar.closest = shown, list, nearest
+    radar.info = ""
+    if nearest and opt.alerts and nearest.dist <= opt.danger then
+        radar.info = roleTitles[nearest.role] .. " · " .. distanceText(nearest.dist)
+            .. " · " .. direction(nearest.root.Position - mine.Position)
+    end
+end
+connect(Players.PlayerRemoving, function(p)
+    clearMark(p)
+    radar.overrides[p] = nil
+end)
+
+toggle(espPage, "ESP de jogadores", "players")
+toggle(espPage, "Killers", "killers")
+toggle(espPage, "Sobreviventes", "survivors")
+toggle(espPage, "Equipe desconhecida", "unknown")
+toggle(espPage, "Mostrar nome do jogador", "names")
+toggle(espPage, "Vida em % e barra", "health")
+toggle(espPage, "Contorno colorido", "outlines")
+toggle(espPage, "Ver através de paredes", "playerWalls")
+toggle(espPage, "Só o mais próximo", "onePlayer")
+slider(espPage, "Alcance", "playerRange", 25, 1000, 25, " studs")
+toggle(espPage, "Avisar quando o rival se aproxima", "alerts")
+slider(espPage, "Distância do aviso", "danger", 10, 150, 5, " studs")
+hint(espPage, "Vermelho indica killer, verde indica sobrevivente e cinza indica equipe desconhecida. O modo leve oculta os contornos.", 70)
+local rosterTitle = hint(espPage, "Marcação manual para esta rodada. Toque em um nome para alternar entre automático, killer e sobrevivente.", 64)
+local roster = {}
+local function showRoster()
+    local team = {}
+    if liveRoot(me.Character) then table.insert(team, me) end
+    for _, rec in ipairs(radar.users) do table.insert(team, rec.p) end
+    table.sort(team, function(a,b)
+        if a == me then return b ~= me end
+        if b == me then return false end
+        return a.Name < b.Name
+    end)
+    for i,p in ipairs(team) do
+        if not roster[i] then
+            local item = {root=row(espPage,44)}
+            item.btn = button(item.root, "", scale(1,1), px(0,0), C.card, C.text, function()
+                local player = item.player
+                if not player or not liveRoot(player.Character) or role(player,player.Character) == "X" then return end
+                local old = radar.overrides[player]
+                local val = "K"
+                if old then val = old.value == "K" and "S" or nil end
+                radar.overrides[player] = val and {ch=player.Character, value=val} or nil
+                scanPlayers()
+                showRoster()
+            end)
+            item.btn.TextTruncate = Enum.TextTruncate.AtEnd
+            roster[i] = item
+        end
+        local r = roster[i]
+        local kind = resolveRole(p,p.Character)
+        r.player, r.root.Visible = p, true
+        r.btn.TextColor3 = roleColors[kind] or C.muted
+        r.btn.Text = (p == me and "Você" or p.Name) .. "  ·  " .. roleTitles[kind]
+            .. (radar.overrides[p] and "  (manual)" or "  (auto)")
+    end
+    for i=#team+1,#roster do roster[i].root.Visible, roster[i].player = false,nil end
+    rosterTitle.Parent.Visible = #team > 0
+end
+
+-- As três ações locais independem do nome ou da skin do personagem.
+local function clearBeacon()
+    if power.beaconGui then power.beaconGui:Destroy() end
+    if power.beacon then power.beacon:Destroy() end
+    power.beacon, power.beaconGui, power.beaconText = nil, nil, nil
+end
+local function clearFocus()
+    if power.focus then power.focus:Destroy() end
+    power.focus, power.focusTime = nil, 0
+end
+local function clearPowers()
+    clearBeacon()
+    clearFocus()
+    if power.lamp then power.lamp:Destroy() end
+    power.lamp, power.pulse = nil, 0
+end
+local function beginPulse()
+    if not liveRoot(me.Character) then note("Aguardando seu personagem") return end
+    power.pulse = power.pulse > 0 and 0 or 6
+    scanPlayers()
+end
+local function switchLamp()
+    if power.lamp then
+        power.lamp:Destroy()
+        power.lamp = nil
+        return
+    end
+    local mine = liveRoot(me.Character)
+    if not mine then note("Aguardando seu personagem") return end
+    power.lamp = create("PointLight", mine, {
+        Name = "ReduxLight", Color = rgb(248, 248, 225), Brightness = 2, Range = 36, Shadows = false,
+    })
+end
+local function switchBeacon()
+    if power.beacon then clearBeacon() return end
+    local mine = liveRoot(me.Character)
+    if not mine then note("Aguardando seu personagem") return end
+    local anchorPoint = create("Attachment", World.Terrain, {Name="ReduxBeacon"})
+    anchorPoint.WorldPosition = mine.Position
+    power.beacon = anchorPoint
+    power.beaconGui = create("BillboardGui", playerGui, {
+        Name = "ReduxWaypoint", ResetOnSpawn = false, Adornee = anchorPoint,
+        Size = px(156,30), StudsOffsetWorldSpace = Vector3.new(0,2.6,0), AlwaysOnTop = true, LightInfluence = 0,
+    })
+    local plate = frame(power.beaconGui,scale(1,1),px(0,0),C.blue,10)
+    power.beaconText = label(plate,"Voltar aqui",scale(1,1),px(0,0),13,C.ink,bold)
+    power.beaconText.TextXAlignment = Enum.TextXAlignment.Center
+end
+
+-- Mira do cliente. Pode acompanhar o rival no centro ou um aliado ferido.
+-- Só altera a orientação da câmera. Não atira nem muda a posição de ninguém.
+local aim={remaining=0,kind=1,held=nil,focus=true,target=nil,next=0,message="Mira desligada"}
+local function stopAim(message)
+    aim.remaining,aim.held,aim.target,aim.next=0,nil,nil,0
+    aim.message=message or "Mira desligada"
+end
+local function readyToPlay()
+    return app.alive and not state.learning and aim.focus and not Input:GetFocusedTextBox()
+        and not state.picking and liveRoot(me.Character)~=nil
+end
+local function beginAim(kind)
+    if not kind or kind==0 or not readyToPlay() or opt.pause then return end
+    aim.kind,aim.remaining,aim.target,aim.next=kind,opt.duration/10,nil,0
+end
+local function eligible(rec,kind,cf,mine)
+    local p,ch=rec.p,rec.ch
+    if not p.Parent or p.Character~=ch then return nil end
+    local root=liveRoot(ch)
+    if not root or p==me then return nil end
+    local ally=kind==2
+    local team=radar.mine
+    if team~="S" and team~="K" then return nil end
+    local other=resolveRole(p,ch)
+    if ally then
+        if other~=team or hpPercent(ch:FindFirstChildOfClass("Humanoid"))>=100 then return nil end
+    elseif other~=(team=="S" and "K" or "S") then return nil end
+    local delta=root.Position-cf.Position
+    if delta.Magnitude<0.1 or (root.Position-mine.Position).Magnitude>opt.aimRange then return nil end
+    local alignment=cf.LookVector:Dot(delta.Unit)
+    if alignment < math.cos(math.rad(opt.fov)) then return nil end
+    local hit=World:Raycast(cf.Position,delta,rayParams)
+    if hit and not hit.Instance:IsDescendantOf(ch) then return nil end
+    local score=alignment - (ally and rec.hp/55 or 0)
+    return root,score
+end
+local function aimTick(dt)
+    if aim.remaining>0 then aim.remaining=math.max(0,aim.remaining-dt) end
+    if opt.pause then
+        if aim.target or aim.remaining>0 or aim.held then stopAim() end
+        aim.message="Funções automáticas em pausa"
+        return
+    end
+    local running=opt.aim and (not opt.hold or aim.held~=nil)
+    if not running and aim.remaining<=0 then
+        aim.target=nil
+        aim.message=opt.aim and "Minimize e segure MIRAR" or "Mira contínua desligada"
+        return
+    end
+    local cam=World.CurrentCamera
+    if not readyToPlay() or not cam or cam.CameraType==Enum.CameraType.Scriptable then
+        aim.target=nil
+        aim.message="Mira em pausa"
+        return
+    end
+    if radar.mine~="S" and radar.mine~="K" then
+        aim.target=nil
+        aim.message="Defina sua equipe em ESP"
+        return
+    end
+    local kind=aim.remaining>0 and aim.kind or 1
+    local mine=liveRoot(me.Character)
+    local cf=cam.CFrame
+    filterCharacter()
+    aim.next=aim.next-dt
+    local root=aim.target and eligible(aim.target,kind,cf,mine)
+    if not root then aim.target=nil end
+    if not root and aim.next<=0 then
+        local score=-math.huge
+        aim.next,aim.target=opt.light and 0.18 or 0.075,nil
+        for _,rec in ipairs(radar.users) do
+            local point,rank=eligible(rec,kind,cf,mine)
+            if point and rank>score then root,score,aim.target=point,rank,rec end
+        end
+    end
+    if not root then
+        aim.message=kind==2 and "Sem aliado ferido visível" or "Sem rival visível no alcance"
+        return
+    end
+    local offset=root.AssemblyLinearVelocity*(opt.lead/1000)
+    if offset.Magnitude>9 then offset=offset.Unit*9 end
+    local target=root.Position+offset
+    if (target-cf.Position).Magnitude<0.1 then return end
+    local amount=1-(1-opt.strength/100)^math.clamp(dt*60,0.01,6)
+    cam.CFrame=cf:Lerp(CFrame.lookAt(cf.Position,target),amount)
+    aim.message=(kind==2 and "Aliado" or "Rival").." · "..distanceText(math.round((mine.Position-root.Position).Magnitude))
+end
+local aimButton=button(safe,"MIRAR",px(90,48),UDim2.new(0.25,-45,0.49,-24),C.mint,C.ink)
+aimButton.Visible=false
+connect(aimButton.InputBegan,function(io)
+    if pointDown(io) and opt.aim and opt.hold and state.minimized and not aim.held then aim.held=io end
+end)
+connect(Input.InputEnded,function(io) if aim.held and released(aim.held,io) then aim.held=nil end end)
+connect(Input.InputChanged,function(io) if io==aim.held and io.UserInputState==Enum.UserInputState.Cancel then aim.held=nil end end)
+connect(Input.WindowFocusReleased,function() aim.focus=false stopAim() end)
+connect(Input.WindowFocused,function() aim.focus=true end)
+connect(Input.TextBoxFocused,function() stopAim() end)
+toggle(aimPage,"Mira automática no rival","aim",function() stopAim() end)
+toggle(aimPage,"Só ao segurar MIRAR","hold",function() stopAim() end)
+toggle(aimPage,"MIRAR à esquerda","left")
+toggle(aimPage,"Ponto no centro","dot")
+slider(aimPage,"Alcance","aimRange",10,300,5," studs")
+slider(aimPage,"Ângulo","fov",5,90,5,"°")
+slider(aimPage,"Força da mira","strength",5,100,5,"%")
+slider(aimPage,"Previsão","lead",0,250,10," ms")
+slider(aimPage,"Mira por habilidade","duration",3,30,1,"ds")
+hint(aimPage,"A mira segue o rival visível mais próximo do centro. Se a equipe estiver errada, ajuste seu papel e o do rival em ESP.",68)
+hint(aimPage,"A mira de cada habilidade é independente. Ela acompanha o alvo por um tempo curto quando você usa a habilidade.",64)
+
+-- Calibração local. A seleção só é aplicada após confirmar o exemplo no centro.
+local learnBox = frame(safe, UDim2.new(1, -16, 0, 102), px(0, 6), C.bg, 14)
+learnBox.AnchorPoint = Vector2.new(0.5, 0)
+learnBox.Position, learnBox.Visible = UDim2.new(0.5, 0, 0, 6), false
+create("UISizeConstraint", learnBox, {MaxSize = Vector2.new(400, 102)})
+create("UIStroke", learnBox, {Color = C.gold, Thickness = 1})
+label(learnBox, "APONTE O CENTRO PARA UMA MOEDA", UDim2.new(1, -24, 0, 20), px(12, 5), 12, C.gold, bold)
+local preview = label(learnBox, "", UDim2.new(1, -24, 0, 22), px(12, 25), 14, C.text)
+local function setLearning(on)
+    state.learning = on
+    stopAim()
+    dock.Visible,strip.Visible,aimButton.Visible=false,false,false
+    state.sample = nil
+    preview.Text = "Ajuste a câmera"
+    window.Visible, mini.Visible = not on, false
+    state.minimized = false
+    learnBox.Visible, cross.Visible = on, on
+    setupCoins()
+end
+button(learnBox, "Cancelar", UDim2.new(0.40, -12, 0, 42), px(8, 51), C.card, C.text, function()
+    setLearning(false)
+end)
+local useSample = button(learnBox, "Usar esta moeda", UDim2.new(0.60, -8, 0, 42),
+    UDim2.new(0.40, 0, 0, 51), C.gold, C.ink, function()
+        local example = state.sample
+        if not state.learning or not example then return end
+        coins.learned, opt.coinName, opt.coins = example, "", true
+        setLearning(false)
+        refresh()
+        note("Filtro aprendido · " .. example.text)
+    end)
+
+toggle(coinPage, "ESP de moedas de habilidade", "coins", setupCoins)
+action(coinPage, "Aprender moeda", C.gold, function() setLearning(true) end)
+local filterText = hint(coinPage, "", 46)
+toggle(coinPage, "Só a moeda mais próxima", "nearest")
+toggle(coinPage, "Ver através de paredes", "through")
+slider(coinPage, "Alcance", "coinRange", 25, 1000, 25, " studs")
+slider(coinPage, "Limite de marcas", "limit", 1, 32, 1, "")
+toggle(coinPage, "Modo leve", "light")
+hint(coinPage, "No modo leve, há até oito etiquetas e a distância é atualizada com menos frequência.", 58)
+toggle(coinPage, "Também buscar discos dourados", "goldDiscs", function()
+    if coins.learned or opt.coinName ~= "" then
+        note("Discos valem no filtro automático")
+    elseif opt.coins then
+        setupCoins()
+    end
+end)
+fieldRow(coinPage, "Buscar pelo nome exato do objeto", "coinName", "Vazio para o filtro automático", function(s)
+    if s == opt.coinName then return end
+    local k = itemName(s)
+    if s ~= "" and (generic[k] or k == "") then
+        note("Nome genérico. Use Aprender moeda.")
+        return
+    end
+    opt.coinName, coins.learned, opt.coins = s, nil, true
+    setupCoins()
+    refresh()
+end)
+action(coinPage, "Buscar novamente", C.gold, function()
+    opt.coins = true
+    setupCoins()
+    refresh()
+    note("Atualizando moedas")
+end)
+action(coinPage, "Voltar ao filtro automático", C.mint, function()
+    opt.coinName, coins.learned = "", nil
+    setupCoins()
+    refresh()
+    note("Filtro automático restaurado")
+end)
+hint(coinPage, "A mais próxima fica dourada. Se aparecerem outros objetos, use Aprender moeda perto de uma moeda visível.", 64)
+
+-- Habilidades equipadas. Lê somente controles visíveis e ferramentas do próprio jogador.
+-- Uma ação de interface fica no botão original, com destaque temporário para o toque.
+local skills = {rows={}, since=100, count=0, dirty=true, lastBar=""}
+local function visibleControl(o)
+    if not o or not o:IsDescendantOf(playerGui) then return false end
+    local curr=o
+    while curr and curr~=playerGui do
+        if curr:IsA("GuiObject") and not curr.Visible then return false end
+        if curr:IsA("ScreenGui") and not curr.Enabled then return false end
+        if curr==gui or curr==centerGui then return false end
+        curr=curr.Parent
+    end
+    return curr==playerGui and o.AbsoluteSize.X>0 and o.AbsoluteSize.Y>0
+end
+local function clean(s)
+    if type(s) ~= "string" then return "" end
+    return trim((s:gsub("<[^>]+>",""):gsub("%s+"," ")))
+end
+local function readLabel(o)
+    if o and (o:IsA("TextLabel") or o:IsA("TextButton")) then return clean(o.Text) end
+    return ""
+end
+local function attributeName(o)
+    for _,k in ipairs({"AbilityName","SkillName","AbilityId","SkillId"}) do
+        local val=clean(o:GetAttribute(k))
+        if val~="" then return val end
+    end
+    return ""
+end
+local function skillGroup(o)
+    local name=norm(o.Name)
+    return name:find("abilit",1,true) or name:find("habilidad",1,true) or name:find("skill",1,true)
+        or name:find("moveset",1,true) or name=="poderes" or name=="powers" or name=="movebuttons"
+end
+local function skillRoot(b)
+    local p, branch = b, b
+    local candidate
+    for _=1,9 do
+        if not p or p==playerGui then break end
+        local k=norm(p.Name)
+        if k:find("shop",1,true) or k:find("store",1,true) or k:find("inventory",1,true)
+            or k:find("template",1,true) or k:find("tutorial",1,true) or k:find("settings",1,true)
+            or k=="menu" or k=="loja" then return nil end
+        if p==b and (attributeName(b)~="" or skillGroup(b)) then candidate=b end
+        if p~=b and skillGroup(p) then
+            if branch==b and p:IsA("GuiObject") and (k=="ability" or k=="skill" or k:match("^ability%d+$")
+                or k:match("^skill%d+$")) then
+                candidate=p
+            else
+                candidate=candidate or branch
+            end
+        end
+        if p~=b and p:IsA("GuiObject") and attributeName(p)~="" then candidate=p end
+        branch,p=p,p.Parent
+    end
+    return candidate
+end
+local function keyText(k)
+    return k=="key" or k=="keybind" or k=="bind" or k=="hotkey" or k=="input" or k=="tecla"
+end
+local function timerText(k)
+    return k=="cd" or k=="timeleft" or k=="timer" or k:find("cooldown",1,true)
+        or k:find("recarga",1,true) or k:find("remaining",1,true)
+end
+local function details(b, root)
+    local name=attributeName(b)
+    if name=="" then name=attributeName(root) end
+    local key=""
+    local genericLabel, timers = nil,{}
+    for _, x in ipairs(root:GetDescendants()) do
+        if x:IsA("TextLabel") or x:IsA("TextButton") then
+            local k=norm(x.Name)
+            local s=readLabel(x)
+            if timerText(k) then
+                table.insert(timers,x)
+            elseif s~="" and #s<=50 and x.Visible then
+                if keyText(k) then key=s
+                elseif k=="name" or k=="title" or k=="abilityname" or k=="skillname" or k=="nome" then
+                    if name=="" then name=s end
+                elseif #s>1 and not tonumber(s) then genericLabel=genericLabel or s end
+            end
+        end
+    end
+    if name=="" then name=readLabel(b) end
+    if name=="" or #name==1 then name=genericLabel or root.Name end
+    local k=norm(name)
+    if k=="close" or k=="fechar" or k=="cancel" or k=="x" or k=="buy" or k=="comprar" then return nil end
+    if k=="frame" or k=="imagebutton" or k=="button" or k=="textbutton" or k=="ability" or k=="skill" then
+        local keyName=norm(b.Name)
+        if keyName~="button" and keyName~="textbutton" and keyName~="imagebutton" and keyName~="ability" and keyName~="skill" then
+            name=b.Name
+        else
+            name="Habilidade"
+        end
+    end
+    local short=name
+    if key~="" and #key<=8 then name=key.." · "..name end
+    return {obj=b,root=root,kind="button",name=name,short=short,timers=timers}
+end
+local function leftTime(entry)
+    for _,src in ipairs({entry.obj,entry.root,entry.action or entry.obj}) do
+        for _, k in ipairs({"CooldownRemaining","RemainingCooldown","CooldownLeft","TimeLeft","RecargaRestante"}) do
+            local v=src:GetAttribute(k)
+            if type(v)=="number" and v>0 and v<86400 then return tostring(math.ceil(v)).."s" end
+        end
+    end
+    for _,l in ipairs(entry.timers) do
+        if visibleControl(l) then
+            local val=readLabel(l)
+            if #val<=18 and val:find("%d") and not val:match("^0[.,]?0*s?$") then return val end
+        end
+    end
+    return nil
+end
+local function inInventory(t)
+    local bag=me:FindFirstChildOfClass("Backpack")
+    return t.Parent and (t.Parent==me.Character or t.Parent==bag)
+end
+-- Uma ação pode oferecer um segundo vínculo Scriptable, configurado pelo próprio jogo.
+-- Se houver apenas o vínculo comum do botão, fica disponível o aviso visual.
+local function linkButtons(all,actions)
+    for _,item in ipairs(all) do
+        local action=actions[item.obj]
+        if action and action.Type==Enum.InputActionType.Bool then
+            for _,binding in ipairs(action:GetChildren()) do
+                if binding:IsA("InputBinding") and binding.Type==Enum.InputBindingType.Scriptable then
+                    item.binding,item.action=binding,action
+                    if item.short=="Habilidade" or norm(item.short)=="ability" then
+                        item.short=clean(action.DisplayName)
+                        if item.short=="" then item.short=action.Name end
+                        item.name=item.short
+                    end
+                    break
+                end
+            end
+        end
+    end
+end
+local function bindingReady(item)
+    local a,b=item.action,item.binding
+    if not b or not a or not a.Enabled or b.Parent~=a or not a:IsDescendantOf(playerGui) then return false end
+    if a:GetAttribute("OnCooldown")==true or item.obj:GetAttribute("OnCooldown")==true then return false end
+    if b.Type~=Enum.InputBindingType.Scriptable or a.Type~=Enum.InputActionType.Bool then return false end
+    local context=a:FindFirstAncestorOfClass("InputContext")
+    if context and not context.Enabled then return false end
+    return visibleControl(item.obj) and item.obj.Active and a:GetState()==false
+end
+local function useBinding(item)
+    if not bindingReady(item) or not readyToPlay() or leftTime(item) then return false end
+    local ok=pcall(function()
+        item.binding:Fire(true)
+        item.binding:Fire(false)
+    end)
+    if not ok then
+        if item.cfg then item.cfg.enabled=false end
+        note("Ação indisponível. Use o botão do jogo.")
+        return false
+    end
+    if item.cfg and item.cfg.aim~=0 then beginAim(item.cfg.aim) end
+    return true
+end
+
+local function triggerSlot(item)
+    if not item or state.learning then return end
+    local o=item.obj
+    if item.binding then
+        if not useBinding(item) then note("Aguarde ou use o botão da habilidade") end
+        return
+    end
+    if item.kind=="button" then
+        if not visibleControl(o) then skills.dirty=true note("Botão indisponível agora") return end
+        clearFocus()
+        power.focus=create("UIStroke",o,{
+            Name="ReduxGuide",ApplyStrokeMode=Enum.ApplyStrokeMode.Border,Color=C.gold,Thickness=3,
+        })
+        power.focusTime=4
+        minimize(true)
+        note("Toque no botão destacado")
+        return
+    end
+    if not inInventory(o) or not liveRoot(me.Character) then note("Ferramenta indisponível") return end
+    if not o.Enabled or leftTime(item) or o:GetAttribute("OnCooldown")==true then note("Aguarde a recarga") return end
+    local h=me.Character:FindFirstChildOfClass("Humanoid")
+    if o.RequiresHandle and not o:FindFirstChild("Handle") then note("Ferramenta sem objeto equipado") return end
+    if o.Parent~=me.Character then
+        h:EquipTool(o)
+        note(o.Parent==me.Character and "Equipada. Toque em Usar." or "Confira a ferramenta na mochila")
+    else
+        o:Activate()
+        note("Ação solicitada · "..o.Name)
+    end
+    skills.dirty=true
+end
+local skillTitle=hint(skillPage,"Habilidades do personagem",38)
+skillTitle.TextColor3,skillTitle.Font=C.mint,bold
+-- Uma regra por habilidade e personagem. As sugestões não ligam nenhuma ação.
+-- A identificação usa o que está equipado ou aparece no próprio painel da rodada.
+local rules={profiles={}, links={}, custom={}, tips=""}
+local presets={}
+local function describe(mode,aimKind,words)
+    for alias in words:gmatch("%S+") do presets[alias]={mode=mode,aim=aimKind} end
+end
+describe("coin",0,"coinflip flipcoin cointoss tosscoin lancarmoeda jogarmoeda girarmoeda caracoroa caraoucoroa")
+describe("block",0,"block parry guard bloquear bloqueio counter defesa defend")
+describe("low",0,"reroll rollhealth friedchicken frango cura heal medkit bandage regenerate regenerar healself")
+describe("full",0,"hatfix fixhat arrumarchapeu consertarchapeu")
+describe("support",2,"throwpizza pizzathrow pizza lancarpizza bubble shield spawnprotection protection protecao")
+describe("support",2,"plasmaray cure healingbeam healally raiodeplasma")
+describe("near",0,"rushhour bloxycola slateskin slateskinpotion ghostburger cloak clone invisibility dash sprint trap tripwire subspacetripmine")
+describe("strike",1,"punch charge soco investida slash golpe stab dagger facada behead gashingwound lunge walkspeedoverride")
+describe("ranged",1,"oneshot tiro disparo pistol pistola flintlock revolver gun shot shoot fire corruptnature entanglement massinfection corruptedenergy nova voidstar voidrush implantar throw")
+describe("ready",0,"teleport c00lgui inject detonate sentry dispenser sentryconstruction dispenserconstruction build construir")
+local titles={coin="Coin",block="Bloqueio",near="Rival perto",low="Vida baixa",full="Carga cheia",
+    support="Aliado ferido",strike="Corpo a corpo",ranged="Na mira",ready="Recarga"}
+local aimLabels={[0]="Mira off",[1]="Mira rival",[2]="Mira aliada"}
+local function profileFor(item)
+    local who=actorName(me,me.Character) or (me.Character and me.Character.Name) or me.Name
+    local k=norm(item.short or item.name)
+    local channel=item.binding and "action" or item.kind
+    local key=who.."/"..channel.."/"..k
+    if item.kind=="button" and (k=="habilidade" or k=="") then key..="/"..tostring(item.obj.LayoutOrder) end
+    if rules.profiles[key] then return rules.profiles[key] end
+    local preset=presets[k]
+    if not preset and (k=="coin" or k=="moeda" or k=="flip" or k=="toss") and norm(who)=="chance" then
+        preset={mode="coin",aim=0}
+    end
+    local mode=preset and preset.mode or "ready"
+    local cfg={mode=mode,manual=(mode=="ranged" or mode=="strike"),rec=preset and preset.aim or 0,aim=0,enabled=false,delay=0,latched=false}
+    cfg.choices={mode}
+    for _,val in ipairs({"ready","near","block","low","support","strike","ranged","full"}) do
+        if val~=mode then table.insert(cfg.choices,val) end
+    end
+    rules.profiles[key]=cfg
+    return cfg
+end
+local function skillTriggered(item)
+    if item and item.cfg and item.cfg.aim~=0 and not state.picking then
+        beginAim(item.cfg.aim)
+    end
+end
+local function bindSlot(item)
+    item.cfg=profileFor(item)
+    local o=item.obj
+    if item.kind=="button" then
+        connect(o.InputBegan,function(io)
+            if pointDown(io) and visibleControl(o) and o.Active and not leftTime(item) then skillTriggered(item) end
+        end,rules.links)
+    else
+        connect(o.Activated,function() if o.Parent==me.Character then skillTriggered(item) end end,rules.links)
+    end
+end
+local function getCharges(item)
+    for _,src in ipairs({item.obj,item.root,item.action or item.obj,me.Character}) do
+        local have=tonumber(src:GetAttribute("Charges")) or tonumber(src:GetAttribute("CurrentCharges"))
+        local max=tonumber(src:GetAttribute("MaxCharges"))
+        if have and max and max>0 then return have,max end
+    end
+    return nil,nil
+end
+local function permitted(item)
+    local mode=item.cfg.mode
+    local mine=liveRoot(me.Character)
+    if not mine or radar.mine=="X" then return false end
+    local rival=radar.closest
+    if mode=="coin" or mode=="full" then
+        local have,max=getCharges(item)
+        if mode=="full" then return have~=nil and have>=max end
+        return not have or have<max
+    elseif mode=="low" then
+        return hpPercent(me.Character:FindFirstChildOfClass("Humanoid"))<=opt.lowHP
+    elseif mode=="near" then return rival and rival.dist<=opt.danger
+    elseif mode=="block" or mode=="strike" then return rival and rival.dist<=opt.melee
+    elseif mode=="ranged" then
+        local cam=World.CurrentCamera
+        if not cam then return false end
+        filterCharacter()
+        for _,rec in ipairs(radar.users) do if eligible(rec,1,cam.CFrame,mine) then return true end end
+        return false
+    elseif mode=="support" then
+        for _,rec in ipairs(radar.users) do
+            if rec.role~="?" and rec.role==radar.mine and rec.dist<=opt.aidRange and rec.hp<=opt.lowHP then return true end
+        end
+        return false
+    end
+    return mode=="ready"
+end
+local function modeLabel(item)
+    local key=item.cfg.mode
+    if (item.kind=="button" and not item.binding) or item.cfg.manual then return "Aviso" end
+    if key=="coin" then return "Auto Coin" end
+    if key=="block" then return "Auto Block" end
+    if key=="ranged" or key=="strike" or key=="ready" then return "Aviso" end
+    return "Auto"
+end
+local function cycleMode(item)
+    local cfg=item.cfg
+    local n=table.find(cfg.choices,cfg.mode) or 1
+    cfg.mode=cfg.choices[n%#cfg.choices+1]
+    cfg.enabled,cfg.latched,cfg.delay=false,false,0
+end
+local function evaluateRules(dt)
+    rules.tips=""
+    if not readyToPlay() or radar.mine=="X" or opt.pause then return end
+    local fired,seen=false,{}
+    for i=1,skills.count do
+        local item=skills.rows[i].entry
+        local cfg=item and item.cfg
+        if not cfg or not cfg.enabled then continue end
+        if seen[cfg] then continue end
+        if item.kind=="tool" and item.obj.Parent~=me.Character then continue end
+        seen[cfg]=true
+        cfg.delay=math.max(0,cfg.delay-dt)
+        local o=item.obj
+        local tool=item.kind=="tool"
+        if (tool and o.Parent~=me.Character) or (not tool and (not visibleControl(o) or not o.Active)) then
+            cfg.latched=false
+            continue
+        end
+        if leftTime(item) or (tool and not o.Enabled) or o:GetAttribute("OnCooldown")==true
+            or (item.binding and not bindingReady(item)) then
+            cfg.latched=false
+            continue
+        end
+        if not permitted(item) then cfg.latched=false continue end
+        if cfg.delay>0 or cfg.latched then continue end
+        if modeLabel(item)=="Aviso" then
+            if rules.tips=="" then rules.tips=item.name.." · "..titles[cfg.mode] end
+            cfg.delay=3
+            cfg.latched=true
+            if not tool and not power.focus then
+                power.focus=create("UIStroke",o,{Name="ReduxGuide",ApplyStrokeMode=Enum.ApplyStrokeMode.Border,
+                    Color=C.gold,Thickness=3})
+                power.focusTime=2
+            end
+        elseif not fired and not (tool and o.RequiresHandle and not o:FindFirstChild("Handle")) then
+            -- Usa a Tool equipada ou o vínculo da própria habilidade.
+            local src=item.action or o
+            local duration=tonumber(src:GetAttribute("Cooldown")) or tonumber(src:GetAttribute("CooldownDuration")) or 0
+            cfg.delay=math.max(duration,cfg.mode=="coin" and opt.coinInterval/10 or 2)
+            cfg.latched=cfg.mode~="coin"
+            fired=true
+            if item.binding then
+                if not useBinding(item) then continue end
+            else
+                o:Activate()
+            end
+            rules.tips=modeLabel(item).." · "..item.name
+        end
+    end
+    if rules.tips~="" then
+        state.tip,state.tipTime=rules.tips,1.9
+    end
+end
+local function slotRow()
+    local r={box=row(skillPage,108)}
+    r.box.LayoutOrder=50+#skills.rows
+    r.name=label(r.box,"",UDim2.new(1,-114,0,22),px(10,6),14,C.text,bold)
+    r.detail=label(r.box,"",UDim2.new(1,-114,0,20),px(10,29),12,C.muted)
+    r.btn=button(r.box,"",px(90,42),UDim2.new(1,-98,0,7),C.mint,C.ink,function() triggerSlot(r.entry) end)
+    r.mode=button(r.box,"",UDim2.new(0.37,-6,0,42),px(6,59),C.bg,C.text,function()
+        if r.entry then cycleMode(r.entry) end
+    end)
+    r.auto=button(r.box,"",UDim2.new(0.32,-5,0,42),UDim2.new(0.37,4,0,59),C.off,C.text,function()
+        if not r.entry then return end
+        local cfg=r.entry.cfg
+        cfg.enabled,cfg.latched=not cfg.enabled,false
+        if cfg.enabled then
+            if modeLabel(r.entry)=="Aviso" then note("Aviso ligado · toque para usar")
+            elseif r.entry.kind=="tool" and r.entry.obj.Parent~=me.Character then note("Equipe para ativar o automático")
+            elseif opt.pause then note("Automação em pausa") end
+        end
+    end)
+    r.aim=button(r.box,"",UDim2.new(0.31,-9,0,42),UDim2.new(0.69,3,0,59),C.bg,C.text,function()
+        if not r.entry then return end
+        local cfg=r.entry.cfg
+        local first=cfg.rec==2 and 2 or 1
+        cfg.aim=cfg.aim==0 and first or (cfg.aim==first and 3-first or 0)
+        if cfg.aim==0 then aim.remaining=0 end
+    end)
+    for _, control in ipairs({r.mode,r.auto,r.aim}) do control.TextSize=12 control.TextWrapped=true end
+    return r
+end
+local function paintRule(r)
+    local item=r.entry
+    local cfg=item.cfg
+    r.mode.Text=titles[cfg.mode]
+    r.auto.Text=modeLabel(item)..(cfg.enabled and " ✓" or "")
+    r.auto.BackgroundColor3,r.auto.TextColor3=cfg.enabled and C.mint or C.off,cfg.enabled and C.ink or C.text
+    r.aim.Text=aimLabels[cfg.aim]
+    r.aim.BackgroundColor3,r.aim.TextColor3=cfg.aim~=0 and C.blue or C.bg,cfg.aim~=0 and C.ink or C.text
+    if cfg.enabled and cfg.mode=="full" and not getCharges(item) then r.detail.Text="Cargas não informadas" end
+    if cfg.mode=="coin" and not leftTime(item) then
+        local have,max=getCharges(item)
+        if have then r.detail.Text="Cargas · "..have.."/"..max end
+    end
+    if cfg.enabled and modeLabel(item)~="Aviso" and item.kind=="tool" and item.obj.Parent~=me.Character then r.detail.Text="Equipe para automatizar" end
+    if cfg.enabled and opt.pause then r.detail.Text="Em pausa" end
+end
+
+local function collectSkills()
+    local all,actions={},{}
+    local function addTools(bag)
+        if not bag then return end
+        for _,t in ipairs(bag:GetChildren()) do
+            if t:IsA("Tool") then table.insert(all,{obj=t,root=t,kind="tool",name=t.Name,timers={}}) end
+        end
+    end
+    addTools(me.Character)
+    addTools(me:FindFirstChildOfClass("Backpack"))
+    for _,screen in ipairs(playerGui:GetChildren()) do
+        if screen~=gui and screen~=centerGui and screen:IsA("ScreenGui") and screen.Enabled
+            and screen.Name~="TouchGui" and screen.Name~="CodenameReduxUI" and screen.Name~="CodenameReduxCoinsUI" then
+            for _,o in ipairs(screen:GetDescendants()) do
+                if o:IsA("InputBinding") and o.UIButton and o.Parent and o.Parent:IsA("InputAction") then
+                    actions[o.UIButton]=o.Parent
+                elseif o:IsA("GuiButton") and visibleControl(o) then
+                    local group=skillRoot(o) or (rules.custom[o] and o)
+                    if group then
+                        local item=details(o,group)
+                        if item then table.insert(all,item) end
+                    end
+                end
+            end
+        end
+    end
+    if next(actions) then
+        -- Clientes antigos podem não expor vínculos programáveis. Os botões continuam manuais.
+        local ok=pcall(linkButtons,all,actions)
+        if not ok then
+            for _,item in ipairs(all) do item.action,item.binding=nil,nil end
+        end
+    end
+    table.sort(all,function(a,b)
+        if a.kind~=b.kind then return a.kind=="button" end
+        if a.kind=="button" and a.obj.AbsolutePosition.X~=b.obj.AbsolutePosition.X then
+            return a.obj.AbsolutePosition.X<b.obj.AbsolutePosition.X
+        end
+        return a.name<b.name
+    end)
+    disconnect(rules.links)
+    for obj in pairs(rules.custom) do if not obj:IsDescendantOf(playerGui) then rules.custom[obj]=nil end end
+    skills.count,skills.since,skills.dirty=#all,0,false
+    for i,item in ipairs(all) do
+        bindSlot(item)
+        local r=skills.rows[i] or slotRow()
+        skills.rows[i]=r
+        r.entry,r.box.Visible,r.name.Text=item,true,item.name
+    end
+    for i=#all+1,#skills.rows do
+        skills.rows[i].entry,skills.rows[i].box.Visible=nil,false
+    end
+    skillTitle.Text=#all>0 and "Habilidades e ferramentas" or "Nenhum botão ou ferramenta detectado."
+end
+local function renderSkills()
+    local timers={}
+    for i=1,skills.count do
+        local r=skills.rows[i]
+        local item=r.entry
+        local o=item.obj
+        local tool=item.kind=="tool"
+        if (tool and not inInventory(o)) or (not tool and not visibleControl(o)) then
+            r.box.Visible=false
+            skills.dirty=true
+            continue
+        end
+        local cooldown=leftTime(item)
+        local waiting=(tool and not o.Enabled) or (item.binding and not bindingReady(item))
+            or ((tool or item.binding~=nil) and (cooldown~=nil or o:GetAttribute("OnCooldown")==true))
+        waiting=not not waiting
+        r.btn.Active,r.btn.AutoButtonColor=not waiting,not waiting
+        r.btn.BackgroundColor3=waiting and C.off or (tool and C.mint or C.blue)
+        r.btn.TextColor3=waiting and C.text or C.ink
+        r.btn.Text=tool and (waiting and "Aguarde" or (o.Parent==me.Character and "Usar" or "Equipar")) or "Localizar"
+        r.detail.TextColor3=cooldown and C.gold or C.muted
+        r.detail.Text=cooldown and ("Recarga · "..cooldown) or (tool and (o.Enabled and "Ferramenta" or "Indisponível") or "Botão do jogo")
+        if item.binding then
+            r.btn.Text=waiting and "Aguarde" or "Usar"
+            if not cooldown then r.detail.Text=waiting and "Indisponível" or "Ação do jogo" end
+        end
+        paintRule(r)
+        if cooldown and #timers<2 then table.insert(timers,item.name.." "..cooldown) end
+    end
+    skills.lastBar=table.concat(timers,"   ·   ")
+end
+local function resetSkills()
+    disconnect(rules.links)
+    skills.dirty,skills.count,skills.lastBar=true,0,""
+    for _,r in ipairs(skills.rows) do r.entry,r.box.Visible=nil,false end
+end
+local function retarget(o)
+    if o:IsA("GuiButton") and not o:IsDescendantOf(gui) then skills.dirty=true end
+end
+connect(playerGui.DescendantAdded,retarget)
+connect(playerGui.DescendantRemoving,retarget)
+
+order=1000
+-- Escolha manual para controles que chegam sem nome de habilidade.
+local mask=button(safe,"",scale(1,1),px(0,0),C.bg,C.text)
+mask.Name,mask.Visible,mask.BackgroundTransparency,mask.ZIndex="EscolherBotao",false,0.8,8
+local cancelMask=button(safe,"Toque na habilidade ou aqui para cancelar",UDim2.new(1,-16,0,46),px(8,3),C.gold,C.ink)
+cancelMask.Visible,cancelMask.ZIndex,cancelMask.TextWrapped=false,9,true
+local function picking(on)
+    state.picking=on
+    mask.Visible,cancelMask.Visible=on,on
+    window.Visible,mini.Visible=not on,false
+    state.minimized=false
+    if on then stopAim() clearFocus() end
+end
+connect(cancelMask.Activated,function() picking(false) end)
+connect(mask.Activated,function(io)
+    if not state.picking or not io then return end
+    for _,obj in ipairs(playerGui:GetGuiObjectsAtPosition(io.Position.X,io.Position.Y)) do
+        local o=obj
+        while o and o~=playerGui and not o:IsA("GuiButton") do o=o.Parent end
+        if o and o~=playerGui and visibleControl(o) then
+            local screen=o:FindFirstAncestorOfClass("ScreenGui")
+            if screen and screen.Name~="TouchGui" and screen.Name~="CodenameReduxUI" then
+                rules.custom[o]=true
+                picking(false)
+                skills.dirty=true
+                note("Botão adicionado · "..o.Name)
+                return
+            end
+        end
+    end
+    picking(false)
+    note("Toque em um botão visível do jogo")
+end)
+local function returnDefaults()
+    opt=table.clone(defaults)
+    coins.learned=nil
+    state.tipTime,state.expires=0,0
+    table.clear(rules.profiles)
+    table.clear(rules.custom)
+    table.clear(radar.overrides)
+    stopAim()
+    resetSkills()
+    clearRadar()
+    clearPowers()
+    setupCoins()
+    layout(true)
+    setPosition(mini,12,60)
+    refresh()
+    note("Configuração restaurada")
+end
+action(skillPage,"Aprender botão",C.blue,function() picking(true) end)
+action(skillPage,"Atualizar habilidades",C.mint,function()
+    skills.dirty=true
+    note("Lendo habilidades do personagem")
+end)
+hint(skillPage,"Toque no primeiro botão de cada linha para mudar a condição. O botão do meio liga a função. A mira pode seguir um rival ou aliado.",74)
+hint(skillPage,"Auto usa ferramentas equipadas ou ações compatíveis. Aviso sinaliza quando tocar. Localizar destaca o botão original. A mira não dispara.",82)
+toggle(skillPage,"Pausar automações e mira","pause",function() stopAim() end)
+toggle(skillPage,"Recargas ao minimizar","timers")
+slider(skillPage,"Vida baixa","lowHP",10,90,5,"%")
+slider(skillPage,"Bloqueio e ataque","melee",3,25,1," studs")
+slider(skillPage,"Alcance de suporte","aidRange",10,200,5," studs")
+slider(skillPage,"Intervalo da moeda","coinInterval",10,100,5,"ds")
+hint(skillPage,"Auto Coin usa a habilidade de jogar a moeda. Se o jogo informar o limite de cargas, a função pausa quando ele for atingido.",74)
+hint(skillPage,"Auto Block reage à distância do rival. Ajuste o alcance acima. As funções automáticas desligam ao trocar de personagem.",72)
+hint(skillPage,"Ações visuais para qualquer personagem",36).TextColor3=C.mint
+
+local powerRow = row(skillPage, 50, true)
+local buttons = {}
+for i, option in ipairs({{"Pulso",beginPulse},{"Luz",switchLamp},{"Marcar",switchBeacon}}) do
+    local a = button(powerRow, option[1], UDim2.new(1/3,-4,1,0), UDim2.new((i-1)/3,2,0,0), C.card, C.text, option[2])
+    local b = button(dock, option[1], UDim2.new(1/3,-16,1,-8), UDim2.new((i-1)/3,38-14*(i-1),0,4),
+        C.card, C.text, option[2])
+    b.TextSize = 12
+    buttons[i] = {a,b}
+end
+local function paintPowers()
+    local titles = {power.pulse > 0 and ("Pulso "..math.ceil(power.pulse).."s") or "Pulso",
+        power.lamp and "Apagar" or "Luz", power.beacon and "Limpar" or "Marcar"}
+    local on = {power.pulse > 0, power.lamp ~= nil, power.beacon ~= nil}
+    for i, group in ipairs(buttons) do
+        for _, b in ipairs(group) do
+            b.Text = titles[i]
+            b.BackgroundColor3 = on[i] and C.mint or C.card
+            b.TextColor3 = on[i] and C.ink or C.text
+        end
+    end
+end
+local function updatePowers()
+    local mine = liveRoot(me.Character)
+    if not mine then clearPowers() end
+    if power.lamp and power.lamp.Parent ~= mine then power.lamp:Destroy() power.lamp = nil end
+    if power.beacon then
+        if not power.beacon.Parent or not power.beaconGui.Parent then
+            clearBeacon()
+        else
+            local d = (mine.Position - power.beacon.WorldPosition).Magnitude
+            power.beaconText.Text = "Voltar · " .. distanceText(math.round(d))
+        end
+    end
+    paintPowers()
+    dock.Visible = opt.dock and state.minimized and not state.learning
+end
+toggle(skillPage,"Atalhos ao minimizar", "dock")
+hint(skillPage,"Pulso destaca jogadores por 6 s. Luz ilumina o caminho. Marcar guarda um ponto de retorno até você limpar a marca.",64)
+
+toggle(skillPage,"Modo leve","light")
+action(skillPage,"Centralizar painel e atalhos",C.blue,function()
+    setPosition(mini,12,60)
+    layout(true)
+end)
+action(skillPage,"Restaurar padrões",C.gold,returnDefaults)
+hint(skillPage,"Arraste pelo título. Toque em − para minimizar, em CR para reabrir e em × para encerrar. Os ajustes valem nesta sessão.",72)
+refresh()
+
+local function updateCoinPanel()
+    if state.minimized then return end
+    local description = coins.learned and coins.learned.text
+        or (opt.coinName ~= "" and "Nome exato · " .. opt.coinName)
+        or (opt.goldDiscs and "Moeda, tags e discos dourados" or "Moeda, nomes alternativos e tags")
+    local scan = coins.active and #coins.queue > 0
+    local detail = coins.count .. (coins.count == 1 and " encontrada" or " encontradas")
+        .. "  ·  " .. coins.shown .. (coins.shown == 1 and " marcada" or " marcadas")
+    if not coins.active then
+        detail = "ESP de moedas desligado"
+    elseif scan and coins.count == 0 then
+        detail = "Buscando moedas…"
+    end
+    local near = coins.distance and ("Mais próxima · " .. distanceText(coins.distance))
+        or (scan and "Analisando o mapa" or "Nenhuma moeda no alcance")
+    if os.clock() < state.expires then
+        primary.Text, secondary.Text = state.feedback, detail
+    else
+        primary.Text = detail
+        secondary.Text = coins.active and near or "Ative o ESP ou aprenda uma moeda"
+    end
+    filterText.Text = "Filtro em uso\n" .. description
+    if state.learning then
+        local example, reason = sampleCoin()
+        state.sample = example
+        preview.Text = example and example.text or reason
+        useSample.BackgroundColor3 = example and C.gold or C.off
+        useSample.Active = example ~= nil
+    end
+end
+
+
+local function updateAbilityPanel()
+    local char=me.Character
+    local roleText=roleTitles[radar.mine]
+    local actor=actorName(me,char)
+    local h=char and char:FindFirstChildOfClass("Humanoid")
+    local hp=h and (" · "..hpPercent(h).."% HP") or ""
+    local title=(actor and (actor.." · ") or "")..roleText..hp
+    local detail=skills.count==1 and "1 controle detectado" or (skills.count.." controles detectados")
+    if skills.count==0 then detail="Use Aprender botão se faltar uma ação" end
+    if opt.pause then detail="Automações e mira em pausa" end
+    if selected==2 then
+        title,detail=aim.message,title
+    elseif selected==3 then
+        title=radar.shown.." em destaque · "..#radar.users.." na área"
+        detail=radar.info~="" and radar.info or ("Você · "..roleText)
+        showRoster()
+    end
+    if os.clock()<state.expires then title=state.feedback end
+    primary.Text,secondary.Text=title,detail
+end
+local function updateHud()
+    local minimized=state.minimized and not state.learning and not state.picking
+    aimButton.Visible=minimized and opt.aim and opt.hold and not opt.pause
+    if not aimButton.Visible then aim.held=nil end
+    aimButton.Position=UDim2.new(opt.left and 0.23 or 0.77,-45,0.47,-24)
+    aimButton.BackgroundColor3=aim.held and C.gold or C.mint
+    cross.Visible=state.learning or (opt.dot and not state.picking)
+    cross.BackgroundColor3=state.learning and C.gold or (aim.target and C.mint or C.text)
+    local text,ink="",C.text
+    if radar.info~="" then text,ink=radar.info,C.red
+    elseif state.tipTime>0 then text,ink=state.tip,C.gold
+    elseif minimized and os.clock()<state.expires then text=state.feedback
+    elseif minimized and opt.timers and skills.lastBar~="" then text=skills.lastBar
+    elseif minimized and power.beacon and liveRoot(me.Character) then
+        local diff=power.beacon.WorldPosition-liveRoot(me.Character).Position
+        text,ink="Marca · "..distanceText(math.round(diff.Magnitude)).." · "..direction(diff),C.blue
+    end
+    alertText.Text,alertText.TextColor3=text,ink
+    strip.Visible=minimized and text~=""
+end
+local renderName = "CodenameReduxV3_LocalCamera"
+local bound = false
+local function resetRound()
+    stopAim()
+    opt.aim=false
+    refresh()
+    removeLabels()
+    clearPowers()
+    clearRadar()
+    resetSkills()
+    table.clear(rules.custom)
+    table.clear(radar.overrides)
+    for _,cfg in pairs(rules.profiles) do cfg.delay,cfg.latched,cfg.enabled,cfg.aim=0,false,false,0 end
+    if state.picking then picking(false) end
+    if state.learning then setLearning(false) end
+    state.expires,state.tipTime=0,0
+end
+local function destroy(fromGui)
+    if not app.alive then return end
+    app.alive=false
+    if bound then Run:UnbindFromRenderStep(renderName) bound=false end
+    disconnect(app.connections)
+    stopDrag(true)
+    resetSkills()
+    stopAim()
+    clearRadar()
+    clearPowers()
+    setupCoins()
+    centerGui:Destroy()
+    if not fromGui then gui:Destroy() end
+    if _G.CODENAME_REDUX_V3 == app then _G.CODENAME_REDUX_V3=nil end
+end
+app.destroy=function() destroy(false) end
+_G.CODENAME_REDUX_V3=app
+connect(gui.Destroying,function() destroy(true) end)
+connect(me.CharacterRemoving,resetRound)
+connect(me.CharacterAdded,function()
+    resetRound()
+    coins.elapsed=1
+end)
+local uiTime,playerTime=0,1
+local priorCharacter, priorActor=me.Character,actorName(me,me.Character)
+connect(Run.Heartbeat,function(dt)
+    if not app.alive then return end
+    uiTime+=dt
+    playerTime+=dt
+    skills.since+=dt
+    state.tipTime=math.max(0,state.tipTime-dt)
+    local pulseWasActive=power.pulse>0
+    power.pulse=math.max(0,power.pulse-dt)
+    if power.focus then
+        power.focusTime-=dt
+        if power.focusTime<=0 or not power.focus.Parent then clearFocus() end
+    end
+    if coins.active then
+        processQueue()
+        coins.elapsed+=dt
+        if not state.learning and coins.elapsed >= (opt.light and 0.48 or 0.20) then
+            coins.elapsed=0
+            updateLabels()
+        end
+    end
+    if playerTime>=(opt.light and 0.38 or 0.13) or (pulseWasActive and power.pulse<=0) then
+        local actor=actorName(me,me.Character)
+        if priorCharacter~=me.Character or priorActor~=actor then
+            resetRound()
+            priorCharacter,priorActor=me.Character,actor
+        end
+        if state.learning then
+            clearRadar()
+        else
+            local lastRole=radar.mine
+            scanPlayers()
+            if (radar.mine=="X" and lastRole~="X") or (lastRole=="K" and radar.mine=="S")
+                or (lastRole=="S" and radar.mine=="K") then resetRound() end
+        end
+        playerTime=0
+    end
+    if uiTime>=(state.learning and 0.08 or (opt.light and 0.25 or 0.12)) then
+        if not state.learning and not state.picking then
+            local interval=opt.light and 3 or 1.6
+            if state.minimized and not opt.timers then interval=math.max(4,interval) end
+            if (skills.dirty and skills.since>=0.20) or skills.since>=interval then collectSkills() end
+            renderSkills()
+            evaluateRules(uiTime)
+        end
+        updatePowers()
+        updateHud()
+        if not state.minimized and not state.picking then
+            if selected==4 or state.learning then updateCoinPanel() else updateAbilityPanel() end
+        end
+        uiTime=0
+    end
+end)
+Run:BindToRenderStep(renderName,Enum.RenderPriority.Camera.Value+2,aimTick)
+bound=true
+scanPlayers()
+collectSkills()
+renderSkills()
+updatePowers()
+updateHud()
+updateAbilityPanel()
