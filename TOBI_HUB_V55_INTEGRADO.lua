@@ -634,8 +634,7 @@ local function BuildTobiUI()
     dot.Parent=particleLayer
     Instance.new("UICorner",dot).CornerRadius=UDim.new(1,0)
     particleDots[#particleDots+1]=dot
-    local drift=game:GetService("TweenService"):Create(dot,TweenInfo.new(3+(i%4),Enum.EasingStyle.Sine,Enum.EasingDirection.InOut,-1,true),{Position=dot.Position+UDim2.new(0,0,-.045,0)})
-    drift:Play()
+
   end
   -- EFEITOS CINEMATOGRAFICOS (somente camada visual; nao altera layout nem controles).
   -- Inspirados nos cortes, flashes, brilhos e particulas dos videos enviados.
@@ -696,7 +695,14 @@ local function BuildTobiUI()
   task.spawn(function()
     local lastSweep = 0
     while fxAlive and main.Parent do
-      if main.Visible and gui.Enabled and animationsEnabled and particlesEnabled then
+      if not collapsed and main.Visible and gui.Enabled and animationsEnabled and particlesEnabled then
+        local now=os.clock()
+        for i,dot in ipairs(particleDots) do
+          local x=((i*37)%91)/100
+          local y=((i*23)%83)/100
+          local phase=now/(3+i%4)*math.pi+i
+          dot.Position=UDim2.fromScale(x+.008*math.sin(phase),y-.022*(1+math.cos(phase)))
+        end
         for i, spark in ipairs(fxSparks) do
           local p0 = spark.Position
           local nx = p0.X.Scale + (i % 2 == 0 and 0.0015 or -0.0012)
@@ -1147,6 +1153,118 @@ local function BuildTobiUI()
   contentHolder.Position=UDim2.new(0,208,0,68)
   contentHolder.BackgroundTransparency=1
   contentHolder.Parent=main
+  -- V55: realces temporários, sem alterar o tamanho dos controles nem o papel de parede.
+  local fx={strength=.55,flash=true,slide=true,focus=true}
+  local fxTween=game:GetService("TweenService")
+  local function gleam(host,name)
+    local beam=Instance.new("Frame")
+    beam.Name=name
+    beam.Active=false
+    beam.Selectable=false
+    beam.BorderSizePixel=0
+    beam.Size=UDim2.new(1,0,0,3)
+    beam.Position=UDim2.new(0,0,1,-3)
+    beam.BackgroundColor3=Color3.fromRGB(255,205,191)
+    beam.Visible=false
+    beam.ZIndex=5
+    beam.Parent=host
+    local g0=Instance.new("UIGradient")
+    g0.Transparency=NumberSequence.new({
+      NumberSequenceKeypoint.new(0,1),NumberSequenceKeypoint.new(.31,1),
+      NumberSequenceKeypoint.new(.5,.02),NumberSequenceKeypoint.new(.69,1),NumberSequenceKeypoint.new(1,1)
+    })
+    g0.Parent=beam
+    return beam,g0
+  end
+  local trace,gradient=gleam(topbar,"TobiBrilho")
+  local marker=Instance.new("Frame")
+  marker.Name="TobiAbaAtiva"
+  marker.Size=UDim2.fromOffset(3,24)
+  marker.Position=UDim2.new(0,0,.5,-12)
+  marker.BackgroundColor3=Color3.fromRGB(255,88,101)
+  marker.BackgroundTransparency=1
+  marker.BorderSizePixel=0
+  marker.Active=false
+  Instance.new("UICorner",marker).CornerRadius=UDim.new(1,0)
+  local function transition(obj,secs,props)
+    local tween=fxTween:Create(obj,TweenInfo.new(secs,Enum.EasingStyle.Quad,Enum.EasingDirection.Out),props)
+    tween:Play()
+    return tween
+  end
+  function fx:shine()
+    if self.sweep then self.sweep:Cancel() self.sweep=nil end
+    trace.Visible=false
+    if not (self.flash and glowEnabled and animationsEnabled and self.strength>0 and main.Visible and not collapsed) then return end
+    trace.BackgroundTransparency=1-self.strength
+    trace.Visible=true
+    gradient.Offset=Vector2.new(-.76,0)
+    self.sweep=transition(gradient,.56,{Offset=Vector2.new(.76,0)})
+  end
+  function fx:press(stroke)
+    if not (self.flash and glowEnabled and animationsEnabled and self.strength>0 and main.Visible) then return end
+    local original=stroke.Color
+    if self.pressStroke==stroke then original=self.baseColor end
+    if self.pulse then
+      local old=self.pulse
+      self.pulse=nil
+      old:Cancel()
+      if self.pressStroke.Parent then
+        self.pressStroke.Color=self.baseColor
+        self.pressStroke.Thickness=self.baseThickness
+        self.pressStroke.Transparency=self.baseAlpha
+      end
+    end
+    self.pressStroke=stroke
+    self.baseColor=original
+    self.baseThickness=stroke.Thickness
+    self.baseAlpha=stroke.Transparency
+    stroke.Color=Color3.fromRGB(255,100,105)
+    stroke.Transparency=1-self.strength
+    stroke.Thickness=1+2*self.strength
+    local pulse=transition(stroke,.32,{Color=original,Transparency=self.baseAlpha,Thickness=self.baseThickness})
+    self.pulse=pulse
+    pulse.Completed:Once(function() if self.pulse==pulse then self.pulse=nil self.pressStroke=nil end end)
+  end
+  function fx:select(tab)
+    if self.move then self.move:Cancel() self.move=nil end
+    if self.page then self.page.Position=UDim2.fromOffset(0,0) end
+    self.page=tab.page
+    self.button=tab.btn
+    marker.Parent=tab.btn
+    marker.Visible=self.focus and glowEnabled and self.strength>0
+    marker.BackgroundTransparency=1-self.strength
+    marker.Size=UDim2.fromOffset(3,24)
+    if animationsEnabled and self.strength>0 and main.Visible then
+      if self.slide then
+        tab.page.Position=UDim2.fromOffset(0,math.floor(16*self.strength))
+        self.move=transition(tab.page,.18,{Position=UDim2.fromOffset(0,0)})
+      end
+      if marker.Visible then
+        marker.Size=UDim2.fromOffset(3,4)
+        transition(marker,.22,{Size=UDim2.fromOffset(3,24)})
+      end
+      self:shine()
+    end
+  end
+  function Lib:SetClassicEffect(key,val)
+    if key=="strength" then fx.strength=math.clamp(val,0,100)/100
+    elseif key=="focus" or key=="slide" or key=="flash" then fx[key]=val==true end
+    marker.Visible=fx.focus and glowEnabled and fx.strength>0
+    marker.BackgroundTransparency=1-fx.strength
+    if not animationsEnabled or not fx.slide or fx.strength==0 then
+      if fx.move then fx.move:Cancel() fx.move=nil end
+      if fx.page then fx.page.Position=UDim2.fromOffset(0,0) end
+    end
+    if not animationsEnabled or not glowEnabled or not fx.flash or fx.strength==0 then
+      trace.Visible=false
+    elseif key=="flash" or key=="preview" then fx:shine() end
+  end
+  gui.Destroying:Connect(function()
+    for _,key in ipairs({"sweep","move","pulse"}) do
+      if fx[key] then fx[key]:Cancel() end
+    end
+  end)
+
   local windowTween
   local function stopWindowTween()
     local old=windowTween
@@ -1196,6 +1314,7 @@ local function BuildTobiUI()
     local activeStroke=tabObj.btn:FindFirstChild("TobiTabStroke")
     if activeStroke then TweenService:Create(activeStroke,TweenInfo.new(.18),{Transparency=.12}):Play() end
     selectedTab=tabObj
+    fx:select(tabObj)
   end
   function Lib:CreateTab(name)
     local btn=Instance.new("TextButton")
@@ -1268,11 +1387,11 @@ local function BuildTobiUI()
       return tostring(a.btn.Text):lower()<tostring(b.btn.Text):lower()
     end)
     for index,entry in ipairs(tabs) do
-      entry.btn.LayoutOrder=entry.btn.Text=="Gráficos" and 0 or index
+      entry.btn.LayoutOrder=index
     end
     if not selectedTab then selectTab(tabObj) end
     local T={}
-    if name=="Gráficos" then T.graphicsPage=page end
+    if name=="Anti-Lag" then T.monitorPage=page end
     function T:CreateCalculator()
       local frame=Instance.new("Frame")
       frame.Size=UDim2.new(1,0,0,252)
@@ -1481,7 +1600,7 @@ local function BuildTobiUI()
         if fire and o.Callback then safeCb(o.Callback,val) end
       end
       applyStyle()
-      sw.MouseButton1Click:Connect(function() applyVal(not val,true) end)
+      sw.MouseButton1Click:Connect(function() fx:press(rowStroke) applyVal(not val,true) end)
       return {Set=function(_,v) v=(v==true) if v~=val then applyVal(v,true) end end,Get=function() return val end}
     end
     function T:CreateSlider(o)
@@ -1587,7 +1706,7 @@ local function BuildTobiUI()
       btn2.MouseLeave:Connect(function() game:GetService("TweenService"):Create(buttonStroke,TweenInfo.new(.18),{Transparency=.66,Thickness=1}):Play() end)
       reg(btn2,"BackgroundColor3","ElementBackground")
       reg(btn2,"TextColor3","TextColor")
-      btn2.MouseButton1Click:Connect(function() if o.Callback then safeCb(o.Callback) end end)
+      btn2.MouseButton1Click:Connect(function() fx:press(buttonStroke) if o.Callback then safeCb(o.Callback) end end)
       return btn2
     end
     function T:CreateInput(o)
@@ -1780,6 +1899,7 @@ local function BuildTobiUI()
   function Lib:SetPremiumGlow(v)
     glowEnabled=v==true
     premiumStroke.Enabled=glowEnabled
+    Lib:SetClassicEffect("refresh")
   end
   function Lib:SetParticles(v)
     particlesEnabled=v==true
@@ -1788,6 +1908,7 @@ local function BuildTobiUI()
   function Lib:SetAnimations(v)
     animationsEnabled=v==true
     if not animationsEnabled then premiumStroke.Transparency=.12 end
+    Lib:SetClassicEffect("refresh")
   end
   function Lib:SetPremiumOpacity(v)
     local n=math.clamp(tonumber(v) or 55,0,90)/100
@@ -1835,7 +1956,7 @@ local function BuildTobiUI()
     tabScroll.CanvasPosition=Vector2.new(0,0)
   end
   function Lib:SelectTab(name)
-    if name=="Gráficos" and navSearch.Text~="" then navSearch.Text="" end
+
     for _,tabObj in ipairs(tabs) do
       if tabObj.btn.Text==name then
         selectTab(tabObj)
@@ -1941,6 +2062,7 @@ local function BuildTobiUI()
       if main.Parent then main.Visible=open end
     end)
     tw:Play()
+    if open then fx:shine() end
   end
   Lib.SetBg=function(_,url,save) setBgFromUrl(url,save~=false) end
   Lib.SetBgAsset=function(_,a) bgVersion+=1 bgImg.Image=a end
@@ -65107,6 +65229,42 @@ do
     end
     F.gui.Destroying:Connect(cleanup)
     s.endPerformance=cleanup
+-- V55 • Usa os controles originais do Anti-Lag.
+do
+    local monitor=T8:CreateParagraph({Title="Desempenho",Content="Calculando FPS..."})
+    local page=T8.monitorPage
+    local main=F.gui:FindFirstChild("Main")
+    local holder=page.Parent
+    local links,watcher={}
+    local function watch()
+        local visible=page.Visible and main.Visible and holder.Visible and F.gui.Enabled
+        if not visible and watcher then watcher:Disconnect() watcher=nil end
+        if watcher or not visible then return end
+        local frames,dt=0,0
+        watcher=R.RenderStepped:Connect(function(elapsed)
+            frames+=1
+            dt+=elapsed
+            if dt>=.5 then
+                monitor:Set("Desempenho",string.format("%d FPS  •  %.1f ms por quadro",math.floor(frames/dt+.5),dt*1000/frames))
+                frames,dt=0,0
+            end
+        end)
+    end
+    for _,target in ipairs({page,main,holder,F.gui}) do
+        table.insert(links,target:GetPropertyChangedSignal(target==F.gui and "Enabled" or "Visible"):Connect(watch))
+    end
+    page.Destroying:Connect(function()
+        if watcher then watcher:Disconnect() end
+        for _,link in ipairs(links) do link:Disconnect() end
+    end)
+    watch()
+    bt(T8,"Modo leve • Sombras, partículas e luzes",function()
+        local enable=not (s.alsh and s.alpart and s.allight)
+        s.performance({"alsh","alpart","allight"},enable)
+        nf(enable and "Modo leve ativado" or "Modo leve desativado")
+    end)
+end
+
     for _,opt in ipairs({
         {"Qualidade gráfica mínima","alq"},{"Desligar sombras","alsh"},
         {"Reduzir neblina","alfog"},{"Ocultar partículas, trilhas, fogo e fumaça","alpart"},
@@ -65117,83 +65275,21 @@ do
     end
 end
 
--- V55 • Painel Gráficos. Nenhum filtro é aplicado antes da escolha do jogador.
+-- Filtros locais nos controles clássicos de Visual.
 do
-    local function mount(page)
-        local function make(class,parent,x,y,width,height,bg,radius)
-            local v=Instance.new(class)
-            v.BorderSizePixel=0
-            v.Position=UDim2.fromOffset(x,y)
-            v.Size=UDim2.fromOffset(width,height)
-            if bg then v.BackgroundColor3=bg else v.BackgroundTransparency=1 end
-            if class=="TextButton" then v.Text="" v.AutoButtonColor=true end
-            if radius then Instance.new("UICorner",v).CornerRadius=UDim.new(0,radius) end
-            v.Parent=parent
-            return v
-        end
-        local function line(parent,shade,width)
-            local v=Instance.new("UIStroke")
-            v.Color=shade
-            v.Thickness=width or 1
-            v.ApplyStrokeMode=Enum.ApplyStrokeMode.Border
-            v.Parent=parent
-            return v
-        end
-        local function fade(parent,a,b,angle)
-            local v=Instance.new("UIGradient")
-            v.Color=ColorSequence.new(a,b)
-            v.Rotation=angle
-            v.Parent=parent
-        end
-        local white,muted,red=rg(255,249,247),rg(219,194,201),rg(235,48,80)
-        local dark,card,edge=rg(15,13,18),rg(39,31,40),rg(82,59,70)
-        local function text(parent,title,x,y,width,height,size,center,secondary)
-            local v=make("TextLabel",parent,x,y,width,height)
-            v:SetAttribute("TobiCorDoPainel",true)
-            v.TextColor3=secondary and muted or white
-            v.TextXAlignment=center and Enum.TextXAlignment.Center or Enum.TextXAlignment.Left
-            v.Font=secondary and Enum.Font.GothamMedium or Enum.Font.GothamBold
-            v.TextSize=size
-            v.Text=title
-            v.Active=false
-            return v
-        end
-        local function button(parent,id,x,y,width,height,color,fn)
-            local btn=make("TextButton",parent,x,y,width,height,color,12)
-            btn.Name=id
-            btn.Activated:Connect(function()
-                local ok,err=pcall(fn)
-                if not ok then warn("[Gráficos] "..tostring(err)) nf("Este ajuste não está disponível.") end
-            end)
-            return btn
-        end
-        local root=make("Frame",page,0,0,556,488,dark,16)
-        root.Name="Gráficos"
-        line(root,edge)
-        local banner=make("Frame",root,0,0,556,74,white,16)
-        fade(banner,rg(115,18,44),rg(28,20,33),7)
-        make("Frame",banner,16,16,5,42,red,3)
-        local title=text(banner,"Original",33,7,260,33,25)
-        local info=text(banner,"Imagem do jogo",34,39,269,25,16,false,true)
-        local stats=text(banner,"— FPS",425,9,117,30,22,true)
-        local ms=text(banner,"— ms",425,39,117,23,16,true,true)
-        local bars={}
-        for i=1,15 do
-            bars[i]=make("Frame",banner,305+(i-1)*8,49,5,5,rg(250,113,129),3)
-        end
+    local function mount()
         local filters={
-            {"Natural","Cores suaves",4,6,12,3,9,rg(34,83,88),rg(135,210,172)},
-            {"Cinema","Tons quentes",-3,24,-10,18,18,rg(88,35,42),rg(246,123,68)},
-            {"Neon","Cores intensas",2,22,48,-20,42,rg(59,24,114),rg(237,60,157)},
-            {"Luar","Azul frio",-8,10,-15,-55,12,rg(20,35,98),rg(102,151,246)},
-            {"Dourado","Luz de fim de tarde",8,9,23,50,30,rg(139,58,21),rg(250,193,86)},
-            {"Monocromático","Preto e branco",0,20,-100,0,0,rg(46,43,55),rg(185,181,188)}
+            {"Natural","Cores suaves",4,6,12,3,9},
+            {"Cinema","Tons quentes",-3,24,-10,18,18},
+            {"Neon","Cores intensas",2,22,48,-20,42},
+            {"Luar","Azul frio",-8,10,-15,-55,12},
+            {"Dourado","Luz de fim de tarde",8,9,23,50,30},
+            {"Monocromático","Preto e branco",0,20,-100,0,0}
         }
         local ranges={{"Brilho",-50,50},{"Contraste",-50,70},{"Saturação",-100,100},{"Temperatura",-100,100},{"Bloom",0,100}}
         local values={0,0,0,0,0}
-        local mode,chosen,name=1,0,"Original"
-        local compare,dirty=false,false
-        local color,bloom,renderConn
+        local name,compare="Original",false
+        local color,bloom
         local function removeEffects()
             if color then color:Destroy() color=nil end
             if bloom then bloom:Destroy() bloom=nil end
@@ -65231,93 +65327,48 @@ do
             end
             return true
         end
-        local panes,selectors,tiles,readouts,switches={},{},{},{},{}
-        local refresh
-        local function showFilter()
-            compare=false
-            if s.alpost then TobiToggles.alpost:Set(false) end
+        local sliders={}
+        local syncing=false
+        local panel=T2:CreateParagraph({Title="Gráficos • Filtros",Content="Imagem original do jogo"})
+        local compareBtn
+        local function refresh()
+            local ok,err=pcall(apply)
+            if not ok then removeEffects() warn("[Gráficos] "..tostring(err)) end
+            local status=not ok and "Filtro indisponível" or s.alpost and "Pós-efeitos pausados pelo Anti-Lag"
+                or compare and "Comparando sem filtro" or name=="Original" and "Imagem original do jogo" or "Filtro ativo • "..name
+            panel:Set("Gráficos • Filtros",status)
+            compareBtn.Text=compare and "Voltar ao filtro" or "Comparar com o original"
+        end
+        local function choose(label,v)
+            name,values,compare=label,table.clone(v),false
+            syncing=true
+            for k,slider in ipairs(sliders) do slider:Set(values[k]) end
+            syncing=false
+            if name~="Original" and s.alpost then TobiToggles.alpost:Set(false) end
             refresh()
         end
-        for i,label in ipairs({"Filtros","Ajustes","Desempenho"}) do
-            local btn=button(root,label,10+(i-1)*181,83,174,48,card,function() mode=i refresh() end)
-            text(btn,label,0,0,174,48,20,true)
-            selectors[i]=btn
-            panes[i]=make("Frame",root,10,141,536,277)
-        end
-        local function cell(i)
-            return (i-1)%2*272, math.floor((i-1)/2)*95
-        end
-        for i,preset in ipairs(filters) do
-            local x,y=cell(i)
-            local btn=button(panes[1],preset[1],x,y,264,86,card,function()
-                values={preset[3],preset[4],preset[5],preset[6],preset[7]}
-                name,chosen,dirty=preset[1],i,false
-                showFilter()
+        for _,preset in ipairs(filters) do
+            bt(T2,preset[1].." • "..preset[2],function()
+                choose(preset[1],{preset[3],preset[4],preset[5],preset[6],preset[7]})
             end)
-            local swatch=make("Frame",btn,10,10,66,66,white,11)
-            fade(swatch,preset[8],preset[9],75)
-            local sun=i==4 and rg(205,225,255) or i==6 and white or rg(255,240,213)
-            make("Frame",swatch,35,10,19,19,sun,10)
-            if i==4 then make("Frame",swatch,41,8,15,15,rg(50,71,151),9) end
-            for k,h0 in ipairs({17,28,22,12,19,13,24}) do
-                local tower=make("Frame",swatch,5+(k-1)*8,59-h0,8,h0,preset[8],1)
-                if k%2==0 or k==3 then
-                    make("Frame",tower,2,4,3,3,sun,1).BackgroundTransparency=.22
-                end
-            end
-            text(btn,preset[1],87,13,176,31,19)
-            local desc=text(btn,preset[2],87,45,175,25,16,false,true)
-            tiles[i]={line(btn,edge),desc}
         end
+        compareBtn=T2:CreateButton({Name="Comparar com o original",Callback=function()
+            if name=="Original" then nf("Escolha um filtro para comparar.") return end
+            if s.alpost then nf("Desative a pausa de pós-efeitos no Anti-Lag.") return end
+            compare=not compare
+            refresh()
+        end})
+        bt(T2,"Restaurar cores originais",function() choose("Original",{0,0,0,0,0}) end)
         for i,setting in ipairs(ranges) do
-            local row=make("Frame",panes[2],0,(i-1)*56,536,51,card,10)
-            text(row,setting[1],14,1,168,49,19)
-            local surface=make("TextButton",row,170,1,131,49)
-            surface.Name="Escala "..setting[1]
-            local track=make("Frame",surface,12,21,112,7,edge,4)
-            surface.InputBegan:Connect(function(input)
-                if input.UserInputType~=UT.Touch and input.UserInputType~=UT.MouseButton1 then return end
-                local width=track.AbsoluteSize.X
-                if width<=0 then return end
-                local t=math.clamp((input.Position.X-track.AbsolutePosition.X)/width,0,1)
-                values[i]=setting[2]+5*math.floor(t*(setting[3]-setting[2])/5+.5)
-                chosen,name,dirty=0,"Personalizado",true
-                showFilter()
-            end)
-            local fill=make("Frame",track,0,0,0,7,red,4)
-            readouts[i]={text(row,"0",361,0,108,51,20,true),fill}
-            for _,sign in ipairs({-1,1}) do
-                local btn=button(row,setting[1]..sign,sign<0 and 306 or 470,2,62,47,rg(76,46,60),function()
-                    values[i]=math.clamp(values[i]+sign*5,setting[2],setting[3])
-                    chosen,name,dirty=0,"Personalizado",true
-                    showFilter()
-                end)
-                text(btn,sign==1 and "+" or "−",0,0,62,47,28,true)
-            end
-        end
-        local lite={"alsh","alpart","allight"}
-        local function liteOn() return s.alsh and s.alpart and s.allight end
-        local options={{"Modo leve","lite"},{"Sombras","alsh"},{"Partículas","alpart"},{"Luzes extras","allight"},{"Texturas","aldecal"},{"Pós-efeitos","alpost"}}
-        for i,opt in ipairs(options) do
-            local x,y=cell(i)
-            local btn=button(panes[3],opt[1],x,y,264,86,card,function()
-                if i==1 then s.performance(lite,not liteOn())
-                else TobiToggles[opt[2]]:Set(not s[opt[2]]) end
-            end)
-            text(btn,opt[1],14,12,181,31,21)
-            local state=text(btn,"",14,44,221,25,16,false,true)
-            local track=make("Frame",btn,195,16,53,27,edge,15)
-            local knob=make("Frame",track,4,4,19,19,white,10)
-            switches[i]={state,track,knob}
-        end
-        local actions={
-            {"Comparar",function()
-                if name=="Original" then nf("Escolha um filtro ou ajuste uma cor primeiro.") return end
-                if s.alpost then nf("Ative os pós-efeitos para comparar.") return end
-                compare=not compare
+            sliders[i]=T2:CreateSlider({Name=setting[1],Range={setting[2],setting[3]},CurrentValue=0,Increment=1,Callback=function(v)
+                if syncing then return end
+                values[i]=v
+                compare,name=false,"Personalizado"
+                if s.alpost then TobiToggles.alpost:Set(false) end
                 refresh()
-            end},
-            {"Salvar",function()
+            end})
+        end
+        bt(T2,"Salvar meu filtro",function()
                 if name=="Original" then nf("Escolha ou ajuste um filtro primeiro.") return end
                 j.filtroV55=table.clone(values)
                 sv()
@@ -65331,104 +65382,20 @@ do
                     end
                 end
                 nf(saved and "Filtro salvo." or "Filtro salvo só nesta sessão.")
-            end},
-            {"Carregar",function()
-                if not valid(j.filtroV55) then nf("Salve um filtro primeiro.") return end
-                values=table.clone(j.filtroV55)
-                chosen,name,dirty=0,"Meu filtro",true
-                showFilter()
-            end},
-            {"Restaurar",function()
-                if mode==3 then
-                    s.performance({"alsh","alpart","allight","aldecal","alpost"},false)
-                else
-                    chosen,name,dirty,compare=0,"Original",false,false
-                    values={0,0,0,0,0}
-                end
-                refresh()
-            end}
-        }
-        local compareLabel
-        for i,item in ipairs(actions) do
-            local btn=button(root,item[1],10+(i-1)*136,428,128,50,i==1 and rg(166,28,56) or card,item[2])
-            local title0=text(btn,item[1],0,0,128,50,18,true)
-            if i==1 then compareLabel=title0 end
-        end
-        refresh=function()
-            local ok,err=pcall(apply)
-            if not ok then removeEffects() warn("[Gráficos] "..tostring(err)) end
-            title.Text=compare and "Original" or name
-            info.Text=not ok and "Efeito indisponível" or s.alpost and "Pós-efeitos pausados"
-                or compare and "Prévia sem o filtro" or name=="Original" and "Imagem do jogo"
-                or dirty and "Ajuste manual" or "Filtro ativo"
-            compareLabel.Text=compare and "Ver filtro" or "Comparar"
-            for i,pane in ipairs(panes) do
-                pane.Visible=mode==i
-                selectors[i].BackgroundColor3=mode==i and rg(175,28,57) or card
-            end
-            for i,tile in ipairs(tiles) do
-                tile[1].Color=i==chosen and red or edge
-                tile[1].Thickness=i==chosen and 2.5 or 1
-                tile[2].Text=i==chosen and ((compare or s.alpost) and "Pausado" or "Selecionado") or filters[i][2]
-            end
-            for i,control in ipairs(readouts) do
-                local a=ranges[i]
-                control[1].Text=tostring(values[i])
-                control[2].Size=UDim2.new((values[i]-a[2])/(a[3]-a[2]),0,1,0)
-            end
-            for i,control in ipairs(switches) do
-                local on=not s[options[i][2]]
-                if i==1 then on=liteOn() end
-                control[1].Text=i==1 and (on and "Ativado" or "Desativado") or (on and "Padrão do jogo" or "Em pausa")
-                control[2].BackgroundColor3=on and red or edge
-                control[3].Position=UDim2.fromOffset(on and 30 or 4,4)
-            end
-        end
-        local main=F.gui:FindFirstChild("Main")
-        local container=page.Parent
-        local connections={}
-        local function updateMonitor()
-            local visible=page.Visible and root.Visible and main.Visible and container.Visible and F.gui.Enabled
-            if not visible and renderConn then renderConn:Disconnect() renderConn=nil end
-            if not visible or renderConn then return end
-            local frames,seconds=0,0
-            renderConn=R.RenderStepped:Connect(function(dt)
-                frames+=1
-                seconds+=dt
-                if seconds<.5 then return end
-                local fps=math.floor(frames/seconds+.5)
-                stats.Text=tostring(fps).." FPS"
-                ms.Text=string.format("%.1f ms",1000*seconds/frames)
-                frames,seconds=0,0
-                local bar=table.remove(bars,1)
-                table.insert(bars,bar)
-                local height=math.clamp(math.floor(fps*.6),4,40)
-                bar.Size=UDim2.fromOffset(5,height)
-                for i,b in ipairs(bars) do b.Position=UDim2.fromOffset(305+(i-1)*8,56-b.Size.Y.Offset) end
-            end)
-        end
+        end)
+        bt(T2,"Carregar meu filtro",function()
+            if not valid(j.filtroV55) then nf("Salve um filtro primeiro.") return end
+            choose("Meu filtro",j.filtroV55)
+        end)
         s.refreshGraphics=refresh
-        root.Destroying:Connect(function()
-            for _,conn in ipairs(connections) do conn:Disconnect() end
-            if renderConn then renderConn:Disconnect() renderConn=nil end
+        F.gui.Destroying:Connect(function()
             s.refreshGraphics=nil
             removeEffects()
         end)
-        for _,obj in ipairs({main,container,page,root,F.gui}) do
-            table.insert(connections,obj:GetPropertyChangedSignal(obj==F.gui and "Enabled" or "Visible"):Connect(updateMonitor))
-        end
         refresh()
-        updateMonitor()
     end
-    local Gfx=ct("Gráficos")
-    local ok,err=pcall(mount,Gfx.graphicsPage)
-    if not ok then
-        warn("[Gráficos] "..tostring(err))
-        Gfx:CreateParagraph({Title="Painel indisponível",Content="Os controles individuais estão em Anti-Lag."})
-    end
-    local function openGraphics() F:SelectTab("Gráficos") end
-    bt(T8,"Gráficos • Filtros e desempenho",openGraphics)
-    bt(T2,"Gráficos • Filtros e cores",openGraphics)
+    local ok,err=pcall(mount)
+    if not ok then warn("[Gráficos] "..tostring(err)) end
 end
 
 tg(T8,"Reduzir distancia de streaming (carrega menos mapa)","alstream",function(v)pcall(function()w.StreamingEnabled=true w.StreamingTargetRadius=v and 128 or 1024 w.StreamingMinRadius=v and 64 or 128 end)end)
@@ -66752,6 +66719,11 @@ pcall(function()
     T24:CreateToggle({Name="Bordas neon pulsantes",CurrentValue=true,Callback=function(v) F:SetPremiumGlow(v) end})
     T24:CreateToggle({Name="Partículas luminosas",CurrentValue=true,Callback=function(v) F:SetParticles(v) end})
     T24:CreateToggle({Name="Animações suaves",CurrentValue=true,Callback=function(v) F:SetAnimations(v) end})
+    T24:CreateToggle({Name="Brilho no toque e no topo",CurrentValue=true,Callback=function(v) F:SetClassicEffect("flash",v) end})
+    T24:CreateToggle({Name="Deslizar ao trocar de aba",CurrentValue=true,Callback=function(v) F:SetClassicEffect("slide",v) end})
+    T24:CreateToggle({Name="Realce da aba ativa",CurrentValue=true,Callback=function(v) F:SetClassicEffect("focus",v) end})
+    T24:CreateSlider({Name="Intensidade dos novos efeitos",Range={0,100},Increment=5,CurrentValue=55,Callback=function(v) F:SetClassicEffect("strength",v) end})
+    T24:CreateButton({Name="Prévia do brilho",Callback=function() F:SetClassicEffect("preview") end})
     T24:CreateSlider({Name="Transparência dos painéis",Range={0,90},Increment=5,CurrentValue=55,Callback=function(v) F:SetPremiumOpacity(v) end})
     T24:CreateParagraph({Title="Estilo global dos toggles",Content="A escolha é aplicada a todos os toggles existentes e aos novos toggles criados pelo hub."})
     for _,styleName in ipairs({"Neon Switch","Modern Switch","Glass Switch","Compact Switch","Rounded Switch","Minimal Switch","Checkbox","ON/OFF Button"}) do
@@ -67836,7 +67808,7 @@ do
         end
         if not mainGui then return false end
         local function paintText(obj)
-            if obj and obj:GetAttribute("TobiCorDoPainel") then return end
+
             if obj and (obj:IsA("TextLabel") or obj:IsA("TextButton") or obj:IsA("TextBox")) then
                 pcall(function() obj.TextColor3 = Color3.fromRGB(255,255,255) end)
             end
