@@ -1,9 +1,9 @@
 -- TOBI HUB V55 + INFINITE YIELD 6.5
--- V55 com correções de interface. A referência fixa isola a base dos outros menus.
+-- Interface original da V55 com as imagens restauradas.
 -- Infinite Yield: EdgeIY/infiniteyield | MIT License | Copyright (c) 2026 EdgeIY
 -- Os comandos continuam sujeitos ao jogo, permissões e funções suportadas pelo executor.
 
-local BASE_URL = "https://raw.githubusercontent.com/bruxokamado-cyber/Kkk/015990bbefd41df810f05c66cf64c7715edfe78a/TOBI_HUB_V55_INTEGRADO.lua"
+local BASE_URL = "https://raw.githubusercontent.com/bruxokamado-cyber/Kkk/29ad1c4b74a3b055547b9d1fbd31773b885f15a6/TOBI_HUB_V55_INTEGRADO.lua"
 local IY_URL = "https://raw.githubusercontent.com/EdgeIY/infiniteyield/master/source"
 
 local function fetch(url)
