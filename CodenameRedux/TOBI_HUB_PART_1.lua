@@ -946,7 +946,7 @@ do
     end)
 end
 
-tracker
+local tracker
 function pointDown(io)
     return io.UserInputType == Enum.UserInputType.Touch or io.UserInputType == Enum.UserInputType.MouseButton1
 end
