@@ -15,6 +15,7 @@
 ## O que entrou na V3.9
 - Nova aba TOBI AI, mantendo as seis abas anteriores.
 - Cliente HTTP para `/api/chat`, usando o mesmo nome de modelo e formato de mensagens do cliente TOBI_AI existente.
+- Campo opcional para Bearer token Edward/Supabase; o token fica apenas na memória da interface e não é salvo.
 - Histórico de contexto limitado à sessão (até 20 mensagens).
 - Tratamento de erros HTTP/JSON, executor sem `request`, resposta vazia e encerramento do painel.
 - Anexos locais de texto TXT/LUA/JSON/MD via `readfile`, limitados a 20.000 caracteres.
