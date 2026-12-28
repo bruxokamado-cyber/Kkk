@@ -2745,6 +2745,98 @@ action(skillPage,"Restaurar padrões",C.gold,returnDefaults)
 hint(skillPage,"Arraste pelo título. Toque em − para minimizar, no Tobi para reabrir e em × para encerrar. Os ajustes valem nesta sessão.",72)
 refresh()
 
+-- Chat oficial Roblox. Só envia quando o usuário toca em Enviar;
+-- TextChatService aplica os filtros e regras de entrega do próprio Roblox.
+do
+    local page=pages[5]
+    hint(page,"CHAT ROBLOX · envio manual pelo TextChatService. As mensagens passam pelos filtros oficiais do Roblox; nenhum texto é enviado automaticamente.",66)
+    local chatLogRow=row(page,148,true)
+    local chatLog=label(chatLogRow,"Conectando ao chat oficial...",UDim2.new(1,-16,1,-12),px(8,6),11,C.text,normal)
+    chatLog.TextWrapped=true
+    chatLog.TextYAlignment=Enum.TextYAlignment.Top
+    chatLog.TextTruncate=Enum.TextTruncate.None
+    local chatInputRow=row(page,42,true)
+    local chatInput=create("TextBox",chatInputRow,{
+        Size=UDim2.new(1,-18,1,-8),Position=px(9,4),
+        BackgroundColor3=rgb(25,18,24),BorderSizePixel=0,
+        ClearTextOnFocus=false,Text="",PlaceholderText="Mensagem para o chat Roblox...",
+        PlaceholderColor3=C.muted,TextColor3=C.text,TextSize=12,Font=normal,
+        MultiLine=false,TextXAlignment=Enum.TextXAlignment.Left,
+    })
+    round(chatInput,8)
+    create("UIPadding",chatInput,{PaddingLeft=UDim.new(0,8),PaddingRight=UDim.new(0,8)})
+    local chatLines={}
+    local channel=nil
+    local lastSent=0
+    local function appendChat(prefix,message)
+        message=tostring(message or ""):gsub("[%c]"," ")
+        if message=="" then return end
+        table.insert(chatLines,prefix..": "..message)
+        while #chatLines>24 do table.remove(chatLines,1) end
+        chatLog.Text=table.concat(chatLines,"\n")
+    end
+    local function resolveChannel()
+        local ok,service=pcall(function() return game:GetService("TextChatService") end)
+        if not ok or not service then return nil end
+        local folder=service:FindFirstChild("TextChannels")
+        if not folder then return nil end
+        return folder:FindFirstChild("RBXGeneral") or folder:FindFirstChild("RBXTeam")
+    end
+    channel=resolveChannel()
+    if channel then
+        chatLog.Text="Chat oficial conectado. As mensagens recebidas aparecerão aqui."
+        connect(channel.MessageReceived,function(message)
+            local prefix="Roblox"
+            local source=message.TextSource
+            if source and source.UserId==me.UserId then
+                prefix="Você"
+            elseif message.PrefixText and message.PrefixText~="" then
+                prefix=message.PrefixText
+            end
+            appendChat(prefix,message.Text)
+        end)
+    else
+        chatLog.Text="TextChatService/RBXGeneral não está disponível nesta experiência. O envio fica desativado."
+    end
+    local sendChat
+    sendChat=action(page,"Enviar no chat oficial",C.red,function()
+        local message=trim(chatInput.Text)
+        if message=="" then return end
+        if #message>180 then
+            note("Mensagem muito longa. Limite local: 180 caracteres.")
+            return
+        end
+        if os.clock()-lastSent<1.5 then
+            note("Aguarde um instante antes de enviar outra mensagem.")
+            return
+        end
+        channel=resolveChannel()
+        if not channel then
+            note("Chat oficial indisponível nesta experiência.")
+            return
+        end
+        lastSent=os.clock()
+        sendChat.Text="Enviando..."
+        sendChat.Active=false
+        task.spawn(function()
+            local ok,err=pcall(function() channel:SendAsync(message) end)
+            if ok then
+                chatInput.Text=""
+                appendChat("Você","Mensagem enviada ao TextChatService")
+            else
+                note("O Roblox recusou o envio: "..tostring(err):sub(1,180))
+            end
+            if app.alive then
+                sendChat.Text="Enviar no chat oficial"
+                sendChat.Active=true
+            end
+        end)
+    end)
+    connect(chatInput.FocusLost,function(enterPressed)
+        if enterPressed and sendChat.Active then sendChat:Activate() end
+    end)
+end
+
 -- Redux Music. O som fica no SoundService deste cliente. Não há faixas
 -- embutidas nem consultas de áudio a sites externos.
 function state.buildMusic()
