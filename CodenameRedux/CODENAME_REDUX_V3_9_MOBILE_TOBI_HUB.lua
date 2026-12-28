@@ -57,7 +57,17 @@ local state = {
 }
 local paint = {}
 local function connect(signal, callback, bag)
-    local c = signal:Connect(callback)
+    if not signal or type(callback) ~= "function" then
+        warn("[Redux] Conexão ignorada: sinal ou callback indisponível.")
+        return nil
+    end
+    local c = signal:Connect(function(...)
+        local ok, err = xpcall(callback, function(message)
+            local trace = debug and debug.traceback
+            return type(trace) == "function" and trace(tostring(message), 2) or tostring(message)
+        end, ...)
+        if not ok then warn("[Redux] Erro em callback protegido: " .. tostring(err)) end
+    end)
     table.insert(bag or app.connections, c)
     return c
 end
@@ -2008,7 +2018,12 @@ local function triggerSlot(item)
         h:EquipTool(o)
         note(o.Parent==me.Character and "Equipada. Toque em Usar." or "Confira a ferramenta na mochila")
     else
-        o:Activate()
+        local activated, activationError = pcall(function() o:Activate() end)
+        if not activated then
+            note("Não foi possível ativar "..o.Name)
+            warn("[Redux] Falha ao ativar ferramenta: "..tostring(activationError))
+            return
+        end
         note("Ação solicitada · "..o.Name)
     end
     skills.dirty=true
@@ -2164,7 +2179,12 @@ local function evaluateRules(dt)
             if item.binding then
                 if not useBinding(item) then continue end
             else
-                o:Activate()
+                local activated, activationError = pcall(function() o:Activate() end)
+                if not activated then
+                    cfg.enabled,cfg.latched=false,false
+                    warn("[Redux] Automação desativada após falha de ativação: "..tostring(activationError))
+                    continue
+                end
             end
             rules.tips=modeLabel(item).." · "..item.name
         end
@@ -4154,7 +4174,13 @@ connect(Run.Heartbeat,function(dt)
 end)
 end
 startUpdates()
-Run:BindToRenderStep(renderName,Enum.RenderPriority.Last.Value-1,aimTick)
+Run:BindToRenderStep(renderName,Enum.RenderPriority.Last.Value-1,function(dt)
+    local ok, err = pcall(aimTick, dt)
+    if not ok then
+        stopAim()
+        warn("[Redux] Mira pausada após erro: "..tostring(err))
+    end
+end)
 bound=true
 scanPlayers()
 collectSkills()
