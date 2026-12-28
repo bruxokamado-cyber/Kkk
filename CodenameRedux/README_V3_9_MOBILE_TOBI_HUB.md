@@ -25,6 +25,19 @@
 - Painel opcional de chat oficial Roblox na aba Plus, usando `TextChatService` e `RBXGeneral`/`RBXTeam`, com envio manual, limite local de 180 caracteres e intervalo mínimo entre envios. A filtragem e entrega continuam sob controle do Roblox.
 - Encerramento invalida respostas pendentes e remove a visualização circular.
 
+## Auditoria das funções anteriores
+A aba e os sistemas da V3.8 foram mantidos na cópia V3.9. A revisão estrutural confirmou a presença de:
+- **Habilidades:** leitura de controles, perfis/regras e automações locais já existentes.
+- **Mira:** controles de câmera, limites de alcance/FOV, suavização e botão touch; o seletor agora aceita apenas NPCs explicitamente marcados.
+- **ESP:** jogadores, equipes, contornos, HP, roster, LV/GEN e alertas.
+- **Moedas:** aprendizagem/filtro, varredura, contagem e marcadores.
+- **Plus:** recursos de stamina, câmera/FOV/zoom, relógio, mapa/objetos e modo de redução de efeitos.
+- **Músicas:** player local, fila, favoritos, volume, repetição/aleatório e consulta ao catálogo oficial de áudio do Roblox.
+- **Interface:** navegação horizontal rolável, redimensionamento por área segura, páginas roláveis, minimização e controles touch.
+- **Ciclo de vida:** encerramento de conexões, remoção de marcadores e restauração de ajustes locais ao fechar.
+
+Presença no código não prova que cada função esteja operacional em todas as experiências. A disponibilidade de atributos, ferramentas, permissões de áudio e interfaces do jogo depende da experiência Roblox em que o script é executado.
+
 ## Instalação
 1. Baixe `CODENAME_REDUX_V3_9_MOBILE_TOBI_HUB.lua` da branch `tobi-hub/codename-redux-v3.9-mobile`.
 2. Execute no cliente Roblox, em executor que ofereça `request`/ `http_request` e, para anexos/clipboard, `readfile`/ `setclipboard`.
