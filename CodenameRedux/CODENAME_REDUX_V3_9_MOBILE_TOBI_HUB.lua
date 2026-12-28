@@ -993,7 +993,7 @@ local function layout(center)
     tabs[1].Text = w < 396 and "Skills" or "Habilidades"
     tabs[6].Text = w < 292 and "Som" or "Músicas"
     for _,tab in ipairs(tabs) do tab.TextSize=w<350 and 11 or 12 end
-    if state.musicLayout then state.musicLayout(center) end
+    if type(state.musicLayout)=="function" then pcall(state.musicLayout,center) end
     dock.Size = px(math.min(246, s.X-10), 52)
     setPosition(dock,dock.Position.X.Offset,dock.Position.Y.Offset)
     if center then
@@ -1017,10 +1017,10 @@ do
 end
 local function minimize(value)
     state.minimized = value
-    if state.musicMini then state.musicMini() end
+    if type(state.musicMini)=="function" then pcall(state.musicMini) end
     window.Visible, mini.Visible = not value, value
     dock.Visible = value and opt.dock
-    if state.paintAim then state.paintAim() end
+    if type(state.paintAim)=="function" then pcall(state.paintAim) end
     strip.Visible = false
 end
 draggable(handle, window)
@@ -1611,7 +1611,7 @@ function aim.steer(cam,cf,pivot,mine,goal,dt)
 end
 local function aimTick(dt)
     if not app.alive then return end
-    state.frameTime(dt)
+    if type(state.frameTime)=="function" then pcall(state.frameTime,dt) end
     if aim.remaining>0 then aim.remaining=math.max(0,aim.remaining-dt) end
     if opt.pause then
         if aim.target or aim.remaining>0 or aim.held then stopAim() end
@@ -1681,7 +1681,7 @@ do
         aim.drop()
         aim.remaining=0
         aim.status=aim.latched and "Buscando" or "Pronta"
-        state.paintAim()
+        if type(state.paintAim)=="function" then local ok,err=pcall(state.paintAim); if not ok then warn("[Redux] Indicador da mira indisponível: "..tostring(err)) end end
     end
 end
 
@@ -4102,8 +4102,8 @@ end
 local function destroy(fromGui)
     if not app.alive then return end
     app.alive=false
-    if state.closeTobiAI then state.closeTobiAI() end
-    if state.closeMusic then state.closeMusic() end
+    if type(state.closeTobiAI)=="function" then local ok,err=pcall(state.closeTobiAI); if not ok then warn("[Redux] Falha ao fechar TOBI AI: "..tostring(err)) end end
+    if type(state.closeMusic)=="function" then local ok,err=pcall(state.closeMusic); if not ok then warn("[Redux] Falha ao fechar música: "..tostring(err)) end end
     if type(state.plusReset)=="function" then pcall(state.plusReset) end
     if type(state.smooth)=="function" then pcall(state.smooth,false) end
     if bound then Run:UnbindFromRenderStep(renderName) bound=false end
@@ -4132,7 +4132,7 @@ local priorCharacter, priorActor=me.Character,actorName(me,me.Character)
 local priorRole=role(me,me.Character)
 connect(Run.Heartbeat,function(dt)
     if not app.alive then return end
-    if state.musicTick then state.musicTick(dt) end
+    if type(state.musicTick)=="function" then local ok,err=pcall(state.musicTick,dt); if not ok then warn("[Redux] Atualização musical pausada: "..tostring(err)) end end
     if type(state.plusTick)=="function" then
         local ok,err=pcall(state.plusTick,dt)
         if not ok then warn("[Redux] Plus pausado após erro: "..tostring(err)) end
