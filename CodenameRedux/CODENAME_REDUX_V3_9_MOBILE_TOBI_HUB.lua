@@ -622,7 +622,16 @@ cross.Visible = false
 local pages, tabs = {}, {}
 local selected = 1
 local colors = {C.mint, C.mint, C.blue, C.gold, C.mint, rgb(118,242,192), C.red}
-local nav = frame(window, UDim2.new(1, -16, 0, 40), px(8, 55))
+local nav = create("ScrollingFrame", window, {
+    Size = UDim2.new(1, -16, 0, 40), Position = px(8, 55),
+    BackgroundTransparency = 1, BorderSizePixel = 0, ScrollBarThickness = 2,
+    ScrollingDirection = Enum.ScrollingDirection.X, AutomaticCanvasSize = Enum.AutomaticSize.X,
+    CanvasSize = px(0,0), Active = true,
+})
+create("UIListLayout", nav, {
+    FillDirection = Enum.FillDirection.Horizontal, Padding = UDim.new(0,4),
+    SortOrder = Enum.SortOrder.LayoutOrder,
+})
 local statusBox = frame(window, UDim2.new(1, -20, 0, 46), px(10, 101), C.header, 10)
 local primary = label(statusBox, "", UDim2.new(1, -18, 0, 21), px(9, 3), 14, C.mint, bold)
 local secondary = label(statusBox, "", UDim2.new(1, -18, 0, 18), px(9, 24), 12, C.muted)
@@ -640,11 +649,9 @@ local function selectTab(index)
     state.expires = 0
 end
 for i, name in ipairs({"Habilidades", "Mira", "ESP", "Moedas","Plus","Músicas","TOBI AI"}) do
-    local start = (i - 1) / 7
-    local width = 1 / 7
-    tabs[i] = button(nav, name, UDim2.new(width, -4, 1, 0), UDim2.new(start, 2, 0, 0), C.card, C.text,
+    tabs[i] = button(nav, name, px(74,40), px(0,0), C.card, C.text,
         function() selectTab(i) end)
-    tabs[i].TextSize = 10
+    tabs[i].TextSize = 11
     local page = create("ScrollingFrame", window, {
         Name = "Pagina" .. i, Size = UDim2.new(1, -16, 1, -160), Position = px(10, 153),
         BackgroundTransparency = 1, BorderSizePixel = 0, ScrollBarThickness = 4,
