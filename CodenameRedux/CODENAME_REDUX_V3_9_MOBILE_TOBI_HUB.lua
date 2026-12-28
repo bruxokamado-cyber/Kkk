@@ -3676,7 +3676,7 @@ do
                 for _,entry in ipairs(payload.messages) do
                     if #history>=20 then break end
                     if type(entry)=="table" and (entry.role=="user" or entry.role=="assistant")
-                        and type(entry.content)=="string" and #entry.content<=20000 then
+                        and type(entry.content)=="string" and #entry.content<=6000 then
                         table.insert(history,{role=entry.role,content=entry.content})
                         addAIMessage(entry.role,entry.content)
                     end
@@ -3742,12 +3742,14 @@ do
                 local requestOk, response = pcall(req, {
                     Url = API_BASE .. "/api/chat", Method = "POST",
                     Headers = headers,
-                    Body = body,
+                    Body = body, Timeout = 30,
                 })
                 if not requestOk then error("Falha HTTP: " .. tostring(response)) end
                 if type(response) ~= "table" then error("Resposta inválida do servidor.") end
                 local code = tonumber(response.StatusCode or response.Status or response.ResponseCode or response.status_code or response.response_code or 0) or 0
                 local raw = response.Body or response.body or response.ResponseBody or response.responseBody or ""
+                if type(raw) ~= "string" then error("O servidor retornou um corpo inválido.") end
+                if #raw > 262144 then error("Resposta do servidor excedeu o limite de 256 KB.") end
                 local decoded, payload = pcall(function() return HttpService:JSONDecode(raw) end)
                 if code < 200 or code >= 300 then
                     local detail = decoded and type(payload)=="table" and (payload.detail or payload.error or payload.message) or ("HTTP "..tostring(code))
@@ -3756,13 +3758,14 @@ do
                 if not decoded then error("O servidor retornou JSON inválido.") end
                 local reply = extractReply(payload)
                 if type(reply) ~= "string" or reply == "" then error("A API não retornou uma mensagem.") end
+                if #reply > 6000 then reply = reply:sub(1,6000) .. "\n[Resposta limitada a 6.000 caracteres]" end
                 if not aiAlive or seq ~= requestSeq then return end
                 table.insert(history, {role="assistant", content=reply})
                 while #history > 20 do table.remove(history,1) end
                 saveHistory()
                 addAIMessage("assistant", reply)
                 state.tobiStatus = "Conectado · histórico desta sessão"
-            end, debug.traceback)
+            end, function(e) return tostring(e) end)
             if aiAlive and seq == requestSeq then
                 if not ok then
                     addAIMessage("assistant", "Não consegui obter resposta: " .. tostring(err):sub(1,650))
@@ -3790,7 +3793,7 @@ do
         statusLabel.Text = state.tobiStatus
         task.spawn(function()
             local ok, response = pcall(req, {
-                Url = API_BASE .. "/health", Method = "GET",
+                Url = API_BASE .. "/health", Method = "GET", Timeout = 15,
                 Headers = {["Accept"]="application/json"},
             })
             local code = ok and type(response)=="table" and tonumber(response.StatusCode or response.Status or response.ResponseCode or response.status_code or response.response_code or 0) or 0
