@@ -2853,7 +2853,7 @@ function state.buildMusic()
     local audio=game:GetService("SoundService")
     local json=game:GetService("HttpService")
     local file="ReduxMusic_v1_"..tostring(me.UserId)..".json"
-    local M={queue={},favs={},links={},results={},hist={},heard={},list={},section=1,serial=0,query=0,
+    local M={queue={},favs={},links={},playlists={},selectedPlaylist=1,results={},hist={},heard={},list={},section=1,serial=0,query=0,
         volume=45,repeatMode=1,shuffle=false,mini=true,phase="idle",hint="",dirty=false,
         canSave=executorFunction("readfile")~=nil and executorFunction("writefile")~=nil}
     local ui={}
@@ -2907,8 +2907,8 @@ function state.buildMusic()
         M.dirty=false
         if not M.canSave then return end
         local ok=pcall(function()
-            local serialized=json:JSONEncode({version=1,queue=M.queue,favs=M.favs,links=M.links,
-                volume=M.volume,shuffle=M.shuffle,mini=M.mini,repeatMode=M.repeatMode})
+            local serialized=json:JSONEncode({version=2,queue=M.queue,favs=M.favs,links=M.links,playlists=M.playlists,
+                selectedPlaylist=M.selectedPlaylist,volume=M.volume,shuffle=M.shuffle,mini=M.mini,repeatMode=M.repeatMode})
             local saved,saveErr=writeExecutorFile(file,serialized)
             if not saved then error(saveErr or "Falha ao salvar") end
         end)
@@ -2920,7 +2920,7 @@ function state.buildMusic()
         if not ok or type(s)~="string" or s=="" then return end
         if #s>524288 then M.canSave=false return end
         local decoded,d=pcall(function()return json:JSONDecode(s)end)
-        if not decoded or type(d)~="table" or d.version~=1 then M.canSave=false return end
+        if not decoded or type(d)~="table" or (d.version~=1 and d.version~=2) then M.canSave=false return end
         for _,key in ipairs({"queue","favs","links"}) do
             if type(d[key])=="table" then
                 for _,src in ipairs(d[key]) do
@@ -2941,6 +2941,27 @@ function state.buildMusic()
                 end
             end
         end
+        if type(d.playlists)=="table" then
+            for _,src in ipairs(d.playlists) do
+                if #M.playlists>=20 then break end
+                if type(src)=="table" and type(src.name)=="string" and #src.name<=48 then
+                    local playlist={name=cleanText(src.name),tracks={}}
+                    if playlist.name~="" then
+                        if type(src.tracks)=="table" then
+                            for _,item in ipairs(src.tracks) do
+                                if #playlist.tracks>=80 then break end
+                                if type(item)=="table" then
+                                    local t=track(item.id,item.title,item.artist)
+                                    if t and not index(playlist.tracks,t.id) then table.insert(playlist.tracks,t) end
+                                end
+                            end
+                        end
+                        table.insert(M.playlists,playlist)
+                    end
+                end
+            end
+        end
+        if type(d.selectedPlaylist)=="number" then M.selectedPlaylist=math.clamp(math.floor(d.selectedPlaylist),1,math.max(1,#M.playlists)) end
         if type(d.volume)=="number" then M.volume=math.clamp(math.round(d.volume),0,100) end
         if d.repeatMode==2 or d.repeatMode==3 then M.repeatMode=d.repeatMode end
         M.mini=d.mini~=false
@@ -3119,11 +3140,11 @@ function state.buildMusic()
     key(top,"MusicGo","Buscar",px(72,42),UDim2.new(1,-72,0,0),function() M.submit() end,accent,C.ink)
     connect(ui.input.FocusLost,function(enter) if enter then M.submit() end end)
     ui.sections={}
-    for i,title in ipairs({"Ouvir","Busca","Fila","Curtidas","Links"}) do
-        local start=({0,0.20,0.40,0.56,0.81})[i]
-        local width=({0.20,0.20,0.16,0.25,0.19})[i]
-        ui.sections[i]=key(top,"Musica"..i,title,UDim2.new(width,-3,0,36),UDim2.new(start,1,0,48),
+    for i,title in ipairs({"Ouvir","Busca","Fila","Curtidas","Links","Playlists"}) do
+        local start=(i-1)/6
+        ui.sections[i]=key(top,"Musica"..i,title,UDim2.new(1/6,-3,0,36),UDim2.new(start,1,0,48),
             function() M.hint="" M.show(i) end)
+        ui.sections[i].TextSize=10
     end
     local card=box("PlayerMusical",220)
     create("UIStroke",card,{Thickness=1,Color=soft})
@@ -3212,6 +3233,52 @@ function state.buildMusic()
     ui.more=box("MusicMore",42)
     ui.more.LayoutOrder=100000
     key(ui.more,"MusicPage","Mais resultados",scale(1,1),px(0,0),function() M.searchPage() end)
+    local playlistTools=box("MusicPlaylistTools",154)
+    ui.playlistName=round(create("TextBox",playlistTools,{
+        Name="PlaylistName",Size=UDim2.new(1,-16,0,36),Position=px(8,7),
+        BackgroundColor3=rgb(34,25,49),BorderSizePixel=0,Text="",ClearTextOnFocus=false,
+        PlaceholderText="Nome da playlist (ou uma existente)",PlaceholderColor3=C.muted,TextColor3=C.text,
+        TextSize=12,Font=normal,
+    }),8)
+    create("UIPadding",ui.playlistName,{PaddingLeft=UDim.new(0,8),PaddingRight=UDim.new(0,8)})
+    ui.playlistCreate=key(playlistTools,"PlaylistCreate","Criar / selecionar",UDim2.new(0.5,-11,0,34),px(8,48),function()
+        local name=cleanText(ui.playlistName.Text)
+        if name=="" then M.hint="Digite o nome da playlist."
+        else
+            local found
+            for i,p in ipairs(M.playlists) do if p.name:lower()==name:lower() then found=i break end end
+            if found then M.selectedPlaylist=found; M.hint="Playlist selecionada."
+            elseif #M.playlists>=20 then M.hint="Limite de 20 playlists."
+            else table.insert(M.playlists,{name=name,tracks={}}); M.selectedPlaylist=#M.playlists; M.hint="Playlist criada e selecionada." end
+        end
+        mark(); M.render()
+    end,accent,C.ink)
+    ui.playlistAdd=key(playlistTools,"PlaylistAddCurrent","Adicionar faixa atual",UDim2.new(0.5,-11,0,34),UDim2.new(0.5,3,0,48),function()
+        local p=M.playlists[M.selectedPlaylist]
+        if not p then M.hint="Crie ou selecione uma playlist primeiro."
+        elseif not M.current then M.hint="Toque ou selecione uma faixa antes."
+        elseif index(p.tracks,M.current.id) then M.hint="Essa faixa já está na playlist."
+        elseif #p.tracks>=80 then M.hint="Playlist cheia (80 faixas)."
+        else table.insert(p.tracks,M.current); M.hint="Faixa adicionada à playlist." end
+        mark(); M.render()
+    end,soft,C.text)
+    ui.playlistPlay=key(playlistTools,"PlaylistPlay","Enviar playlist à fila",UDim2.new(0.5,-11,0,34),px(8,91),function()
+        local p=M.playlists[M.selectedPlaylist]
+        if not p or #p.tracks==0 then M.hint="Playlist vazia."
+        else
+            for _,t in ipairs(p.tracks) do if not index(M.queue,t.id) and #M.queue<80 then table.insert(M.queue,t) end end
+            mark(); M.hint="Playlist adicionada à fila."; M.show(3)
+        end
+        M.render()
+    end,soft,C.text)
+    ui.playlistDelete=key(playlistTools,"PlaylistDelete","Excluir playlist",UDim2.new(0.5,-11,0,34),UDim2.new(0.5,3,0,91),function()
+        if M.playlists[M.selectedPlaylist] then
+            table.remove(M.playlists,M.selectedPlaylist)
+            M.selectedPlaylist=math.max(1,math.min(M.selectedPlaylist,#M.playlists))
+            M.hint="Playlist excluída."
+        else M.hint="Nenhuma playlist selecionada." end
+        mark(); M.render()
+    end,soft,C.text)
     -- Miniplayer desacoplado da aba. Arraste o título ou toque para abrir.
     local little=frame(safe,px(216,44),px(142,42),dark,12)
     little.Name,little.Visible,little.ZIndex="MiniMusica",false,4
@@ -3317,15 +3384,26 @@ function state.buildMusic()
         r.b=key(r.root,"MusicQueue"..i,"",px(42,41),UDim2.new(1,-49,0,8),function()
             if r.item then
                 M.hint=""
-                toggleList(M.section==5 and M.links or M.queue,r.item)
+                if M.section==6 then
+                    local p=M.playlists[M.selectedPlaylist]
+                    if p then
+                        local at=index(p.tracks,r.item.id)
+                        if at then table.remove(p.tracks,at); M.hint="Faixa removida da playlist." end
+                        mark(); M.render()
+                    end
+                else
+                    toggleList(M.section==5 and M.links or M.queue,r.item)
+                end
             end
         end)
         return r
     end
     function M.render()
         local n=M.section
-        local source=n==2 and M.results or n==3 and M.queue or n==4 and M.favs or n==5 and M.links or {}
+        local playlist=M.playlists[M.selectedPlaylist]
+        local source=n==2 and M.results or n==3 and M.queue or n==4 and M.favs or n==5 and M.links or n==6 and (playlist and playlist.tracks or {}) or {}
         card.Visible=n==1
+        playlistTools.Visible=n==6
         ui.all.Visible=(n==2 or n==4) and #source>0
         ui.more.Visible=n==2 and M.pages~=nil and not M.busy and #M.results<60
         for i,b in ipairs(ui.sections) do
@@ -3335,7 +3413,10 @@ function state.buildMusic()
         if n==2 then ui.line.Text=M.searchInfo or "Digite o nome de uma música ou um ID. Toque em + para adicionar sem tocar agora."
         elseif n==3 then ui.line.Text=M.hint~="" and M.hint or (#source==0 and "Fila vazia. Use + na Busca." or #source.." de 80 na fila. Toque para ouvir ou use − para retirar.")
         elseif n==4 then ui.line.Text=M.hint~="" and M.hint or #source==0 and "Toque no coração de uma música para salvá-la." or (#source.." curtidas • "..(M.canSave and "Salvas neste dispositivo" or "Só nesta sessão"))
-        elseif n==5 then ui.line.Text=M.hint~="" and M.hint or "Salve links do YouTube como referência. Vincule ao áudio do Roblox em reprodução para usar como atalho." end
+        elseif n==5 then ui.line.Text=M.hint~="" and M.hint or "Salve links do YouTube como referência. Vincule ao áudio do Roblox em reprodução para usar como atalho."
+        elseif n==6 then
+            ui.line.Text=M.hint~="" and M.hint or (playlist and (playlist.name.." · "..#playlist.tracks.." faixas") or "Digite um nome para criar ou selecionar uma playlist.")
+        end
         for i=1,math.max(#source,#M.list) do
             local t=source[i]
             local r=M.list[i] or makeRow(i)
@@ -3507,6 +3588,8 @@ do
     local API_BASE = "https://tobi-ai-k38o.onrender.com"
     local MODEL = "z-ai/glm-5.3:free"
     local history = {}
+    local HISTORY_FILE = "TOBI_AI_history_"..tostring(me.UserId)..".json"
+    local memoryAvailable = executorFunction("readfile")~=nil and executorFunction("writefile")~=nil
     local busy, aiAlive, requestSeq = false, true, 0
     local circleArmed, circleDrawing = false, nil
     local circleVisual
@@ -3515,6 +3598,13 @@ do
         return getExecutorRequest()
     end
 
+    local function saveHistory()
+        if not memoryAvailable then return false end
+        local ok,data=pcall(function() return HttpService:JSONEncode({version=1,messages=history}) end)
+        if not ok or type(data)~="string" or #data>131072 then return false end
+        local saved=writeExecutorFile(HISTORY_FILE,data)
+        return saved==true
+    end
     local function extractReply(payload)
         if type(payload) ~= "table" then return nil end
         for _, key in ipairs({"content", "reply", "response", "message"}) do
@@ -3577,6 +3667,25 @@ do
         return item
     end
 
+    local memoryLoaded=false
+    if memoryAvailable then
+        local ok,data=readExecutorFile(HISTORY_FILE)
+        if ok and type(data)=="string" and #data<=131072 and data~="" then
+            local decoded,payload=pcall(function() return HttpService:JSONDecode(data) end)
+            if decoded and type(payload)=="table" and type(payload.messages)=="table" then
+                for _,entry in ipairs(payload.messages) do
+                    if #history>=20 then break end
+                    if type(entry)=="table" and (entry.role=="user" or entry.role=="assistant")
+                        and type(entry.content)=="string" and #entry.content<=20000 then
+                        table.insert(history,{role=entry.role,content=entry.content})
+                        addAIMessage(entry.role,entry.content)
+                    end
+                end
+                memoryLoaded=#history>0
+            end
+        end
+    end
+
     local tokenRow = row(page, 38, true)
     local bearerToken = create("TextBox", tokenRow, {
         Size=UDim2.new(1,-18,1,-8), Position=px(9,4),
@@ -3621,6 +3730,7 @@ do
         statusLabel.Text = state.tobiStatus
         table.insert(history, {role="user", content=message})
         while #history > 20 do table.remove(history,1) end
+        saveHistory()
         addAIMessage("user", message)
         sendButton.Text = "Aguarde..."
         task.spawn(function()
@@ -3649,6 +3759,7 @@ do
                 if not aiAlive or seq ~= requestSeq then return end
                 table.insert(history, {role="assistant", content=reply})
                 while #history > 20 do table.remove(history,1) end
+                saveHistory()
                 addAIMessage("assistant", reply)
                 state.tobiStatus = "Conectado · histórico desta sessão"
             end, debug.traceback)
@@ -3707,8 +3818,8 @@ do
         local reader = executorFunction("readfile")
         if type(reader) ~= "function" then addAIMessage("assistant","Este Delta não disponibilizou readfile nesta sessão."); return end
         local ext = (path:match("%.([%w]+)$") or ""):lower()
-        if ext~="txt" and ext~="lua" and ext~="json" and ext~="md" then
-            addAIMessage("assistant","Formato não suportado. Use TXT, LUA, JSON ou MD."); return
+        if ext~="txt" and ext~="lua" and ext~="json" and ext~="md" and ext~="csv" then
+            addAIMessage("assistant","Formato não suportado. Use TXT, LUA, JSON, MD ou CSV."); return
         end
         local ok, data = pcall(reader,path)
         if not ok or type(data)~="string" then addAIMessage("assistant","Não consegui ler o arquivo. Confira o caminho e as permissões."); return end
@@ -3727,8 +3838,33 @@ do
             note(last and "Clipboard indisponível neste executor" or "Ainda não há resposta")
         end
     end)
+    action(page, "Copiar última resposta como loadstring", C.gold, function()
+        local last
+        for i=#history,1,-1 do if history[i].role=="assistant" then last=history[i].content break end end
+        local copier=executorFunction("setclipboard") or executorFunction("toclipboard")
+        if not last then note("Ainda não há código para converter"); return end
+        if type(copier)~="function" then note("Clipboard indisponível neste executor"); return end
+        local wrapper
+        for level=0,8 do
+            local eq=string.rep("=",level)
+            local close="]"..eq.."]"
+            if not last:find(close,1,true) then wrapper="loadstring(["..eq.."["..last..close..")()"; break end
+        end
+        if not wrapper then note("Não foi possível delimitar o código com segurança"); return end
+        local ok=pcall(copier,wrapper)
+        note(ok and "Loadstring copiado — revise antes de executar" or "Clipboard indisponível")
+    end)
+    action(page, "Apagar memória local do TOBI", C.card, function()
+        table.clear(history)
+        for _,child in ipairs(chatLog:GetChildren()) do if child.Name=="UserMessage" or child.Name=="AssistantMessage" then child:Destroy() end end
+        if memoryAvailable then
+            local ok=writeExecutorFile(HISTORY_FILE,HttpService:JSONEncode({version=1,messages={}}))
+            note(ok and "Memória local apagada" or "Não consegui limpar o arquivo")
+        else note("Histórico limpo nesta sessão; executor sem persistência de arquivos") end
+        state.tobiStatus="Histórico local limpo"; statusLabel.Text=state.tobiStatus
+    end)
 
-    hint(page, "Edward AI no APK usa o backend /api/chat do projeto. No Roblox, o cliente usa HTTP do executor. Anexos aceitos: TXT, LUA, JSON e MD. Imagens e OCR exigem um fluxo de upload/API que o cliente Roblox atual não fornece.", 76)
+    hint(page, "Edward AI no APK usa o backend /api/chat. O TOBI mantém até 20 mensagens localmente quando readfile/writefile existem. Anexos de texto aceitos: TXT, LUA, JSON, MD e CSV. Imagem/OCR dependem de endpoint multimodal ainda não identificado; o círculo analisa objetos 3D, não pixels.", 76)
 
     local circleRow = row(page, 44, true)
     local circleButton
@@ -3827,8 +3963,8 @@ do
         sendButton:Activate()
     end)
 
-    addAIMessage("assistant","Olá! Sou o TOBI AI. A integração usa o backend do projeto Edward/TOBI. Faça uma pergunta para começar.")
-    state.tobiStatus = "Pronto · aguardando mensagem"
+    if not memoryLoaded then addAIMessage("assistant","Olá! Sou o TOBI AI. A integração usa o backend do projeto Edward/TOBI. Faça uma pergunta para começar.") end
+    state.tobiStatus = memoryAvailable and (memoryLoaded and "Memória local restaurada" or "Memória local pronta") or "Histórico só nesta sessão"
     statusLabel.Text = state.tobiStatus
     state.closeTobiAI = function()
         aiAlive=false
