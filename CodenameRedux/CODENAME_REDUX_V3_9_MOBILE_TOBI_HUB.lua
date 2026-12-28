@@ -1181,7 +1181,7 @@ local function scanPlayers()
         local root = p ~= me and liveRoot(ch)
         if root then
             local kind = resolveRole(p, ch)
-            if kind ~= "X" or selected==3 or opt.health or opt.players or opt.targetId~="" then
+            if kind ~= "X" or selected==3 or opt.health or opt.players then
                 local delta = root.Position - mine.Position
                 local h=ch:FindFirstChildOfClass("Humanoid")
                 local hp,maxHP=h.Health,h.MaxHealth
