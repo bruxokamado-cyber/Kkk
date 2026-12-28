@@ -50,3 +50,26 @@ A V3.8 original e a branch `main` não foram alteradas por esta atualização.
 
 - Script principal: `CodenameRedux/CODENAME_REDUX_V3_9_MOBILE_TOBI_HUB.lua`
 - Manual: `CodenameRedux/README_V3_9_MOBILE_TOBI_HUB.md`
+
+
+## Escopo atualizado e endurecimento de segurança
+
+Conforme a última orientação do usuário:
+- Círculo inteligente: adiado; não é prioridade desta rodada.
+- Refinamentos da interface mobile: adiados; não são prioridade desta rodada.
+- Sessões/conversas independentes do TOBI AI: adiadas.
+- Chat global exclusivo entre usuários do script, inclusive entre servidores: adiado. Não foi criado um chat falso/local nem uma integração que dependa do chat público do Roblox.
+- Prioridade atual: desempenho, segurança e validações possíveis sem Roblox Studio/Delta Android.
+
+Endurecimento aplicado ao cliente TOBI AI:
+- Timeout de 30 segundos na chamada de chat e 15 segundos no teste de saúde, quando aceitos pelo executor.
+- Limite de 256 KB no corpo HTTP recebido antes de tentar decodificar JSON.
+- Limite de 6.000 caracteres para mensagens restauradas e respostas exibidas/salvas, além do limite já aplicado às mensagens enviadas.
+- Erros da chamada não exibem traceback completo ao usuário.
+- O wrapper loadstring continua sendo apenas copiado para a área de transferência; não há execução automática de código recebido.
+
+## Revalidação após esta rodada
+- Alteração publicada na branch de trabalho: commit `663345ea451cd327b1bba7af1a0e36a35357f70b`.
+- Comparação atual: branch de trabalho 20 commits à frente e 0 atrás de `main`; `main` não foi alterada.
+- A revisão estática confirma os limites e timeouts adicionados no cliente. Isso não equivale a teste de runtime.
+- Permanecem pendentes: compilação Luau, execução real no Delta Android, teste de resposta do backend e teste de carga/latência em jogo. Não declarar aprovação até executar esses testes.
