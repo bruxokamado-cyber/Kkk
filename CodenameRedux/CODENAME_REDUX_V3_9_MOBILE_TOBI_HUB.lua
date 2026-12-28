@@ -3461,6 +3461,17 @@ do
         return item
     end
 
+    local tokenRow = row(page, 38, true)
+    local bearerToken = create("TextBox", tokenRow, {
+        Size=UDim2.new(1,-18,1,-8), Position=px(9,4),
+        BackgroundColor3=rgb(25,18,24), BorderSizePixel=0,
+        ClearTextOnFocus=false, Text="", PlaceholderText="Bearer token Edward/Supabase (opcional; não salvo)",
+        PlaceholderColor3=C.muted, TextColor3=C.text, TextSize=11, Font=normal,
+    })
+    bearerToken.TextEditable = true
+    round(bearerToken,8)
+    create("UIPadding",bearerToken,{PaddingLeft=UDim.new(0,8),PaddingRight=UDim.new(0,8)})
+
     local promptRow = row(page, 48, true)
     local prompt = create("TextBox", promptRow, {
         Name = "TOBI_AI_Prompt", Size = UDim2.new(1,-18,1,-8), Position = px(9,4),
@@ -3499,9 +3510,12 @@ do
         task.spawn(function()
             local ok, err = xpcall(function()
                 local body = HttpService:JSONEncode({model=MODEL, messages=history})
+                local headers = {["Content-Type"]="application/json", ["Accept"]="application/json"}
+                local token = trim(bearerToken.Text)
+                if token ~= "" then headers.Authorization = "Bearer " .. token end
                 local requestOk, response = pcall(req, {
                     Url = API_BASE .. "/api/chat", Method = "POST",
-                    Headers = {["Content-Type"]="application/json", ["Accept"]="application/json"},
+                    Headers = headers,
                     Body = body,
                 })
                 if not requestOk then error("Falha HTTP: " .. tostring(response)) end
