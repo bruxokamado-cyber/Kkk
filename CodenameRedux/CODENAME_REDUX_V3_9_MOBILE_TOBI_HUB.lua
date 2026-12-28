@@ -1,5 +1,5 @@
 --[[
-    CODENAME REDUX  •  V3.8 MOBILE
+    CODENAME REDUX  •  V3.9 MOBILE — TOBI HUB
     Forsaken Plus Made by Naiko Scripts • https://naikoscripts.pages.dev/ForsakenPlus
     Integração parcial em código aberto. Preserve os créditos e o código aberto nas cópias.
     Painel Luau de cliente. Base de Pedro Bernardo com Claude e ChatGPT.
@@ -845,7 +845,7 @@ do
         hud.Visible=mini.Visible and str~=""
         if str~=last then
             last=str
-            subtitle.Text=str~="" and str or "V3.8   /   MOBILE"
+            subtitle.Text=str~="" and str or "V3.9   /   MOBILE"
             value.Text=str
         end
     end
@@ -855,7 +855,7 @@ do
     connect(mini:GetPropertyChangedSignal("Visible"),function() hud.Visible=mini.Visible and (opt.showLv or opt.showGen) end)
     table.insert(paint,function()
         if not opt.showLv and not opt.showGen then
-            subtitle.Text="V3.8   /   MOBILE"
+            subtitle.Text="V3.9   /   MOBILE"
             hud.Visible=false
             last=nil
         end
@@ -3760,7 +3760,7 @@ local function updateAbilityPanel()
     if opt.pause then detail="Automações e mira em pausa" end
     if selected==6 then return end
     if selected==5 then
-        title,detail="Plus · Naiko Scripts","Recursos locais • V3.8"
+        title,detail="Plus · Naiko Scripts","Recursos locais • V3.9"
     elseif selected==2 then
         title,detail=aim.message,title
     elseif selected==7 then
