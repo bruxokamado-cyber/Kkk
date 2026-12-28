@@ -21,7 +21,8 @@
 - Anexos locais de texto TXT/LUA/JSON/MD via `readfile`, limitados a 20.000 caracteres.
 - Botão de copiar resposta, quando `setclipboard` existe no executor.
 - Círculo inteligente: desenha uma região e consulta posições projetadas dos NPCs e peças/objetos elegíveis no mundo 3D; envia a lista textual ao backend. Não captura pixels da tela, não executa OCR e não envia imagem.
-- Bloqueio do antigo assistente de mira que selecionava jogadores via `Players:GetPlayers()`. A assistência a jogadores públicos não é mantida; mira exclusiva de NPC em jogo próprio/autorizado ainda precisa de implementação e teste separados.
+- Mira/câmera ajustada para selecionar somente NPCs marcados explicitamente com a tag `TOBI_AIM_TARGET` via `CollectionService`; personagens de jogadores são rejeitados mesmo se receberem a tag. O controle de toque MIRAR continua opcional e a mira pausa ao perder foco, abrir um campo de texto ou renascer.
+- Painel opcional de chat oficial Roblox na aba Plus, usando `TextChatService` e `RBXGeneral`/`RBXTeam`, com envio manual, limite local de 180 caracteres e intervalo mínimo entre envios. A filtragem e entrega continuam sob controle do Roblox.
 - Encerramento invalida respostas pendentes e remove a visualização circular.
 
 ## Instalação
@@ -39,11 +40,12 @@
 - O círculo analisa somente objetos 3D replicados e projetáveis no cliente, com limite de varredura de 2.500 instâncias e 24 resultados. Não vê pixels, GUI arbitrária, imagens externas nem objetos não replicados.
 - Não há upload binário de imagem, OCR, memória persistente entre sessões, histórico sincronizado ou streaming de tokens.
 - A pesquisa do catálogo de áudio e permissões continuam dependendo do Roblox e das APIs já existentes no V3.8.
-- A antiga mira assistida a jogadores foi desativada por segurança; não declarar mira NPC como pronta.
+- A mira não seleciona jogadores. Para usar mira NPC, o desenvolvedor da experiência precisa marcar cada Model permitido com `CollectionService:AddTag(npc, "TOBI_AIM_TARGET")`; o comportamento precisa ser validado no jogo próprio.
+- O chat oficial só aparece funcional quando a experiência expõe `TextChatService` e um canal padrão `RBXGeneral` ou `RBXTeam`. Não contorna filtros, permissões, bloqueios ou configurações de privacidade do Roblox.
 
 ## Relatório de testes
 - Verificado por leitura estática: base V3.8 buscada no repositório; nova aba e página criadas; integração chama o endpoint e trata erros; histórico limitado; encerramento invalida callbacks; V3.8 original permanece intacta.
 - Verificação externa do endpoint `/health`: a instância Render iniciou cold start durante a consulta; não foi possível confirmar resposta de saúde nesta execução.
 - Não foi possível executar Roblox Studio, um executor Roblox ou uma sessão real de jogo nesta execução.
 - Não havia compilador Luau/luau-analyze disponível no ambiente para validar a sintaxe por compilação.
-- Portanto, inicialização, toques, arrastar, minimizar, renascer, música, chat, chamada real de IA e análise circular permanecem **não testados em runtime**. Não são declarados aprovados.
+- Portanto, inicialização, toques, arrastar, minimizar, renascer, mira em NPC marcado, música, catálogo de áudio, chat oficial, chamada real de IA e análise circular permanecem **não testados em runtime**. Não são declarados aprovados.
