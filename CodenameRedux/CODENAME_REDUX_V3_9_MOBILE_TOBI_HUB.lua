@@ -1356,7 +1356,7 @@ local function switchBeacon()
     power.beaconText.TextXAlignment = Enum.TextXAlignment.Center
 end
 
--- Mira do cliente. Pode acompanhar o rival no centro ou um aliado ferido.
+-- Mira do cliente. Só acompanha NPCs explicitamente marcados na experiência autorizada.
 -- Só altera a orientação da câmera. Não atira nem muda a posição de ninguém.
 -- A solicitação contínua pertence ao botão. Perder um alvo, ficar sem foco
 -- ou renascer só descarta a referência ao personagem da rodada anterior.
@@ -1453,32 +1453,60 @@ local function eligible(rec,kind,cf,mine,pivot)
     return part,score,shift,distance
 end
 
--- Mantém o alvo ao redor do limite de troca. Só reavalia adversários mais
--- próximos em intervalos curtos, sem fazer uma varredura a cada quadro.
-function aim.acquire(kind,cf,mine,pivot,dt)
+-- Mira apenas NPCs explicitamente autorizados pelo criador da experiência.
+-- Marque o Model do NPC com CollectionService:AddTag(model,"TOBI_AIM_TARGET").
+-- Personagens de jogadores são sempre rejeitados, mesmo se receberem a tag.
+function aim.acquireNPC(kind,cf,mine,pivot,dt)
+    if kind==2 then
+        aim.drop()
+        return nil
+    end
+    local function candidate(model)
+        if not model or not model:IsA("Model") or not model:IsDescendantOf(World) then return nil end
+        if not Tags:HasTag(model,"TOBI_AIM_TARGET") then return nil end
+        if Players:GetPlayerFromCharacter(model) then return nil end
+        local humanoid=model:FindFirstChildOfClass("Humanoid")
+        local root=model:FindFirstChild("HumanoidRootPart") or model.PrimaryPart or model:FindFirstChild("Head")
+        if not humanoid or humanoid.Health<=0 or not root or not root:IsA("BasePart") then return nil end
+        local distance=(root.Position-mine.Position).Magnitude
+        if distance>opt.aimRange then return nil end
+        local part,shift=aim.point(model,root)
+        if not part then return nil end
+        local point=part.Position+(shift or Vector3.zero)
+        local origin=pivot or cf.Position
+        local delta=point-origin
+        if delta.Magnitude<=0.025 or delta.Magnitude==math.huge then return nil end
+        local alignment=cf.LookVector:Dot(delta.Unit)
+        if not opt.allAngles and alignment<math.cos(math.rad(opt.fov)) then return nil end
+        if not aim.clearPath(origin,point,model) then return nil end
+        if origin~=cf.Position and not aim.clearPath(cf.Position,point,model) then return nil end
+        local score=opt.nearAim and (-distance+alignment*0.2) or alignment
+        return {p=model,ch=model,dist=distance},part,shift,score
+    end
+
     local current=aim.target
-    local part,score,shift,dist
+    local best,bestPart,bestShift,bestScore
     if current then
-        part,score,shift,dist=eligible(current,kind,cf,mine,pivot)
-        if not part then aim.drop() current=nil end
+        best,bestPart,bestShift,bestScore=candidate(current.ch)
+        if not best then aim.drop(); current=nil end
     end
     aim.next=aim.next-dt
-    local preferNear=opt.nearAim and opt.targetId=="" and kind==1
-    if aim.next<=0 and (not current or preferNear) then
-        local best=current
-        local threshold=current and dist*0.70 or math.huge
-        for _,rec in ipairs(radar.users) do
-            if (not current or rec.p~=current.p) and rec.dist<=threshold+2 then
-                local point,rank,offset,range=eligible(rec,kind,cf,mine,pivot)
-                if point and range<threshold and (not score or rank>score) then
-                    best,part,score,shift=rec,point,rank,offset
+    if aim.next<=0 then
+        for _,model in ipairs(Tags:GetTagged("TOBI_AIM_TARGET")) do
+            if not current or model~=current.ch then
+                local rec,part,shift,score=candidate(model)
+                if rec and (not bestScore or score>bestScore) then
+                    best,bestPart,bestShift,bestScore=rec,part,shift,score
                 end
             end
         end
-        if best~=current then aim.drop() aim.target=best end
-        aim.next=(opt.light or opt.smooth) and 0.11 or 0.065
+        if best~=current then
+            aim.drop()
+            aim.target=best
+        end
+        aim.next=(opt.light or opt.smooth) and 0.16 or 0.10
     end
-    return part,shift
+    return bestPart,bestShift
 end
 
 -- Um ponto de mira por quadro. A previsão perde força em curta distância
@@ -1558,13 +1586,6 @@ function aim.steer(cam,cf,pivot,mine,goal,dt)
 end
 local function aimTick(dt)
     if not app.alive then return end
-    -- V3.8 seleciona jogadores via Players:GetPlayers(); isso não é adequado
-    -- para assistência de mira em experiências públicas. Até existir um
-    -- seletor exclusivo de NPCs em experiência própria/autorizada, a mira fica bloqueada.
-    if opt.aim or aim.remaining > 0 or aim.target then
-        opt.aim = false
-        stopAim("Mira assistida bloqueada: alvo permitido somente NPC em experiência autorizada.")
-    end
     state.frameTime(dt)
     if aim.remaining>0 then aim.remaining=math.max(0,aim.remaining-dt) end
     if opt.pause then
@@ -1585,26 +1606,26 @@ local function aimTick(dt)
         aim.message,aim.status="Mira em espera","Em espera"
         return
     end
-    if radar.mine=="X" or (opt.targetId=="" and radar.mine~="S" and radar.mine~="K") then
+    local kind=not running and aim.remaining>0 and aim.kind or 1
+    if kind==2 then
         aim.drop()
-        aim.message,aim.status="Defina sua equipe na aba ESP","Equipe • ESP"
+        aim.message,aim.status="Este modo procura NPCs marcados, não aliados jogadores","Somente NPC"
         return
     end
-    local kind=not running and aim.remaining>0 and aim.kind or 1
     local mine=liveRoot(me.Character)
     local cf=cam.CFrame
     local pivot=aim.pivot(cam,cf,mine)
     filterCharacter()
-    local part,shift=aim.acquire(kind,cf,mine,pivot,dt)
+    local part,shift=aim.acquireNPC(1,cf,mine,pivot,dt)
     if not part then
-        aim.message=kind==2 and "Sem aliado ferido visível" or (opt.targetId~="" and "Aguardando o ID escolhido" or "Buscando rival visível")
-        aim.status=opt.targetId~="" and "Aguardando ID" or "Buscando"
+        aim.message="Buscando NPC marcado e visível"
+        aim.status="Buscando NPC"
         return
     end
     local goal=aim.predict(part,shift,cf,pivot,mine,dt)
     aim.steer(cam,cf,pivot,mine,goal,dt)
     local who=aim.target.p
-    aim.status=who.DisplayName or who.Name
+    aim.status=who.Name
     aim.message=aim.status.." · "..distanceText(math.round((mine.Position-part.Position).Magnitude))
 end
 local aimButton=button(safe,"MIRAR",px(96,48),UDim2.new(0.23,-48,0.47,-24),C.mint,C.ink)
@@ -1682,7 +1703,7 @@ toggle(aimPage,"Buscar atrás • 360°","allAngles",function() aim.drop() end)
 toggle(aimPage,"Priorizar o mais próximo","nearAim",function() aim.drop() end)
 slider(aimPage,"Velocidade do giro","turnRate",180,1440,60,"°/s")
 toggle(aimPage,"Estabilizar Shift Lock móvel","stableTouch")
-hint(aimPage,"A câmera acompanha o rival visível e volta a procurar se ele se esconder. Para escolher alguém, informe o UserId abaixo.",76)
+hint(aimPage,"A mira só acompanha NPCs autorizados: marque o Model com CollectionService:AddTag(npc, \"TOBI_AIM_TARGET\"). Jogadores nunca são selecionados.",84)
 do
     local cycle=action(aimPage,"",C.mint,function()
         opt.body=opt.body%#aim.parts+1
@@ -1703,7 +1724,6 @@ do
         end)
     end
     idField("reticle","ID da imagem da mira","Vazio = ponto padrão")
-    idField("targetId","UserId do alvo específico","Vazio = rival automático")
     table.insert(paint,function()
         local uri=opt.reticle~="" and "rbxassetid://"..opt.reticle or ""
         if icon.Image~=uri then icon.Image=uri end
