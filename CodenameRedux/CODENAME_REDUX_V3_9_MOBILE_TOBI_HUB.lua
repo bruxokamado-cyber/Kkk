@@ -4102,7 +4102,7 @@ local function destroy(fromGui)
     app.alive=false
     if state.closeTobiAI then state.closeTobiAI() end
     if state.closeMusic then state.closeMusic() end
-    state.plusReset()
+    if type(state.plusReset)=="function" then pcall(state.plusReset) end
     if type(state.smooth)=="function" then pcall(state.smooth,false) end
     if bound then Run:UnbindFromRenderStep(renderName) bound=false end
     disconnect(app.connections)
