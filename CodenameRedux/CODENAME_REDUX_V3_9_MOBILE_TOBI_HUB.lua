@@ -652,12 +652,7 @@ do
         local ready,uri=pcall(asset,path)
         if ready and type(uri)=="string" and app.alive then apply(uri) end
     end
-    function if type(state.loadTheme)=="function" then
-    local ok,err=pcall(state.loadTheme)
-    if not ok then warn("[Redux] Tema visual não carregado: "..tostring(err)) end
-else
-    warn("[Redux] Carregador de tema indisponível; interface seguirá sem imagens.")
-end
+    function state.loadTheme()
         if not task or not task.spawn then return end
         task.spawn(loadArt,"tobi.png","218ed942",84137,function(uri)
             icon.Image,avatar.Image=uri,uri
@@ -4197,4 +4192,9 @@ updatePowers()
 updateHud()
 updateAbilityPanel()
 
-state.loadTheme()
+if type(state.loadTheme)=="function" then
+    local ok,err=pcall(state.loadTheme)
+    if not ok then warn("[Redux] Tema visual não carregado: "..tostring(err)) end
+else
+    warn("[Redux] Carregador de tema indisponível; interface seguirá sem imagens.")
+end
