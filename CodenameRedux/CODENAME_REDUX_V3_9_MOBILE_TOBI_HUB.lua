@@ -44,7 +44,7 @@ local defaults = {
     smooth=false, fps=false, players=false, killers=true, survivors=true, unknown=true, outlines=true, playerWalls=true,
     onePlayer=false, health=false, xpLeft="", xpReward="", names=true, playerRange=350, alerts=false, danger=35,
     dock=false, timers=true, pause=false, lowHP=50, melee=10, aidRange=60, coinInterval=25,
-    stableTouch=true,showLv=true,showGen=true,manualLv="",body=2,allAngles=true,reticle="",targetId="",
+    stableTouch=true,showLv=true,showGen=true,manualLv="",body=2,allAngles=true,reticle="",
     aim=false, hold=true, pressOnly=false, left=true, dot=false, aimRange=175, fov=45, strength=65, turnRate=900, nearAim=true, lead=50, duration=13,
     coins = false, nearest = false, through = true, coinRange = 400,
     limit = 16, light = false, coinName = "", goldDiscs = true,
@@ -1418,41 +1418,6 @@ function aim.clearPath(origin,point,ch)
     local hit=World:Raycast(origin,segment,rayParams)
     return not hit or hit.Instance:IsDescendantOf(ch)
 end
-local function eligible(rec,kind,cf,mine,pivot)
-    local p,ch=rec.p,rec.ch
-    if p==me or not p.Parent or p.Character~=ch then return nil end
-    local root=liveRoot(ch)
-    if not root then return nil end
-    local ally=kind==2
-    local team=radar.mine
-    local explicit=opt.targetId~="" and not ally
-    if explicit and tostring(p.UserId)~=opt.targetId then return nil end
-    if not explicit and team~="S" and team~="K" then return nil end
-    local other=resolveRole(p,ch)
-    if other=="X" then return nil end
-    if ally then
-        if other~=team or hpPercent(ch:FindFirstChildOfClass("Humanoid"))>=100 then return nil end
-    elseif not explicit and other~=(team=="S" and "K" or "S") then return nil end
-    local distance=(root.Position-mine.Position).Magnitude
-    if distance>opt.aimRange then return nil end
-    local part,shift=aim.point(ch,root)
-    local point=part.Position+(shift or Vector3.zero)
-    local origin=pivot or cf.Position
-    local delta=point-origin
-    if not (delta.Magnitude>0.025 and delta.Magnitude<math.huge) then return nil end
-    local alignment=cf.LookVector:Dot(delta.Unit)
-    if not opt.allAngles and alignment < math.cos(math.rad(opt.fov)) then return nil end
-    if not aim.clearPath(origin,point,ch) then return nil end
-    if origin~=cf.Position and not aim.clearPath(cf.Position,point,ch) then return nil end
-    local score=alignment
-    if ally then
-        score=score-rec.hp/55
-    elseif opt.nearAim then
-        score=-distance+alignment*0.2
-    end
-    return part,score,shift,distance
-end
-
 -- Mira apenas NPCs explicitamente autorizados pelo criador da experiência.
 -- Marque o Model do NPC com CollectionService:AddTag(model,"TOBI_AIM_TARGET").
 -- Personagens de jogadores são sempre rejeitados, mesmo se receberem a tag.
