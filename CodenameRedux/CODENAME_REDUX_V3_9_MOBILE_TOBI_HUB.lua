@@ -1,6 +1,6 @@
 --[[
-    CODENAME REDUX  •  V3.9.2 MOBILE — TOBI HUB
-    BUILD: 2026-12-28-callback-compat-fix
+    CODENAME REDUX  •  V3.9.3 MOBILE — TOBI HUB
+    BUILD: 2026-12-28-startup-trace
 
     Forsaken Plus Made by Naiko Scripts • https://naikoscripts.pages.dev/ForsakenPlus
     Integração parcial em código aberto. Preserve os créditos e o código aberto nas cópias.
@@ -12,6 +12,7 @@
     Só agem na sessão atual. A troca de personagem desarma as automações.
     Arraste a barra, minimize com −, toque no Tobi para voltar ou encerre em ×.
 ]]
+local function __TOBI_MAIN__()
 local Players = game:GetService("Players")
 local Run = game:GetService("RunService")
 local Input = game:GetService("UserInputService")
@@ -4213,4 +4214,19 @@ if type(state.loadTheme)=="function" then
     if not ok then warn("[Redux] Tema visual não carregado: "..tostring(err)) end
 else
     warn("[Redux] Carregador de tema indisponível; interface seguirá sem imagens.")
+end
+
+
+end
+
+-- Captura a falha de inicialização com a linha real do arquivo.
+local __tobi_ok, __tobi_error = xpcall(__TOBI_MAIN__, function(message)
+    local trace = debug and debug.traceback
+    if type(trace) == "function" then
+        return trace(tostring(message), 2)
+    end
+    return tostring(message)
+end)
+if not __tobi_ok then
+    warn("[TOBI HUB STARTUP ERROR]\n" .. tostring(__tobi_error))
 end
