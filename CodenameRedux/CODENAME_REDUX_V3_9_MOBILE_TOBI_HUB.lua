@@ -652,7 +652,12 @@ do
         local ready,uri=pcall(asset,path)
         if ready and type(uri)=="string" and app.alive then apply(uri) end
     end
-    function state.loadTheme()
+    function if type(state.loadTheme)=="function" then
+    local ok,err=pcall(state.loadTheme)
+    if not ok then warn("[Redux] Tema visual não carregado: "..tostring(err)) end
+else
+    warn("[Redux] Carregador de tema indisponível; interface seguirá sem imagens.")
+end
         if not task or not task.spawn then return end
         task.spawn(loadArt,"tobi.png","218ed942",84137,function(uri)
             icon.Image,avatar.Image=uri,uri
@@ -2688,8 +2693,8 @@ end
 state.buildPlus()
 
 local function returnDefaults()
-    state.plusReset()
-    state.smooth(false)
+    if type(state.plusReset)=="function" then pcall(state.plusReset) end
+    if type(state.smooth)=="function" then pcall(state.smooth,false) end
     state.progress=nil
     opt=table.clone(defaults)
     aim.latched=false
@@ -4098,7 +4103,7 @@ local function destroy(fromGui)
     if state.closeTobiAI then state.closeTobiAI() end
     if state.closeMusic then state.closeMusic() end
     state.plusReset()
-    state.smooth(false)
+    if type(state.smooth)=="function" then pcall(state.smooth,false) end
     if bound then Run:UnbindFromRenderStep(renderName) bound=false end
     disconnect(app.connections)
     stopDrag(true)
@@ -4126,7 +4131,10 @@ local priorRole=role(me,me.Character)
 connect(Run.Heartbeat,function(dt)
     if not app.alive then return end
     if state.musicTick then state.musicTick(dt) end
-    state.plusTick(dt)
+    if type(state.plusTick)=="function" then
+        local ok,err=pcall(state.plusTick,dt)
+        if not ok then warn("[Redux] Plus pausado após erro: "..tostring(err)) end
+    end
     uiTime+=dt
     playerTime+=dt
     skills.since+=dt
