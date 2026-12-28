@@ -1551,6 +1551,13 @@ function aim.steer(cam,cf,pivot,mine,goal,dt)
 end
 local function aimTick(dt)
     if not app.alive then return end
+    -- V3.8 seleciona jogadores via Players:GetPlayers(); isso não é adequado
+    -- para assistência de mira em experiências públicas. Até existir um
+    -- seletor exclusivo de NPCs em experiência própria/autorizada, a mira fica bloqueada.
+    if opt.aim or aim.remaining > 0 or aim.target then
+        opt.aim = false
+        stopAim("Mira assistida bloqueada: alvo permitido somente NPC em experiência autorizada.")
+    end
     state.frameTime(dt)
     if aim.remaining>0 then aim.remaining=math.max(0,aim.remaining-dt) end
     if opt.pause then
@@ -3466,7 +3473,8 @@ do
     round(prompt, 8)
     create("UIPadding", prompt, {PaddingLeft=UDim.new(0,8), PaddingRight=UDim.new(0,8)})
 
-    local sendButton = action(page, "Enviar mensagem", C.red, function()
+    local sendButton
+    sendButton = action(page, "Enviar mensagem", C.red, function()
         if busy or not aiAlive then return end
         local message = trim(prompt.Text)
         if message == "" then return end
@@ -3599,7 +3607,8 @@ do
     hint(page, "Edward AI no APK usa o backend /api/chat do projeto. No Roblox, o cliente usa HTTP do executor. Anexos aceitos: TXT, LUA, JSON e MD. Imagens e OCR exigem um fluxo de upload/API que o cliente Roblox atual não fornece.", 76)
 
     local circleRow = row(page, 44, true)
-    local circleButton = button(circleRow, "Círculo inteligente · DESLIGADO", scale(1,1), px(0,0), C.card, C.text, function()
+    local circleButton
+    circleButton = button(circleRow, "Círculo inteligente · DESLIGADO", scale(1,1), px(0,0), C.card, C.text, function()
         circleArmed = not circleArmed
         circleButton.Text = circleArmed and "Desenhe um círculo na tela..." or "Círculo inteligente · DESLIGADO"
         circleButton.BackgroundColor3 = circleArmed and C.red or C.card
@@ -3673,7 +3682,7 @@ do
         if io==d.input or (d.input.UserInputType==Enum.UserInputType.MouseButton1 and io.UserInputType==Enum.UserInputType.MouseMovement) then
             d.current=Vector2.new(io.Position.X,io.Position.Y)
             local delta=d.current-d.start
-            local diameter=math.max(1,delta.Magnitude*2)
+            local diameter=math.max(1,delta.Magnitude)
             local center=(d.start+d.current)*0.5
             circleVisual.AnchorPoint=Vector2.new(0.5,0.5)
             circleVisual.Position=px(center.X-safe.AbsolutePosition.X,center.Y-safe.AbsolutePosition.Y)
@@ -3686,7 +3695,7 @@ do
         circleDrawing=nil
         circleVisual.Visible=false
         local center=(d.start+d.current)*0.5
-        local radius=(d.current-d.start).Magnitude
+        local radius=(d.current-d.start).Magnitude*0.5
         if radius<18 then note("Desenho muito pequeno. Tente novamente."); return end
         local report=analyzeCircle(center,radius)
         addAIMessage("assistant",report)
