@@ -70,6 +70,6 @@ Endurecimento aplicado ao cliente TOBI AI:
 
 ## Revalidação após esta rodada
 - Alteração publicada na branch de trabalho: commit `663345ea451cd327b1bba7af1a0e36a35357f70b`.
-- Comparação atual: branch de trabalho 20 commits à frente e 0 atrás de `main`; `main` não foi alterada.
+- Comparação atual: branch de trabalho 22 commits à frente e 0 atrás de `main`; `main` não foi alterada.
 - A revisão estática confirma os limites e timeouts adicionados no cliente. Isso não equivale a teste de runtime.
 - Permanecem pendentes: compilação Luau, execução real no Delta Android, teste de resposta do backend e teste de carga/latência em jogo. Não declarar aprovação até executar esses testes.
