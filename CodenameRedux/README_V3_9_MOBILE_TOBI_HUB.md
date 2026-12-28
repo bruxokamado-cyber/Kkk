@@ -17,9 +17,10 @@
 - Cliente HTTP para `/api/chat`, usando o mesmo nome de modelo e formato de mensagens do cliente TOBI_AI existente.
 - Camada de compatibilidade para localizar as APIs do executor em `getgenv()`/ambiente global, incluindo `request`, `http_request`, `syn.request` e `http.request`; interpreta variações comuns dos campos de status e corpo HTTP.
 - Campo opcional para Bearer token Edward/Supabase; o token fica apenas na memória da interface e não é salvo.
-- Histórico de contexto limitado à sessão (até 20 mensagens).
+- Histórico de contexto de até 20 mensagens, restaurado/salvo localmente quando `readfile` e `writefile` estão disponíveis; botão para apagar a memória local.
 - Tratamento de erros HTTP/JSON, executor sem `request`, resposta vazia e encerramento do painel.
-- Anexos locais de texto TXT/LUA/JSON/MD via `readfile`, limitados a 20.000 caracteres.
+- Anexos locais de texto TXT/LUA/JSON/MD/CSV via `readfile`, limitados a 20.000 caracteres.
+- Conversão da última resposta em wrapper `loadstring(...)` para copiar; o código não é executado automaticamente e deve ser revisado antes de qualquer execução.
 - Botão de copiar resposta, quando `setclipboard` existe no executor.
 - Círculo inteligente: desenha uma região e consulta posições projetadas dos NPCs e peças/objetos elegíveis no mundo 3D; envia a lista textual ao backend. Não captura pixels da tela, não executa OCR e não envia imagem.
 - Mira/câmera ajustada para selecionar somente NPCs marcados explicitamente com a tag `TOBI_AIM_TARGET` via `CollectionService`; personagens de jogadores são rejeitados mesmo se receberem a tag. O controle de toque MIRAR continua opcional e a mira pausa ao perder foco, abrir um campo de texto ou renascer.
@@ -34,7 +35,7 @@ A aba e os sistemas da V3.8 foram mantidos na cópia V3.9. A revisão estrutural
 - **ESP:** jogadores, equipes, contornos, HP, roster, LV/GEN e alertas.
 - **Moedas:** aprendizagem/filtro, varredura, contagem e marcadores.
 - **Plus:** recursos de stamina, câmera/FOV/zoom, relógio, mapa/objetos e modo de redução de efeitos.
-- **Músicas:** player local, fila, favoritos, volume, repetição/aleatório e consulta ao catálogo oficial de áudio do Roblox.
+- **Músicas:** player local, fila, curtidas/favoritos, playlists locais (até 20 playlists e 80 faixas por playlist), volume, repetição/aleatório e consulta ao catálogo oficial de áudio do Roblox.
 - **Interface:** navegação horizontal rolável, redimensionamento por área segura, páginas roláveis, minimização e controles touch.
 - **Ciclo de vida:** encerramento de conexões, remoção de marcadores e restauração de ajustes locais ao fechar.
 
@@ -53,13 +54,13 @@ Presença no código não prova que cada função esteja operacional em todas as
 - O backend não foi encontrado no repositório, portanto não foi alterado nem auditado.
 - O cliente depende do suporte HTTP e de políticas do executor. A camada de compatibilidade reduz diferenças de nomes entre ambientes, mas não prova que a versão instalada do Delta permita a chamada HTTP ou acesso aos arquivos. Se a API não existir, a função correspondente informa indisponibilidade e não deve travar o restante do painel.
 - O círculo analisa somente objetos 3D replicados e projetáveis no cliente, com limite de varredura de 2.500 instâncias e 24 resultados. Não vê pixels, GUI arbitrária, imagens externas nem objetos não replicados.
-- Não há upload binário de imagem, OCR, memória persistente entre sessões, histórico sincronizado ou streaming de tokens.
-- A pesquisa do catálogo de áudio e permissões continuam dependendo do Roblox e das APIs já existentes no V3.8.
+- Não há upload binário de imagem, OCR, histórico sincronizado entre dispositivos ou streaming de tokens. A memória adicionada é apenas local no executor e depende de `readfile`/`writefile`.
+- As playlists, curtidas, fila e preferências musicais são salvas no arquivo local da música quando o executor oferece leitura/gravação. A pesquisa do catálogo de áudio e permissões continuam dependendo do Roblox e das APIs já existentes no V3.8.
 - A mira não seleciona jogadores. Para usar mira NPC, o desenvolvedor da experiência precisa marcar cada Model permitido com `CollectionService:AddTag(npc, "TOBI_AIM_TARGET")`; o comportamento precisa ser validado no jogo próprio.
 - O chat oficial só aparece funcional quando a experiência expõe `TextChatService` e um canal padrão `RBXGeneral` ou `RBXTeam`. Não contorna filtros, permissões, bloqueios ou configurações de privacidade do Roblox.
 
 ## Relatório de testes
-- Verificado por leitura estática: base V3.8 buscada no repositório; nova aba e página criadas; integração chama o endpoint e trata erros; histórico limitado; encerramento invalida callbacks; V3.8 original permanece intacta.
+- Verificado por leitura estática: base V3.8 buscada no repositório; nova aba e página criadas; integração chama o endpoint e trata erros; histórico limitado e persistência local adicionada; playlists adicionadas; encerramento invalida callbacks; V3.8 original permanece intacta.
 - Verificação externa do endpoint `/health`: a instância Render iniciou cold start durante a consulta; não foi possível confirmar resposta de saúde nesta execução.
 - Não foi possível executar Roblox Studio, Delta Android ou uma sessão real de jogo nesta execução. A compatibilidade foi reforçada por inspeção estática, mas ainda precisa de teste no Delta instalado pelo usuário.
 - Não havia compilador Luau/luau-analyze disponível no ambiente para validar a sintaxe por compilação.
