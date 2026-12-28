@@ -74,6 +74,49 @@ end
 local function trim(s)
     return (s:gsub("^%s+", ""):gsub("%s+$", ""))
 end
+
+-- Compatibilidade centralizada com executores mobile (incluindo Delta).
+-- A presença de uma função é verificada antes de qualquer chamada; nenhum
+-- recurso de executor é presumido como disponível.
+local function executorEnv()
+    local env = _G
+    local getter
+    pcall(function() getter = getgenv end)
+    if type(getter) == "function" then
+        local ok, value = pcall(getter)
+        if ok and type(value) == "table" then env = value end
+    end
+    return env
+end
+local function executorFunction(name)
+    local env = executorEnv()
+    local fn = env[name]
+    if type(fn) == "function" then return fn end
+    local fnOk, globalFn = pcall(function() return _G[name] end)
+    if fnOk and type(globalFn) == "function" then return globalFn end
+    return nil
+end
+local function readExecutorFile(path)
+    local fn = executorFunction("readfile")
+    if not fn then return false, "readfile indisponível" end
+    return pcall(fn, path)
+end
+local function writeExecutorFile(path, data)
+    local fn = executorFunction("writefile")
+    if not fn then return false, "writefile indisponível" end
+    return pcall(fn, path, data)
+end
+local function getExecutorRequest()
+    local env = executorEnv()
+    local fn = env.request or env.http_request
+    if type(fn) ~= "function" and type(env.syn) == "table" then fn = env.syn.request end
+    if type(fn) ~= "function" and type(env.http) == "table" then fn = env.http.request end
+    if type(fn) ~= "function" then
+        fn = executorFunction("request") or executorFunction("http_request")
+    end
+    if type(fn) == "function" then return fn end
+    return nil
+end
 local function norm(s)
     if type(s) ~= "string" then return "" end
     s = s:lower()
@@ -583,18 +626,18 @@ do
     connect(icon:GetPropertyChangedSignal("IsLoaded"),syncIcon)
     connect(avatar:GetPropertyChangedSignal("IsLoaded"),syncIcon)
     local function loadArt(file,hash,bytes,apply)
-        local asset=getcustomasset or getsynasset
-        if type(asset)~="function" or type(writefile)~="function" then return end
+        local asset=executorFunction("getcustomasset") or executorFunction("getsynasset")
+        if type(asset)~="function" or not executorFunction("writefile") then return end
         local path="Redux_"..hash.."_"..file
         local function valid(data)
             return type(data)=="string" and #data==bytes and data:sub(1,8)==string.char(137,80,78,71,13,10,26,10)
         end
-        local ok,data=pcall(function() return readfile(path) end)
+        local ok,data=readExecutorFile(path)
         if not ok or not valid(data) then
             local url="https://raw.githubusercontent.com/bruxokamado-cyber/Kkk/f787e5b40a2604ca58a95945b0fc94c50ca19fd7/"..file
             ok,data=pcall(function() return game:HttpGet(url) end)
             if not ok or not valid(data) or not app.alive then return end
-            if not pcall(writefile,path,data) then return end
+            if not writeExecutorFile(path,data) then return end
         end
         local ready,uri=pcall(asset,path)
         if ready and type(uri)=="string" and app.alive then apply(uri) end
@@ -2812,7 +2855,7 @@ function state.buildMusic()
     local file="ReduxMusic_v1_"..tostring(me.UserId)..".json"
     local M={queue={},favs={},links={},results={},hist={},heard={},list={},section=1,serial=0,query=0,
         volume=45,repeatMode=1,shuffle=false,mini=true,phase="idle",hint="",dirty=false,
-        canSave=type(readfile)=="function" and type(writefile)=="function"}
+        canSave=executorFunction("readfile")~=nil and executorFunction("writefile")~=nil}
     local ui={}
     local function cleanText(v)
         if type(v)~="string" or #v>512 then return "" end
@@ -2866,13 +2909,14 @@ function state.buildMusic()
         local ok=pcall(function()
             local serialized=json:JSONEncode({version=1,queue=M.queue,favs=M.favs,links=M.links,
                 volume=M.volume,shuffle=M.shuffle,mini=M.mini,repeatMode=M.repeatMode})
-            writefile(file,serialized)
+            local saved,saveErr=writeExecutorFile(file,serialized)
+            if not saved then error(saveErr or "Falha ao salvar") end
         end)
         if not ok then M.canSave=false end
     end
     local function restore()
         if not M.canSave then return end
-        local ok,s=pcall(readfile,file)
+        local ok,s=readExecutorFile(file)
         if not ok or type(s)~="string" or s=="" then return end
         if #s>524288 then M.canSave=false return end
         local decoded,d=pcall(function()return json:JSONDecode(s)end)
@@ -3468,19 +3512,7 @@ do
     local circleVisual
 
     local function getRequest()
-        local env = _G
-        pcall(function()
-            if type(getgenv) == "function" then
-                local value = getgenv()
-                if type(value) == "table" then env = value end
-            end
-        end)
-        local req = env.request or env.http_request
-        if type(req) ~= "function" and type(env.syn) == "table" then req = env.syn.request end
-        if type(req) ~= "function" then
-            pcall(function() req = request or http_request end)
-        end
-        return req
+        return getExecutorRequest()
     end
 
     local function extractReply(payload)
@@ -3672,11 +3704,8 @@ do
     action(page, "Anexar arquivo de texto", C.gold, function()
         local path = trim(filePath.Text)
         if path == "" then addAIMessage("assistant","Informe o caminho local do arquivo primeiro."); return end
-        local env = _G
-        pcall(function() if type(getgenv)=="function" then local e=getgenv(); if type(e)=="table" then env=e end end end)
-        local reader = env.readfile
-        if type(reader) ~= "function" then pcall(function() reader=readfile end) end
-        if type(reader) ~= "function" then addAIMessage("assistant","Este executor não oferece readfile."); return end
+        local reader = executorFunction("readfile")
+        if type(reader) ~= "function" then addAIMessage("assistant","Este Delta não disponibilizou readfile nesta sessão."); return end
         local ext = (path:match("%.([%w]+)$") or ""):lower()
         if ext~="txt" and ext~="lua" and ext~="json" and ext~="md" then
             addAIMessage("assistant","Formato não suportado. Use TXT, LUA, JSON ou MD."); return
@@ -3690,10 +3719,7 @@ do
     action(page, "Copiar última resposta", C.card, function()
         local last
         for i=#history,1,-1 do if history[i].role=="assistant" then last=history[i].content break end end
-        local env=_G
-        pcall(function() if type(getgenv)=="function" then local e=getgenv(); if type(e)=="table" then env=e end end end)
-        local copier=env.setclipboard
-        if type(copier)~="function" then pcall(function() copier=setclipboard end) end
+        local copier=executorFunction("setclipboard") or executorFunction("toclipboard")
         if last and type(copier)=="function" then
             local ok=pcall(copier,last)
             note(ok and "Resposta copiada" or "Clipboard indisponível")
