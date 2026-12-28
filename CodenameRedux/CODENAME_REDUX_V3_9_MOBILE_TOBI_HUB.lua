@@ -3636,8 +3636,8 @@ do
                 })
                 if not requestOk then error("Falha HTTP: " .. tostring(response)) end
                 if type(response) ~= "table" then error("Resposta inválida do servidor.") end
-                local code = tonumber(response.StatusCode or response.Status or response.status_code or 0) or 0
-                local raw = response.Body or response.body or response.ResponseBody or ""
+                local code = tonumber(response.StatusCode or response.Status or response.ResponseCode or response.status_code or response.response_code or 0) or 0
+                local raw = response.Body or response.body or response.ResponseBody or response.responseBody or ""
                 local decoded, payload = pcall(function() return HttpService:JSONDecode(raw) end)
                 if code < 200 or code >= 300 then
                     local detail = decoded and type(payload)=="table" and (payload.detail or payload.error or payload.message) or ("HTTP "..tostring(code))
@@ -3682,7 +3682,7 @@ do
                 Url = API_BASE .. "/health", Method = "GET",
                 Headers = {["Accept"]="application/json"},
             })
-            local code = ok and type(response)=="table" and tonumber(response.StatusCode or response.Status or 0) or 0
+            local code = ok and type(response)=="table" and tonumber(response.StatusCode or response.Status or response.ResponseCode or response.status_code or response.response_code or 0) or 0
             if ok and code >= 200 and code < 300 then
                 state.tobiStatus = "Backend respondeu · /health"
             else
