@@ -1,6 +1,6 @@
 --[[
-    CODENAME REDUX  •  V3.9.1 MOBILE — TOBI HUB
-    BUILD: 2026-12-28-callback-guard
+    CODENAME REDUX  •  V3.9.2 MOBILE — TOBI HUB
+    BUILD: 2026-12-28-callback-compat-fix
 
     Forsaken Plus Made by Naiko Scripts • https://naikoscripts.pages.dev/ForsakenPlus
     Integração parcial em código aberto. Preserve os créditos e o código aberto nas cópias.
@@ -64,9 +64,18 @@ local function connect(signal, callback, bag)
         return nil
     end
     local c = signal:Connect(function(...)
-        local args = table.pack(...)
+        -- Compatibilidade com ambientes Luau de executor que não expõem
+        -- table.pack. Mantém a quantidade exata de argumentos (incluindo nil).
+        local args = {...}
+        local count = select("#", ...)
+        local unpackArgs = table.unpack or unpack
         local ok, err = xpcall(function()
-            return callback(table.unpack(args, 1, args.n))
+            if type(unpackArgs) == "function" then
+                return callback(unpackArgs(args, 1, count))
+            end
+            -- Fallback para callbacks que não precisam de argumentos.
+            if count == 0 then return callback() end
+            return callback(args[1], args[2], args[3], args[4], args[5])
         end, function(message)
             local trace = debug and debug.traceback
             return type(trace) == "function" and trace(tostring(message), 2) or tostring(message)
