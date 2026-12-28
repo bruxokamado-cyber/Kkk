@@ -65,3 +65,11 @@ Presença no código não prova que cada função esteja operacional em todas as
 - Não foi possível executar Roblox Studio, Delta Android ou uma sessão real de jogo nesta execução. A compatibilidade foi reforçada por inspeção estática, mas ainda precisa de teste no Delta instalado pelo usuário.
 - Não havia compilador Luau/luau-analyze disponível no ambiente para validar a sintaxe por compilação.
 - Portanto, inicialização, toques, arrastar, minimizar, renascer, mira em NPC marcado, música, catálogo de áudio, chat oficial, chamada real de IA e análise circular permanecem **não testados em runtime**. Não são declarados aprovados.
+
+
+## Escopo atual de trabalho
+- Círculo inteligente, refinamentos mobile e sessões independentes de IA foram adiados a pedido do usuário.
+- O chat global exclusivo do TOBI HUB (comunicação entre usuários do script em servidores diferentes) também foi adiado. Ele exigirá backend próprio e autenticação/controles contra spam; não é o chat público do Roblox.
+- A rodada atual prioriza endurecimento do cliente, desempenho, segurança e validação estática.
+- O cliente TOBI AI agora limita corpo HTTP recebido a 256 KB, respostas e mensagens restauradas a 6.000 caracteres e configura timeouts de 30 s para chat e 15 s para health check, se suportados pelo executor.
+- Ainda não há aprovação de runtime: é necessário compilar/validar Luau e executar testes reais no Delta Android e no backend.
