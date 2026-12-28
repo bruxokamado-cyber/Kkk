@@ -1,6 +1,6 @@
 -- TOBI HUB V3.9.5 | LOADER PRINCIPAL
 -- Carrega quatro partes em ambientes compartilhados, uma por vez.
-local BASE = "https://raw.githubusercontent.com/bruxokamado-cyber/Kkk/tobi-hub/codename-redux-v3.9-mobile/CodenameRedux/"
+local BASE = "https://raw.githubusercontent.com/bruxokamado-cyber/Kkk/c6e422d3e757f969056b7275d53cd85f5f542eef/CodenameRedux/"
 local PARTS = {
     "TOBI_HUB_PART_1.lua",
     "TOBI_HUB_PART_2.lua",
