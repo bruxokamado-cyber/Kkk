@@ -4215,5 +4215,3 @@ else
     warn("[Redux] Carregador de tema indisponível; interface seguirá sem imagens.")
 end
 
-
-end
